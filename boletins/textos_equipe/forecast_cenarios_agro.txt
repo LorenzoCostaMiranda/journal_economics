@@ -1,0 +1,21 @@
+# ==============================================================================
+# JORNAL ECONÔMICO DO TOCANTINS (JET) — ARQUIVO DE REDAÇÃO: BOLETIM FORECAST
+# Tipo: FORECAST (Modelagem Estatística e Projeções — 15+ páginas, formato 16:9 Pezco)
+# Horizonte de Projeção: 2027 a 2030 (Cenários: Realizado, Referência, Otimista e Pessimista)
+# Variáveis projetadas: Exportações Agro, Câmbio, Soja, Milho, Arroz, Bovinos, Empresas e Emprego
+# ==============================================================================
+
+EDICAO_MES_ANO: Novembro de 2026
+AUTORES: Equipe Econômica JET — Lorenzo Costa & Tarcisio Iago
+
+RESUMO_1_TITULO: Exportações da agropecuária tocantinense devem alcançar US$ 3,68 bilhões até 2030 no cenário de referência
+RESUMO_1_TEXTO: A modelagem econométrica aponta crescimento médio anual de 6,2% nos embarques externos do agronegócio estadual entre 2027 e 2030, podendo atingir US$ 4,25 bilhões no cenário otimista de preços internacionais e logística.
+
+RESUMO_2_TITULO: Safra combinada de soja, milho e arroz caminha para o marco de 11,4 milhões de toneladas em 2030
+RESUMO_2_TEXTO: A soja deve avançar de 5,09 milhões de toneladas para 6,45 milhões de toneladas até 2030 no cenário base, enquanto o milho 2ª safra projeta expansão para 3,52 milhões de toneladas e o arroz irrigado estabiliza em torno de 790 mil toneladas.
+
+RESUMO_3_TITULO: Rebanho bovino projeta 12,8 milhões de cabeças e formalização empresarial rural acelera
+RESUMO_3_TEXTO: O efetivo bovino estadual mantém trajetória ascendente sustentada pela retenção seletiva de matrizes, ao passo que a abertura líquida de empresas agropecuárias (CNPJs) e o estoque formal de empregos rurais acompanham a agroindustrialização.
+
+TEMA_FOCO_TITULO: Metodologia de bandas de incerteza (Referência, Otimista e Pessimista) para decisão estratégica no agro
+TEMA_FOCO_TEXTO: Inspirado nos relatórios macroeconômicos de referência nacional (padrão Pezco Economics), o boletim FORECAST combina modelos ARIMA/ETS com elasticidades de preços de commodities (CBOT/CME), taxa de câmbio (R$/US$) e produtividade física por hectare para delimitar intervalos de confiança de médio prazo (2027–2030).

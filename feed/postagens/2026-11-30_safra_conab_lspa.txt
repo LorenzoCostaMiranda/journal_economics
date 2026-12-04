@@ -1,0 +1,30 @@
+LAYOUT: 01
+DATA: 30 de Novembro de 2026
+DATA_ISO: 2026-11-30
+EDITORIA: SAFRA & LOGÍSTICA • CONAB / LSPA
+PESQUISA: Safra & Grãos
+AUTOR: Lorenzo Costa & Tarcisio Iago
+CARGO_AUTOR: Economistas JET
+TITULO: Sucessão Soja-Milho 2ª Safra Eleva Produção do Tocantins ao Recorde de 9,23 Milhões de Toneladas
+SUBTITULO: Ganho de escala produtiva por hectare supera a expansão física de área colhida na última década e consolida os polos agrícolas tocantinenses no corredor exportador do Arco Norte.
+IMAGEM_PRINCIPAL: feed/imagens/soja_colheita_to.jpg
+TITULO_IMAGEM_PRINCIPAL: Safra Tocantinense Supera Marca de 9,23 Mi de Toneladas
+LEGENDA_IMAGEM_PRINCIPAL: Colheita mecanizada em talhões de dupla safra nos polos de Campos Lindos, Porto Nacional e Pedro Afonso.
+IMAGEM_SECUNDARIA: feed/imagens/logistica_graos_to.jpg
+LEGENDA_IMAGEM_SECUNDARIA: Ampliação da capacidade estática de armazenagem e terminais ferroviários reduz o frete rural na entressafra.
+INDICADOR_DESTAQUE_VALOR: 9,23 Mi t
+INDICADOR_DESTAQUE_ROTULO: Produção Total de Grãos • Safra 2025/26 (CONAB)
+CITACAO_DESTAQUE: O volume colhido no Tocantins cresceu 112,7% em dez safras, superando com folga a expansão de 84,6% da área plantada.
+SUBTITULO_1: Ganho de Produtividade e Dupla Safra no Cerrado
+PARAGRAFO_1: Os números consolidados da CONAB e do LSPA/IBGE confirmam uma mudança estrutural no padrão produtivo do campo tocantinense: enquanto a área plantada avançou de 1,30 milhão para 2,40 milhões de hectares em dez anos, o volume físico de grãos saltou de 4,34 milhões para 9,23 milhões de toneladas.
+PARAGRAFO_2: Esse descolamento entre volume e área traduz a consolidação do sistema soja precoce + milho segunda safra (safrinha) nos mesmos talhões agrícolas, elevando a produtividade média e diluindo custos fixos com maquinário, assistência técnica e infraestrutura de pós-colheita.
+SUBTITULO_2: Concentração em Polos e Escoamento pelo Arco Norte
+PARAGRAFO_3: Municípios como Campos Lindos, Pedro Afonso, Porto Nacional e Silvanópolis respondem pela maior parcela do valor bruto agrícola estadual, sustentado também pela estabilidade produtiva do arroz irrigado nas várzeas do Formoso e de Lagoa da Confusão.
+PARAGRAFO_4: Com a integração entre pátios ferroviários da Norte-Sul e os portos do Arco Norte, a cadeia de grãos ganha previsibilidade logística e maior margem líquida para reinvestimento na safra 2026/27.
+CAIXA_DESTAQUE_TITULO: Destaques da Safra
+CAIXA_DESTAQUE_ITENS:
+- Soja em grão supera 5,08 milhões de toneladas na estimativa LSPA/IBGE.
+- Milho 2ª safra consolida o segundo maior volume físico da pauta estadual.
+- Valor Bruto da PAM supera R$ 15,07 bilhões em toda a rede municipal.
+LINK_TEXTO: Explorar Lavouras e Safra no Painel Agropecuário →
+LINK_URL: agro.html#lavouras-e-safra

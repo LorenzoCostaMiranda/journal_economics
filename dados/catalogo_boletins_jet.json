@@ -1,0 +1,47 @@
+[
+  {
+    "id": "flash",
+    "tipo": "FLASH",
+    "badge_cor": "#0B3948",
+    "periodicidade": "Mensal / Trimestral • Até 10 páginas (16:9)",
+    "paginas": 9,
+    "edicao": "Novembro de 2026",
+    "data_publicacao": "25/11/2026",
+    "titulo": "Boletim FLASH — Conjuntura Agropecuária do Tocantins",
+    "subtitulo": "Síntese tempestiva das pesquisas de curto prazo: CONAB, LSPA, Abate Trimestral, Leite (PTL), Ovos de Galinha (POG — Tabela 915) e Comex Stat.",
+    "pesquisas": ["CONAB", "LSPA", "ABATE", "PTL", "POG (915)", "Comex Stat"],
+    "url_pdf": "boletins/publicados/FLASH_Conjuntura_Agropecuaria_TO.pdf",
+    "tamanho": "109 KB",
+    "destaques": ["Safra recorde de grãos consolida patamar acima de 9,2 milhões de toneladas", "Proteína animal e lácteos mantêm tração nos frigoríficos e laticínios inspecionados", "Superávit comercial da agropecuária sustenta geração líquida de divisas do Estado"]
+  },
+  {
+    "id": "zoom",
+    "tipo": "ZOOM",
+    "badge_cor": "#0F2537",
+    "periodicidade": "Anual / Estrutural • 22 páginas (16:9)",
+    "paginas": 22,
+    "edicao": "Novembro de 2026",
+    "data_publicacao": "25/11/2026",
+    "titulo": "Boletim ZOOM — Radiografia Estrutural da Agropecuária Tocantinense",
+    "subtitulo": "Aprofundamento estrutural completo nas pesquisas anuais da PAM, PPM e PEVS, comércio exterior, emprego formal rural e distribuição nos 139 municípios.",
+    "pesquisas": ["PAM", "PPM", "PEVS", "Comex Anual", "RAIS/CAGED Agro", "CNPJ Agro"],
+    "url_pdf": "boletins/publicados/ZOOM_Estrutura_Agropecuaria_TO.pdf",
+    "tamanho": "250 KB",
+    "destaques": ["Lavouras temporárias e permanentes (PAM) alcançam R$ 15,07 bilhões em valor bruto", "Pecuária bovina (PPM) supera 11,5 milhões de cabeças e avança em genética e acabamento", "Silvicultura e extrativismo (PEVS) somam R$ 183 milhões com expansão de florestas plantadas"]
+  },
+  {
+    "id": "forecast",
+    "tipo": "FORECAST",
+    "badge_cor": "#9A6C11",
+    "periodicidade": "Quadrienal / Cenários • 16 páginas (16:9)",
+    "paginas": 16,
+    "edicao": "Novembro de 2026",
+    "data_publicacao": "25/11/2026",
+    "titulo": "Boletim FORECAST — Cenários e Projeções da Agropecuária (2027–2030)",
+    "subtitulo": "Modelagem estatística com trajetórias Realizada, Referência, Otimista e Pessimista para exportações, câmbio, soja, milho, arroz, bovinos, empresas e emprego.",
+    "pesquisas": ["Exportações 2030", "Soja & Milho 2030", "Arroz 2030", "Bovinos & Abate 2030", "Câmbio & Preços", "Empresas & Emprego"],
+    "url_pdf": "boletins/publicados/FORECAST_Projecoes_Agropecuaria_TO_2027_2030.pdf",
+    "tamanho": "192 KB",
+    "destaques": ["Exportações da agropecuária tocantinense devem alcançar US$ 3,68 bilhões até 2030 no cenário de referência", "Safra combinada de soja, milho e arroz caminha para o marco de 11,4 milhões de toneladas em 2030", "Rebanho bovino projeta 12,8 milhões de cabeças e formalização empresarial rural acelera"]
+  }
+]

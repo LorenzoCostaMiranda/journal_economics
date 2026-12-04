@@ -1,0 +1,30 @@
+LAYOUT: 03
+DATA: 28 de Novembro de 2026
+DATA_ISO: 2026-11-28
+EDITORIA: COMÉRCIO EXTERIOR & PROJEÇÕES • COMEX STAT / FORECAST
+PESQUISA: Comércio Exterior
+AUTOR: Lorenzo Costa & Tarcisio Iago
+CARGO_AUTOR: Economistas JET
+TITULO: Agropecuária Responde por 95,2% da Pauta Exportadora e Projeta US$ 3,69 Bilhões até 2030
+SUBTITULO: Índices próprios do ICEX-Agro JET mostram sustentação de receitas cambiais mesmo após oscilações nos preços internacionais das commodities agrícolas e proteicas.
+IMAGEM_PRINCIPAL: feed/imagens/exportacao_porto_graos.jpg
+TITULO_IMAGEM_PRINCIPAL: Panorama Exportador Tocantinense
+LEGENDA_IMAGEM_PRINCIPAL: Embarque graneleiro para os mercados asiático e europeu consolida superávit comercial líquido do setor primário.
+IMAGEM_SECUNDARIA: feed/imagens/containers_comex_agro.jpg
+LEGENDA_IMAGEM_SECUNDARIA: Movimentação conteinerizada de carnes bovinas e subprodutos amplia diversificação geográfica de destinos.
+INDICADOR_DESTAQUE_VALOR: 95,2%
+INDICADOR_DESTAQUE_ROTULO: Participação da Agropecuária nas Exportações do Estado
+CITACAO_DESTAQUE: No cenário base do Boletim FORECAST, o superávit líquido agropecuário alcança US$ 3,20 bilhões anuais ao final da década.
+SUBTITULO_1: Dinâmica de Preço, Quantum e Receita no ICEX-Agro
+PARAGRAFO_1: Segundo o indicador proprietário ICEX-Agro JET (base fixa 2019 = 100), o índice de receita externa atingiu 233,1 pontos em 2026, apoiado fortemente pela expansão física do volume embarcado (Índice de Quantum em 171,4 pontos) frente a um índice de preços médios de 136,1 pontos.
+PARAGRAFO_2: Na ponta importadora, as compras externas do agronegócio permanecem concentradas em fertilizantes NPK, defensivos agrícolas e componentes mecânicos, preservando elevado saldo comercial líquido ao Estado em todos os doze meses analisados.
+SUBTITULO_2: Trajetórias Econométricas do Boletim FORECAST (2027–2030)
+PARAGRAFO_3: A modelagem de cenários do Boletim FORECAST projeta que as vendas externas agropecuárias devem avançar dos atuais patamares para US$ 3,69 bilhões em 2030 no cenário de referência, podendo alcançar US$ 4,26 bilhões sob condições favoráveis de câmbio e demanda asiática.
+PARAGRAFO_4: Esse desempenho ancora a entrada de divisas na economia estadual e reforça a necessidade de agregação de valor industrial em carnes, farelo, óleo vegetal e bioenergia.
+CAIXA_DESTAQUE_TITULO: Indicadores-Chave Comex
+CAIXA_DESTAQUE_ITENS:
+- Receita ICEX-Agro em 233,1 pts e Quantum físico em 171,4 pts (base 2019 = 100).
+- Cenário Base 2030 estima US$ 3,69 Bi em exportações agropecuárias.
+- Cenário Otimista alcança US$ 4,26 Bi com expansão do complexo soja e carnes.
+LINK_TEXTO: Abrir Comércio Exterior no Painel Agropecuário →
+LINK_URL: agro.html#comercio-exterior-agro

@@ -1,0 +1,30 @@
+LAYOUT: 02
+DATA: 26 de Novembro de 2026
+DATA_ISO: 2026-11-26
+EDITORIA: PECUÁRIA, LEITE & AVICULTURA • PPM / ABATE / PTL / POG
+PESQUISA: Pecuária & Proteína
+AUTOR: Tarcisio Iago & Lorenzo Costa
+CARGO_AUTOR: Economistas JET
+TITULO: Rebanho Bovino Atinge 11,53 Milhões de Cabeças e Cadeia de Proteína Integra Carne, Leite e Ovos
+SUBTITULO: Dados combinados da PPM, Abate Frigorífico, Leite Industrial (PTL) e Ovos Comerciais (POG) revelam maior conversão de grãos em proteína animal dentro do Estado.
+IMAGEM_PRINCIPAL: feed/imagens/pecuaria_bovinos_to.jpg
+TITULO_IMAGEM_PRINCIPAL: Intensificação Pecuária no Tocantins
+LEGENDA_IMAGEM_PRINCIPAL: Rebanho bovino tocantinense cresce com ganhos de lotação por hectare e maior giro frigorífico trimestral.
+IMAGEM_SECUNDARIA: feed/imagens/leite_ovos_proteina_to.jpg
+LEGENDA_IMAGEM_SECUNDARIA: Bacias leiteiras monitoradas pela PTL e granjas comerciais da POG ampliam a oferta regional de proteína.
+INDICADOR_DESTAQUE_VALOR: 11,53 Mi
+INDICADOR_DESTAQUE_ROTULO: Efetivo Bovino Estadual (Cabeças — PPM/IBGE)
+CITACAO_DESTAQUE: A conversão interna de milho e farelo de soja em carne, leite e ovos amplia o valor agregado retido nos municípios tocantinenses.
+SUBTITULO_1: Bovinocultura de Corte e Abates Inspecionados
+PARAGRAFO_1: O efetivo bovino registrado pela Pesquisa da Pecuária Municipal (PPM) alcançou 11,53 milhões de cabeças, acompanhado por 362.539 animais abatidos sob inspeção no trimestre mais recente da pesquisa ABATE, equivalente a 91,1 mil toneladas de carcaças produzidas.
+PARAGRAFO_2: O ritmo trimestral reflete o encurtamento do ciclo de recria e engorda via suplementação proteica e confinamento estratégico próximo às áreas produtoras de milho segunda safra.
+SUBTITULO_2: Bacias Leiteiras (PTL) e Avicultura de Postura (POG)
+PARAGRAFO_3: Na pecuária leiteira, os estabelecimentos inspecionados captaram 23,2 milhões de litros de leite cru no trimestre apurado pela PTL/IBGE, mantendo suprimento contínuo às indústrias de laticínios do norte e centro do Estado.
+PARAGRAFO_4: Complementarmente, a Pesquisa de Produção de Ovos de Galinha (POG — Tabela 915) evidencia um parque de postura próximo de 1,97 milhão de aves poedeiras e produção superior a 12,17 milhões de dúzias por trimestre, consolidando o elo entre lavoura de grãos e proteína animal.
+CAIXA_DESTAQUE_TITULO: Destaques da Proteína Animal
+CAIXA_DESTAQUE_ITENS:
+- 1. Rebanho Bovino (PPM): 11,53 milhões de cabeças em todo o Tocantins.
+- 2. Abate Trimestral (ABATE): 362.539 cabeças e 91,1 mil toneladas de carcaça.
+- 3. Leite & Ovos (PTL/POG): 23,2 Mi litros de leite e 12,17 Mi dúzias de ovos/trim.
+LINK_TEXTO: Acessar Aba Pecuária e Abate no Painel →
+LINK_URL: agro.html#pecuaria-e-abate

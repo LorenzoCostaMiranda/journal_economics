@@ -1,0 +1,30 @@
+LAYOUT: 09
+DATA: 22 de Novembro de 2026
+DATA_ISO: 2026-11-22
+EDITORIA: TRABALHO & EMPRESAS RURAIS • NOVO CAGED / RAIS / CNPJ
+PESQUISA: Trabalho & Empresas
+AUTOR: Tarcisio Iago
+CARGO_AUTOR: Economista JET
+TITULO: Agropecuária Mantém 31,8 Mil Vínculos Formais e Supera 3,78 Mil Empresas Rurais Ativas no Estado
+SUBTITULO: Sazonalidade de entressafra ajusta contratações no Novo CAGED enquanto o estoque de CNPJs na Seção A da CNAE registra crescimento líquido positivo.
+IMAGEM_PRINCIPAL: feed/imagens/emprego_agro_tecnologia.jpg
+TITULO_IMAGEM_PRINCIPAL: Modernização e Qualificação no Trabalho Rural
+LEGENDA_IMAGEM_PRINCIPAL: Operação mecanizada e agricultura de precisão elevam o salário médio inicial nas propriedades rurais do Tocantins.
+IMAGEM_SECUNDARIA: feed/imagens/empresas_agro_gestao.jpg
+LEGENDA_IMAGEM_SECUNDARIA: Formalização empresarial na agropecuária reflete maior profissionalização societária e acesso ao crédito rural.
+INDICADOR_DESTAQUE_VALOR: 31.880
+INDICADOR_DESTAQUE_ROTULO: Vínculos Formais Ativos em 7.532 Fazendas Empregadoras
+CITACAO_DESTAQUE: Apesar da entressafra pontual no CAGED, o saldo de abertura de empresas agropecuárias permanece positivo em todos os meses do último ano.
+SUBTITULO_1: Dinâmica Salarial e Sazonalidade do Emprego (CNAE Seção A)
+PARAGRAFO_1: Os microdados consolidados do Novo CAGED e da RAIS apontam um estoque formal de 31.880 postos de trabalho distribuídos em 7.532 estabelecimentos empregadores rurais, com salário médio de admissão de R$ 2.438,64 nos registros mais recentes.
+PARAGRAFO_2: Embora o acumulado de 12 meses apresente saldo sazonal de -1.329 vagas devido à desmobilização após janelas de colheita e plantio em grandes municípios graneleiros, a qualificação técnica exigida para operadores e agrônomos sustenta patamares salariais crescentes.
+SUBTITULO_2: Demografia Empresarial e Expansão de CNPJs Agropecuários
+PARAGRAFO_3: Pelo lado societário, os registros da Receita Federal e do Mapa de Empresas contabilizam 3.789 empresas ativas na Seção A, concentradas em Agricultura e Pecuária (3.475 CNPJs), Produção Florestal (253) e Pesca e Aquicultura (61).
+PARAGRAFO_4: Entre os portes empresariais, destacam-se 1.366 Microempresas (ME), 973 empreendimentos de Médio e Grande porte e 959 MEIs rurais, evidenciando o amadurecimento gerencial do agronegócio tocantinense.
+CAIXA_DESTAQUE_TITULO: Trabalho & Empresas (CNAE A)
+CAIXA_DESTAQUE_ITENS:
+- 31.880 postos formais e salário médio de admissão de R$ 2.438,64.
+- 3.789 empresas ativas na Seção A (saldo positivo nos últimos 12 meses).
+- Divisão 01 reúne 3.475 CNPJs ativos, seguida de Florestal (253) e Pesca (61).
+LINK_TEXTO: Explorar Mercado de Trabalho Agro no Painel →
+LINK_URL: agro.html#mercado-de-trabalho-agro

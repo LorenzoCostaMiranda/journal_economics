@@ -1,0 +1,504 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[paperwidth=297mm,paperheight=167mm,left=12mm,right=12mm,top=11mm,bottom=12mm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{lastpage}
+\usepackage{hyperref}
+
+\definecolor{pezcoteal}{HTML}{0F2537}
+\definecolor{jetnavy}{HTML}{0F2537}
+\definecolor{jetgold}{HTML}{C8942B}
+\definecolor{jetgray}{HTML}{475569}
+\definecolor{jetlight}{HTML}{F1F5F9}
+\definecolor{jetborder}{HTML}{CBD5E1}
+\definecolor{jetrow}{HTML}{F8FAFC}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\newcommand{\rodapeSlide}[2]{
+  \vfill
+  {\color{jetborder}\hrule height 0.4pt}
+  \vspace{2.5pt}
+  \noindent\begin{tabularx}{\textwidth}{@{}Y r@{}}
+  {\scriptsize\textcolor{jetgray}{\textbf{JORNAL ECONÔMICO DO TOCANTINS (JET)} $\cdot$ #1}} & {\scriptsize\bfseries\textcolor{pezcoteal}{Slide \thepage\ de \pageref{LastPage} $\cdot$ #2}}
+  \end{tabularx}
+}
+
+\begin{document}
+\newpage
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[pezcoteal] (current page.south west) rectangle (current page.north east);
+  \fill[jetgold] ([yshift=-18mm]current page.north west) rectangle ([xshift=14mm,yshift=-145mm]current page.north west);
+  \fill[jetnavy,opacity=0.35] ([xshift=185mm]current page.south west) rectangle (current page.north east);
+\end{tikzpicture}
+\vspace*{12mm}
+\hspace*{10mm}\begin{minipage}{245mm}
+  {\fontsize{11}{13}\selectfont\bfseries\textcolor{jetgold}{JORNAL ECONÔMICO DO TOCANTINS (JET) $\cdot$ BOLETIM ZOOM}}\\[3mm]
+  {\fontsize{9.5}{12}\selectfont\textcolor{white!85}{RELATÓRIO DE ANÁLISE ESTRUTURAL PROFUNDA (22 PÁGINAS)}}\\[9mm]
+  {\fontsize{25}{30}\selectfont\bfseries\textcolor{white}{RADIOGRAFIA COMPLETA DA ESTRUTURA PRODUTIVA DA AGROPECUÁRIA DO TOCANTINS (PAM, PPM E PEVS)}}\\[6mm]
+  {\color{jetgold}\rule{115mm}{1.4pt}}\\[7mm]
+  {\fontsize{11.5}{16}\selectfont\textcolor{white!92}{Análise estrutural exaustiva das pesquisas anuais e censitárias por cultura, rebanho, espécie florestal e distribuição espacial nos 139 municípios tocantinenses.}}\\[16mm]
+  \begin{tabular}{@{}l l@{}}
+    {\small\bfseries\textcolor{jetgold}{EDIÇÃO DE REFERÊNCIA:}} & {\small\bfseries\textcolor{white}{Novembro de 2026}} \\[2mm]
+    {\small\bfseries\textcolor{jetgold}{EQUIPE ECONÔMICA:}} & {\small\textcolor{white}{Equipe Econômica JET — Lorenzo Costa \& Tarcisio Iago}} \\[2mm]
+    {\small\bfseries\textcolor{jetgold}{ARQUITETURA EDITORIAL:}} & {\small\textcolor{white}{Padrão Executivo Widescreen 16:9 (Série Inteligência Agropecuária)}}
+  \end{tabular}
+\end{minipage}
+\newpage
+{\fontsize{16}{19}\selectfont\bfseries\textcolor{pezcoteal}{MENSAGENS PRINCIPAIS.}}\\[2mm]
+{\color{pezcoteal}\hrule height 1.1pt}
+\vspace{4mm}
+
+\noindent\begin{tabularx}{\textwidth}{@{}p{176mm} X@{}}
+\begin{minipage}[t]{174mm}
+  \colorbox{jetlight}{\parbox{170mm}{\vspace{2mm}
+    {\fontsize{11}{13}\selectfont\bfseries\textcolor{pezcoteal}{1. Lavouras temporárias e permanentes (PAM) alcançam R\$ 15,07 bilhões em valor bruto}}\\[1.5mm]
+    {\small\textcolor{jetnavy}{A Produção Agrícola Municipal (PAM/IBGE) revela a consolidação do Tocantins como potência agrícola do MATOPIBA, com 2,38 milhões de hectares colhidos e forte concentração nos polos de Campos Lindos, Porto Nacional e Pedro Afonso.}}\vspace{2mm}
+  }}\\[3.5mm]
+  \colorbox{jetlight}{\parbox{170mm}{\vspace{2mm}
+    {\fontsize{11}{13}\selectfont\bfseries\textcolor{pezcoteal}{2. Pecuária bovina (PPM) supera 11,5 milhões de cabeças e avança em genética e acabamento}}\\[1.5mm]
+    {\small\textcolor{jetnavy}{A Pesquisa da Pecuária Municipal (PPM/IBGE) confirma o crescimento estrutural do rebanho bovino nos 139 municípios tocantinenses, acompanhado pela expansão da avicultura, suinocultura e piscicultura.}}\vspace{2mm}
+  }}\\[3.5mm]
+  \colorbox{jetlight}{\parbox{170mm}{\vspace{2mm}
+    {\fontsize{11}{13}\selectfont\bfseries\textcolor{pezcoteal}{3. Silvicultura e extrativismo (PEVS) somam R\$ 183 milhões com expansão de florestas plantadas}}\\[1.5mm]
+    {\small\textcolor{jetnavy}{O avanço do eucalipto para fins energéticos e industriais combina-se ao extrativismo tradicional do babaçu e pequi, diversificando a renda rural e a geração de empregos formais na Divisão 02 da CNAE.}}\vspace{2mm}
+  }}
+\end{minipage}
+&
+\begin{minipage}[t]{92mm}
+  \colorbox{pezcoteal}{\parbox{88mm}{\vspace{3mm}
+    {\fontsize{10}{12}\selectfont\bfseries\textcolor{jetgold}{TEMA EM FOCO}}\\[2.5mm]
+    {\fontsize{11.5}{14.5}\selectfont\bfseries\textcolor{white}{Transformação estrutural do uso da terra e interiorização do desenvolvimento nos 139 municípios}}\\[3mm]
+    {\color{jetgold}\rule{40mm}{0.8pt}}\\[3mm]
+    {\small\textcolor{white!92}{O cruzamento das bases municipais da PAM, PPM, PEVS e RAIS demonstra que o crescimento agropecuário tocantinense deixou de ser extensivo para se apoiar em ganhos de produtividade por hectare, formalização empresarial (CNPJs rurais) e encadeamento logístico com a Ferrovia Norte-Sul.}}\vspace{4mm}
+  }}
+\end{minipage}
+\end{tabularx}
+\rodapeSlide{Boletim ZOOM — Síntese Executiva}{Novembro de 2026}
+\newpage
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[pezcoteal] (current page.south west) rectangle (current page.north east);
+  \fill[jetgold] ([yshift=-65mm]current page.north west) rectangle ([xshift=18mm,yshift=-72mm]current page.north west);
+\end{tikzpicture}
+\vspace*{42mm}
+\hspace*{16mm}\begin{minipage}{240mm}
+  {\fontsize{13}{15}\selectfont\bfseries\textcolor{jetgold}{SEÇÃO 01 $\cdot$ BOLETIM ZOOM}}\\[4mm]
+  {\fontsize{24}{29}\selectfont\bfseries\textcolor{white}{PRODUÇÃO AGRÍCOLA MUNICIPAL (PAM / IBGE)}}\\[5mm]
+  {\fontsize{11.5}{15}\selectfont\textcolor{white!88}{Evolução de longo prazo do valor bruto da lavoura, produtividade física e concentração nos 139 municípios.}}\\[12mm]
+  {\scriptsize\textcolor{white!70}{JORNAL ECONÔMICO DO TOCANTINS (JET) $\cdot$ Novembro de 2026}}
+\end{minipage}
+\newpage
+{\fontsize{13.5}{16}\selectfont\bfseries\textcolor{jetnavy}{VALOR BRUTO DA PRODUÇÃO AGRÍCOLA SUPERA R\$ 15 BILHÕES COM LIDERANÇA DA SOJA E MILHO.}}\\[1.5mm]
+{\color{pezcoteal}\hrule height 1.0pt}
+\vspace{2.5mm}
+
+\noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_pam_valor.pdf} &
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_pam_cult.pdf}
+\end{tabularx}
+
+\vspace{2mm}
+\noindent\begin{tabular}{@{}p{42mm}@{\hspace{3mm}}p{224mm}@{}}
+\colorbox{pezcoteal}{\parbox[t][24mm][c]{38mm}{\centering
+  {\fontsize{10.5}{12.5}\selectfont\bfseries\textcolor{white}{Análise JET}}\\[1.5mm]
+  {\scriptsize\bfseries\textcolor{jetgold}{PAM • Valor Bruto}}
+}} &
+\colorbox{jetlight}{\parbox[t][24mm][c]{220mm}{
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} O valor bruto das lavouras temporárias e permanentes do Tocantins atingiu R\$ 15,07 bilhões na PAM 2025, refletindo a expansão sustentada da fronteira agrícola estadual.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} A soja em grão responde isoladamente por R\$ 9,65 bilhões (64,0\% do valor agrícola estadual), seguida pelo milho em grão (R\$ 2,30 bilhões) e pelo arroz em casca (R\$ 928 milhões).}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} Culturas de alto valor por hectare, como mandioca, cana-de-açúcar, feijão e abacaxi, complementam a matriz agrícola com forte impacto na renda regional.}}
+}}
+\end{tabular}
+\rodapeSlide{Boletim ZOOM}{Novembro de 2026}
+\newpage
+{\fontsize{13.5}{16}\selectfont\bfseries\textcolor{jetnavy}{SOJA NO TOCANTINS: EXPANSÃO DE ÁREA COLHIDA E GANHO ESTRUTURAL DE RENDIMENTO FÍSICO.}}\\[1.5mm]
+{\color{pezcoteal}\hrule height 1.0pt}
+\vspace{2.5mm}
+
+\noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_soja_prod.pdf} &
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_soja_rend.pdf}
+\end{tabularx}
+
+\vspace{2mm}
+\noindent\begin{tabular}{@{}p{42mm}@{\hspace{3mm}}p{224mm}@{}}
+\colorbox{pezcoteal}{\parbox[t][24mm][c]{38mm}{\centering
+  {\fontsize{10.5}{12.5}\selectfont\bfseries\textcolor{white}{Análise JET}}\\[1.5mm]
+  {\scriptsize\bfseries\textcolor{jetgold}{PAM • Complexo Soja}}
+}} &
+\colorbox{jetlight}{\parbox[t][24mm][c]{220mm}{
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} A produção física de soja no Tocantins saltou de 1,01 milhão de toneladas em 2010 para 5,09 milhões de toneladas em 2025, consolidando o Estado como pilar do MATOPIBA.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} O rendimento médio estadual alcançou 3.543 kg/hectare (59 sacas/ha), reduzindo o hiato tecnológico frente às regiões Centro-Oeste e Sul.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} A adoção de cultivares precoces permite o plantio imediato do milho 2ª safra na mesma área agrícola durante a janela chuvosa.}}
+}}
+\end{tabular}
+\rodapeSlide{Boletim ZOOM}{Novembro de 2026}
+\newpage
+{\fontsize{13.5}{16}\selectfont\bfseries\textcolor{jetnavy}{MILHO 2ª SAFRA E ARROZ IRRIGADO: COMPLEMENTARIDADE PRODUTIVA ENTRE CERRADO E VÁRZEAS.}}\\[1.5mm]
+{\color{pezcoteal}\hrule height 1.0pt}
+\vspace{2.5mm}
+
+\noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_milho_prod.pdf} &
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_arroz_prod.pdf}
+\end{tabularx}
+
+\vspace{2mm}
+\noindent\begin{tabular}{@{}p{42mm}@{\hspace{3mm}}p{224mm}@{}}
+\colorbox{pezcoteal}{\parbox[t][24mm][c]{38mm}{\centering
+  {\fontsize{10.5}{12.5}\selectfont\bfseries\textcolor{white}{Análise JET}}\\[1.5mm]
+  {\scriptsize\bfseries\textcolor{jetgold}{PAM • Milho \& Arroz}}
+}} &
+\colorbox{jetlight}{\parbox[t][24mm][c]{220mm}{
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} A colheita de milho em grão atingiu 2,65 milhões de toneladas na PAM 2025 (+22,4\% frente ao ano anterior), impulsionada pela sucessão soja-milho nos platôs do cerrado.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} Na planície do Bananal e várzeas do sudoeste (Lagoa da Confusão e Formoso do Araguaia), o arroz irrigado mantém produção acima de 730 mil toneladas anuais.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} O Tocantins consolida-se como o 3º maior produtor nacional de arroz, abastecendo os mercados do Norte, Nordeste e Centro-Oeste.}}
+}}
+\end{tabular}
+\rodapeSlide{Boletim ZOOM}{Novembro de 2026}
+\newpage
+{\fontsize{13.5}{16}\selectfont\bfseries\textcolor{jetnavy}{CONCENTRAÇÃO ESPACIAL DA PAM: OS PRINCIPAIS POLOS AGRÍCOLAS MUNICIPAIS DO ESTADO.}}\\[1.5mm]
+{\color{pezcoteal}\hrule height 1.0pt}
+\vspace{2.5mm}
+
+\noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_pam_mun_val.pdf} &
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_pam_mun_area.pdf}
+\end{tabularx}
+
+\vspace{2mm}
+\noindent\begin{tabular}{@{}p{42mm}@{\hspace{3mm}}p{224mm}@{}}
+\colorbox{pezcoteal}{\parbox[t][24mm][c]{38mm}{\centering
+  {\fontsize{10.5}{12.5}\selectfont\bfseries\textcolor{white}{Análise JET}}\\[1.5mm]
+  {\scriptsize\bfseries\textcolor{jetgold}{PAM • Geografia}}
+}} &
+\colorbox{jetlight}{\parbox[t][24mm][c]{220mm}{
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} Os 10 maiores municípios agrícolas concentram 38\% do valor bruto estadual da PAM, liderados por Campos Lindos (R\$ 760,8 Mi), Pedro Afonso (R\$ 720,7 Mi) e Porto Nacional (R\$ 698,0 Mi).}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} Em área colhida, Porto Nacional (127,2 mil ha) e Campos Lindos (126,0 mil ha) destacam-se pela escala empresarial das fazendas de grãos.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} Lagoa da Confusão (96,5 mil ha) e Caseara (80,2 mil ha) lideram o corredor oeste de agricultura irrigada e integração lavoura-pecuária.}}
+}}
+\end{tabular}
+\rodapeSlide{Boletim ZOOM}{Novembro de 2026}
+\newpage
+{\fontsize{13.5}{16}\selectfont\bfseries\textcolor{jetnavy}{DIVERSIFICAÇÃO AGRÍCOLA: CANA-DE-AÇÚCAR E MANDIOCA SUSTENTAM AGROINDÚSTRIA REGIONAL.}}\\[1.5mm]
+{\color{pezcoteal}\hrule height 1.0pt}
+\vspace{2.5mm}
+
+\noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_cana_prod.pdf} &
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_mand_prod.pdf}
+\end{tabularx}
+
+\vspace{2mm}
+\noindent\begin{tabular}{@{}p{42mm}@{\hspace{3mm}}p{224mm}@{}}
+\colorbox{pezcoteal}{\parbox[t][24mm][c]{38mm}{\centering
+  {\fontsize{10.5}{12.5}\selectfont\bfseries\textcolor{white}{Análise JET}}\\[1.5mm]
+  {\scriptsize\bfseries\textcolor{jetgold}{PAM • Agroindústria}}
+}} &
+\colorbox{jetlight}{\parbox[t][24mm][c]{220mm}{
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} A produção de cana-de-açúcar atingiu 4,09 milhões de toneladas em 53,8 mil hectares colhidos, abastecendo o polo sucroenergético de etanol e bioeletricidade de Pedro Afonso.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} A cultura da mandioca soma 220,2 mil toneladas e gera R\$ 494,2 milhões em valor bruto, com presença capilarizada na agricultura familiar dos 139 municípios.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} A fruticultura irrigada (abacaxi, melancia e banana) adiciona mais de R\$ 480 milhões ao valor bruto agrícola estadual.}}
+}}
+\end{tabular}
+\rodapeSlide{Boletim ZOOM}{Novembro de 2026}
+\newpage
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[pezcoteal] (current page.south west) rectangle (current page.north east);
+  \fill[jetgold] ([yshift=-65mm]current page.north west) rectangle ([xshift=18mm,yshift=-72mm]current page.north west);
+\end{tikzpicture}
+\vspace*{42mm}
+\hspace*{16mm}\begin{minipage}{240mm}
+  {\fontsize{13}{15}\selectfont\bfseries\textcolor{jetgold}{SEÇÃO 02 $\cdot$ BOLETIM ZOOM}}\\[4mm]
+  {\fontsize{24}{29}\selectfont\bfseries\textcolor{white}{PESQUISA DA PECUÁRIA MUNICIPAL (PPM / IBGE)}}\\[5mm]
+  {\fontsize{11.5}{15}\selectfont\textcolor{white!88}{Dinâmica estrutural do rebanho bovino, matriz leiteira, produção de origem animal e aquicultura.}}\\[12mm]
+  {\scriptsize\textcolor{white!70}{JORNAL ECONÔMICO DO TOCANTINS (JET) $\cdot$ Novembro de 2026}}
+\end{minipage}
+\newpage
+{\fontsize{13.5}{16}\selectfont\bfseries\textcolor{jetnavy}{REBANHO BOVINO DO TOCANTINS ULTRAPASSA 11,5 MILHÕES DE CABEÇAS EM CICLO DE INTENSIFICAÇÃO.}}\\[1.5mm]
+{\color{pezcoteal}\hrule height 1.0pt}
+\vspace{2.5mm}
+
+\noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_ppm_bov.pdf} &
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_ppm_vacas.pdf}
+\end{tabularx}
+
+\vspace{2mm}
+\noindent\begin{tabular}{@{}p{42mm}@{\hspace{3mm}}p{224mm}@{}}
+\colorbox{pezcoteal}{\parbox[t][24mm][c]{38mm}{\centering
+  {\fontsize{10.5}{12.5}\selectfont\bfseries\textcolor{white}{Análise JET}}\\[1.5mm]
+  {\scriptsize\bfseries\textcolor{jetgold}{PPM • Bovinocultura}}
+}} &
+\colorbox{jetlight}{\parbox[t][24mm][c]{220mm}{
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} O efetivo bovino estadual evoluiu de 7,96 milhões de cabeças em 2005 para 11,53 milhões de cabeças em 2025, posicionando o Tocantins entre os 10 maiores rebanhos do Brasil.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} A estabilidade recente do efetivo total ocorre simultaneamente à liberação de áreas de pastagem para a soja, evidenciando aumento da taxa de lotação por hectare.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} O plantel de vacas ordenhadas (432 mil cabeças) sustenta a produção estadual de leite distribuída nas bacias do Norte, Centro e Sul.}}
+}}
+\end{tabular}
+\rodapeSlide{Boletim ZOOM}{Novembro de 2026}
+\newpage
+{\fontsize{13.5}{16}\selectfont\bfseries\textcolor{jetnavy}{GEOGRAFIA DA PECUÁRIA BOVINA E COMPOSIÇÃO DOS DEMAIS REBANHOS NO TOCANTINS.}}\\[1.5mm]
+{\color{pezcoteal}\hrule height 1.0pt}
+\vspace{2.5mm}
+
+\noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_ppm_mun_bov.pdf} &
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_ppm_outros.pdf}
+\end{tabularx}
+
+\vspace{2mm}
+\noindent\begin{tabular}{@{}p{42mm}@{\hspace{3mm}}p{224mm}@{}}
+\colorbox{pezcoteal}{\parbox[t][24mm][c]{38mm}{\centering
+  {\fontsize{10.5}{12.5}\selectfont\bfseries\textcolor{white}{Análise JET}}\\[1.5mm]
+  {\scriptsize\bfseries\textcolor{jetgold}{PPM • Municípios}}
+}} &
+\colorbox{jetlight}{\parbox[t][24mm][c]{220mm}{
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} Araguaçu (465,8 mil cabeças), Araguaína (378,2 mil), Peixe (341,5 mil) e Formoso do Araguaia (328,9 mil) lideram o ranking municipal de pecuária bovina no Estado.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} Entre os demais rebanhos monitorados pela PPM, destacam-se 6,76 milhões de aves (galináceos), 372 mil suínos, 241 mil equinos e 158 mil ovinos.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} A presença de rebanhos comerciais em todos os 139 municípios confere elevada resiliência econômica ao interior tocantinense.}}
+}}
+\end{tabular}
+\rodapeSlide{Boletim ZOOM}{Novembro de 2026}
+\newpage
+{\fontsize{13.5}{16}\selectfont\bfseries\textcolor{jetnavy}{PRODUÇÃO DE ORIGEM ANIMAL E AQUICULTURA: LEITE, OVOS, MEL E PEIXES NATIVOS.}}\\[1.5mm]
+{\color{pezcoteal}\hrule height 1.0pt}
+\vspace{2.5mm}
+
+\noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_ppm_origem.pdf} &
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_ppm_aquic.pdf}
+\end{tabularx}
+
+\vspace{2mm}
+\noindent\begin{tabular}{@{}p{42mm}@{\hspace{3mm}}p{224mm}@{}}
+\colorbox{pezcoteal}{\parbox[t][24mm][c]{38mm}{\centering
+  {\fontsize{10.5}{12.5}\selectfont\bfseries\textcolor{white}{Análise JET}}\\[1.5mm]
+  {\scriptsize\bfseries\textcolor{jetgold}{PPM • Aquicultura}}
+}} &
+\colorbox{jetlight}{\parbox[t][24mm][c]{220mm}{
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} O valor combinado da produção de leite, ovos de galinha, ovos de codorna e mel de abelha na PPM supera R\$ 1,28 bilhão anual no Tocantins.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} Na aquicultura (Tabela 3940 da PPM), o Tocantins destaca-se na criação de espécies nativas como tambaqui, pintado, cachara e caranha/pacu.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} O aproveitamento dos reservatórios hidrelétricos (Lajeado e Peixe Angical) e tanques escavados amplia o potencial exportador da piscicultura estadual.}}
+}}
+\end{tabular}
+\rodapeSlide{Boletim ZOOM}{Novembro de 2026}
+\newpage
+{\fontsize{13.5}{16}\selectfont\bfseries\textcolor{jetnavy}{AVICULTURA E SUINOCULTURA NA PPM: TRAJETÓRIA DE LONGO PRAZO E INTEGRAÇÃO DE GRÃOS.}}\\[1.5mm]
+{\color{pezcoteal}\hrule height 1.0pt}
+\vspace{2.5mm}
+
+\noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_ppm_aves.pdf} &
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_ppm_suinos.pdf}
+\end{tabularx}
+
+\vspace{2mm}
+\noindent\begin{tabular}{@{}p{42mm}@{\hspace{3mm}}p{224mm}@{}}
+\colorbox{pezcoteal}{\parbox[t][24mm][c]{38mm}{\centering
+  {\fontsize{10.5}{12.5}\selectfont\bfseries\textcolor{white}{Análise JET}}\\[1.5mm]
+  {\scriptsize\bfseries\textcolor{jetgold}{PPM • Aves \& Suínos}}
+}} &
+\colorbox{jetlight}{\parbox[t][24mm][c]{220mm}{
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} O plantel estadual de galináceos manteve-se acima de 6,7 milhões de aves, com crescimento expressivo do segmento de galinhas poedeiras comerciais.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} A suinocultura tocantinense (372 mil cabeças) apresenta potencial de expansão acelerada diante da abundante oferta local de milho 2ª safra e farelo de soja.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} O adensamento das cadeias de aves e suínos representa a principal fronteira de agregação de valor industrial para a próxima década.}}
+}}
+\end{tabular}
+\rodapeSlide{Boletim ZOOM}{Novembro de 2026}
+\newpage
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[pezcoteal] (current page.south west) rectangle (current page.north east);
+  \fill[jetgold] ([yshift=-65mm]current page.north west) rectangle ([xshift=18mm,yshift=-72mm]current page.north west);
+\end{tikzpicture}
+\vspace*{42mm}
+\hspace*{16mm}\begin{minipage}{240mm}
+  {\fontsize{13}{15}\selectfont\bfseries\textcolor{jetgold}{SEÇÃO 03 $\cdot$ BOLETIM ZOOM}}\\[4mm]
+  {\fontsize{24}{29}\selectfont\bfseries\textcolor{white}{SILVICULTURA E EXTRAÇÃO VEGETAL (PEVS / IBGE)}}\\[5mm]
+  {\fontsize{11.5}{15}\selectfont\textcolor{white!88}{Florestas plantadas, madeira industrial, carvão vegetal e produtos extrativos do Cerrado e Amazônia.}}\\[12mm]
+  {\scriptsize\textcolor{white!70}{JORNAL ECONÔMICO DO TOCANTINS (JET) $\cdot$ Novembro de 2026}}
+\end{minipage}
+\newpage
+{\fontsize{13.5}{16}\selectfont\bfseries\textcolor{jetnavy}{SILVICULTURA E EXTRATIVISMO VEGETAL: EVOLUÇÃO DO VALOR BRUTO E ÁREA FLORESTAL PLANTADA.}}\\[1.5mm]
+{\color{pezcoteal}\hrule height 1.0pt}
+\vspace{2.5mm}
+
+\noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_pevs_val.pdf} &
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_pevs_area.pdf}
+\end{tabularx}
+
+\vspace{2mm}
+\noindent\begin{tabular}{@{}p{42mm}@{\hspace{3mm}}p{224mm}@{}}
+\colorbox{pezcoteal}{\parbox[t][24mm][c]{38mm}{\centering
+  {\fontsize{10.5}{12.5}\selectfont\bfseries\textcolor{white}{Análise JET}}\\[1.5mm]
+  {\scriptsize\bfseries\textcolor{jetgold}{PEVS • Série Anual}}
+}} &
+\colorbox{jetlight}{\parbox[t][24mm][c]{220mm}{
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} O valor bruto da PEVS no Tocantins atingiu R\$ 183,4 milhões em 2025, impulsionado pela valorização da madeira em tora e da lenha de silvicultura.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} A área existente de florestas plantadas (predominantemente eucalipto) soma 132,8 mil hectares, concentrada no entorno de Palmas, Aparecida do Rio Negro e Pium.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} Os maciços florestais atendem tanto à demanda energética de secagem de grãos quanto a projetos de biomassa e créditos de carbono.}}
+}}
+\end{tabular}
+\rodapeSlide{Boletim ZOOM}{Novembro de 2026}
+\newpage
+{\fontsize{13.5}{16}\selectfont\bfseries\textcolor{jetnavy}{PAUTA FLORESTAL E CONCENTRAÇÃO MUNICIPAL DA PEVS NO TOCANTINS.}}\\[1.5mm]
+{\color{pezcoteal}\hrule height 1.0pt}
+\vspace{2.5mm}
+
+\noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_pevs_prod.pdf} &
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_pevs_mun.pdf}
+\end{tabularx}
+
+\vspace{2mm}
+\noindent\begin{tabular}{@{}p{42mm}@{\hspace{3mm}}p{224mm}@{}}
+\colorbox{pezcoteal}{\parbox[t][24mm][c]{38mm}{\centering
+  {\fontsize{10.5}{12.5}\selectfont\bfseries\textcolor{white}{Análise JET}}\\[1.5mm]
+  {\scriptsize\bfseries\textcolor{jetgold}{PEVS • Polos}}
+}} &
+\colorbox{jetlight}{\parbox[t][24mm][c]{220mm}{
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} A madeira em tora para outras finalidades, a lenha de silvicultura e o carvão vegetal lideram a geração de valor florestal no Estado.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} Os 5 maiores municípios produtores da PEVS concentram mais de 62\% do valor estadual, destacando-se Aparecida do Rio Negro, Palmas, Pium e Lagoa da Confusão.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} A proximidade logística com a BR-153 e o pátio ferroviário de Porto Nacional favorece o escoamento de produtos florestais.}}
+}}
+\end{tabular}
+\rodapeSlide{Boletim ZOOM}{Novembro de 2026}
+\newpage
+{\fontsize{13.5}{16}\selectfont\bfseries\textcolor{jetnavy}{COMPARATIVO ESTRUTURAL: SILVICULTURA COMERCIAL VERSUS EXTRAÇÃO VEGETAL NATIVA.}}\\[1.5mm]
+{\color{pezcoteal}\hrule height 1.0pt}
+\vspace{2.5mm}
+
+\noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_pevs_silv.pdf} &
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_pevs_ext.pdf}
+\end{tabularx}
+
+\vspace{2mm}
+\noindent\begin{tabular}{@{}p{42mm}@{\hspace{3mm}}p{224mm}@{}}
+\colorbox{pezcoteal}{\parbox[t][24mm][c]{38mm}{\centering
+  {\fontsize{10.5}{12.5}\selectfont\bfseries\textcolor{white}{Análise JET}}\\[1.5mm]
+  {\scriptsize\bfseries\textcolor{jetgold}{PEVS • Segmentos}}
+}} &
+\colorbox{jetlight}{\parbox[t][24mm][c]{220mm}{
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} A silvicultura comercial responde por mais de 88\% do valor total da PEVS tocantinense, evidenciando a transição para florestas plantadas de alta produtividade.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} No extrativismo vegetal nativo, destacam-se a amêndoa de babaçu, o fruto de pequi, a lenha nativa controlada e produtos alimentícios do cerrado.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} As cadeias do babaçu e do pequi cumprem papel socioeconômico estratégico para cooperativas extrativistas no Bico do Papagaio e região central.}}
+}}
+\end{tabular}
+\rodapeSlide{Boletim ZOOM}{Novembro de 2026}
+\newpage
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[pezcoteal] (current page.south west) rectangle (current page.north east);
+  \fill[jetgold] ([yshift=-65mm]current page.north west) rectangle ([xshift=18mm,yshift=-72mm]current page.north west);
+\end{tikzpicture}
+\vspace*{42mm}
+\hspace*{16mm}\begin{minipage}{240mm}
+  {\fontsize{13}{15}\selectfont\bfseries\textcolor{jetgold}{SEÇÃO 04 $\cdot$ BOLETIM ZOOM}}\\[4mm]
+  {\fontsize{24}{29}\selectfont\bfseries\textcolor{white}{INSERÇÃO INTERNACIONAL, TRABALHO FORMAL E EMPRESAS RURAIS}}\\[5mm]
+  {\fontsize{11.5}{15}\selectfont\textcolor{white!88}{Consolidação estrutural do Comex Stat, emprego formal (RAIS/CAGED) e demografia empresarial (CNPJ).}}\\[12mm]
+  {\scriptsize\textcolor{white!70}{JORNAL ECONÔMICO DO TOCANTINS (JET) $\cdot$ Novembro de 2026}}
+\end{minipage}
+\newpage
+{\fontsize{13.5}{16}\selectfont\bfseries\textcolor{jetnavy}{INSERÇÃO INTERNACIONAL: EVOLUÇÃO DAS EXPORTAÇÕES E MERCADOS COMPRADORES DO AGRO.}}\\[1.5mm]
+{\color{pezcoteal}\hrule height 1.0pt}
+\vspace{2.5mm}
+
+\noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_comex_serie.pdf} &
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_comex_paises.pdf}
+\end{tabularx}
+
+\vspace{2mm}
+\noindent\begin{tabular}{@{}p{42mm}@{\hspace{3mm}}p{224mm}@{}}
+\colorbox{pezcoteal}{\parbox[t][24mm][c]{38mm}{\centering
+  {\fontsize{10.5}{12.5}\selectfont\bfseries\textcolor{white}{Análise JET}}\\[1.5mm]
+  {\scriptsize\bfseries\textcolor{jetgold}{Comex • Estrutura}}
+}} &
+\colorbox{jetlight}{\parbox[t][24mm][c]{220mm}{
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} As exportações anuais da agropecuária tocantinense triplicaram na última década, consolidando patamar próximo a US\$ 3,0 bilhões FOB por ano.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} A China permanece como o principal parceiro comercial do Estado, seguida por Espanha, Paquistão, Tailândia, Países Baixos e Argélia.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} A diversificação geográfica para o Sudeste Asiático, Oriente Médio e Norte da África reduz o risco de concentração comercial.}}
+}}
+\end{tabular}
+\rodapeSlide{Boletim ZOOM}{Novembro de 2026}
+\newpage
+{\fontsize{13.5}{16}\selectfont\bfseries\textcolor{jetnavy}{DEMOGRAFIA EMPRESARIAL E EMPREGO FORMAL NOS POLOS MUNICIPAIS DA AGROPECUÁRIA.}}\\[1.5mm]
+{\color{pezcoteal}\hrule height 1.0pt}
+\vspace{2.5mm}
+
+\noindent\begin{tabularx}{\textwidth}{@{}X X@{}}
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_emp_mun.pdf} &
+\centering\includegraphics[width=0.475\textwidth,height=78mm,keepaspectratio]{boletins/build_tex/figuras/zm_caged_mun.pdf}
+\end{tabularx}
+
+\vspace{2mm}
+\noindent\begin{tabular}{@{}p{42mm}@{\hspace{3mm}}p{224mm}@{}}
+\colorbox{pezcoteal}{\parbox[t][24mm][c]{38mm}{\centering
+  {\fontsize{10.5}{12.5}\selectfont\bfseries\textcolor{white}{Análise JET}}\\[1.5mm]
+  {\scriptsize\bfseries\textcolor{jetgold}{Trabalho \& Empresas}}
+}} &
+\colorbox{jetlight}{\parbox[t][24mm][c]{220mm}{
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} O Tocantins conta com mais de 7.900 empresas agropecuárias ativas (CNPJs na Seção A da CNAE) e 30,2 mil vínculos formais diretos na produção rural.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} Palmas, Araguaína, Gurupi, Porto Nacional e Paraíso do Tocantins concentram as sedes empresariais e serviços técnicos de apoio ao campo.}}\\[1.2mm]
+  {\footnotesize\textcolor{jetnavy}{\textbf{\textcolor{pezcoteal}{$\bullet$}} No saldo líquido de vagas formais dos últimos 12 meses (Novo CAGED), os polos de grãos e pecuária lideram as contratações com carteira assinada.}}
+}}
+\end{tabular}
+\rodapeSlide{Boletim ZOOM}{Novembro de 2026}
+\newpage
+{\fontsize{14}{17}\selectfont\bfseries\textcolor{jetnavy}{MATRIZ ESTRUTURAL CONSOLIDADA DA AGROPECUÁRIA DO TOCANTINS (PAM, PPM, PEVS, COMEX E EMPREGO).}}\\[1.5mm]
+{\color{pezcoteal}\hrule height 1.0pt}
+\vspace{3.5mm}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}l Y l r l@{}}
+\toprule
+\rowcolor{pezcoteal}
+\textcolor{white}{\textbf{Dimensão Estrutural}} & \textcolor{white}{\textbf{Indicador / Variável Estrutural}} & \textcolor{white}{\textbf{Referência}} & \textcolor{white}{\textbf{Valor Apurado}} & \textcolor{white}{\textbf{Liderança Municipal}} \\
+\midrule
+\textbf{PAM — Agricultura} & Valor Bruto Total das Lavouras (Temporárias + Permanentes) & 2025 & \textbf{R\$ 15,08 Bi} & Campos Lindos / Porto Nacional \\
+\rowcolor{jetrow} \textbf{PAM — Agricultura} & Área Total Colhida nas Lavouras do Estado & 2025 & \textbf{2,42 Mi ha} & Porto Nacional / Campos Lindos \\
+\textbf{PAM — Soja} & Produção Estadual de Soja em Grão & 2025 & \textbf{5,09 Mi t} & Porto Nacional / Campos Lindos \\
+\rowcolor{jetrow} \textbf{PAM — Milho} & Produção Estadual de Milho em Grão & 2025 & \textbf{0,00 Mi t} & Campos Lindos / Porto Nacional \\
+\textbf{PAM — Arroz} & Produção Estadual de Arroz em Casca & 2025 & \textbf{730,0 mil t} & Lagoa da Confusão / Formoso do Araguaia \\
+\rowcolor{jetrow} \textbf{PPM — Pecuária} & Efetivo Total do Rebanho Bovino no Tocantins & 2025 & \textbf{11,53 Mi cab.} & Araguaçu / Araguaína \\
+\textbf{PPM — Pecuária} & Efetivo Total de Aves (Galináceos) & 2025 & \textbf{6,76 Mi aves} & Aguiarnópolis / Palmeiras do TO \\
+\rowcolor{jetrow} \textbf{PEVS — Florestal} & Valor Bruto Combinado da Silvicultura e Extrativismo & 2025 & \textbf{R\$ 110,6 Mi} & Aparecida do Rio Negro / Palmas \\
+\textbf{PEVS — Florestal} & Área Existente de Florestas Plantadas (Silvicultura) & 2025 & \textbf{70,3 mil ha} & Aparecida do Rio Negro / Pium \\
+\rowcolor{jetrow} \textbf{Comex Stat} & Exportações Anuais da Cadeia Agropecuária & 2026 & \textbf{US\$ 2,58 Bi} & Porto Nacional / Campos Lindos \\
+\textbf{Trabalho \& Empresas} & Estoque Formal RAIS Agro / CNPJs Rurais Ativos & 2025/2026 & \textbf{31.880 / 3.789} & Palmas / Araguaína / Gurupi \\
+\bottomrule
+\end{tabularx}
+}
+\rodapeSlide{Boletim ZOOM — Matriz Estrutural Consolidada}{Novembro de 2026}
+\newpage
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[jetnavy] (current page.south west) rectangle (current page.north east);
+  \fill[jetgold] (current page.south west) rectangle ([yshift=4mm]current page.south east);
+\end{tikzpicture}
+\vspace*{20mm}
+\hspace*{12mm}\begin{minipage}{245mm}
+  {\fontsize{12}{14}\selectfont\bfseries\textcolor{jetgold}{EXPEDIENTE TÉCNICO E NOTA METODOLÓGICA}}\\[4mm]
+  {\fontsize{20}{24}\selectfont\bfseries\textcolor{white}{JORNAL ECONÔMICO DO TOCANTINS (JET)}}\\[2mm]
+  {\fontsize{11}{14}\selectfont\textcolor{white!85}{Observatório Independente de Inteligência Agropecuária e Conjuntura Regional}}\\[6mm]
+  {\color{jetgold}\rule{95mm}{1pt}}\\[6mm]
+  {\small\textcolor{white!90}{O Boletim ZOOM do Jornal Econômico do Tocantins (JET) possui extensão mínima de 20 páginas em formato widescreen 16:9 e dedica-se ao aprofundamento estrutural das pesquisas anuais (PAM, PPM, PEVS, RAIS e Comex Anual), cruzando séries históricas estaduais e rankings dos 139 municípios.}}\\[10mm]
+  \begin{tabular}{@{}l l@{}}
+    {\footnotesize\bfseries\textcolor{jetgold}{SÉRIE EDITORIAL:}} & {\footnotesize\textcolor{white}{Boletim ZOOM (Novembro de 2026)}} \\[1.5mm]
+    {\footnotesize\bfseries\textcolor{jetgold}{CORPO TÉCNICO:}} & {\footnotesize\textcolor{white}{Lorenzo Costa (Economista) $\cdot$ Tarcisio Iago (Economista)}} \\[1.5mm]
+    {\footnotesize\bfseries\textcolor{jetgold}{FONTES PRIMÁRIAS:}} & {\footnotesize\textcolor{white}{IBGE (SIDRA), CONAB, MDIC/Comex Stat, MTE (RAIS/CAGED), Receita Federal, INPE e BCB.}}
+  \end{tabular}
+\end{minipage}
+\end{document}
+

@@ -1,0 +1,131 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[top=2.0cm, bottom=2.0cm, left=1.8cm, right=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{parskip}
+\usepackage{float}
+
+% Paleta Institucional JET
+\definecolor{jetnavy}{HTML}{0F2537}
+\definecolor{jetgold}{HTML}{C8942B}
+\definecolor{jetgolddeep}{HTML}{9A6C11}
+\definecolor{jetpaper}{HTML}{FAF8F5}
+\definecolor{jetgray}{HTML}{475569}
+\definecolor{jetline}{HTML}{CBD5E1}
+\definecolor{jetrow}{HTML}{F8FAFC}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.22}
+
+% Cabeçalho e Rodapé Padronizados
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[L]{\scriptsize\textcolor{jetgray}{\textbf{JORNAL ECONÔMICO DO TOCANTINS (JET)} $\cdot$ BANCO DE DADOS AGROPECUÁRIO}}
+\fancyhead[R]{\scriptsize\textcolor{jetnavy}{\textbf{%%SIGLA%% — %%PERIODO_CAPA%%}}}
+\fancyfoot[L]{\scriptsize\textcolor{jetgray}{Fonte primária: %%INSTITUICAO%% $\cdot$ Extração automatizada em %%DATA_GERACAO%%}}
+\fancyfoot[R]{\scriptsize\textcolor{jetnavy}{Página \thepage\ de \pageref{LastPage}}}
+
+% Comando de título de seção padronizado (posições fixas em todas as edições)
+\newcommand{\secaodados}[2]{%
+  \vspace{8pt}%
+  {\noindent\large\bfseries\textcolor{jetnavy}{#1.\ #2}}\par%
+  \vspace{1pt}%
+  {\color{jetgold}\hrule height 1.1pt}\vspace{5pt}%
+}
+
+\begin{document}
+\thispagestyle{fancy}
+
+% ==============================================================================
+% MASTHEAD PADRONIZADO (ARQUITETURA FIXA)
+% ==============================================================================
+{\color{jetnavy}\hrule height 2.2pt}
+\vspace{1.5pt}
+{\color{jetgold}\hrule height 0.8pt}
+\vspace{8pt}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}Y r@{}}
+  {\scriptsize\bfseries\textcolor{jetgolddeep}{CADERNO DE ESTATÍSTICA DESCRITIVA $\cdot$ SÉRIE HISTÓRICA INTEGRAL}} &
+  {\scriptsize\bfseries\textcolor{jetgray}{TOCANTINS (UF 17)}} \\[3pt]
+  {\LARGE\bfseries\textcolor{jetnavy}{%%SIGLA%% — %%NOME_COMPLETO%%}} &
+  {\footnotesize\textcolor{jetnavy}{\textbf{%%ABRANGENCIA_CURTA%%}}}
+\end{tabularx}
+
+\vspace{4pt}
+{\noindent\small\textcolor{jetgray}{%%SUBTITULO_METODOLOGICO%%}}
+\vspace{6pt}
+{\color{jetnavy}\hrule height 0.8pt}
+\vspace{8pt}
+
+% ==============================================================================
+% BLOCO FIXO 1: INDICADORES DE COBERTURA E SÍNTESE DESCRITIVA OBJETIVA
+% ==============================================================================
+%%BLOCO_KPIS%%
+
+\secaodados{01}{Síntese Descritiva da Série Histórica}
+%%TEXTO_DESCRITIVO%%
+
+% ==============================================================================
+% BLOCO FIXO 2: ESTATÍSTICAS DE POSIÇÃO, DISPERSÃO E AMPLITUDE
+% ==============================================================================
+\secaodados{02}{Medidas de Posição e Dispersão (Estatística Descritiva)}
+%%TABELA_ESTATISTICAS%%
+
+% ==============================================================================
+% BLOCO FIXO 3: EXPOSIÇÃO VISUAL PADRONIZADA (TRAJETÓRIA E COMPOSIÇÃO)
+% ==============================================================================
+\secaodados{03}{Trajetória Histórica e Estrutura Recente}
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{%%FIGURA_SERIE%%}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{%%FIGURA_ESTRUTURA%%}
+  \end{minipage}
+\end{figure}
+
+% ==============================================================================
+% BLOCO FIXO 4: EVOLUÇÃO CRONOLÓGICA (MARCOS HISTÓRICOS E SÉRIE RECENTE)
+% ==============================================================================
+\newpage
+\secaodados{04}{Evolução Cronológica no Estado do Tocantins}
+%%TABELA_CRONOLOGICA%%
+
+% ==============================================================================
+% BLOCO FIXO 5: COMPOSIÇÃO DETALHADA E DISTRIBUIÇÃO MUNICIPAL / CATEGORIAS
+% ==============================================================================
+\secaodados{05}{%%TITULO_SECAO_5%%}
+%%CONTEUDO_SECAO_5%%
+
+\vspace{8pt}
+{\color{jetline}\hrule height 0.5pt}
+\vspace{4pt}
+{\scriptsize\textcolor{jetgray}{\textbf{Nota Metodológica:} Este relatório compõe o repositório aberto de dados brutos e séries históricas do Jornal Econômico do Tocantins (JET). Todos os indicadores, medidas de tendência central, dispersão e taxas de variação são calculados de forma integralmente automatizada e estritamente descritiva a partir dos registros oficiais divulgados por %%INSTITUICAO%%, sem projeções subjetivas ou inferências normativas.}}
+
+\end{document}

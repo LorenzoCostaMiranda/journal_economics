@@ -1,0 +1,36 @@
+# ==============================================================================
+# JORNAL ECONÔMICO DO TOCANTINS (JET) — ARQUIVO DE REDAÇÃO: BOLETIM FLASH
+# Tipo: FLASH (Conjuntura de Curto Prazo — até 10 páginas, formato 16:9 Pezco)
+# Pesquisas cobertas: CONAB, LSPA, ABATE, PTL, POG (Tabela 915) e Comex Stat
+# Como editar: Altere apenas o texto após os dois-pontos (:). Mantenha as chaves.
+# ==============================================================================
+
+EDICAO_MES_ANO: Novembro de 2026
+AUTORES: Equipe Econômica JET — Lorenzo Costa & Tarcisio Iago
+
+RESUMO_1_TITULO: Safra recorde de grãos consolida patamar acima de 9,2 milhões de toneladas
+RESUMO_1_TEXTO: O acompanhamento da CONAB e do LSPA/IBGE confirma expansão simultânea de área plantada (2,40 milhões de hectares) e produtividade física nas lavouras de soja e milho 2ª safra no Tocantins.
+
+RESUMO_2_TITULO: Proteína animal e lácteos mantêm tração nos frigoríficos e laticínios inspecionados
+RESUMO_2_TEXTO: O abate trimestral bovino e a captação formal de leite cru (PTL) registram estabilidade operacional, complementados pela avicultura comercial de postura (POG/IBGE) acima de 12 milhões de dúzias por trimestre.
+
+RESUMO_3_TITULO: Superávit comercial da agropecuária sustenta geração líquida de divisas do Estado
+RESUMO_3_TEXTO: Nos últimos 12 meses, a agropecuária respondeu por mais de 94% das exportações totais do Tocantins, garantindo amplo saldo comercial mesmo diante da importação sazonal de fertilizantes.
+
+TEMA_FOCO_TITULO: Sinergia entre grãos, proteína animal e logística exportadora no encerramento da safra 2025/26
+TEMA_FOCO_TEXTO: A conversão local de farelo de soja e milho em ração para bovinos de corte, laticínios e granjas comerciais (POG) começa a elevar o valor agregado retido no território tocantinense antes do embarque nos corredores ferroviários.
+
+SLIDE_SAFRA_MANCHETE: SAFRA DE GRÃOS ATINGE RECORDE HISTÓRICO E PRODUTIVIDADE AVANÇA NO TOCANTINS.
+SLIDE_SAFRA_B1: A produção estadual de grãos apurada pela CONAB atingiu 9,23 milhões de toneladas na safra 2025/26, mais que dobrando frente ao patamar de dez anos atrás (4,34 milhões de toneladas em 2016/17).
+SLIDE_SAFRA_B2: No levantamento mensal do LSPA/IBGE, a soja lidera com 5,08 milhões de toneladas estimadas, seguida pelo milho 2ª safra (2,33 milhões de toneladas) e pelo arroz em casca (645 mil toneladas).
+SLIDE_SAFRA_B3: O ganho de escala decorre tanto da incorporação de áreas de pastagens degradadas (2,40 milhões de hectares) quanto da adoção de pacotes tecnológicos de alta produtividade no cerrado tocantinense.
+
+SLIDE_PECUARIA_MANCHETE: ABATE INDUSTRIAL DE BOVINOS E CAPTAÇÃO DE LEITE SUSTENTAM EXPANSÃO DA PROTEÍNA.
+SLIDE_PECUARIA_B1: Os frigoríficos sob inspeção sanitária no Tocantins mantêm ritmo sólido de processamento, com oferta regular de bois, vacas e novilhas terminadas para o mercado doméstico e exportação.
+SLIDE_PECUARIA_B2: A Pesquisa Trimestral do Leite (PTL/IBGE) evidencia a resiliência das bacias leiteiras regionais, com captação industrial concentrada em laticínios sob inspeção estadual e federal.
+SLIDE_PECUARIA_B3: A integração lavoura-pecuária (ILP) tem reduzido a sazonalidade de entressafra na oferta de gado gordo e leite cru ao longo do segundo semestre.
+
+SLIDE_OVOS_COMEX_MANCHETE: AVICULTURA DE POSTURA (POG) E EMBARQUES EXTERNOS CONSOLIDAM DIVERSIFICAÇÃO.
+SLIDE_OVOS_COMEX_B1: A Pesquisa Trimestral de Produção de Ovos de Galinha (POG/IBGE — Tabela 915) aponta produção superior a 12,1 milhões de dúzias trimestrais em granjas comerciais com plantel ativo de 1,97 milhão de poedeiras.
+SLIDE_OVOS_COMEX_B2: Na balança comercial dos últimos 12 meses (Comex Stat/MDIC), os embarques mensais da agropecuária superam com folga as compras externas de adubos, fertilizantes NPK e defensivos.
+SLIDE_OVOS_COMEX_B3: O complexo soja e a carne bovina in natura permanecem como os dois pilares geradores de divisas cambiais para a economia tocantinense.

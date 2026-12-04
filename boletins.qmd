@@ -1,0 +1,448 @@
+---
+title: "Boletins | Jornal Econômico do Tocantins"
+lang: pt-BR
+format:
+  html:
+    theme: cosmo
+    page-layout: full
+    toc: false
+    smooth-scroll: true
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{=html}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;0,6..72,800;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --jet-navy: #0f2537;
+  --jet-teal: #0b3948;
+  --jet-navy-soft: #244b6b;
+  --jet-gold: #c8942b;
+  --jet-gold-deep: #9a6c11;
+  --jet-paper: #faf8f5;
+  --jet-surface: #ffffff;
+  --jet-rule: #cbd5e1;
+  --jet-rule-soft: #e2e8f0;
+  --jet-text: #1e293b;
+  --jet-muted: #475569;
+  --jet-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --jet-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+html, body {
+  background-color: var(--jet-paper);
+  color: var(--jet-text);
+  font-family: var(--jet-sans);
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.quarto-title-banner, #title-block-header, #quarto-header { display: none !important; }
+.jet-eco-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--jet-navy);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+.jet-eco-topbar-inner {
+  max-width: 1560px;
+  width: 95vw;
+  margin: 0 auto;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.jet-eco-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none !important;
+  color: var(--jet-navy) !important;
+}
+.jet-monogram-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  background: var(--jet-navy);
+  color: var(--jet-gold);
+  font-family: var(--jet-serif);
+  font-weight: 800;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--jet-gold);
+  flex-shrink: 0;
+}
+.jet-eco-brand-txt { display: flex; flex-direction: column; line-height: 1.15; }
+.jet-eco-brand-txt strong { font-family: var(--jet-serif); font-size: 0.98rem; font-weight: 800; color: var(--jet-navy); }
+.jet-eco-brand-txt span { font-size: 0.67rem; color: #64748b; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+.jet-eco-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.jet-eco-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  color: var(--jet-navy) !important;
+  background: #ffffff;
+  border: 1px solid var(--jet-rule);
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  white-space: nowrap;
+}
+.jet-eco-tab:hover { background: var(--jet-paper); border-color: var(--jet-navy); }
+.jet-eco-tab.active {
+  background: var(--jet-navy);
+  color: #ffffff !important;
+  border-color: var(--jet-navy);
+  box-shadow: inset 0 -2.5px 0 var(--jet-gold);
+}
+.jet-panel-svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+#quarto-content,
+#quarto-content.page-columns,
+#quarto-content.page-columns.page-full,
+main.content,
+main#quarto-document-content.content {
+  display: block !important;
+  grid-template-columns: none !important;
+  max-width: 1460px !important;
+  width: 94vw !important;
+  margin: 0 auto !important;
+  padding: 0 16px 60px 16px !important;
+  box-sizing: border-box !important;
+}
+.jet-bol-masthead {
+  padding: 24px 0 18px 0;
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--jet-navy);
+}
+.jet-bol-masthead-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #64748b;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--jet-rule-soft);
+}
+.jet-bol-masthead h1 {
+  font-family: var(--jet-serif);
+  font-size: clamp(1.9rem, 3vw, 2.45rem);
+  font-weight: 800;
+  color: var(--jet-navy);
+  margin: 0 0 6px 0;
+}
+.jet-bol-masthead p {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--jet-muted);
+  max-width: 880px;
+  line-height: 1.55;
+}
+.jet-sec-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.jet-sec-header small {
+  display: block;
+  font-size: 0.70rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--jet-gold-deep);
+  margin-bottom: 3px;
+}
+.jet-sec-header h2 {
+  font-family: var(--jet-serif);
+  font-size: 1.52rem;
+  font-weight: 800;
+  color: var(--jet-navy);
+  margin: 0;
+}
+.jet-filter-pills { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.jet-filter-btn {
+  border: 1px solid var(--jet-rule);
+  background: #ffffff;
+  color: var(--jet-navy);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.jet-filter-btn.active {
+  background: var(--jet-navy);
+  color: #ffffff;
+  border-color: var(--jet-navy);
+  box-shadow: inset 0 -2px 0 var(--jet-gold);
+}
+.jet-boletins-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+.jet-boletim-card {
+  background: var(--jet-surface);
+  border: 1px solid var(--jet-rule);
+  border-top: 4px solid var(--jet-navy);
+  border-radius: 6px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 14px rgba(15, 37, 55, 0.04);
+}
+.jet-boletim-card[data-tipo="FLASH"] { border-top-color: #0b3948; }
+.jet-boletim-card[data-tipo="ZOOM"] { border-top-color: #0f2537; }
+.jet-boletim-card[data-tipo="FORECAST"] { border-top-color: #c8942b; }
+.jet-boletim-toprow { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 11px; }
+.jet-boletim-badge {
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: #ffffff;
+  background: var(--jet-navy);
+}
+.jet-boletim-card[data-tipo="FLASH"] .jet-boletim-badge { background: #0b3948; }
+.jet-boletim-card[data-tipo="FORECAST"] .jet-boletim-badge { background: #9a6c11; }
+.jet-boletim-meta { font-size: 0.72rem; font-weight: 700; color: #64748b; }
+.jet-boletim-card h3 { font-family: var(--jet-serif); font-size: 1.24rem; font-weight: 800; color: var(--jet-navy); margin: 0 0 8px 0; line-height: 1.22; }
+.jet-boletim-sub { font-size: 0.85rem; color: var(--jet-muted); line-height: 1.5; margin: 0 0 12px 0; }
+.jet-boletim-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+.jet-boletim-tag { font-size: 0.68rem; font-weight: 700; color: var(--jet-navy); background: #f1f5f9; border: 1px solid #e2e8f0; padding: 2px 7px; border-radius: 3px; }
+.jet-boletim-highlights { background: #f8fafc; border-left: 3px solid var(--jet-gold); padding: 10px 12px; margin-bottom: 16px; border-radius: 0 4px 4px 0; }
+.jet-boletim-highlights strong { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--jet-gold-deep); margin-bottom: 5px; }
+.jet-boletim-highlights ul { margin: 0; padding-left: 15px; font-size: 0.78rem; color: #334155; line-height: 1.44; }
+.jet-boletim-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--jet-rule-soft); }
+.jet-boletim-size { font-size: 0.72rem; color: #64748b; font-weight: 600; }
+.jet-btn-group { display: inline-flex; gap: 6px; }
+.jet-btn-pdf { padding: 7px 12px; border-radius: 4px; font-size: 0.76rem; font-weight: 700; text-decoration: none !important; }
+.jet-btn-pdf.outline { background: #ffffff; color: var(--jet-navy) !important; border: 1px solid var(--jet-navy); }
+.jet-btn-pdf.solid { background: var(--jet-navy); color: #ffffff !important; border: 1px solid var(--jet-navy); }
+.jet-bol-info-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; }
+.jet-side-box { background: #ffffff; border: 1px solid var(--jet-rule); border-top: 3px solid var(--jet-navy); border-radius: 6px; padding: 20px 24px; }
+.jet-side-box h4 { font-family: var(--jet-serif); font-size: 1.15rem; font-weight: 800; color: var(--jet-navy); margin: 0 0 12px 0; padding-bottom: 8px; border-bottom: 1px solid var(--jet-rule-soft); }
+.jet-author-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.jet-author-header { display: flex; align-items: center; gap: 11px; margin-bottom: 7px; }
+.jet-author-photo-thumb { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--jet-gold); flex-shrink: 0; }
+.jet-author-name { font-family: var(--jet-serif); font-size: 0.98rem; font-weight: 800; color: var(--jet-navy); margin: 0; }
+.jet-author-role { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--jet-gold-deep); }
+.jet-author-bio { font-size: 0.80rem; color: var(--jet-muted); line-height: 1.5; margin: 0; }
+@media (max-width: 1024px) { .jet-boletins-grid, .jet-bol-info-grid, .jet-author-grid { grid-template-columns: 1fr; } }
+</style>
+
+
+<header class="jet-eco-topbar">
+  <div class="jet-eco-topbar-inner">
+    <a href="index.html" class="jet-eco-brand">
+      <span class="jet-monogram-badge" aria-hidden="true">JET</span>
+      <div class="jet-eco-brand-txt">
+        <strong>Jornal Econômico do Tocantins</strong>
+        <span>Inteligência Agropecuária &amp; Econômica</span>
+      </div>
+    </a>
+    <nav class="jet-eco-nav" aria-label="Navegação Principal JET">
+      <a href="index.html" class="jet-eco-tab">Início</a>
+      <a href="news.html" class="jet-eco-tab">Feed</a>
+      <a href="boletins.html" class="jet-eco-tab active">Boletins</a>
+      <a href="index.html#banco-de-dados" class="jet-eco-tab">Banco de Dados</a>
+      <a href="agro.html" class="jet-eco-tab">
+        <svg class="jet-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22V10"></path>
+          <path d="M12 14c-4 0-7-3-7-7 4 0 7 3 7 7z"></path>
+          <path d="M12 11c4 0 7-3 7-7-4 0-7 3-7 7z"></path>
+        </svg>
+        <span>Painel Agropecuário</span>
+      </a>
+      <a href="index.html#painel" class="jet-eco-tab">
+        <svg class="jet-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+          <line x1="8" y1="16" x2="8" y2="11"></line>
+          <line x1="12" y1="16" x2="12" y2="7"></line>
+          <line x1="16" y1="16" x2="16" y2="13"></line>
+        </svg>
+        <span>Painel Tocantins</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<section class="jet-bol-masthead">
+  <div class="jet-bol-masthead-top">
+    <span>PALMAS — TOCANTINS &nbsp;·&nbsp; SÉRIES OFICIAIS DE RELATÓRIOS 16:9</span>
+    <span>PADRÃO PEZCO ECONOMICS DE INTELIGÊNCIA SETORIAL</span>
+  </div>
+  <div>
+    <h1>Boletins Executivos JET</h1>
+    <p>Relatórios técnicos em formato widescreen 16:9 elaborados pela equipe de economistas do <strong>Jornal Econômico do Tocantins (JET)</strong>: conjuntura tempestiva (<strong>FLASH</strong>), radiografia estrutural dos 139 municípios (<strong>ZOOM</strong>) e projeções estatísticas multi-cenários (<strong>FORECAST</strong>).</p>
+  </div>
+</section>
+
+<section id="estante-boletins">
+  <div class="jet-sec-header">
+    <div>
+      <small>Downloads Diretos em PDF Widescreen 16:9</small>
+      <h2>Estante Oficial: FLASH, ZOOM &amp; FORECAST</h2>
+    </div>
+    <div class="jet-filter-pills" role="tablist" aria-label="Filtrar Boletins">
+      <button type="button" class="jet-filter-btn active" data-filter="ALL">Todos (3)</button>
+      <button type="button" class="jet-filter-btn" data-filter="FLASH">FLASH • Conjuntura</button>
+      <button type="button" class="jet-filter-btn" data-filter="ZOOM">ZOOM • Estrutura</button>
+      <button type="button" class="jet-filter-btn" data-filter="FORECAST">FORECAST • Projeções</button>
+    </div>
+  </div>
+  <div class="jet-boletins-grid">
+    <article class="jet-boletim-card" data-tipo="FLASH">
+      <div>
+        <div class="jet-boletim-toprow">
+          <span class="jet-boletim-badge">BOLETIM FLASH</span>
+          <span class="jet-boletim-meta">9 Páginas • 16:9 • Novembro de 2026</span>
+        </div>
+        <h3>Boletim FLASH — Conjuntura Agropecuária do Tocantins</h3>
+        <p class="jet-boletim-sub">Síntese tempestiva das pesquisas de curto prazo: CONAB, LSPA, Abate Trimestral, Leite (PTL), Ovos de Galinha (POG — Tabela 915) e Comex Stat.</p>
+        <div class="jet-boletim-tags"><span class="jet-boletim-tag">CONAB</span><span class="jet-boletim-tag">LSPA</span><span class="jet-boletim-tag">ABATE</span><span class="jet-boletim-tag">PTL</span><span class="jet-boletim-tag">POG (915)</span><span class="jet-boletim-tag">Comex Stat</span></div>
+        <div class="jet-boletim-highlights">
+          <strong>Mensagens Principais da Edição</strong>
+          <ul><li>Safra recorde de grãos consolida patamar acima de 9,2 milhões de toneladas</li><li>Proteína animal e lácteos mantêm tração nos frigoríficos e laticínios inspecionados</li><li>Superávit comercial da agropecuária sustenta geração líquida de divisas do Estado</li></ul>
+        </div>
+      </div>
+      <div class="jet-boletim-actions">
+        <span class="jet-boletim-size">PDF Widescreen 16:9 • 109 KB</span>
+        <div class="jet-btn-group">
+          <a href="boletins/publicados/FLASH_Conjuntura_Agropecuaria_TO.pdf" target="_blank" class="jet-btn-pdf outline">Ler PDF ↗</a>
+          <a href="boletins/publicados/FLASH_Conjuntura_Agropecuaria_TO.pdf" download class="jet-btn-pdf solid">Baixar ↓</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="jet-boletim-card" data-tipo="ZOOM">
+      <div>
+        <div class="jet-boletim-toprow">
+          <span class="jet-boletim-badge">BOLETIM ZOOM</span>
+          <span class="jet-boletim-meta">22 Páginas • 16:9 • Novembro de 2026</span>
+        </div>
+        <h3>Boletim ZOOM — Radiografia Estrutural da Agropecuária Tocantinense</h3>
+        <p class="jet-boletim-sub">Aprofundamento estrutural completo nas pesquisas anuais da PAM, PPM e PEVS, comércio exterior, emprego formal rural e distribuição nos 139 municípios.</p>
+        <div class="jet-boletim-tags"><span class="jet-boletim-tag">PAM</span><span class="jet-boletim-tag">PPM</span><span class="jet-boletim-tag">PEVS</span><span class="jet-boletim-tag">Comex Anual</span><span class="jet-boletim-tag">RAIS/CAGED Agro</span><span class="jet-boletim-tag">CNPJ Agro</span></div>
+        <div class="jet-boletim-highlights">
+          <strong>Mensagens Principais da Edição</strong>
+          <ul><li>Lavouras temporárias e permanentes (PAM) alcançam R$ 15,07 bilhões em valor bruto</li><li>Pecuária bovina (PPM) supera 11,5 milhões de cabeças e avança em genética e acabamento</li><li>Silvicultura e extrativismo (PEVS) somam R$ 183 milhões com expansão de florestas plantadas</li></ul>
+        </div>
+      </div>
+      <div class="jet-boletim-actions">
+        <span class="jet-boletim-size">PDF Widescreen 16:9 • 250 KB</span>
+        <div class="jet-btn-group">
+          <a href="boletins/publicados/ZOOM_Estrutura_Agropecuaria_TO.pdf" target="_blank" class="jet-btn-pdf outline">Ler PDF ↗</a>
+          <a href="boletins/publicados/ZOOM_Estrutura_Agropecuaria_TO.pdf" download class="jet-btn-pdf solid">Baixar ↓</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="jet-boletim-card" data-tipo="FORECAST">
+      <div>
+        <div class="jet-boletim-toprow">
+          <span class="jet-boletim-badge">BOLETIM FORECAST</span>
+          <span class="jet-boletim-meta">16 Páginas • 16:9 • Novembro de 2026</span>
+        </div>
+        <h3>Boletim FORECAST — Cenários e Projeções da Agropecuária (2027–2030)</h3>
+        <p class="jet-boletim-sub">Modelagem estatística com trajetórias Realizada, Referência, Otimista e Pessimista para exportações, câmbio, soja, milho, arroz, bovinos, empresas e emprego.</p>
+        <div class="jet-boletim-tags"><span class="jet-boletim-tag">Exportações 2030</span><span class="jet-boletim-tag">Soja &amp; Milho 2030</span><span class="jet-boletim-tag">Arroz 2030</span><span class="jet-boletim-tag">Bovinos &amp; Abate 2030</span><span class="jet-boletim-tag">Câmbio &amp; Preços</span><span class="jet-boletim-tag">Empresas &amp; Emprego</span></div>
+        <div class="jet-boletim-highlights">
+          <strong>Mensagens Principais da Edição</strong>
+          <ul><li>Exportações da agropecuária tocantinense devem alcançar US$ 3,68 bilhões até 2030 no cenário de referência</li><li>Safra combinada de soja, milho e arroz caminha para o marco de 11,4 milhões de toneladas em 2030</li><li>Rebanho bovino projeta 12,8 milhões de cabeças e formalização empresarial rural acelera</li></ul>
+        </div>
+      </div>
+      <div class="jet-boletim-actions">
+        <span class="jet-boletim-size">PDF Widescreen 16:9 • 192 KB</span>
+        <div class="jet-btn-group">
+          <a href="boletins/publicados/FORECAST_Projecoes_Agropecuaria_TO_2027_2030.pdf" target="_blank" class="jet-btn-pdf outline">Ler PDF ↗</a>
+          <a href="boletins/publicados/FORECAST_Projecoes_Agropecuaria_TO_2027_2030.pdf" download class="jet-btn-pdf solid">Baixar ↓</a>
+        </div>
+      </div>
+    </article></div>
+</section>
+
+<div class="jet-bol-info-grid">
+  <section class="jet-side-box">
+    <h4>Arquitetura das Três Séries de Boletins</h4>
+    <ul style="margin:0;padding-left:18px;font-size:0.86rem;color:#334155;line-height:1.6;">
+      <li style="margin-bottom:8px;"><strong>FLASH (até 10 pág.):</strong> Conjuntura de curto prazo para pesquisas mensais e trimestrais (<em>CONAB, LSPA, ABATE, PTL, POG e Comex Stat</em>).</li>
+      <li style="margin-bottom:8px;"><strong>ZOOM (20+ pág.):</strong> Radiografia anual e municipal completa (<em>PAM, PPM, PEVS, Comex Anual, RAIS/CAGED e CNPJ Rural</em>).</li>
+      <li><strong>FORECAST (15+ pág.):</strong> Modelagem estatística e cenários econométricos (<em>Realizado, Referência, Otimista e Pessimista</em>) até 2030.</li>
+    </ul>
+  </section>
+
+  <section class="jet-side-box">
+    <h4>Corpo Técnico Responsável</h4>
+    <div class="jet-author-grid">
+      <div>
+        <div class="jet-author-header">
+          <img src="assets/autores/tarcisio_iago.jpg" alt="Tarcisio Iago" class="jet-author-photo-thumb" style="object-position:72% 16%;" />
+          <div><h5 class="jet-author-name">Tarcisio Iago</h5><span class="jet-author-role">Economista</span></div>
+        </div>
+        <p class="jet-author-bio">Análise conjuntural regional, comércio exterior, mercado de trabalho formal e demografia empresarial.</p>
+      </div>
+      <div>
+        <div class="jet-author-header">
+          <img src="assets/autores/lorenzo_costa.jpg" alt="Lorenzo Costa" class="jet-author-photo-thumb" style="object-position:28% 16%;" />
+          <div><h5 class="jet-author-name">Lorenzo Costa</h5><span class="jet-author-role">Graduado em Economia</span></div>
+        </div>
+        <p class="jet-author-bio">Inteligência de dados agropecuários, séries temporais e modelagem econométrica de cenários.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function() {
+  const btns = document.querySelectorAll(".jet-filter-btn");
+  const cards = document.querySelectorAll(".jet-boletim-card");
+  btns.forEach(btn => {
+    btn.addEventListener("click", function() {
+      const f = this.getAttribute("data-filter") || "ALL";
+      btns.forEach(b => b.classList.remove("active"));
+      this.classList.add("active");
+      cards.forEach(c => {
+        const tp = c.getAttribute("data-tipo");
+        c.style.display = (f === "ALL" || tp === f) ? "flex" : "none";
+      });
+    });
+  });
+})();
+</script>
+```
+

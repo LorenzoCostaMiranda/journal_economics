@@ -1,0 +1,21 @@
+# ==============================================================================
+# JORNAL ECONÔMICO DO TOCANTINS (JET) — ARQUIVO DE REDAÇÃO: BOLETIM ZOOM
+# Tipo: ZOOM (Análise Estrutural Profunda — 20+ páginas, formato 16:9 Pezco)
+# Pesquisas cobertas: PAM, PPM, PEVS, Comex Stat, RAIS/CAGED Agro e CNPJ Agro
+# Como editar: Altere apenas o texto após os dois-pontos (:). Mantenha as chaves.
+# ==============================================================================
+
+EDICAO_MES_ANO: Novembro de 2026
+AUTORES: Equipe Econômica JET — Lorenzo Costa & Tarcisio Iago
+
+RESUMO_1_TITULO: Lavouras temporárias e permanentes (PAM) alcançam R$ 15,07 bilhões em valor bruto
+RESUMO_1_TEXTO: A Produção Agrícola Municipal (PAM/IBGE) revela a consolidação do Tocantins como potência agrícola do MATOPIBA, com 2,38 milhões de hectares colhidos e forte concentração nos polos de Campos Lindos, Porto Nacional e Pedro Afonso.
+
+RESUMO_2_TITULO: Pecuária bovina (PPM) supera 11,5 milhões de cabeças e avança em genética e acabamento
+RESUMO_2_TEXTO: A Pesquisa da Pecuária Municipal (PPM/IBGE) confirma o crescimento estrutural do rebanho bovino nos 139 municípios tocantinenses, acompanhado pela expansão da avicultura, suinocultura e piscicultura.
+
+RESUMO_3_TITULO: Silvicultura e extrativismo (PEVS) somam R$ 183 milhões com expansão de florestas plantadas
+RESUMO_3_TEXTO: O avanço do eucalipto para fins energéticos e industriais combina-se ao extrativismo tradicional do babaçu e pequi, diversificando a renda rural e a geração de empregos formais na Divisão 02 da CNAE.
+
+TEMA_FOCO_TITULO: Transformação estrutural do uso da terra e interiorização do desenvolvimento nos 139 municípios
+TEMA_FOCO_TEXTO: O cruzamento das bases municipais da PAM, PPM, PEVS e RAIS demonstra que o crescimento agropecuário tocantinense deixou de ser extensivo para se apoiar em ganhos de produtividade por hectare, formalização empresarial (CNPJs rurais) e encadeamento logístico com a Ferrovia Norte-Sul.

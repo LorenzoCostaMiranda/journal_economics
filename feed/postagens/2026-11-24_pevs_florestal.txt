@@ -1,0 +1,30 @@
+LAYOUT: 06
+DATA: 24 de Novembro de 2026
+DATA_ISO: 2026-11-24
+EDITORIA: SILVICULTURA & BIOECONOMIA • PEVS / IBGE
+PESQUISA: Florestal & PEVS
+AUTOR: Lorenzo Costa
+CARGO_AUTOR: Economista JET
+TITULO: Silvicultura e Extração Vegetal Somam R$ 183,4 Milhões com Expansão de Florestas Plantadas
+SUBTITULO: Levantamento anual da PEVS/IBGE destaca 132,8 mil hectares de florestas comerciais ao lado das cadeias tradicionais do babaçu e da bioeconomia do Cerrado.
+IMAGEM_PRINCIPAL: feed/imagens/silvicultura_eucalipto_to.jpg
+TITULO_IMAGEM_PRINCIPAL: Base Florestal Plantada no Tocantins
+LEGENDA_IMAGEM_PRINCIPAL: Talhões de eucalipto voltados para energia industrial, celulose e madeira tratada compõem a fronteira florestal estadual.
+IMAGEM_SECUNDARIA: feed/imagens/cerrado_extrativismo_to.jpg
+LEGENDA_IMAGEM_SECUNDARIA: Extrativismo sustentável de amêndoas de babaçu, pequi e produtos não madeireiros gera renda em comunidades rurais.
+INDICADOR_DESTAQUE_VALOR: R$ 183,4 Mi
+INDICADOR_DESTAQUE_ROTULO: Valor Total da Produção Florestal e Extrativa (PEVS)
+CITACAO_DESTAQUE: Os 132,8 mil hectares de florestas plantadas convivem com cadeias extrativas nativas de forte capilaridade social no Bico do Papagaio.
+SUBTITULO_1: Silvicultura Comercial e Demanda Industrial
+PARAGRAFO_1: Segundo a Pesquisa da Extração Vegetal e da Silvicultura (PEVS/IBGE), o Tocantins soma R$ 183,4 milhões em valor bruto de produção florestal, impulsionado principalmente pela madeira em tora, lenha energética e carvão vegetal oriundos de áreas manejadas.
+PARAGRAFO_2: A área ocupada por florestas plantadas alcança 132,8 mil hectares, com forte presença de maciços de eucalipto destinados ao suprimento industrial, siderurgia verde e secagem de grãos em armazéns agrícolas.
+SUBTITULO_2: Extrativismo do Cerrado e Transição Amazônica
+PARAGRAFO_3: Na vertente do extrativismo vegetal não madeireiro, o aproveitamento integral do babaçu, do buriti e do pequi mantém papel relevante na composição de renda da agricultura familiar em municípios do norte e sudeste tocantinense.
+PARAGRAFO_4: O acompanhamento conjunto das séries municipais da PEVS permite mapear oportunidades para créditos ambientais, certificação florestal e agroindústrias regionais de biocosméticos.
+CAIXA_DESTAQUE_TITULO: Síntese Florestal (PEVS)
+CAIXA_DESTAQUE_ITENS:
+- Produção anual total apurada atinge R$ 183,4 milhões no Estado.
+- Área de florestas plantadas alcança 132,8 mil hectares consolidados.
+- Extrativismo vegetal preserva cadeias socioprodutivas no Cerrado e Bico do Papagaio.
+LINK_TEXTO: Baixar Série Histórica da PEVS no Banco de Dados →
+LINK_URL: index.html#banco-de-dados

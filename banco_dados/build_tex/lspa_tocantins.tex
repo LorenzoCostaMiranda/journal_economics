@@ -1,0 +1,190 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[top=2.0cm, bottom=2.0cm, left=1.8cm, right=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{parskip}
+\usepackage{float}
+
+% Paleta Institucional JET
+\definecolor{jetnavy}{HTML}{0F2537}
+\definecolor{jetgold}{HTML}{C8942B}
+\definecolor{jetgolddeep}{HTML}{9A6C11}
+\definecolor{jetpaper}{HTML}{FAF8F5}
+\definecolor{jetgray}{HTML}{475569}
+\definecolor{jetline}{HTML}{CBD5E1}
+\definecolor{jetrow}{HTML}{F8FAFC}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.22}
+
+% Cabeçalho e Rodapé Padronizados
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[L]{\scriptsize\textcolor{jetgray}{\textbf{JORNAL ECONÔMICO DO TOCANTINS (JET)} $\cdot$ BANCO DE DADOS AGROPECUÁRIO}}
+\fancyhead[R]{\scriptsize\textcolor{jetnavy}{\textbf{LSPA — setembro 2006 a outubro 2026}}}
+\fancyfoot[L]{\scriptsize\textcolor{jetgray}{Fonte primária: IBGE — SIDRA (Tabela 6588) $\cdot$ Extração automatizada em 25/11/2026}}
+\fancyfoot[R]{\scriptsize\textcolor{jetnavy}{Página \thepage\ de \pageref{LastPage}}}
+
+% Comando de título de seção padronizado (posições fixas em todas as edições)
+\newcommand{\secaodados}[2]{%
+  \vspace{8pt}%
+  {\noindent\large\bfseries\textcolor{jetnavy}{#1.\ #2}}\par%
+  \vspace{1pt}%
+  {\color{jetgold}\hrule height 1.1pt}\vspace{5pt}%
+}
+
+\begin{document}
+\thispagestyle{fancy}
+
+% ==============================================================================
+% MASTHEAD PADRONIZADO (ARQUITETURA FIXA)
+% ==============================================================================
+{\color{jetnavy}\hrule height 2.2pt}
+\vspace{1.5pt}
+{\color{jetgold}\hrule height 0.8pt}
+\vspace{8pt}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}Y r@{}}
+  {\scriptsize\bfseries\textcolor{jetgolddeep}{CADERNO DE ESTATÍSTICA DESCRITIVA $\cdot$ SÉRIE HISTÓRICA INTEGRAL}} &
+  {\scriptsize\bfseries\textcolor{jetgray}{TOCANTINS (UF 17)}} \\[3pt]
+  {\LARGE\bfseries\textcolor{jetnavy}{LSPA — Levantamento Sistemático da Produção Agrícola}} &
+  {\footnotesize\textcolor{jetnavy}{\textbf{Nível Estadual (UF)}}}
+\end{tabularx}
+
+\vspace{4pt}
+{\noindent\small\textcolor{jetgray}{Fonte: IBGE — SIDRA (Tabela 6588) | Periodicidade: Mensal | Abrangência: Estadual (Tocantins — pesquisa divulgada pelo IBGE exclusivamente em nível estadual/UF)}}
+\vspace{6pt}
+{\color{jetnavy}\hrule height 0.8pt}
+\vspace{8pt}
+
+% ==============================================================================
+% BLOCO FIXO 1: INDICADORES DE COBERTURA E SÍNTESE DESCRITIVA OBJETIVA
+% ==============================================================================
+\noindent\begin{tabularx}{\textwidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+{\scriptsize\bfseries\textcolor{jetgray}{MESES NA SÉRIE}} & {\scriptsize\bfseries\textcolor{jetgray}{ÚLTIMA COMPETÊNCIA}} & {\scriptsize\bfseries\textcolor{jetgray}{ÁREA ESTIMADA}} & {\scriptsize\bfseries\textcolor{jetgray}{PRODUÇÃO ESTIMADA}} \\[2pt]
+{\large\bfseries\textcolor{jetnavy}{242}} & {\large\bfseries\textcolor{jetnavy}{outubro 2026}} & {\large\bfseries\textcolor{jetnavy}{4.883,4 mil ha}} & {\large\bfseries\textcolor{jetgolddeep}{20.553,5 mil t}} \\
+\bottomrule
+\end{tabularx}\vspace{4pt}
+
+\secaodados{01}{Síntese Descritiva da Série Histórica}
+O \textbf{Levantamento Sistemático da Produção Agrícola (LSPA/IBGE)} soma \textbf{242 competências mensais} acompanhadas para o Tocantins desde setembro 2006 até outubro 2026 (3.705 registros). Considerando o fechamento anual de cada safra civil, o volume estimado passou de \textbf{2.811,2 mil t} (2006) para \textbf{20.553,5 mil t} (2026), com média de 10.419,7 mil t, mediana de 9.309,8 mil t e coeficiente de variação de 55,2\%.
+
+No levantamento mensal mais recente (outubro 2026), a área colhida estimada soma \textbf{4.883,4 mil ha} e o volume total alcança \textbf{20.553,5 mil t}, concentrado principalmente em Cereais, leguminosas e oleaginosas (8.674,2 mil t; 42,2\%) e Soja (5.084,9 mil t; 24,7\%). Conforme metodologia oficial do IBGE, o LSPA é divulgado estritamente em âmbito estadual (UF).
+
+% ==============================================================================
+% BLOCO FIXO 2: ESTATÍSTICAS DE POSIÇÃO, DISPERSÃO E AMPLITUDE
+% ==============================================================================
+\secaodados{02}{Medidas de Posição e Dispersão (Estatística Descritiva)}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}Y r r r r r r r r@{}}
+\toprule
+\textbf{Série / Indicador} & \textbf{N} & \textbf{Mínimo} & \textbf{Média} & \textbf{Mediana} & \textbf{Desv.Pad.} & \textbf{CV} & \textbf{Máximo} & \textbf{Último} \\
+\midrule
+ Produção Estimada Anualizada (Mil t) & 21 & 2.811,2 (2006) & 10.419,7 & 9.309,8 & 5.752,5 & 55,2\% & 20.553,5 (2026) & \textbf{20.553,5} \\
+\rowcolor{jetrow} Área Colhida Estimada (Mil ha) & 21 & 1.044,6 (2006) & 2.451,8 & 2.330,7 & 1.264,6 & 51,6\% & 4.883,4 (2026) & \textbf{4.883,4} \\
+ Área Plantada Estimada (Mil ha) & 21 & 1.060,0 (2007) & 2.473,4 & 2.360,3 & 1.270,2 & 51,4\% & 4.921,4 (2026) & \textbf{4.921,4} \\
+\bottomrule
+\end{tabularx}
+}
+
+
+% ==============================================================================
+% BLOCO FIXO 3: EXPOSIÇÃO VISUAL PADRONIZADA (TRAJETÓRIA E COMPOSIÇÃO)
+% ==============================================================================
+\secaodados{03}{Trajetória Histórica e Estrutura Recente}
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{banco_dados/build_tex/figuras/lspa_serie.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{banco_dados/build_tex/figuras/lspa_estrutura.pdf}
+  \end{minipage}
+\end{figure}
+
+% ==============================================================================
+% BLOCO FIXO 4: EVOLUÇÃO CRONOLÓGICA (MARCOS HISTÓRICOS E SÉRIE RECENTE)
+% ==============================================================================
+\newpage
+\secaodados{04}{Evolução Cronológica no Estado do Tocantins}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}l l r r r r@{}}
+\toprule
+\textbf{Ano} & \textbf{Ref.} & \textbf{Área Plant. (mil ha)} & \textbf{Área Colh. (mil ha)} & \textbf{Produção (mil t)} & \textbf{Var. \%} \\
+\midrule
+2006 & 200612 & 1.072,9 & 1.044,6 & 2.811,2 & — \\
+\rowcolor{jetrow} 2010 & 201012 & 1.247,4 & 1.236,6 & 4.628,9 & +11,9\% \\
+2015 & 201512 & 2.360,3 & 2.330,7 & 9.309,8 & +7,9\% \\
+\rowcolor{jetrow} 2017 & 201712 & 2.494,0 & 2.484,0 & 11.175,7 & +26,8\% \\
+2018 & 201812 & 2.591,8 & 2.578,4 & 11.624,5 & +4,0\% \\
+\rowcolor{jetrow} 2019 & 201912 & 2.794,0 & 2.793,9 & 12.101,3 & +4,1\% \\
+2020 & 202012 & 3.028,7 & 3.026,6 & 13.860,7 & +14,5\% \\
+\rowcolor{jetrow} 2021 & 202112 & 3.259,6 & 3.257,7 & 14.469,2 & +4,4\% \\
+2022 & 202212 & 3.540,2 & 3.540,1 & 14.944,9 & +3,3\% \\
+\rowcolor{jetrow} 2023 & 202312 & 4.034,4 & 4.034,3 & 17.590,4 & +17,7\% \\
+2024 & 202412 & 4.370,5 & 4.359,5 & 18.299,4 & +4,0\% \\
+\rowcolor{jetrow} 2025 & 202512 & 4.711,5 & 4.606,8 & 20.507,7 & +12,1\% \\
+2026 & 202610 & 4.921,4 & 4.883,4 & 20.553,5 & +0,2\% \\
+\bottomrule
+\end{tabularx}
+}
+
+
+% ==============================================================================
+% BLOCO FIXO 5: COMPOSIÇÃO DETALHADA E DISTRIBUIÇÃO MUNICIPAL / CATEGORIAS
+% ==============================================================================
+\secaodados{05}{Estrutura por Lavoura no Levantamento Mais Recente (outubro 2026)}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}Y r r r r@{}}
+\toprule
+\textbf{Lavoura} & \textbf{Área Colhida (ha)} & \textbf{Produção (t)} & \textbf{Rend. (kg/ha)} & \textbf{Part. Vol.} \\
+\midrule
+Cereais, leguminosas e oleaginosas & 2.415.171 & 8.674.247 & — & 42,20\% \\
+\rowcolor{jetrow} Soja & 1.513.636 & 5.084.944 & 3.359 & 24,74\% \\
+Cana-de-açúcar & 36.347 & 2.952.594 & 81.233 & 14,37\% \\
+\rowcolor{jetrow} Milho (2ª Safra) & 465.404 & 2.334.017 & 5.015 & 11,36\% \\
+Arroz & 107.109 & 645.054 & 6.022 & 3,14\% \\
+\rowcolor{jetrow} Milho (1ª Safra) & 72.954 & 341.384 & 4.679 & 1,66\% \\
+Mandioca & 12.862 & 199.990 & 15.549 & 0,97\% \\
+\rowcolor{jetrow} Sorgo & 53.324 & 105.608 & 1.980 & 0,51\% \\
+Feijão (2ª Safra) & 142.926 & 103.379 & 723 & 0,50\% \\
+\rowcolor{jetrow} Algodão herbáceo & 11.242 & 39.665 & 3.528 & 0,19\% \\
+Banana & 3.634 & 35.584 & 9.792 & 0,17\% \\
+\rowcolor{jetrow} Gergelim & 39.354 & 22.969 & 584 & 0,11\% \\
+\bottomrule
+\end{tabularx}
+}
+
+
+\vspace{8pt}
+{\color{jetline}\hrule height 0.5pt}
+\vspace{4pt}
+{\scriptsize\textcolor{jetgray}{\textbf{Nota Metodológica:} Este relatório compõe o repositório aberto de dados brutos e séries históricas do Jornal Econômico do Tocantins (JET). Todos os indicadores, medidas de tendência central, dispersão e taxas de variação são calculados de forma integralmente automatizada e estritamente descritiva a partir dos registros oficiais divulgados por IBGE — SIDRA (Tabela 6588), sem projeções subjetivas ou inferências normativas.}}
+
+\end{document}
