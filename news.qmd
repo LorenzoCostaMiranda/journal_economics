@@ -7,7 +7,7 @@ format:
     page-layout: full
     toc: false
     smooth-scroll: true
-    embed-resources: true
+    embed-resources: false
 execute:
   echo: false
   warning: false
@@ -2037,7 +2037,7 @@ main#quarto-document-content.content {
         const focusPos = d.focusPos || "50% 50%";
         const hasOverlay = !!(d.usarOverlay && (d.overlayTitulo || editable));
         const innerImg = src
-          ? `<img src="${escHtml(src)}" alt="${escHtml(d.legenda || "Imagem da matéria")}" style="object-position:${escHtml(focusPos)};" />`
+          ? `<img src="${escHtml(src)}" alt="${escHtml(d.legenda || "Imagem da matéria")}" loading="lazy" decoding="async" style="object-position:${escHtml(focusPos)};" />`
           : `<div class="jet-blk-imagem-empty"><span>Nenhuma imagem selecionada</span><small>${editable ? "Use o botão 'Enviar Imagem do PC' no painel do bloco ou clique para escolher" : ""}</small></div>`;
         const overlayHtml = hasOverlay
           ? `<div class="jet-blk-imagem-overlay">${editable
@@ -2342,7 +2342,7 @@ main#quarto-document-content.content {
       return `
         <button type="button" class="${cls}" data-post-id="${R.escHtml(p.id)}">
           ${dot}
-          <img src="${R.escHtml(thumb)}" alt="${R.escHtml(p.titulo)}" class="jet-news-nav-thumb" />
+          <img src="${R.escHtml(thumb)}" alt="${R.escHtml(p.titulo)}" class="jet-news-nav-thumb" loading="lazy" decoding="async" />
           <div class="jet-news-nav-meta">
             <span class="jet-news-nav-tag">${R.escHtml(p.tema || "Geral")}</span>
             <strong class="jet-news-nav-title">${R.escHtml(p.titulo)}</strong>

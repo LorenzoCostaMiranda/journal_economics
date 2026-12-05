@@ -4,7 +4,7 @@ lang: pt-BR
 format: 
   dashboard:
     orientation: rows
-    embed-resources: true
+    embed-resources: false
 ---
 
 ```{=html}
@@ -5976,7 +5976,8 @@ cat(sprintf(
       window.dispatchEvent(new Event("resize"));
       ajustarPlotlyMobile();
       if (window.Plotly) {
-        document.querySelectorAll(".plotly.html-widget").forEach(el => {
+        const scope = paneEl || document.querySelector(".dashboard-page.tab-pane.active") || document;
+        scope.querySelectorAll(".plotly.html-widget").forEach(el => {
           try { window.Plotly.Plots.resize(el); } catch (_) {}
         });
       }

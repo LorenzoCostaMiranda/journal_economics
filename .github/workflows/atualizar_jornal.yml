@@ -57,11 +57,12 @@ jobs:
           quarto render index.qmd
           quarto render agro.qmd
           quarto render news.qmd --to html
+          quarto render boletins.qmd --to html
 
       - name: 8. Salvar bancos de dados, relatórios, dados e HTMLs atualizados no repositório
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add dados/ banco_dados/ index.html agro.html news.html || true
+          git add dados/ banco_dados/ index.html agro.html news.html boletins.html index_files/ agro_files/ news_files/ boletins_files/ || true
           git diff --staged --quiet || git commit -m "chore(auto): atualizacao diaria do ecossistema JET e painel agropecuario"
           git push

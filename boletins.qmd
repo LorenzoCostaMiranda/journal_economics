@@ -7,7 +7,7 @@ format:
     page-layout: full
     toc: false
     smooth-scroll: true
-    embed-resources: true
+    embed-resources: false
 execute:
   echo: false
   warning: false

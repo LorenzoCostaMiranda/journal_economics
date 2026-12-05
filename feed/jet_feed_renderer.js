@@ -523,7 +523,7 @@
         const focusPos = d.focusPos || "50% 50%";
         const hasOverlay = !!(d.usarOverlay && (d.overlayTitulo || editable));
         const innerImg = src
-          ? `<img src="${escHtml(src)}" alt="${escHtml(d.legenda || "Imagem da matéria")}" style="object-position:${escHtml(focusPos)};" />`
+          ? `<img src="${escHtml(src)}" alt="${escHtml(d.legenda || "Imagem da matéria")}" loading="lazy" decoding="async" style="object-position:${escHtml(focusPos)};" />`
           : `<div class="jet-blk-imagem-empty"><span>Nenhuma imagem selecionada</span><small>${editable ? "Use o botão 'Enviar Imagem do PC' no painel do bloco ou clique para escolher" : ""}</small></div>`;
         const overlayHtml = hasOverlay
           ? `<div class="jet-blk-imagem-overlay">${editable

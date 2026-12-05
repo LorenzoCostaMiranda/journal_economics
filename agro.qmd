@@ -5,7 +5,7 @@ format:
   dashboard:
     orientation: rows
     scrolling: true
-    embed-resources: true
+    embed-resources: false
 ---
 
 ```{=html}
@@ -3338,12 +3338,7 @@ window.JET_AGRO_DATA = %s;
     document.addEventListener("click", function(ev) {
       if (ev.target && ev.target.closest(".bslib-full-screen-enter, .bslib-full-screen-exit")) {
         setTimeout(function() {
-          window.dispatchEvent(new Event("resize"));
-          if (window.Plotly) {
-            document.querySelectorAll(".plotly.html-widget").forEach(function(el) {
-              try { window.Plotly.Plots.resize(el); } catch (_) {}
-            });
-          }
+          redimensionarPlotsVisiveis();
         }, 90);
       }
     });
