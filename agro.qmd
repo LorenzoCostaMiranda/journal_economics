@@ -195,23 +195,49 @@ format:
 .card:hover .bslib-full-screen-enter {
   opacity: 1 !important;
 }
-/* Mapa SVG exclusivo do Tocantins (139 municípios, zero mapa-múndi) */
+/* Mapa SVG exclusivo do Tocantins (139 municípios, zero mapa-múndi, altura ampla com rolagem da tela) */
+html:has(#mapas.active),
+body.quarto-dashboard:has(#mapas.active) {
+  overflow-y: auto !important;
+}
+#mapas.dashboard-page.active,
+#mapas.dashboard-page.active > .bslib-grid,
+#mapas.dashboard-page.active > .bslib-grid > .bslib-grid {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  flex: 0 0 auto !important;
+  grid-template-rows: auto !important;
+  grid-auto-rows: auto !important;
+}
+#mapas.dashboard-page.active .bslib-grid:has(#tabela-mapas-139),
+#mapas.dashboard-page.active .bslib-grid:has(#to-svg-map-wrap) {
+  grid-template-rows: max-content !important;
+  align-items: start !important;
+}
+#mapas.dashboard-page.active {
+  padding-bottom: 24px !important;
+}
 #mapas .card:has(#to-svg-map-wrap) {
-  min-height: 550px !important;
-  height: 100% !important;
+  min-height: 920px !important;
+  height: 920px !important;
+  max-height: 920px !important;
+  flex: 0 0 auto !important;
 }
 #mapas .card:has(#to-svg-map-wrap) > .card-body {
   display: block !important;
-  min-height: 500px !important;
-  height: 500px !important;
+  min-height: 860px !important;
+  height: 860px !important;
+  max-height: 860px !important;
   padding: 0 !important;
   overflow: hidden !important;
 }
 .to-svg-map-wrap {
   display: flex !important;
   flex-direction: column !important;
-  height: 500px !important;
-  min-height: 500px !important;
+  height: 860px !important;
+  min-height: 860px !important;
   width: 100%;
   padding: 10px 12px;
   box-sizing: border-box;
@@ -265,7 +291,7 @@ format:
 .to-svg-stage svg {
   width: 100%;
   height: 100%;
-  max-height: 432px;
+  max-height: 790px;
   display: block;
   user-select: none;
 }
@@ -340,22 +366,25 @@ format:
   border-left: 3px solid #c8942b;
   max-width: 245px;
 }
-/* Tabela Municipal nativa ocupando 100% do espaço disponível na aba Mapas */
+/* Tabela Municipal nativa harmonizada à mesma altura do mapa ampliado */
 #mapas .card:has(#tabela-mapas-139) {
-  min-height: 550px !important;
-  height: 100% !important;
+  min-height: 920px !important;
+  height: 920px !important;
+  max-height: 920px !important;
+  flex: 0 0 auto !important;
 }
 #mapas .card:has(#tabela-mapas-139) > .card-body {
   display: block !important;
-  min-height: 500px !important;
-  height: 500px !important;
+  min-height: 860px !important;
+  height: 860px !important;
+  max-height: 860px !important;
   padding: 0 !important;
   overflow: hidden !important;
 }
 .mapa-tabela-card-wrap {
   display: block !important;
-  height: 500px !important;
-  min-height: 500px !important;
+  height: 860px !important;
+  min-height: 860px !important;
   width: 100%;
   padding: 10px 12px;
   box-sizing: border-box;
@@ -388,13 +417,37 @@ format:
 }
 .mapa-tabela-scroll {
   display: block !important;
-  height: 436px !important;
-  min-height: 436px !important;
-  max-height: 436px !important;
+  height: 796px !important;
+  min-height: 796px !important;
+  max-height: 796px !important;
   overflow-y: auto !important;
   overflow-x: auto !important;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
+}
+@media (max-width: 991.98px) {
+  #mapas .card:has(#to-svg-map-wrap),
+  #mapas .card:has(#tabela-mapas-139) {
+    min-height: 600px !important;
+    height: 600px !important;
+    max-height: 600px !important;
+  }
+  #mapas .card:has(#to-svg-map-wrap) > .card-body,
+  #mapas .card:has(#tabela-mapas-139) > .card-body,
+  .to-svg-map-wrap,
+  .mapa-tabela-card-wrap {
+    height: 560px !important;
+    min-height: 560px !important;
+    max-height: 560px !important;
+  }
+  .to-svg-stage svg {
+    max-height: 485px;
+  }
+  .mapa-tabela-scroll {
+    height: 496px !important;
+    min-height: 496px !important;
+    max-height: 496px !important;
+  }
 }
 .tabela-mapas-mun {
   width: 100%;
