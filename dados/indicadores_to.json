@@ -1,12 +1,12 @@
 {
-  "ultima_atualizacao": "14/11/2026",
+  "ultima_atualizacao": "05/12/2026",
   "datas": {
-    "dt_pib_tri": "04/11/2026",
+    "dt_pib_tri": "05/12/2026",
     "dt_pib_br": "10/10/2026",
-    "dt_caged": "10/11/2026",
+    "dt_caged": "05/12/2026",
     "dt_rais": "10/11/2026",
     "dt_pnad": "10/10/2026",
-    "dt_comex": "09/11/2026",
+    "dt_comex": "05/12/2026",
     "dt_fazenda": "11/11/2026",
     "dt_receita": "12/11/2026",
     "dt_mapa_empr": "12/11/2026"
@@ -215,7 +215,7 @@
     "periodo_referencia": "T1 2026",
     "vb_pib_nominal_to": "R$ 25,8 Bi ▼ 1,3%",
     "vb_impostos_to": "R$ 2,26 Bi ▼ 0,2%",
-    "vb_pib_nominal_br": "R$ 3,43 Tri ▲ 0,5%",
+    "vb_pib_nominal_br": "R$ 3,45 Tri ▼ 0,4%",
     "vb_setor_agro": "▼ - 7,2%",
     "vb_setor_servicos": "▲ + 1,5%",
     "vb_setor_industria": "▲ + 3,1%",
@@ -283,37 +283,37 @@
       },
       {
         "Ano": "T3 2024",
-        "Indice": 0.9,
+        "Indice": 0.98,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T4 2024",
-        "Indice": 0.08,
+        "Indice": 0.15,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T1 2025",
-        "Indice": 1.26,
+        "Indice": 1.13,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T2 2025",
-        "Indice": 0.36,
+        "Indice": 0.3,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T3 2025",
-        "Indice": 0.11,
+        "Indice": 0.8,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T4 2025",
-        "Indice": 0.25,
+        "Indice": 0.12,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T1 2026",
-        "Indice": 1.07,
+        "Indice": 1.03,
         "Regiao": "Brasil"
       }
     ],
@@ -655,42 +655,42 @@
       },
       {
         "Ano": "T1 2011",
-        "Indice": 1.34,
+        "Indice": 1.33,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T2 2011",
-        "Indice": 1.01,
+        "Indice": 1.03,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T3 2011",
-        "Indice": -0.22,
+        "Indice": -0.23,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T4 2011",
-        "Indice": 0.91,
+        "Indice": 0.9,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T1 2012",
-        "Indice": -1.43,
+        "Indice": -1.41,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T2 2012",
-        "Indice": 1.8,
+        "Indice": 1.81,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T3 2012",
-        "Indice": 1.72,
+        "Indice": 1.71,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T4 2012",
-        "Indice": 0.03,
+        "Indice": 0.04,
         "Regiao": "Brasil"
       },
       {
@@ -700,17 +700,17 @@
       },
       {
         "Ano": "T2 2013",
-        "Indice": 1.38,
+        "Indice": 1.37,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T3 2013",
-        "Indice": 0.48,
+        "Indice": 0.49,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T4 2013",
-        "Indice": 0.16,
+        "Indice": 0.15,
         "Regiao": "Brasil"
       },
       {
@@ -730,27 +730,27 @@
       },
       {
         "Ano": "T4 2014",
-        "Indice": 0.53,
+        "Indice": 0.52,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T1 2015",
-        "Indice": -0.79,
+        "Indice": -0.8,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T2 2015",
-        "Indice": -2.36,
+        "Indice": -2.35,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T3 2015",
-        "Indice": -1.64,
+        "Indice": -1.65,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T4 2015",
-        "Indice": -0.77,
+        "Indice": -0.76,
         "Regiao": "Brasil"
       },
       {
@@ -760,22 +760,22 @@
       },
       {
         "Ano": "T2 2016",
-        "Indice": 0.28,
+        "Indice": 0.26,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T3 2016",
-        "Indice": -0.54,
+        "Indice": -0.53,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T4 2016",
-        "Indice": -0.11,
+        "Indice": -0.12,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T1 2017",
-        "Indice": 1.03,
+        "Indice": 1.05,
         "Regiao": "Brasil"
       },
       {
@@ -785,7 +785,7 @@
       },
       {
         "Ano": "T3 2017",
-        "Indice": 0.23,
+        "Indice": 0.21,
         "Regiao": "Brasil"
       },
       {
@@ -795,12 +795,12 @@
       },
       {
         "Ano": "T1 2018",
-        "Indice": 0.61,
+        "Indice": 0.63,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T2 2018",
-        "Indice": -0.11,
+        "Indice": -0.13,
         "Regiao": "Brasil"
       },
       {
@@ -810,12 +810,12 @@
       },
       {
         "Ano": "T4 2018",
-        "Indice": -0.25,
+        "Indice": -0.24,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T1 2019",
-        "Indice": 0.3,
+        "Indice": 0.28,
         "Regiao": "Brasil"
       },
       {
@@ -835,7 +835,7 @@
       },
       {
         "Ano": "T1 2020",
-        "Indice": -2.29,
+        "Indice": -2.3,
         "Regiao": "Brasil"
       },
       {
@@ -845,12 +845,12 @@
       },
       {
         "Ano": "T3 2020",
-        "Indice": 7.92,
+        "Indice": 7.93,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T4 2020",
-        "Indice": 3.84,
+        "Indice": 3.85,
         "Regiao": "Brasil"
       },
       {
@@ -860,7 +860,7 @@
       },
       {
         "Ano": "T2 2021",
-        "Indice": -0.7,
+        "Indice": -0.71,
         "Regiao": "Brasil"
       },
       {
@@ -870,92 +870,92 @@
       },
       {
         "Ano": "T4 2021",
-        "Indice": 1.33,
+        "Indice": 1.35,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T1 2022",
-        "Indice": 0.69,
+        "Indice": 0.68,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T2 2022",
-        "Indice": 1.14,
+        "Indice": 1.12,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T3 2022",
-        "Indice": 1.05,
+        "Indice": 1.06,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T4 2022",
-        "Indice": 0.43,
+        "Indice": 0.46,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T1 2023",
-        "Indice": 1.33,
+        "Indice": 1.32,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T2 2023",
-        "Indice": 0.79,
+        "Indice": 0.74,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T3 2023",
-        "Indice": 0.14,
+        "Indice": 0.16,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T4 2023",
-        "Indice": 0.37,
+        "Indice": 0.44,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T1 2024",
-        "Indice": 0.66,
+        "Indice": 0.62,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T2 2024",
-        "Indice": 1.71,
+        "Indice": 1.64,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T3 2024",
-        "Indice": 0.9,
+        "Indice": 0.98,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T4 2024",
-        "Indice": 0.08,
+        "Indice": 0.15,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T1 2025",
-        "Indice": 1.26,
+        "Indice": 1.13,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T2 2025",
-        "Indice": 0.36,
+        "Indice": 0.3,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T3 2025",
-        "Indice": 0.11,
+        "Indice": 0.8,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T4 2025",
-        "Indice": 0.25,
+        "Indice": 0.12,
         "Regiao": "Brasil"
       },
       {
         "Ano": "T1 2026",
-        "Indice": 1.07,
+        "Indice": 1.03,
         "Regiao": "Brasil"
       }
     ]
@@ -975,7 +975,7 @@
     "vb_desligados_caged": "10.547",
     "vb_salario_medio_caged": "R$ 2.117,32",
     "vb_desocupacao": "4,1%",
-    "vb_rendimento": "R$ 3.351",
+    "vb_rendimento": "R$ 3.293",
     "df_caged": [
       {
         "Mes": "Out/25",
@@ -1759,527 +1759,506 @@
     ]
   },
   "comex": {
-    "periodo_referencia": "10/2026",
-    "vb_exportacoes": "US$ 200,89 Mi",
-    "vb_importacoes": "US$ 63,95 Mi",
-    "vb_saldo": "+ US$ 136,94 Mi",
+    "periodo_referencia": "11/2026",
+    "vb_exportacoes": "US$ 163,99 Mi",
+    "vb_importacoes": "US$ 18,66 Mi",
+    "vb_saldo": "+ US$ 145,33 Mi",
     "df_exp_mapa": [
       {
         "Pais": "CHN",
         "Nome": "China",
-        "Valor": 46.97,
-        "Valor_FOB_USD": 46968789,
-        "Hover": "<b>China<\/b><br>Exportações TO: US$ 46,97 Mi<br>Importações TO: US$ 15,98 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 30,99 Mi (Exportações superam)<\/span>"
+        "Valor": 47.17,
+        "Valor_FOB_USD": 47166664,
+        "Hover": "<b>China<\/b><br>Exportações TO: US$ 47,17 Mi<br>Importações TO: US$ 7,10 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 40,07 Mi (Exportações superam)<\/span>"
       },
       {
         "Pais": "IND",
         "Nome": "Índia",
-        "Valor": 33.59,
-        "Valor_FOB_USD": 33592380,
-        "Hover": "<b>Índia<\/b><br>Exportações TO: US$ 33,59 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 33,59 Mi (Exportações superam)<\/span>"
+        "Valor": 29.89,
+        "Valor_FOB_USD": 29889239,
+        "Hover": "<b>Índia<\/b><br>Exportações TO: US$ 29,89 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 29,89 Mi (Exportações superam)<\/span>"
       },
       {
         "Pais": "CAN",
         "Nome": "Canadá",
-        "Valor": 16.57,
-        "Valor_FOB_USD": 16567612,
-        "Hover": "<b>Canadá<\/b><br>Exportações TO: US$ 16,57 Mi<br>Importações TO: US$ 5,71 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 10,86 Mi (Exportações superam)<\/span>"
+        "Valor": 18.72,
+        "Valor_FOB_USD": 18724871,
+        "Hover": "<b>Canadá<\/b><br>Exportações TO: US$ 18,72 Mi<br>Importações TO: US$ 6,67 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 12,05 Mi (Exportações superam)<\/span>"
       },
       {
         "Pais": "EGY",
         "Nome": "Egito",
-        "Valor": 16.18,
-        "Valor_FOB_USD": 16180170,
-        "Hover": "<b>Egito<\/b><br>Exportações TO: US$ 16,18 Mi<br>Importações TO: US$ 1,27 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 14,91 Mi (Exportações superam)<\/span>"
+        "Valor": 12.99,
+        "Valor_FOB_USD": 12992383,
+        "Hover": "<b>Egito<\/b><br>Exportações TO: US$ 12,99 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 12,99 Mi (Exportações superam)<\/span>"
       },
       {
         "Pais": "ESP",
         "Nome": "Espanha",
-        "Valor": 10.32,
-        "Valor_FOB_USD": 10323767,
-        "Hover": "<b>Espanha<\/b><br>Exportações TO: US$ 10,32 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 10,32 Mi (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "CHE",
-        "Nome": "Suíça",
-        "Valor": 8.2,
-        "Valor_FOB_USD": 8196437,
-        "Hover": "<b>Suíça<\/b><br>Exportações TO: US$ 8,20 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 8,20 Mi (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "DEU",
-        "Nome": "Alemanha",
-        "Valor": 7.64,
-        "Valor_FOB_USD": 7643043,
-        "Hover": "<b>Alemanha<\/b><br>Exportações TO: US$ 7,64 Mi<br>Importações TO: US$ 154,2 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 7,49 Mi (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "MEX",
-        "Nome": "México",
-        "Valor": 6.47,
-        "Valor_FOB_USD": 6470712,
-        "Hover": "<b>México<\/b><br>Exportações TO: US$ 6,47 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 6,47 Mi (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "SVN",
-        "Nome": "Eslovênia",
-        "Valor": 5.31,
-        "Valor_FOB_USD": 5312678,
-        "Hover": "<b>Eslovênia<\/b><br>Exportações TO: US$ 5,31 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 5,31 Mi (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "TUR",
-        "Nome": "Turquia",
-        "Valor": 3.99,
-        "Valor_FOB_USD": 3985742,
-        "Hover": "<b>Turquia<\/b><br>Exportações TO: US$ 3,99 Mi<br>Importações TO: US$ 54,7 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 3,93 Mi (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "RUS",
-        "Nome": "Rússia",
-        "Valor": 3.34,
-        "Valor_FOB_USD": 3338859,
-        "Hover": "<b>Rússia<\/b><br>Exportações TO: US$ 3,34 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 3,34 Mi (Exportações superam)<\/span>"
+        "Valor": 7.44,
+        "Valor_FOB_USD": 7435397,
+        "Hover": "<b>Espanha<\/b><br>Exportações TO: US$ 7,44 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 7,44 Mi (Exportações superam)<\/span>"
       },
       {
         "Pais": "BEL",
         "Nome": "Bélgica",
-        "Valor": 3.31,
-        "Valor_FOB_USD": 3305291,
-        "Hover": "<b>Bélgica<\/b><br>Exportações TO: US$ 3,31 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 3,31 Mi (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "GBR",
-        "Nome": "Reino Unido",
-        "Valor": 3.27,
-        "Valor_FOB_USD": 3270446,
-        "Hover": "<b>Reino Unido<\/b><br>Exportações TO: US$ 3,27 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 3,27 Mi (Exportações superam)<\/span>"
+        "Valor": 4.3,
+        "Valor_FOB_USD": 4296238,
+        "Hover": "<b>Bélgica<\/b><br>Exportações TO: US$ 4,30 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 4,30 Mi (Exportações superam)<\/span>"
       },
       {
         "Pais": "IRQ",
         "Nome": "Iraque",
-        "Valor": 3.1,
-        "Valor_FOB_USD": 3098321,
-        "Hover": "<b>Iraque<\/b><br>Exportações TO: US$ 3,10 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 3,10 Mi (Exportações superam)<\/span>"
+        "Valor": 4.04,
+        "Valor_FOB_USD": 4038702,
+        "Hover": "<b>Iraque<\/b><br>Exportações TO: US$ 4,04 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 4,04 Mi (Exportações superam)<\/span>"
       },
       {
-        "Pais": "HKG",
-        "Nome": "Hong Kong",
-        "Valor": 3.05,
-        "Valor_FOB_USD": 3045969,
-        "Hover": "<b>Hong Kong<\/b><br>Exportações TO: US$ 3,05 Mi<br>Importações TO: US$ 2,4 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 3,04 Mi (Exportações superam)<\/span>"
+        "Pais": "MEX",
+        "Nome": "México",
+        "Valor": 3.71,
+        "Valor_FOB_USD": 3706790,
+        "Hover": "<b>México<\/b><br>Exportações TO: US$ 3,71 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 3,71 Mi (Exportações superam)<\/span>"
       },
       {
-        "Pais": "NLD",
-        "Nome": "Países Baixos (Holanda)",
-        "Valor": 2.57,
-        "Valor_FOB_USD": 2567259,
-        "Hover": "<b>Países Baixos (Holanda)<\/b><br>Exportações TO: US$ 2,57 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 2,57 Mi (Exportações superam)<\/span>"
+        "Pais": "SEN",
+        "Nome": "Senegal",
+        "Valor": 3.5,
+        "Valor_FOB_USD": 3496428,
+        "Hover": "<b>Senegal<\/b><br>Exportações TO: US$ 3,50 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 3,50 Mi (Exportações superam)<\/span>"
       },
       {
-        "Pais": "SGP",
-        "Nome": "Singapura",
-        "Valor": 2.32,
-        "Valor_FOB_USD": 2319420,
-        "Hover": "<b>Singapura<\/b><br>Exportações TO: US$ 2,32 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 2,32 Mi (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "LBY",
-        "Nome": "Líbia",
-        "Valor": 2.28,
-        "Valor_FOB_USD": 2280507,
-        "Hover": "<b>Líbia<\/b><br>Exportações TO: US$ 2,28 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 2,28 Mi (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "PHL",
-        "Nome": "Filipinas",
-        "Valor": 2.02,
-        "Valor_FOB_USD": 2015603,
-        "Hover": "<b>Filipinas<\/b><br>Exportações TO: US$ 2,02 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 2,02 Mi (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "SAU",
-        "Nome": "Arábia Saudita",
-        "Valor": 1.89,
-        "Valor_FOB_USD": 1887999,
-        "Hover": "<b>Arábia Saudita<\/b><br>Exportações TO: US$ 1,89 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 1,89 Mi (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "ISR",
-        "Nome": "Israel",
-        "Valor": 1.51,
-        "Valor_FOB_USD": 1510499,
-        "Hover": "<b>Israel<\/b><br>Exportações TO: US$ 1,51 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 1,51 Mi (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "MAR",
-        "Nome": "Marrocos",
-        "Valor": 1.39,
-        "Valor_FOB_USD": 1392154,
-        "Hover": "<b>Marrocos<\/b><br>Exportações TO: US$ 1,39 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 1,39 Mi (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "JOR",
-        "Nome": "Jordânia",
-        "Valor": 1.32,
-        "Valor_FOB_USD": 1318780,
-        "Hover": "<b>Jordânia<\/b><br>Exportações TO: US$ 1,32 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 1,32 Mi (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "MYS",
-        "Nome": "Malásia",
-        "Valor": 1.22,
-        "Valor_FOB_USD": 1216368,
-        "Hover": "<b>Malásia<\/b><br>Exportações TO: US$ 1,22 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 1,22 Mi (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "AUS",
-        "Nome": "Austrália",
-        "Valor": 1.13,
-        "Valor_FOB_USD": 1127285,
-        "Hover": "<b>Austrália<\/b><br>Exportações TO: US$ 1,13 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 1,13 Mi (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "LBN",
-        "Nome": "Líbano",
-        "Valor": 0.84,
-        "Valor_FOB_USD": 840807,
-        "Hover": "<b>Líbano<\/b><br>Exportações TO: US$ 840,8 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 840,8 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "ALB",
-        "Nome": "Albânia",
-        "Valor": 0.46,
-        "Valor_FOB_USD": 458677,
-        "Hover": "<b>Albânia<\/b><br>Exportações TO: US$ 458,7 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 458,7 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "CHL",
-        "Nome": "Chile",
-        "Valor": 0.45,
-        "Valor_FOB_USD": 450382,
-        "Hover": "<b>Chile<\/b><br>Exportações TO: US$ 450,4 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 450,4 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "PSE",
-        "Nome": "Palestina",
-        "Valor": 0.45,
-        "Valor_FOB_USD": 449992,
-        "Hover": "<b>Palestina<\/b><br>Exportações TO: US$ 450,0 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 450,0 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "ARG",
-        "Nome": "Argentina",
-        "Valor": 0.33,
-        "Valor_FOB_USD": 325283,
-        "Hover": "<b>Argentina<\/b><br>Exportações TO: US$ 325,3 mil<br>Importações TO: US$ 40,3 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 285,0 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "SRB",
-        "Nome": "Sérvia",
-        "Valor": 0.3,
-        "Valor_FOB_USD": 301925,
-        "Hover": "<b>Sérvia<\/b><br>Exportações TO: US$ 301,9 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 301,9 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "PER",
-        "Nome": "Peru",
-        "Valor": 0.28,
-        "Valor_FOB_USD": 278065,
-        "Hover": "<b>Peru<\/b><br>Exportações TO: US$ 278,1 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 278,1 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "BGD",
-        "Nome": "Bangladesh",
-        "Valor": 0.28,
-        "Valor_FOB_USD": 275357,
-        "Hover": "<b>Bangladesh<\/b><br>Exportações TO: US$ 275,4 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 275,4 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "GAB",
-        "Nome": "Gabão",
-        "Valor": 0.26,
-        "Valor_FOB_USD": 261417,
-        "Hover": "<b>Gabão<\/b><br>Exportações TO: US$ 261,4 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 261,4 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "TKM",
-        "Nome": "Turcomenistão",
-        "Valor": 0.24,
-        "Valor_FOB_USD": 236498,
-        "Hover": "<b>Turcomenistão<\/b><br>Exportações TO: US$ 236,5 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 236,5 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "KWT",
-        "Nome": "Coveite (Kuweit)",
-        "Valor": 0.23,
-        "Valor_FOB_USD": 230087,
-        "Hover": "<b>Coveite (Kuweit)<\/b><br>Exportações TO: US$ 230,1 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 230,1 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "COL",
-        "Nome": "Colômbia",
-        "Valor": 0.2,
-        "Valor_FOB_USD": 204155,
-        "Hover": "<b>Colômbia<\/b><br>Exportações TO: US$ 204,2 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 204,2 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "URY",
-        "Nome": "Uruguai",
-        "Valor": 0.17,
-        "Valor_FOB_USD": 172045,
-        "Hover": "<b>Uruguai<\/b><br>Exportações TO: US$ 172,0 mil<br>Importações TO: US$ 165,5 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 6,6 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "DZA",
-        "Nome": "Argélia",
-        "Valor": 0.16,
-        "Valor_FOB_USD": 163377,
-        "Hover": "<b>Argélia<\/b><br>Exportações TO: US$ 163,4 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 163,4 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "BHR",
-        "Nome": "Barein",
-        "Valor": 0.14,
-        "Valor_FOB_USD": 142579,
-        "Hover": "<b>Barein<\/b><br>Exportações TO: US$ 142,6 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 142,6 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "NZL",
-        "Nome": "Nova Zelândia",
-        "Valor": 0.13,
-        "Valor_FOB_USD": 133814,
-        "Hover": "<b>Nova Zelândia<\/b><br>Exportações TO: US$ 133,8 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 133,8 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "MOZ",
-        "Nome": "Moçambique",
-        "Valor": 0.13,
-        "Valor_FOB_USD": 131469,
-        "Hover": "<b>Moçambique<\/b><br>Exportações TO: US$ 131,5 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 131,5 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "GHA",
-        "Nome": "Gana",
-        "Valor": 0.12,
-        "Valor_FOB_USD": 120109,
-        "Hover": "<b>Gana<\/b><br>Exportações TO: US$ 120,1 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 120,1 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "KAZ",
-        "Nome": "Cazaquistão",
-        "Valor": 0.12,
-        "Valor_FOB_USD": 119894,
-        "Hover": "<b>Cazaquistão<\/b><br>Exportações TO: US$ 119,9 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 119,9 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "PAK",
-        "Nome": "Paquistão",
-        "Valor": 0.1,
-        "Valor_FOB_USD": 99723,
-        "Hover": "<b>Paquistão<\/b><br>Exportações TO: US$ 99,7 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 99,7 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "CIV",
-        "Nome": "Costa do Marfim",
-        "Valor": 0.09,
-        "Valor_FOB_USD": 93381,
-        "Hover": "<b>Costa do Marfim<\/b><br>Exportações TO: US$ 93,4 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 93,4 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "PRY",
-        "Nome": "Paraguai",
-        "Valor": 0.09,
-        "Valor_FOB_USD": 89321,
-        "Hover": "<b>Paraguai<\/b><br>Exportações TO: US$ 89,3 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 89,3 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "GEO",
-        "Nome": "Geórgia",
-        "Valor": 0.07,
-        "Valor_FOB_USD": 72542,
-        "Hover": "<b>Geórgia<\/b><br>Exportações TO: US$ 72,5 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 72,5 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "SYR",
-        "Nome": "Síria",
-        "Valor": 0.06,
-        "Valor_FOB_USD": 62645,
-        "Hover": "<b>Síria<\/b><br>Exportações TO: US$ 62,6 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 62,6 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "SLE",
-        "Nome": "Serra Leoa",
-        "Valor": 0.04,
-        "Valor_FOB_USD": 37581,
-        "Hover": "<b>Serra Leoa<\/b><br>Exportações TO: US$ 37,6 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 37,6 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "ARE",
-        "Nome": "Emirados Árabes Unidos",
-        "Valor": 0.04,
-        "Valor_FOB_USD": 36287,
-        "Hover": "<b>Emirados Árabes Unidos<\/b><br>Exportações TO: US$ 36,3 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 36,3 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "COD",
-        "Nome": "Congo, República Democrática",
-        "Valor": 0.03,
-        "Valor_FOB_USD": 28661,
-        "Hover": "<b>Congo, República Democrática<\/b><br>Exportações TO: US$ 28,7 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 28,7 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "LBR",
-        "Nome": "Libéria",
-        "Valor": 0,
-        "Valor_FOB_USD": 3804,
-        "Hover": "<b>Libéria<\/b><br>Exportações TO: US$ 3,8 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 3,8 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "AGO",
-        "Nome": "Angola",
-        "Valor": 0,
-        "Valor_FOB_USD": 2395,
-        "Hover": "<b>Angola<\/b><br>Exportações TO: US$ 2,4 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 2,4 mil (Exportações superam)<\/span>"
-      },
-      {
-        "Pais": "FRA",
-        "Nome": "França",
-        "Valor": 0,
-        "Valor_FOB_USD": 1761,
-        "Hover": "<b>França<\/b><br>Exportações TO: US$ 1,8 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 1,8 mil (Exportações superam)<\/span>"
-      }
-    ],
-    "df_imp_mapa": [
-      {
-        "Pais": "NGA",
-        "Nome": "Nigéria",
-        "Valor": 14.92,
-        "Valor_FOB_USD": 14924855,
-        "Hover": "<b>Nigéria<\/b><br>Importações TO: US$ 14,92 Mi<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 14,92 Mi (Importações superam)<\/span>"
-      },
-      {
-        "Pais": "VEN",
-        "Nome": "Venezuela",
-        "Valor": 14.67,
-        "Valor_FOB_USD": 14665519,
-        "Hover": "<b>Venezuela<\/b><br>Importações TO: US$ 14,67 Mi<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 14,67 Mi (Importações superam)<\/span>"
+        "Pais": "PRT",
+        "Nome": "Portugal",
+        "Valor": 2.98,
+        "Valor_FOB_USD": 2977110,
+        "Hover": "<b>Portugal<\/b><br>Exportações TO: US$ 2,98 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 2,98 Mi (Exportações superam)<\/span>"
       },
       {
         "Pais": "USA",
         "Nome": "Estados Unidos",
-        "Valor": 4.48,
-        "Valor_FOB_USD": 4480131,
-        "Hover": "<b>Estados Unidos<\/b><br>Exportações TO: US$ 4,17 Mi<br>Importações TO: US$ 4,48 Mi<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 313,3 mil (Importações superam)<\/span>"
+        "Valor": 2.78,
+        "Valor_FOB_USD": 2780354,
+        "Hover": "<b>Estados Unidos<\/b><br>Exportações TO: US$ 2,78 Mi<br>Importações TO: US$ 359,5 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 2,42 Mi (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "ITA",
+        "Nome": "Itália",
+        "Valor": 2.75,
+        "Valor_FOB_USD": 2747493,
+        "Hover": "<b>Itália<\/b><br>Exportações TO: US$ 2,75 Mi<br>Importações TO: US$ 3,3 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 2,74 Mi (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "RUS",
+        "Nome": "Rússia",
+        "Valor": 2.74,
+        "Valor_FOB_USD": 2738304,
+        "Hover": "<b>Rússia<\/b><br>Exportações TO: US$ 2,74 Mi<br>Importações TO: US$ 110<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 2,74 Mi (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "HKG",
+        "Nome": "Hong Kong",
+        "Valor": 2.24,
+        "Valor_FOB_USD": 2237964,
+        "Hover": "<b>Hong Kong<\/b><br>Exportações TO: US$ 2,24 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 2,24 Mi (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "NLD",
+        "Nome": "Países Baixos (Holanda)",
+        "Valor": 2.05,
+        "Valor_FOB_USD": 2052872,
+        "Hover": "<b>Países Baixos (Holanda)<\/b><br>Exportações TO: US$ 2,05 Mi<br>Importações TO: US$ 236,8 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 1,82 Mi (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "SGP",
+        "Nome": "Singapura",
+        "Valor": 1.81,
+        "Valor_FOB_USD": 1806159,
+        "Hover": "<b>Singapura<\/b><br>Exportações TO: US$ 1,81 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 1,81 Mi (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "SAU",
+        "Nome": "Arábia Saudita",
+        "Valor": 1.73,
+        "Valor_FOB_USD": 1730761,
+        "Hover": "<b>Arábia Saudita<\/b><br>Exportações TO: US$ 1,73 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 1,73 Mi (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "MAR",
+        "Nome": "Marrocos",
+        "Valor": 1.64,
+        "Valor_FOB_USD": 1639287,
+        "Hover": "<b>Marrocos<\/b><br>Exportações TO: US$ 1,64 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 1,64 Mi (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "ISR",
+        "Nome": "Israel",
+        "Valor": 1.5,
+        "Valor_FOB_USD": 1502992,
+        "Hover": "<b>Israel<\/b><br>Exportações TO: US$ 1,50 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 1,50 Mi (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "MYS",
+        "Nome": "Malásia",
+        "Valor": 1.13,
+        "Valor_FOB_USD": 1133919,
+        "Hover": "<b>Malásia<\/b><br>Exportações TO: US$ 1,13 Mi<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 1,13 Mi (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "LBN",
+        "Nome": "Líbano",
+        "Valor": 1,
+        "Valor_FOB_USD": 996758,
+        "Hover": "<b>Líbano<\/b><br>Exportações TO: US$ 996,8 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 996,8 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "BGR",
+        "Nome": "Bulgária",
+        "Valor": 0.62,
+        "Valor_FOB_USD": 622370,
+        "Hover": "<b>Bulgária<\/b><br>Exportações TO: US$ 622,4 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 622,4 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "PHL",
+        "Nome": "Filipinas",
+        "Valor": 0.49,
+        "Valor_FOB_USD": 491153,
+        "Hover": "<b>Filipinas<\/b><br>Exportações TO: US$ 491,2 mil<br>Importações TO: US$ 100,3 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 390,9 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "AUS",
+        "Nome": "Austrália",
+        "Valor": 0.47,
+        "Valor_FOB_USD": 472350,
+        "Hover": "<b>Austrália<\/b><br>Exportações TO: US$ 472,4 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 472,4 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "GTM",
+        "Nome": "Guatemala",
+        "Valor": 0.42,
+        "Valor_FOB_USD": 422319,
+        "Hover": "<b>Guatemala<\/b><br>Exportações TO: US$ 422,3 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 422,3 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "CHL",
+        "Nome": "Chile",
+        "Valor": 0.41,
+        "Valor_FOB_USD": 413349,
+        "Hover": "<b>Chile<\/b><br>Exportações TO: US$ 413,3 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 413,3 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "PAK",
+        "Nome": "Paquistão",
+        "Valor": 0.39,
+        "Valor_FOB_USD": 385734,
+        "Hover": "<b>Paquistão<\/b><br>Exportações TO: US$ 385,7 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 385,7 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "TUR",
+        "Nome": "Turquia",
+        "Valor": 0.33,
+        "Valor_FOB_USD": 326157,
+        "Hover": "<b>Turquia<\/b><br>Exportações TO: US$ 326,2 mil<br>Importações TO: US$ 78,2 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 248,0 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "JOR",
+        "Nome": "Jordânia",
+        "Valor": 0.3,
+        "Valor_FOB_USD": 299964,
+        "Hover": "<b>Jordânia<\/b><br>Exportações TO: US$ 300,0 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 300,0 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "AZE",
+        "Nome": "Azerbaijão",
+        "Valor": 0.28,
+        "Valor_FOB_USD": 278315,
+        "Hover": "<b>Azerbaijão<\/b><br>Exportações TO: US$ 278,3 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 278,3 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "PER",
+        "Nome": "Peru",
+        "Valor": 0.27,
+        "Valor_FOB_USD": 274493,
+        "Hover": "<b>Peru<\/b><br>Exportações TO: US$ 274,5 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 274,5 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "URY",
+        "Nome": "Uruguai",
+        "Valor": 0.27,
+        "Valor_FOB_USD": 272278,
+        "Hover": "<b>Uruguai<\/b><br>Exportações TO: US$ 272,3 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 272,3 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "KAZ",
+        "Nome": "Cazaquistão",
+        "Valor": 0.24,
+        "Valor_FOB_USD": 242997,
+        "Hover": "<b>Cazaquistão<\/b><br>Exportações TO: US$ 243,0 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 243,0 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "COL",
+        "Nome": "Colômbia",
+        "Valor": 0.21,
+        "Valor_FOB_USD": 214185,
+        "Hover": "<b>Colômbia<\/b><br>Exportações TO: US$ 214,2 mil<br>Importações TO: US$ 118,2 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 96,0 mil (Exportações superam)<\/span>"
       },
       {
         "Pais": "VNM",
         "Nome": "Vietnã",
-        "Valor": 3.9,
-        "Valor_FOB_USD": 3902236,
-        "Hover": "<b>Vietnã<\/b><br>Exportações TO: US$ 1,64 Mi<br>Importações TO: US$ 3,90 Mi<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 2,26 Mi (Importações superam)<\/span>"
+        "Valor": 0.21,
+        "Valor_FOB_USD": 213707,
+        "Hover": "<b>Vietnã<\/b><br>Exportações TO: US$ 213,7 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 213,7 mil (Exportações superam)<\/span>"
       },
       {
-        "Pais": "BRN",
-        "Nome": "Brunei",
-        "Valor": 0.92,
-        "Valor_FOB_USD": 919152,
-        "Hover": "<b>Brunei<\/b><br>Importações TO: US$ 919,2 mil<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 919,2 mil (Importações superam)<\/span>"
+        "Pais": "PSE",
+        "Nome": "Palestina",
+        "Valor": 0.21,
+        "Valor_FOB_USD": 213410,
+        "Hover": "<b>Palestina<\/b><br>Exportações TO: US$ 213,4 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 213,4 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "PRY",
+        "Nome": "Paraguai",
+        "Valor": 0.21,
+        "Valor_FOB_USD": 211742,
+        "Hover": "<b>Paraguai<\/b><br>Exportações TO: US$ 211,7 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 211,7 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "UZB",
+        "Nome": "Uzbequistão",
+        "Valor": 0.2,
+        "Valor_FOB_USD": 196090,
+        "Hover": "<b>Uzbequistão<\/b><br>Exportações TO: US$ 196,1 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 196,1 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "ARG",
+        "Nome": "Argentina",
+        "Valor": 0.2,
+        "Valor_FOB_USD": 195674,
+        "Hover": "<b>Argentina<\/b><br>Exportações TO: US$ 195,7 mil<br>Importações TO: US$ 39,2 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 156,5 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "CPV",
+        "Nome": "Cabo Verde",
+        "Valor": 0.18,
+        "Valor_FOB_USD": 183559,
+        "Hover": "<b>Cabo Verde<\/b><br>Exportações TO: US$ 183,6 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 183,6 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "BGD",
+        "Nome": "Bangladesh",
+        "Valor": 0.18,
+        "Valor_FOB_USD": 179707,
+        "Hover": "<b>Bangladesh<\/b><br>Exportações TO: US$ 179,7 mil<br>Importações TO: US$ 80,4 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 99,3 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "SRB",
+        "Nome": "Sérvia",
+        "Valor": 0.18,
+        "Valor_FOB_USD": 178886,
+        "Hover": "<b>Sérvia<\/b><br>Exportações TO: US$ 178,9 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 178,9 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "DZA",
+        "Nome": "Argélia",
+        "Valor": 0.18,
+        "Valor_FOB_USD": 176815,
+        "Hover": "<b>Argélia<\/b><br>Exportações TO: US$ 176,8 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 176,8 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "ALB",
+        "Nome": "Albânia",
+        "Valor": 0.17,
+        "Valor_FOB_USD": 172431,
+        "Hover": "<b>Albânia<\/b><br>Exportações TO: US$ 172,4 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 172,4 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "LBY",
+        "Nome": "Líbia",
+        "Valor": 0.15,
+        "Valor_FOB_USD": 145557,
+        "Hover": "<b>Líbia<\/b><br>Exportações TO: US$ 145,6 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 145,6 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "AGO",
+        "Nome": "Angola",
+        "Valor": 0.12,
+        "Valor_FOB_USD": 122681,
+        "Hover": "<b>Angola<\/b><br>Exportações TO: US$ 122,7 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 122,7 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "MUS",
+        "Nome": "Maurício",
+        "Valor": 0.09,
+        "Valor_FOB_USD": 91121,
+        "Hover": "<b>Maurício<\/b><br>Exportações TO: US$ 91,1 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 91,1 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "FRA",
+        "Nome": "França",
+        "Valor": 0.08,
+        "Valor_FOB_USD": 83035,
+        "Hover": "<b>França<\/b><br>Exportações TO: US$ 83,0 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 83,0 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "CIV",
+        "Nome": "Costa do Marfim",
+        "Valor": 0.08,
+        "Valor_FOB_USD": 79749,
+        "Hover": "<b>Costa do Marfim<\/b><br>Exportações TO: US$ 79,7 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 79,7 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "GHA",
+        "Nome": "Gana",
+        "Valor": 0.08,
+        "Valor_FOB_USD": 76849,
+        "Hover": "<b>Gana<\/b><br>Exportações TO: US$ 76,8 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 76,8 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "COD",
+        "Nome": "Congo, República Democrática",
+        "Valor": 0.06,
+        "Valor_FOB_USD": 61409,
+        "Hover": "<b>Congo, República Democrática<\/b><br>Exportações TO: US$ 61,4 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 61,4 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "GAB",
+        "Nome": "Gabão",
+        "Valor": 0.05,
+        "Valor_FOB_USD": 45276,
+        "Hover": "<b>Gabão<\/b><br>Exportações TO: US$ 45,3 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 45,3 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "ATG",
+        "Nome": "Antígua e Barbuda",
+        "Valor": 0.04,
+        "Valor_FOB_USD": 42878,
+        "Hover": "<b>Antígua e Barbuda<\/b><br>Exportações TO: US$ 42,9 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 42,9 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "KWT",
+        "Nome": "Coveite (Kuweit)",
+        "Valor": 0.03,
+        "Valor_FOB_USD": 34151,
+        "Hover": "<b>Coveite (Kuweit)<\/b><br>Exportações TO: US$ 34,2 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 34,2 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "ARE",
+        "Nome": "Emirados Árabes Unidos",
+        "Valor": 0.02,
+        "Valor_FOB_USD": 24968,
+        "Hover": "<b>Emirados Árabes Unidos<\/b><br>Exportações TO: US$ 25,0 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 25,0 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "SLE",
+        "Nome": "Serra Leoa",
+        "Valor": 0.02,
+        "Valor_FOB_USD": 17108,
+        "Hover": "<b>Serra Leoa<\/b><br>Exportações TO: US$ 17,1 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 17,1 mil (Exportações superam)<\/span>"
+      },
+      {
+        "Pais": "COG",
+        "Nome": "Congo",
+        "Valor": 0,
+        "Valor_FOB_USD": 4104,
+        "Hover": "<b>Congo<\/b><br>Exportações TO: US$ 4,1 mil<br><span style='color:#b8860b;'><b>Saldo:<\/b> + US$ 4,1 mil (Exportações superam)<\/span>"
+      }
+    ],
+    "df_imp_mapa": [
+      {
+        "Pais": "VEN",
+        "Nome": "Venezuela",
+        "Valor": 2.26,
+        "Valor_FOB_USD": 2256952,
+        "Hover": "<b>Venezuela<\/b><br>Importações TO: US$ 2,26 Mi<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 2,26 Mi (Importações superam)<\/span>"
       },
       {
         "Pais": "IDN",
         "Nome": "Indonésia",
-        "Valor": 0.9,
-        "Valor_FOB_USD": 900338,
-        "Hover": "<b>Indonésia<\/b><br>Exportações TO: US$ 274,3 mil<br>Importações TO: US$ 900,3 mil<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 626,0 mil (Importações superam)<\/span>"
-      },
-      {
-        "Pais": "ZAF",
-        "Nome": "África do Sul",
-        "Valor": 0.39,
-        "Valor_FOB_USD": 385233,
-        "Hover": "<b>África do Sul<\/b><br>Importações TO: US$ 385,2 mil<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 385,2 mil (Importações superam)<\/span>"
-      },
-      {
-        "Pais": "QAT",
-        "Nome": "Catar",
-        "Valor": 0.19,
-        "Valor_FOB_USD": 189720,
-        "Hover": "<b>Catar<\/b><br>Exportações TO: US$ 45,1 mil<br>Importações TO: US$ 189,7 mil<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 144,6 mil (Importações superam)<\/span>"
+        "Valor": 1.48,
+        "Valor_FOB_USD": 1483645,
+        "Hover": "<b>Indonésia<\/b><br>Exportações TO: US$ 432,6 mil<br>Importações TO: US$ 1,48 Mi<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 1,05 Mi (Importações superam)<\/span>"
       },
       {
         "Pais": "KHM",
         "Nome": "Camboja",
-        "Valor": 0.08,
-        "Valor_FOB_USD": 75630,
-        "Hover": "<b>Camboja<\/b><br>Importações TO: US$ 75,6 mil<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 75,6 mil (Importações superam)<\/span>"
-      },
-      {
-        "Pais": "SWE",
-        "Nome": "Suécia",
         "Valor": 0.07,
-        "Valor_FOB_USD": 68976,
-        "Hover": "<b>Suécia<\/b><br>Importações TO: US$ 69,0 mil<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 69,0 mil (Importações superam)<\/span>"
+        "Valor_FOB_USD": 73928,
+        "Hover": "<b>Camboja<\/b><br>Importações TO: US$ 73,9 mil<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 73,9 mil (Importações superam)<\/span>"
       },
       {
-        "Pais": "TWN",
-        "Nome": "Taiwan (Formosa)",
-        "Valor": 0.06,
-        "Valor_FOB_USD": 59328,
-        "Hover": "<b>Taiwan (Formosa)<\/b><br>Importações TO: US$ 59,3 mil<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 59,3 mil (Importações superam)<\/span>"
+        "Pais": "GRC",
+        "Nome": "Grécia",
+        "Valor": 0.03,
+        "Valor_FOB_USD": 30776,
+        "Hover": "<b>Grécia<\/b><br>Importações TO: US$ 30,8 mil<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 30,8 mil (Importações superam)<\/span>"
       },
       {
-        "Pais": "PRI",
-        "Nome": "Porto Rico",
+        "Pais": "GBR",
+        "Nome": "Reino Unido",
+        "Valor": 0.02,
+        "Valor_FOB_USD": 20047,
+        "Hover": "<b>Reino Unido<\/b><br>Importações TO: US$ 20,0 mil<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 20,0 mil (Importações superam)<\/span>"
+      },
+      {
+        "Pais": "ZAF",
+        "Nome": "África do Sul",
+        "Valor": 0.01,
+        "Valor_FOB_USD": 7536,
+        "Hover": "<b>África do Sul<\/b><br>Importações TO: US$ 7,5 mil<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 7,5 mil (Importações superam)<\/span>"
+      },
+      {
+        "Pais": "DEU",
+        "Nome": "Alemanha",
         "Valor": 0,
-        "Valor_FOB_USD": 4180,
-        "Hover": "<b>Porto Rico<\/b><br>Importações TO: US$ 4,2 mil<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 4,2 mil (Importações superam)<\/span>"
+        "Valor_FOB_USD": 1088,
+        "Hover": "<b>Alemanha<\/b><br>Importações TO: US$ 1,1 mil<br><span style='color:#0f2537;'><b>Saldo:<\/b> - US$ 1,1 mil (Importações superam)<\/span>"
       }
     ],
     "df_exp_top3": [
       {
-        "Produto": "Legumes de vagem, secos, em<br>grão, mesmo pelados ou...",
-        "Produto_Completo": "Legumes de vagem, secos, em grão, mesmo pelados ou partidos",
-        "Valor": 32.65,
-        "Valor_FOB_USD": 32646622,
-        "Rotulo": "US$ 32,65 Mi"
+        "Produto": "Milho",
+        "Produto_Completo": "Milho",
+        "Valor": 22.88,
+        "Valor_FOB_USD": 22882187,
+        "Rotulo": "US$ 22,88 Mi"
       },
       {
-        "Produto": "Soja, mesmo triturada",
-        "Produto_Completo": "Soja, mesmo triturada",
-        "Valor": 36.35,
-        "Valor_FOB_USD": 36351196,
-        "Rotulo": "US$ 36,35 Mi"
+        "Produto": "Legumes de vagem, secos, em<br>grão, mesmo pelados ou...",
+        "Produto_Completo": "Legumes de vagem, secos, em grão, mesmo pelados ou partidos",
+        "Valor": 29.46,
+        "Valor_FOB_USD": 29459286,
+        "Rotulo": "US$ 29,46 Mi"
       },
       {
         "Produto": "Carnes de animais da<br>espécie bovina, congeladas",
         "Produto_Completo": "Carnes de animais da espécie bovina, congeladas",
-        "Valor": 50.28,
-        "Valor_FOB_USD": 50278186,
-        "Rotulo": "US$ 50,28 Mi"
+        "Valor": 57.6,
+        "Valor_FOB_USD": 57596218,
+        "Rotulo": "US$ 57,60 Mi"
       }
     ],
     "df_imp_top3": [
       {
-        "Produto": "Produtos laminados planos<br>de ferro ou aço não ligado",
-        "Produto_Completo": "Produtos laminados planos de ferro ou aço não ligado, de largura igual ou superior a 600 mm, folheados ou chapeados, ou revestidos",
-        "Valor": 4.78,
-        "Valor_FOB_USD": 4783617,
-        "Rotulo": "US$ 4,78 Mi"
+        "Produto": "Óleos de coco (óleo de<br>copra), de palmiste ou de...",
+        "Produto_Completo": "Óleos de coco (óleo de copra), de palmiste ou de babaçu e respectivas fracções, mesmo refinados, mas não quimicamente modificados",
+        "Valor": 1.55,
+        "Valor_FOB_USD": 1547892,
+        "Rotulo": "US$ 1,55 Mi"
+      },
+      {
+        "Produto": "Misturas betuminosas à base<br>de asfalto ou de betume...",
+        "Produto_Completo": "Misturas betuminosas à base de asfalto ou de betume naturais, de betume de petróleo, de alcatrão mineral ou de breu de alcatrão mineral (por exemplo, mástiques betuminosos e cut-backs)",
+        "Valor": 2.26,
+        "Valor_FOB_USD": 2256952,
+        "Rotulo": "US$ 2,26 Mi"
       },
       {
         "Produto": "Adubos (fertilizantes)<br>potássicos",
         "Produto_Completo": "Adubos (fertilizantes) minerais ou químicos, potássicos",
-        "Valor": 5.7,
-        "Valor_FOB_USD": 5704902,
-        "Rotulo": "US$ 5,70 Mi"
-      },
-      {
-        "Produto": "Adubos (fertilizantes)<br>azotados",
-        "Produto_Completo": "Adubos (fertilizantes) minerais ou químicos, azotados",
-        "Valor": 34.82,
-        "Valor_FOB_USD": 34821925,
-        "Rotulo": "US$ 34,82 Mi"
+        "Valor": 6.67,
+        "Valor_FOB_USD": 6672979,
+        "Rotulo": "US$ 6,67 Mi"
       }
     ]
   },
