@@ -1350,88 +1350,70 @@ html, body {
 '
 
 # ------------------------------------------------------------------------------
-# 5. LÊ POSTAGENS E GERA OS 10 EXEMPLOS VISUAIS EM feed/layouts_exemplos/
+# 5. CARREGA publicacoes.json (SE AUSENTE, MIGRA .txt -> publicacoes.json)
+#    E GERA OS 11 EXEMPLOS VISUAIS EM feed/layouts_exemplos/
 # ------------------------------------------------------------------------------
-arqs_posts <- sort(list.files("feed/postagens", pattern = "\\.txt$", full.names = TRUE), decreasing = TRUE)
-if (length(arqs_posts) == 0) {
-  stop("Nenhum arquivo .txt encontrado em D:/Journal/feed/postagens/.")
+if (!file.exists("feed/publicacoes.json") && file.exists("scripts/migrar_feed_para_json.R")) {
+  source("scripts/migrar_feed_para_json.R", local = TRUE)
 }
-posts <- lapply(arqs_posts, ler_post_feed)
-posts <- posts[order(sapply(posts, function(p) p$DATA_ISO), decreasing = TRUE)]
-posts <- atribuir_layouts(posts)
+pub_json_raw <- paste(readLines("feed/publicacoes.json", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+css_feed_shared <- paste(readLines("feed/jet_feed_styles.css", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+js_feed_renderer <- paste(readLines("feed/jet_feed_renderer.js", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
 
-cat(sprintf("[FEED] %d matérias carregadas de feed/postagens/*.txt\n", length(posts)))
-
-post_demo_base <- posts[[1]]
-for (i_lay in 1:10) {
+# Garante catálogo de 11 layouts (01..10 + 11 Padrão Jornal) em feed/layouts_exemplos/
+for (i_lay in 1:11) {
   lid <- sprintf("%02d", i_lay)
-  post_ref <- posts[[((i_lay - 1L) %% length(posts)) + 1L]]
-  html_sheet <- renderizar_layout_revista(post_ref, layout_id = lid, img_prefix = "../", eh_exemplo = TRUE)
-
   doc_ind <- paste0('<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Layout ', lid, ' — ', esc_html(NOMES_LAYOUTS[lid]), ' | Catálogo Feed JET</title>
+<title>Layout ', lid, ' | Catálogo Feed JET</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;0,6..72,800;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <style>
   body { margin: 0; padding: 24px 32px 48px 32px; background: #faf8f5; font-family: "Plus Jakarta Sans", Arial, sans-serif; color: #1e293b; }
   .cat-bar { max-width: 1320px; margin: 0 auto 18px auto; background: #0f2537; color: #fff; padding: 12px 18px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .cat-bar a { color: #f3be4c; font-weight: 700; text-decoration: none; font-size: 0.84rem; }
   .cat-stage { max-width: 1320px; margin: 0 auto; }
-  ', CSS_REVISTA_LAYOUTS, '
+  ', css_feed_shared, '
 </style>
 </head>
 <body>
   <div class="cat-bar">
-    <div><strong>LAYOUT ', lid, ' DE 10:</strong> ', esc_html(NOMES_LAYOUTS[lid]), ' <span style="opacity:0.8;font-size:0.82rem;">— Use <code>LAYOUT: ', lid, '</code> no arquivo .txt</span></div>
-    <div><a href="CATALOGO_10_LAYOUTS.html">← Ver Todos os 10 Layouts no Catálogo</a></div>
+    <div><strong id="lay-title">LAYOUT ', lid, ' DE 11</strong> <span style="opacity:0.85;font-size:0.82rem;" id="lay-desc"></span></div>
+    <div><a href="CATALOGO_11_LAYOUTS.html">← Ver Todos os 11 Layouts no Catálogo</a></div>
   </div>
-  <div class="cat-stage">', html_sheet, '</div>
+  <div class="cat-stage" id="cat-stage"></div>
+  <script>', js_feed_renderer, '</script>
+  <script>
+    (function() {
+      const posts = ', pub_json_raw, ';
+      const basePost = JSON.parse(JSON.stringify(posts[(', i_lay, ' - 1) % posts.length]));
+      const info = window.JETFeedRenderer.LAYOUTS["', lid, '"];
+      document.getElementById("lay-title").textContent = "LAYOUT ', lid, ' DE 11 — " + info.nome;
+      document.getElementById("lay-desc").textContent = " • " + info.descricao;
+      window.JETFeedRenderer.applyLayoutPresetToPost(basePost, "', lid, '");
+      window.JETFeedRenderer.renderPost(document.getElementById("cat-stage"), basePost, { imgPrefix: "../" });
+    })();
+  </script>
 </body>
 </html>')
   writeLines(doc_ind, sprintf("feed/layouts_exemplos/layout_%s_exemplo.html", lid), useBytes = TRUE)
 }
-
-# Catálogo unificado dos 10 layouts para pré-visualização rápida pelo redator
-botoes_cat <- paste0(sapply(1:10, function(i) {
-  lid <- sprintf("%02d", i)
-  cls <- if (i == 1) "cat-btn active" else "cat-btn"
-  sprintf('<button type="button" class="%s" data-target="lay-%s"><strong>Layout %s</strong><span>%s</span></button>',
-          cls, lid, lid, esc_html(NOMES_LAYOUTS[lid]))
-}), collapse = "\n")
-
-paineis_cat <- paste0(sapply(1:10, function(i) {
-  lid <- sprintf("%02d", i)
-  post_ref <- posts[[((i - 1L) %% length(posts)) + 1L]]
-  st <- if (i == 1) "display:block;" else "display:none;"
-  sprintf('
-  <section class="cat-pane" id="lay-%s" style="%s">
-    <div class="cat-desc">
-      <div>
-        <small>Código para usar no arquivo .txt: <code>LAYOUT: %s</code></small>
-        <h2>Layout %s — %s</h2>
-        <p>%s</p>
-      </div>
-      <a href="layout_%s_exemplo.html" target="_blank" class="cat-open-link">Abrir em aba isolada ↗</a>
-    </div>
-    %s
-  </section>', lid, st, lid, lid, esc_html(NOMES_LAYOUTS[lid]), esc_html(DESCRICOES_LAYOUTS[lid]), lid,
-  renderizar_layout_revista(post_ref, layout_id = lid, img_prefix = "../", eh_exemplo = TRUE))
-}), collapse = "\n")
 
 doc_catalogo <- paste0('<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Catálogo Oficial dos 10 Layouts do Feed | JET</title>
+<title>Catálogo Oficial dos 11 Layouts do Feed | JET</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;0,6..72,800;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <style>
   body { margin: 0; background: #faf8f5; font-family: "Plus Jakarta Sans", Arial, sans-serif; color: #1e293b; }
   .cat-header { background: #0f2537; color: #ffffff; padding: 18px 28px; border-bottom: 3px solid #c8942b; }
@@ -1440,20 +1422,18 @@ doc_catalogo <- paste0('<!DOCTYPE html>
   .cat-header p { margin: 0; font-size: 0.86rem; color: #cbd5e1; }
   .cat-wrap { max-width: 1520px; width: 95vw; margin: 22px auto 50px auto; display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 24px; align-items: start; }
   .cat-nav { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; position: sticky; top: 18px; display: flex; flex-direction: column; gap: 7px; }
-  .cat-btn { text-align: left; border: 1px solid #e2e8f0; background: #ffffff; padding: 10px 12px; border-radius: 5px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; transition: all 0.15s ease; }
-  .cat-btn strong { font-size: 0.80rem; color: #9a6c11; text-transform: uppercase; letter-spacing: 0.06em; }
-  .cat-btn span { font-size: 0.86rem; font-weight: 700; color: #0f2537; }
+  .cat-btn { text-align: left; border: 1px solid #e2e8f0; background: #ffffff; padding: 9px 12px; border-radius: 5px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; transition: all 0.15s ease; }
+  .cat-btn strong { font-size: 0.76rem; color: #9a6c11; text-transform: uppercase; letter-spacing: 0.06em; }
+  .cat-btn span { font-size: 0.84rem; font-weight: 700; color: #0f2537; }
   .cat-btn:hover { border-color: #0f2537; background: #faf8f5; }
   .cat-btn.active { background: #0f2537; border-color: #0f2537; box-shadow: inset 3.5px 0 0 #c8942b; }
   .cat-btn.active strong { color: #f3be4c; }
   .cat-btn.active span { color: #ffffff; }
   .cat-desc { background: #ffffff; border: 1px solid #cbd5e1; border-left: 4px solid #c8942b; border-radius: 5px; padding: 14px 18px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .cat-desc small { font-size: 0.78rem; color: #475569; font-weight: 600; }
-  .cat-desc code { background: #0f2537; color: #f3be4c; padding: 2px 7px; border-radius: 3px; font-weight: 700; }
-  .cat-desc h2 { font-family: "Newsreader", Georgia, serif; margin: 4px 0 4px 0; font-size: 1.25rem; color: #0f2537; }
+  .cat-desc h2 { font-family: "Newsreader", Georgia, serif; margin: 2px 0 4px 0; font-size: 1.25rem; color: #0f2537; }
   .cat-desc p { margin: 0; font-size: 0.85rem; color: #475569; }
   .cat-open-link { background: #0f2537; color: #fff; padding: 8px 14px; border-radius: 4px; text-decoration: none; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
-  ', CSS_REVISTA_LAYOUTS, '
+  ', css_feed_shared, '
   @media (max-width: 960px) { .cat-wrap { grid-template-columns: 1fr; } .cat-nav { position: static; } }
 </style>
 </head>
@@ -1461,71 +1441,64 @@ doc_catalogo <- paste0('<!DOCTYPE html>
   <header class="cat-header">
     <div class="cat-header-inner">
       <div>
-        <h1>Catálogo Visual dos 10 Layouts do Feed JET</h1>
-        <p>Pré-visualize qualquer layout abaixo antes de escolher o código <code>LAYOUT: 01</code> a <code>10</code> (ou <code>aleatorio</code>) na pasta <code>feed/postagens/</code>.</p>
+        <h1>Catálogo Visual dos 11 Layouts do Feed JET</h1>
+        <p>Modelos editáveis no <strong>JET Feed Studio</strong> (01–10 revista/newsletter + 11 Padrão Jornal horizontalizado).</p>
       </div>
       <a href="../../news.html" style="background:#c8942b;color:#0f2537;padding:8px 15px;border-radius:4px;font-weight:800;font-size:0.82rem;text-decoration:none;">Ir para a Aba Feed →</a>
     </div>
   </header>
   <main class="cat-wrap">
-    <aside class="cat-nav" aria-label="Escolher Layout">', botoes_cat, '</aside>
-    <div>', paineis_cat, '</div>
+    <aside class="cat-nav" id="cat-nav" aria-label="Escolher Layout"></aside>
+    <div>
+      <div class="cat-desc">
+        <div>
+          <h2 id="cat-desc-title"></h2>
+          <p id="cat-desc-text"></p>
+        </div>
+        <a id="cat-desc-link" href="#" target="_blank" class="cat-open-link">Abrir em aba isolada ↗</a>
+      </div>
+      <div id="cat-stage"></div>
+    </div>
   </main>
+  <script>', js_feed_renderer, '</script>
   <script>
-    document.querySelectorAll(".cat-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-target");
-        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        document.querySelectorAll(".cat-pane").forEach(p => { p.style.display = (p.id === id) ? "block" : "none"; });
+    (function() {
+      const posts = ', pub_json_raw, ';
+      const nav = document.getElementById("cat-nav");
+      const stage = document.getElementById("cat-stage");
+      const layouts = window.JETFeedRenderer.LAYOUTS;
+      const ids = Object.keys(layouts).sort();
+      function showLayout(lid, idx) {
+        nav.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-lid") === lid));
+        const info = layouts[lid];
+        document.getElementById("cat-desc-title").textContent = "Layout " + lid + " — " + info.nome;
+        document.getElementById("cat-desc-text").textContent = info.descricao;
+        document.getElementById("cat-desc-link").href = "layout_" + lid + "_exemplo.html";
+        const clone = JSON.parse(JSON.stringify(posts[idx % posts.length]));
+        window.JETFeedRenderer.applyLayoutPresetToPost(clone, lid);
+        window.JETFeedRenderer.renderPost(stage, clone, { imgPrefix: "../" });
+      }
+      ids.forEach((lid, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-btn" + (idx === 0 ? " active" : "");
+        btn.setAttribute("data-lid", lid);
+        btn.innerHTML = `<strong>Layout ${lid}</strong><span>${layouts[lid].nome}</span>`;
+        btn.addEventListener("click", () => showLayout(lid, idx));
+        nav.appendChild(btn);
       });
-    });
+      showLayout(ids[0], 0);
+    })();
   </script>
 </body>
 </html>')
+writeLines(doc_catalogo, "feed/layouts_exemplos/CATALOGO_11_LAYOUTS.html", useBytes = TRUE)
 writeLines(doc_catalogo, "feed/layouts_exemplos/CATALOGO_10_LAYOUTS.html", useBytes = TRUE)
-cat("[OK] 10 exemplos de layouts + CATALOGO_10_LAYOUTS.html gravados em D:/Journal/feed/layouts_exemplos/\n")
+cat("[OK] 11 exemplos de layouts + CATALOGO_11_LAYOUTS.html gravados em D:/Journal/feed/layouts_exemplos/\n")
 
 # ------------------------------------------------------------------------------
-# 6. GERA news.qmd (ABA FEED — MENU LATERAL ESQUERDO + REVISTA TELA AMPLA)
+# 6. GERA news.qmd (ABA FEED DINÂMICA LENDO feed/publicacoes.json + FALLBACK)
 # ------------------------------------------------------------------------------
-hoje_dt <- Sys.Date()
-itens_sidebar_html <- paste0(sapply(seq_along(posts), function(idx) {
-  p <- posts[[idx]]
-  dt_p <- tryCatch(as.Date(p$DATA_ISO), error = function(e) as.Date(NA))
-  eh_novo <- !is.na(dt_p) && as.numeric(hoje_dt - dt_p) >= -1 && as.numeric(hoje_dt - dt_p) <= 7
-  selo_novo <- if (eh_novo) '<span class="jet-news-new-dot" title="Publicado nos últimos 7 dias">!</span>' else ''
-  cls <- if (idx == 1) "jet-news-nav-item active" else "jet-news-nav-item"
-  thumb <- esc_html(resolver_img_src(p$IMAGEM_PRINCIPAL, ""))
-  busca_txt <- esc_html(tolower(paste(p$TITULO, p$EDITORIA, p$PESQUISA, p$AUTOR, p$SUBTITULO)))
-  sprintf('
-    <button type="button" class="%s" data-post-id="%s" data-pesquisa="%s" data-search="%s">
-      %s
-      <img src="%s" alt="%s" class="jet-news-nav-thumb" />
-      <div class="jet-news-nav-meta">
-        <span class="jet-news-nav-tag">%s</span>
-        <strong class="jet-news-nav-title">%s</strong>
-        <span class="jet-news-nav-date">%s &nbsp;·&nbsp; Layout %s</span>
-      </div>
-    </button>', cls, esc_html(p$ID), esc_html(p$PESQUISA), busca_txt, selo_novo, thumb, esc_html(p$TITULO),
-    esc_html(p$PESQUISA), esc_html(p$TITULO), esc_html(p$DATA), esc_html(p$LAYOUT_ID))
-}), collapse = "\n")
-
-paineis_posts_html <- paste0(sapply(seq_along(posts), function(idx) {
-  p <- posts[[idx]]
-  cls <- if (idx == 1) "jet-feed-post-pane active" else "jet-feed-post-pane"
-  sprintf('
-    <div class="%s" id="post-%s" data-post-id="%s">
-      %s
-    </div>', cls, esc_html(p$ID), esc_html(p$ID), renderizar_layout_revista(p, layout_id = p$LAYOUT_ID, img_prefix = "", eh_exemplo = FALSE))
-}), collapse = "\n")
-
-temas_unicos <- unique(sapply(posts, function(p) p$PESQUISA))
-pills_temas <- paste0(c(
-  '<button type="button" class="jet-topic-pill active" data-topic="ALL">Todas</button>',
-  sapply(temas_unicos, function(t) sprintf('<button type="button" class="jet-topic-pill" data-topic="%s">%s</button>', esc_html(t), esc_html(t)))
-), collapse = "\n")
-
 news_qmd <- paste0('---
 title: "Feed | Jornal Econômico do Tocantins"
 lang: pt-BR
@@ -1546,6 +1519,7 @@ execute:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;0,6..72,800;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 
 <style>
 ', CSS_TOPBAR_COMUM, '
@@ -1562,7 +1536,6 @@ main#quarto-document-content.content {
   padding: 0 12px 54px 12px !important;
   box-sizing: border-box !important;
 }
-
 .jet-feed-head {
   padding: 18px 0 14px 0;
   margin-bottom: 20px;
@@ -1610,8 +1583,6 @@ main#quarto-document-content.content {
   border-color: var(--jet-navy);
   background: #f1f5f9;
 }
-
-/* Grid Principal do Feed: Menu Esquerdo Clicável + Revista Ampla à Direita */
 .jet-feed-workspace {
   display: grid !important;
   grid-template-columns: 335px minmax(0, 1fr) !important;
@@ -1630,7 +1601,7 @@ main#quarto-document-content.content {
   max-height: calc(100vh - 92px);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
   box-shadow: 0 6px 18px rgba(15, 37, 55, 0.04);
   box-sizing: border-box;
   min-width: 0;
@@ -1642,7 +1613,8 @@ main#quarto-document-content.content {
   color: var(--jet-navy);
   margin: 0;
 }
-.jet-rail-search {
+.jet-rail-search,
+.jet-rail-tema-select {
   width: 100%;
   border: 1px solid var(--jet-rule);
   border-radius: 4px;
@@ -1650,8 +1622,12 @@ main#quarto-document-content.content {
   font-size: 0.80rem;
   font-family: var(--jet-sans);
   box-sizing: border-box;
+  background: #ffffff;
+  color: var(--jet-navy);
 }
-.jet-rail-search:focus {
+.jet-rail-tema-select { font-weight: 700; cursor: pointer; }
+.jet-rail-search:focus,
+.jet-rail-tema-select:focus {
   outline: none;
   border-color: var(--jet-navy);
 }
@@ -1664,9 +1640,9 @@ main#quarto-document-content.content {
   border: 1px solid var(--jet-rule);
   background: #ffffff;
   color: var(--jet-navy);
-  font-size: 0.70rem;
+  font-size: 0.69rem;
   font-weight: 700;
-  padding: 4px 9px;
+  padding: 4px 8px;
   border-radius: 14px;
   cursor: pointer;
 }
@@ -1691,7 +1667,7 @@ main#quarto-document-content.content {
   border: 1px solid #e2e8f0;
   background: #faf8f5;
   border-radius: 5px;
-  padding: 10px 26px 10px 10px;
+  padding: 10px 24px 10px 10px;
   display: grid;
   grid-template-columns: 74px minmax(0, 1fr);
   gap: 10px;
@@ -1729,6 +1705,7 @@ main#quarto-document-content.content {
   height: 62px;
   object-fit: cover;
   border-radius: 3px;
+  background: #e2e8f0;
   display: block;
 }
 .jet-news-nav-meta {
@@ -1738,15 +1715,13 @@ main#quarto-document-content.content {
   min-width: 0;
 }
 .jet-news-nav-tag {
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
   color: var(--jet-gold-deep);
 }
-.jet-news-nav-item.active .jet-news-nav-tag {
-  color: #f3be4c;
-}
+.jet-news-nav-item.active .jet-news-nav-tag { color: #f3be4c; }
 .jet-news-nav-title {
   font-family: var(--jet-serif);
   font-size: 0.85rem;
@@ -1758,30 +1733,24 @@ main#quarto-document-content.content {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.jet-news-nav-item.active .jet-news-nav-title {
-  color: #ffffff;
-}
-.jet-news-nav-date {
-  font-size: 0.68rem;
+.jet-news-nav-item.active .jet-news-nav-title { color: #ffffff; }
+.jet-news-nav-date { font-size: 0.68rem; color: #64748b; }
+.jet-news-nav-item.active .jet-news-nav-date { color: #cbd5e1; }
+.jet-feed-stage { min-width: 0; animation: jetMagFade 0.22s ease-out; }
+.jet-feed-empty-state {
+  background: #ffffff;
+  border: 1px solid var(--jet-rule);
+  border-radius: 6px;
+  padding: 40px 24px;
+  text-align: center;
   color: #64748b;
 }
-.jet-news-nav-item.active .jet-news-nav-date {
-  color: #cbd5e1;
-}
-
-.jet-feed-post-pane {
-  display: none;
-  animation: jetMagFade 0.24s ease-out;
-}
-.jet-feed-post-pane.active {
-  display: block;
-}
 @keyframes jetMagFade {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-', CSS_REVISTA_LAYOUTS, '
+', css_feed_shared, '
 
 @media (max-width: 1020px) {
   .jet-feed-workspace { grid-template-columns: 1fr !important; }
@@ -1808,90 +1777,184 @@ main#quarto-document-content.content {
   <div class="jet-news-rail" role="navigation" aria-label="Lista de notícias do Feed">
     <div>
       <h2 class="jet-rail-title">Outras Notícias do Feed</h2>
-      <span style="font-size:0.74rem;color:#64748b;">Clique para alternar a matéria exibida ao lado</span>
+      <span style="font-size:0.74rem;color:#64748b;">Filtre por tema ou clique para alternar a matéria</span>
     </div>
-    <input type="search" id="feed-busca-input" class="jet-rail-search" placeholder="Buscar por pesquisa ou tema..." aria-label="Buscar notícias do Feed" />
-    <div class="jet-topic-pills" id="feed-topic-pills">
-      ', pills_temas, '
-    </div>
-    <div class="jet-news-nav-list" id="feed-nav-list">
-      ', itens_sidebar_html, '
-    </div>
+    <input type="search" id="feed-busca-input" class="jet-rail-search" placeholder="Buscar por título, autor ou assunto..." aria-label="Buscar notícias do Feed" />
+    <select id="feed-tema-select" class="jet-rail-tema-select" aria-label="Filtrar por Tema">
+      <option value="ALL">Todos os temas</option>
+    </select>
+    <div class="jet-topic-pills" id="feed-topic-pills"></div>
+    <div class="jet-news-nav-list" id="feed-nav-list"></div>
   </div>
 
-  <div class="jet-feed-stage" id="feed-stage">
-    ', paineis_posts_html, '
-  </div>
+  <div class="jet-feed-stage" id="feed-stage"></div>
 </div>
 
+<script id="jet-feed-fallback-json" type="application/json">
+', pub_json_raw, '
+</script>
+<script>
+', js_feed_renderer, '
+</script>
 <script>
 (function() {
-  const navItems = Array.from(document.querySelectorAll(".jet-news-nav-item"));
-  const panes = Array.from(document.querySelectorAll(".jet-feed-post-pane"));
-  const pills = Array.from(document.querySelectorAll(".jet-topic-pill"));
+  const R = window.JETFeedRenderer;
+  const navListEl = document.getElementById("feed-nav-list");
+  const pillsEl = document.getElementById("feed-topic-pills");
+  const temaSelEl = document.getElementById("feed-tema-select");
   const searchEl = document.getElementById("feed-busca-input");
+  const stageEl = document.getElementById("feed-stage");
+
+  let allPosts = [];
+  let filteredPosts = [];
   let activeTopic = "ALL";
+  let activePostId = null;
+
+  function parseFallback() {
+    try {
+      const txt = (document.getElementById("jet-feed-fallback-json") || {}).textContent || "[]";
+      return JSON.parse(txt);
+    } catch (_) { return []; }
+  }
+
+  function ehRecente7d(iso) {
+    if (!iso) return false;
+    const d = new Date(iso + "T12:00:00");
+    if (isNaN(d.getTime())) return false;
+    const diff = (Date.now() - d.getTime()) / (1000 * 3600 * 24);
+    return diff >= -1.5 && diff <= 7.5;
+  }
 
   function ativarPost(postId, updateHash) {
-    navItems.forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-post-id") === postId));
-    panes.forEach(p => p.classList.toggle("active", p.getAttribute("data-post-id") === postId));
+    const post = allPosts.find(p => p.id === postId) || filteredPosts[0] || allPosts[0];
+    if (!post) {
+      stageEl.innerHTML = \'<div class="jet-feed-empty-state">Nenhuma matéria encontrada para os filtros selecionados.</div>\';
+      return;
+    }
+    activePostId = post.id;
+    Array.from(navListEl.querySelectorAll(".jet-news-nav-item")).forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-post-id") === post.id);
+    });
+    R.renderPost(stageEl, post, { imgPrefix: "" });
     if (updateHash) {
-      try { history.replaceState(null, "", "#artigo-" + postId); } catch (_) {}
+      try { history.replaceState(null, "", "#artigo-" + post.id); } catch (_) {}
     }
-    const stage = document.getElementById("feed-stage");
-    if (stage && window.innerWidth <= 1020) {
-      stage.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (window.innerWidth <= 1020 && updateHash) {
+      stageEl.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
-  navItems.forEach(btn => {
-    btn.addEventListener("click", () => ativarPost(btn.getAttribute("data-post-id"), true));
-  });
-
-  function filtrarLista() {
+  function renderSidebarItems() {
     const q = (searchEl && searchEl.value || "").trim().toLowerCase();
-    navItems.forEach(btn => {
-      const tp = btn.getAttribute("data-pesquisa") || "";
-      const txt = btn.getAttribute("data-search") || "";
-      const okTopic = activeTopic === "ALL" || tp === activeTopic;
-      const okText = !q || txt.includes(q);
-      btn.style.display = (okTopic && okText) ? "grid" : "none";
+    filteredPosts = allPosts.filter(p => {
+      const okTopic = activeTopic === "ALL" || p.tema === activeTopic;
+      const haystack = [p.titulo, p.subtitulo, p.tema, p.autor, (p.tags || []).join(" ")].join(" ").toLowerCase();
+      const okText = !q || haystack.includes(q);
+      return okTopic && okText;
+    });
+
+    if (!filteredPosts.length) {
+      navListEl.innerHTML = \'<div style="padding:14px;font-size:0.8rem;color:#64748b;text-align:center;">Nenhuma publicação neste filtro.</div>\';
+      return;
+    }
+
+    navListEl.innerHTML = filteredPosts.map(p => {
+      const cls = p.id === activePostId ? "jet-news-nav-item active" : "jet-news-nav-item";
+      const thumb = p.capa_url ? R.resolveImgUrl(p.capa_url, "") : "feed/imagens/soja_colheita_to.jpg";
+      const dot = ehRecente7d(p.data_iso) ? \'<span class="jet-news-new-dot" title="Publicado nos últimos 7 dias">!</span>\' : "";
+      const dt = p.data_extenso || R.formatDatePt(p.data_iso) || p.data_iso;
+      return `
+        <button type="button" class="${cls}" data-post-id="${R.escHtml(p.id)}">
+          ${dot}
+          <img src="${R.escHtml(thumb)}" alt="${R.escHtml(p.titulo)}" class="jet-news-nav-thumb" />
+          <div class="jet-news-nav-meta">
+            <span class="jet-news-nav-tag">${R.escHtml(p.tema || "Geral")}</span>
+            <strong class="jet-news-nav-title">${R.escHtml(p.titulo)}</strong>
+            <span class="jet-news-nav-date">${R.escHtml(dt)} &nbsp;·&nbsp; Layout ${R.escHtml(p.layout_base || "01")}</span>
+          </div>
+        </button>`;
+    }).join("");
+
+    Array.from(navListEl.querySelectorAll(".jet-news-nav-item")).forEach(btn => {
+      btn.addEventListener("click", () => ativarPost(btn.getAttribute("data-post-id"), true));
     });
   }
 
-  pills.forEach(pill => {
-    pill.addEventListener("click", () => {
-      activeTopic = pill.getAttribute("data-topic") || "ALL";
-      pills.forEach(p => p.classList.toggle("active", p === pill));
-      filtrarLista();
-    });
-  });
+  function renderThemeFilters() {
+    const temasPresentes = R.THEMES.filter(t => allPosts.some(p => p.tema === t));
+    const temasExtras = Array.from(new Set(allPosts.map(p => p.tema).filter(Boolean)))
+      .filter(t => !R.THEMES.includes(t));
+    const lista = [...temasPresentes, ...temasExtras];
 
-  if (searchEl) searchEl.addEventListener("input", filtrarLista);
+    temaSelEl.innerHTML = \'<option value="ALL">Todos os temas (\' + allPosts.length + \')</option>\' +
+      R.THEMES.map(t => {
+        const cnt = allPosts.filter(p => p.tema === t).length;
+        return `<option value="${R.escHtml(t)}">${R.escHtml(t)} (${cnt})</option>`;
+      }).join("");
+    temaSelEl.value = activeTopic;
+
+    pillsEl.innerHTML = `<button type="button" class="jet-topic-pill ${activeTopic === "ALL" ? "active" : ""}" data-topic="ALL">Todas</button>` +
+      lista.map(t => `<button type="button" class="jet-topic-pill ${activeTopic === t ? "active" : ""}" data-topic="${R.escHtml(t)}">${R.escHtml(t)}</button>`).join("");
+
+    Array.from(pillsEl.querySelectorAll(".jet-topic-pill")).forEach(pill => {
+      pill.addEventListener("click", () => {
+        activeTopic = pill.getAttribute("data-topic") || "ALL";
+        renderThemeFilters();
+        renderSidebarItems();
+        if (filteredPosts.length && !filteredPosts.some(p => p.id === activePostId)) {
+          ativarPost(filteredPosts[0].id, true);
+        }
+      });
+    });
+  }
+
+  temaSelEl.addEventListener("change", () => {
+    activeTopic = temaSelEl.value || "ALL";
+    renderThemeFilters();
+    renderSidebarItems();
+    if (filteredPosts.length && !filteredPosts.some(p => p.id === activePostId)) {
+      ativarPost(filteredPosts[0].id, true);
+    }
+  });
+  if (searchEl) searchEl.addEventListener("input", renderSidebarItems);
 
   function navegarOffset(delta) {
-    const visiveis = navItems.filter(b => b.style.display !== "none");
-    if (!visiveis.length) return;
-    const idx = Math.max(0, visiveis.findIndex(b => b.classList.contains("active")));
-    const prox = (idx + delta + visiveis.length) % visiveis.length;
-    ativarPost(visiveis[prox].getAttribute("data-post-id"), true);
+    if (!filteredPosts.length) return;
+    const idx = Math.max(0, filteredPosts.findIndex(p => p.id === activePostId));
+    const prox = (idx + delta + filteredPosts.length) % filteredPosts.length;
+    ativarPost(filteredPosts[prox].id, true);
   }
-
   const prevBtn = document.getElementById("btn-feed-prev");
   const nextBtn = document.getElementById("btn-feed-next");
   if (prevBtn) prevBtn.addEventListener("click", () => navegarOffset(-1));
   if (nextBtn) nextBtn.addEventListener("click", () => navegarOffset(1));
 
-  const hash = (window.location.hash || "").replace(/^#artigo-/, "");
-  if (hash && panes.some(p => p.getAttribute("data-post-id") === hash)) {
-    ativarPost(hash, false);
+  function bootstrap(postsList) {
+    allPosts = (Array.isArray(postsList) ? postsList : [])
+      .filter(p => !p.status || p.status === "published")
+      .sort((a, b) => String(b.data_iso || "").localeCompare(String(a.data_iso || "")));
+    const hash = (window.location.hash || "").replace(/^#artigo-/, "");
+    const initialPost = (hash && allPosts.find(p => p.id === hash)) || allPosts[0];
+    activePostId = initialPost ? initialPost.id : null;
+    renderThemeFilters();
+    renderSidebarItems();
+    if (activePostId) ativarPost(activePostId, false);
   }
+
+  // Inicia rápido com fallback embutido e busca imediatamente a versão ao vivo de feed/publicacoes.json
+  bootstrap(parseFallback());
+  fetch("feed/publicacoes.json?v=" + Date.now(), { cache: "no-store" })
+    .then(r => r.ok ? r.json() : null)
+    .then(liveData => {
+      if (Array.isArray(liveData)) bootstrap(liveData);
+    })
+    .catch(() => {});
 })();
 </script>
 ```
 ')
 writeLines(news_qmd, "news.qmd", useBytes = TRUE)
-cat("[OK] news.qmd (Aba Feed com menu lateral esquerdo e 10 layouts modulares) gerado!\n")
+cat("[OK] news.qmd (Feed dinâmico conectado a publicacoes.json + 9 temas + 11 layouts) gerado!\n")
 
 # ------------------------------------------------------------------------------
 # 7. GERA boletins.qmd (ABA DEDICADA AOS BOLETINS FLASH, ZOOM E FORECAST)

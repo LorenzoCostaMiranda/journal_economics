@@ -1,0 +1,597 @@
+/* ==============================================================================
+   JORNAL ECONÔMICO DO TOCANTINS (JET) — MOTOR VISUAL UNIFICADO DO FEED
+   Compartilhado entre o Site Público (news.html) e o JET Feed Studio
+   ============================================================================== */
+
+.jet-mag-sheet {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(15, 37, 55, 0.06);
+  overflow: hidden;
+  color: #1e293b;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Faixa Superior Institucional da Matéria */
+.jet-mag-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 28px;
+  background: #ffffff;
+  border-bottom: 1.5px solid #e2e8f0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #475569;
+}
+.jet-mag-topbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #0f2537;
+  font-weight: 800;
+}
+.jet-mag-mini-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f2537;
+  color: #c8942b;
+  border: 1px solid #c8942b;
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.jet-mag-topbar-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.jet-mag-tema-pill {
+  background: #faf6ee;
+  border: 1px solid #e6cfa0;
+  color: #9a6c11;
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+/* Acento de Topo por Layout */
+.jet-mag-sheet[data-layout="01"] .jet-mag-layout-ribbon {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 28px 0 28px;
+}
+.jet-mag-layout-ribbon { display: none; }
+.jet-mag-ribbon-tag {
+  border-left: 5px solid #e0a629;
+  padding-left: 10px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #0f2537;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.jet-mag-ribbon-bar {
+  height: 12px;
+  background: linear-gradient(90deg, #e0a629 0%, #f3be4c 100%);
+  border-radius: 2px;
+}
+.jet-mag-sheet[data-layout="02"] .jet-mag-topbar {
+  background: linear-gradient(90deg, #9a6c11 0%, #c8942b 100%);
+  color: #ffffff;
+  border-bottom: none;
+}
+.jet-mag-sheet[data-layout="02"] .jet-mag-topbar-brand { color: #ffffff; }
+.jet-mag-sheet[data-layout="02"] .jet-mag-tema-pill {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+.jet-mag-sheet[data-layout="03"] .jet-mag-topbar,
+.jet-mag-sheet[data-layout="06"] .jet-mag-topbar {
+  background: #0f2537;
+  color: #cbd5e1;
+  border-bottom: 2px solid #c8942b;
+}
+.jet-mag-sheet[data-layout="03"] .jet-mag-topbar-brand,
+.jet-mag-sheet[data-layout="06"] .jet-mag-topbar-brand { color: #ffffff; }
+.jet-mag-sheet[data-layout="03"] .jet-mag-tema-pill,
+.jet-mag-sheet[data-layout="06"] .jet-mag-tema-pill {
+  background: rgba(200, 148, 43, 0.22);
+  border-color: #c8942b;
+  color: #f3be4c;
+}
+.jet-mag-sheet[data-layout="04"] .jet-mag-core-header {
+  text-align: center;
+  border-bottom: 2px double #0f2537;
+}
+.jet-mag-sheet[data-layout="04"] .jet-mag-core-byline {
+  justify-content: center;
+}
+
+/* Cabeçalho CORE Travado (Fixo em Todos os 11+ Layouts) */
+.jet-mag-core-header {
+  padding: 22px 30px 18px 30px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+.jet-mag-core-kicker {
+  display: inline-block;
+  font-size: 0.70rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9a6c11;
+  margin-bottom: 7px;
+}
+.jet-mag-core-title {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(1.55rem, 2.5vw, 2.25rem);
+  font-weight: 800;
+  color: #0f2537;
+  line-height: 1.13;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px 0;
+}
+.jet-mag-core-sub {
+  font-size: 0.98rem;
+  line-height: 1.56;
+  color: #475569;
+  font-weight: 500;
+  margin: 0 0 14px 0;
+}
+.jet-mag-core-byline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+.jet-mag-core-byline strong {
+  color: #0f2537;
+  font-weight: 700;
+}
+
+/* Layout 11: Padrão Jornal Clássico (Horizontalizado conforme prints de referência) */
+.jet-mag-sheet[data-layout="11"] .jet-mag-core-header,
+.jet-mag-sheet[data-layout="11"] .jet-mag-blocks-wrap,
+.jet-mag-sheet[data-layout="11"] .jet-mag-tags-band {
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.jet-mag-sheet[data-layout="11"] .jet-mag-core-header {
+  padding: 26px 24px 18px 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.jet-mag-sheet[data-layout="11"] .jet-mag-blocks-wrap {
+  padding: 20px 24px 26px 24px;
+}
+.jet-mag-sheet[data-layout="11"] .jet-blk-texto p {
+  font-size: 1.01rem;
+  line-height: 1.72;
+  color: #1e293b;
+  margin-bottom: 16px;
+}
+.jet-mag-sheet[data-layout="11"] .jet-blk-intertitulo h3 {
+  font-size: 1.48rem;
+  margin-top: 8px;
+  margin-bottom: 6px;
+  border-bottom: none;
+}
+.jet-mag-sheet[data-layout="11"] .jet-blk-imagem-frame {
+  border-radius: 10px;
+}
+.jet-mag-sheet[data-layout="11"] .jet-blk-imagem-caption {
+  font-style: normal;
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-top: 7px;
+}
+
+/* Grid Modular de 12 Colunas */
+.jet-mag-blocks-wrap {
+  padding: 22px 30px 26px 30px;
+}
+.jet-mag-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px 20px;
+  align-items: stretch;
+}
+.jet-blk-cell {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.jet-col-3  { grid-column: span 3; }
+.jet-col-4  { grid-column: span 4; }
+.jet-col-5  { grid-column: span 5; }
+.jet-col-6  { grid-column: span 6; }
+.jet-col-7  { grid-column: span 7; }
+.jet-col-8  { grid-column: span 8; }
+.jet-col-9  { grid-column: span 9; }
+.jet-col-12 { grid-column: span 12; }
+
+/* Bloco: Texto / Mini Parágrafos */
+.jet-blk-texto {
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: #334155;
+}
+.jet-blk-texto p { margin: 0 0 12px 0; }
+.jet-blk-texto p:last-child { margin-bottom: 0; }
+.jet-blk-texto ul, .jet-blk-texto ol { margin: 6px 0 12px 0; padding-left: 20px; }
+.jet-blk-texto li { margin-bottom: 5px; }
+.jet-blk-texto a { color: #0f2537; text-decoration: underline; text-decoration-color: #c8942b; }
+
+.jet-mag-sheet[data-layout="07"] .jet-blk-texto.jet-is-lead p:first-of-type::first-letter {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 3.1rem;
+  font-weight: 800;
+  float: left;
+  line-height: 0.85;
+  margin: 4px 10px 0 0;
+  color: #0f2537;
+}
+
+/* Bloco: Intertítulo */
+.jet-blk-intertitulo h3 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: #0f2537;
+  margin: 4px 0 4px 0;
+  line-height: 1.22;
+}
+.jet-blk-intertitulo p {
+  font-size: 0.84rem;
+  color: #64748b;
+  margin: 2px 0 0 0;
+}
+
+/* Bloco: Imagem com Legenda e Título Sobreposto Opcional */
+.jet-blk-imagem {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.jet-blk-imagem-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e2e8f0;
+  min-height: 180px;
+  flex: 1 1 auto;
+}
+.jet-blk-imagem-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.jet-blk-imagem-empty {
+  width: 100%;
+  min-height: 190px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #f8fafc;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 6px;
+  color: #64748b;
+  font-size: 0.80rem;
+  text-align: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.jet-blk-imagem-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15,37,55,0.06) 20%, rgba(15,37,55,0.86) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 20px 22px;
+  pointer-events: none;
+}
+.jet-blk-imagem-overlay h4 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(1.15rem, 1.8vw, 1.62rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.2;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+.jet-blk-imagem-caption {
+  font-size: 0.76rem;
+  color: #475569;
+  line-height: 1.44;
+  margin-top: 6px;
+  font-style: italic;
+}
+.jet-blk-imagem-fonte {
+  font-style: normal;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* Bloco: Caixa Destacada / Flutuante */
+.jet-blk-caixa {
+  border-radius: 6px;
+  padding: 18px 20px;
+  height: 100%;
+  box-sizing: border-box;
+}
+.jet-blk-caixa.estilo-dourado {
+  background: linear-gradient(155deg, #f3be4c 0%, #e0a629 100%);
+  color: #0f2537;
+}
+.jet-blk-caixa.estilo-azul {
+  background: #0f2537;
+  color: #f8fafc;
+}
+.jet-blk-caixa.estilo-papel {
+  background: #faf8f5;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #c8942b;
+  color: #1e293b;
+}
+.jet-blk-caixa h4 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+  line-height: 1.24;
+}
+.jet-blk-caixa.estilo-azul h4 { color: #f3be4c; }
+.jet-blk-caixa-body {
+  font-size: 0.86rem;
+  line-height: 1.56;
+}
+.jet-blk-caixa-body p { margin: 0 0 8px 0; }
+.jet-blk-caixa-body p:last-child { margin-bottom: 0; }
+.jet-blk-caixa-body ul, .jet-blk-caixa-body ol { margin: 4px 0 0 0; padding-left: 18px; }
+.jet-blk-caixa-body li { margin-bottom: 5px; }
+
+/* Bloco: Citação */
+.jet-blk-citacao {
+  border-left: 4px solid #c8942b;
+  background: #faf8f5;
+  padding: 15px 18px;
+  border-radius: 0 6px 6px 0;
+}
+.jet-blk-citacao blockquote {
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.10rem;
+  font-style: italic;
+  color: #0f2537;
+  line-height: 1.48;
+}
+.jet-blk-citacao cite {
+  display: block;
+  margin-top: 7px;
+  font-size: 0.76rem;
+  font-style: normal;
+  font-weight: 700;
+  color: #9a6c11;
+}
+
+/* Bloco: Cartão KPI */
+.jet-blk-kpi {
+  border-radius: 6px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  box-sizing: border-box;
+}
+.jet-blk-kpi.tema-azul { background: #0f2537; color: #ffffff; border-bottom: 3px solid #c8942b; }
+.jet-blk-kpi.tema-dourado { background: linear-gradient(155deg, #f3be4c 0%, #e0a629 100%); color: #0f2537; }
+.jet-blk-kpi.tema-claro { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0f2537; color: #0f2537; }
+.jet-blk-kpi-val {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 2.05rem;
+  font-weight: 800;
+  line-height: 1.05;
+  margin-bottom: 4px;
+}
+.jet-blk-kpi.tema-azul .jet-blk-kpi-val { color: #f3be4c; }
+.jet-blk-kpi-lbl {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.88;
+}
+.jet-blk-kpi-delta {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+/* Bloco: Gráfico Interativo */
+.jet-blk-grafico {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+.jet-blk-grafico-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.jet-blk-grafico-head h4 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #0f2537;
+  margin: 0;
+}
+.jet-blk-grafico-unit {
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 600;
+}
+.jet-blk-grafico-canvas-box {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 220px;
+}
+.jet-blk-grafico-fonte,
+.jet-blk-tabela-fonte {
+  font-size: 0.72rem;
+  color: #64748b;
+  font-style: italic;
+  margin-top: 8px;
+}
+
+/* Bloco: Mini Tabela Editável */
+.jet-blk-tabela {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 14px 16px;
+  box-sizing: border-box;
+}
+.jet-blk-tabela h4 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #0f2537;
+  margin: 0 0 10px 0;
+}
+.jet-blk-tabela-scroll {
+  overflow-x: auto;
+}
+.jet-blk-tabela table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.80rem;
+}
+.jet-blk-tabela th {
+  background: #0f2537;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 2px solid #c8942b;
+}
+.jet-blk-tabela td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+}
+.jet-blk-tabela tbody tr:nth-child(even) {
+  background: #faf8f5;
+}
+
+/* Bloco: Divisor & Botão CTA */
+.jet-blk-divisor {
+  border: none;
+  border-top: 1.5px solid #cbd5e1;
+  margin: 6px 0;
+}
+.jet-blk-cta-wrap {
+  display: flex;
+  justify-content: flex-start;
+  padding: 4px 0;
+}
+.jet-mag-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 5px;
+  background: #0f2537;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.80rem;
+  text-decoration: none !important;
+  border-bottom: 2px solid #c8942b;
+  transition: opacity 0.16s ease;
+}
+.jet-mag-cta:hover { opacity: 0.9; }
+
+/* Rodapé de Assuntos Relacionados (Estilo Print 4) + Autoria */
+.jet-mag-tags-band {
+  padding: 12px 30px 18px 30px;
+  border-top: 1px solid #f1f5f9;
+}
+.jet-mag-tags-band h5 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0f2537;
+  margin: 0 0 9px 0;
+}
+.jet-mag-tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.jet-mag-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 13px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f2537;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+.jet-mag-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 30px;
+  background: #faf8f5;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.79rem;
+  color: #475569;
+}
+
+@media (max-width: 900px) {
+  .jet-mag-core-header,
+  .jet-mag-blocks-wrap,
+  .jet-mag-tags-band,
+  .jet-mag-footer {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .jet-col-3, .jet-col-4, .jet-col-5, .jet-col-6, .jet-col-7, .jet-col-8, .jet-col-9 {
+    grid-column: span 12 !important;
+  }
+}

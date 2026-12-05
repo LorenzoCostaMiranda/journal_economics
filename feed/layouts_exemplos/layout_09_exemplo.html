@@ -3,36 +3,42 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Layout 09 — Coluna Fotográfica Vertical &amp; Dupla Caixa | Catálogo Feed JET</title>
+<title>Layout 09 | Catálogo Feed JET</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;0,6..72,800;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <style>
   body { margin: 0; padding: 24px 32px 48px 32px; background: #faf8f5; font-family: "Plus Jakarta Sans", Arial, sans-serif; color: #1e293b; }
   .cat-bar { max-width: 1320px; margin: 0 auto 18px auto; background: #0f2537; color: #fff; padding: 12px 18px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .cat-bar a { color: #f3be4c; font-weight: 700; text-decoration: none; font-size: 0.84rem; }
   .cat-stage { max-width: 1320px; margin: 0 auto; }
-  
-/* Folha da Matéria no Palco (Aparência Web + Revista) */
+  /* ==============================================================================
+   JORNAL ECONÔMICO DO TOCANTINS (JET) — MOTOR VISUAL UNIFICADO DO FEED
+   Compartilhado entre o Site Público (news.html) e o JET Feed Studio
+   ============================================================================== */
+
 .jet-mag-sheet {
   background: #ffffff;
   border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  box-shadow: 0 10px 28px rgba(15, 37, 55, 0.06);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(15, 37, 55, 0.06);
   overflow: hidden;
   color: #1e293b;
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
 }
+
+/* Faixa Superior Institucional da Matéria */
 .jet-mag-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 13px 28px;
+  padding: 12px 28px;
   background: #ffffff;
   border-bottom: 1.5px solid #e2e8f0;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -58,132 +64,526 @@
   font-size: 0.72rem;
   font-weight: 800;
 }
-.jet-mag-body {
-  padding: 26px 30px 28px 30px;
+.jet-mag-topbar-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
-.jet-mag-kicker {
+.jet-mag-tema-pill {
+  background: #faf6ee;
+  border: 1px solid #e6cfa0;
+  color: #9a6c11;
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+/* Acento de Topo por Layout */
+.jet-mag-sheet[data-layout="01"] .jet-mag-layout-ribbon {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 28px 0 28px;
+}
+.jet-mag-layout-ribbon { display: none; }
+.jet-mag-ribbon-tag {
+  border-left: 5px solid #e0a629;
+  padding-left: 10px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #0f2537;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.jet-mag-ribbon-bar {
+  height: 12px;
+  background: linear-gradient(90deg, #e0a629 0%, #f3be4c 100%);
+  border-radius: 2px;
+}
+.jet-mag-sheet[data-layout="02"] .jet-mag-topbar {
+  background: linear-gradient(90deg, #9a6c11 0%, #c8942b 100%);
+  color: #ffffff;
+  border-bottom: none;
+}
+.jet-mag-sheet[data-layout="02"] .jet-mag-topbar-brand { color: #ffffff; }
+.jet-mag-sheet[data-layout="02"] .jet-mag-tema-pill {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+.jet-mag-sheet[data-layout="03"] .jet-mag-topbar,
+.jet-mag-sheet[data-layout="06"] .jet-mag-topbar {
+  background: #0f2537;
+  color: #cbd5e1;
+  border-bottom: 2px solid #c8942b;
+}
+.jet-mag-sheet[data-layout="03"] .jet-mag-topbar-brand,
+.jet-mag-sheet[data-layout="06"] .jet-mag-topbar-brand { color: #ffffff; }
+.jet-mag-sheet[data-layout="03"] .jet-mag-tema-pill,
+.jet-mag-sheet[data-layout="06"] .jet-mag-tema-pill {
+  background: rgba(200, 148, 43, 0.22);
+  border-color: #c8942b;
+  color: #f3be4c;
+}
+.jet-mag-sheet[data-layout="04"] .jet-mag-core-header {
+  text-align: center;
+  border-bottom: 2px double #0f2537;
+}
+.jet-mag-sheet[data-layout="04"] .jet-mag-core-byline {
+  justify-content: center;
+}
+
+/* Cabeçalho CORE Travado (Fixo em Todos os 11+ Layouts) */
+.jet-mag-core-header {
+  padding: 22px 30px 18px 30px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+.jet-mag-core-kicker {
   display: inline-block;
-  font-size: 0.71rem;
+  font-size: 0.70rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #9a6c11;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
-.jet-mag-h1 {
+.jet-mag-core-title {
   font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(1.55rem, 2.5vw, 2.25rem);
   font-weight: 800;
   color: #0f2537;
   line-height: 1.13;
   letter-spacing: -0.02em;
-  margin: 0 0 12px 0;
+  margin: 0 0 10px 0;
 }
-.jet-mag-sub {
+.jet-mag-core-sub {
   font-size: 0.98rem;
-  color: #475569;
   line-height: 1.56;
-  margin: 0 0 16px 0;
+  color: #475569;
   font-weight: 500;
+  margin: 0 0 14px 0;
 }
-.jet-mag-h3 {
+.jet-mag-core-byline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+.jet-mag-core-byline strong {
+  color: #0f2537;
+  font-weight: 700;
+}
+
+/* Layout 11: Padrão Jornal Clássico (Horizontalizado conforme prints de referência) */
+.jet-mag-sheet[data-layout="11"] .jet-mag-core-header,
+.jet-mag-sheet[data-layout="11"] .jet-mag-blocks-wrap,
+.jet-mag-sheet[data-layout="11"] .jet-mag-tags-band {
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.jet-mag-sheet[data-layout="11"] .jet-mag-core-header {
+  padding: 26px 24px 18px 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.jet-mag-sheet[data-layout="11"] .jet-mag-blocks-wrap {
+  padding: 20px 24px 26px 24px;
+}
+.jet-mag-sheet[data-layout="11"] .jet-blk-texto p {
+  font-size: 1.01rem;
+  line-height: 1.72;
+  color: #1e293b;
+  margin-bottom: 16px;
+}
+.jet-mag-sheet[data-layout="11"] .jet-blk-intertitulo h3 {
+  font-size: 1.48rem;
+  margin-top: 8px;
+  margin-bottom: 6px;
+  border-bottom: none;
+}
+.jet-mag-sheet[data-layout="11"] .jet-blk-imagem-frame {
+  border-radius: 10px;
+}
+.jet-mag-sheet[data-layout="11"] .jet-blk-imagem-caption {
+  font-style: normal;
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-top: 7px;
+}
+
+/* Grid Modular de 12 Colunas */
+.jet-mag-blocks-wrap {
+  padding: 22px 30px 26px 30px;
+}
+.jet-mag-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px 20px;
+  align-items: stretch;
+}
+.jet-blk-cell {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.jet-col-3  { grid-column: span 3; }
+.jet-col-4  { grid-column: span 4; }
+.jet-col-5  { grid-column: span 5; }
+.jet-col-6  { grid-column: span 6; }
+.jet-col-7  { grid-column: span 7; }
+.jet-col-8  { grid-column: span 8; }
+.jet-col-9  { grid-column: span 9; }
+.jet-col-12 { grid-column: span 12; }
+
+/* Bloco: Texto / Mini Parágrafos */
+.jet-blk-texto {
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: #334155;
+}
+.jet-blk-texto p { margin: 0 0 12px 0; }
+.jet-blk-texto p:last-child { margin-bottom: 0; }
+.jet-blk-texto ul, .jet-blk-texto ol { margin: 6px 0 12px 0; padding-left: 20px; }
+.jet-blk-texto li { margin-bottom: 5px; }
+.jet-blk-texto a { color: #0f2537; text-decoration: underline; text-decoration-color: #c8942b; }
+
+.jet-mag-sheet[data-layout="07"] .jet-blk-texto.jet-is-lead p:first-of-type::first-letter {
   font-family: "Newsreader", Georgia, serif;
-  font-size: 1.18rem;
+  font-size: 3.1rem;
+  font-weight: 800;
+  float: left;
+  line-height: 0.85;
+  margin: 4px 10px 0 0;
+  color: #0f2537;
+}
+
+/* Bloco: Intertítulo */
+.jet-blk-intertitulo h3 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.24rem;
   font-weight: 800;
   color: #0f2537;
-  margin: 0 0 8px 0;
-  line-height: 1.24;
+  margin: 4px 0 4px 0;
+  line-height: 1.22;
 }
-.jet-mag-p {
-  font-size: 0.91rem;
-  line-height: 1.66;
-  color: #334155;
-  margin: 0 0 13px 0;
+.jet-blk-intertitulo p {
+  font-size: 0.84rem;
+  color: #64748b;
+  margin: 2px 0 0 0;
 }
-.jet-mag-p:last-child {
-  margin-bottom: 0;
+
+/* Bloco: Imagem com Legenda e Título Sobreposto Opcional */
+.jet-blk-imagem {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
-.jet-mag-photo-frame {
+.jet-blk-imagem-frame {
   position: relative;
+  width: 100%;
   overflow: hidden;
-  border-radius: 4px;
-  background: #0f2537;
+  border-radius: 6px;
+  background: #e2e8f0;
+  min-height: 180px;
+  flex: 1 1 auto;
 }
-.jet-mag-photo-frame img {
+.jet-blk-imagem-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
-.jet-mag-caption {
-  font-size: 0.75rem;
+.jet-blk-imagem-empty {
+  width: 100%;
+  min-height: 190px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #f8fafc;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 6px;
+  color: #64748b;
+  font-size: 0.80rem;
+  text-align: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.jet-blk-imagem-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15,37,55,0.06) 20%, rgba(15,37,55,0.86) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 20px 22px;
+  pointer-events: none;
+}
+.jet-blk-imagem-overlay h4 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(1.15rem, 1.8vw, 1.62rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.2;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+.jet-blk-imagem-caption {
+  font-size: 0.76rem;
   color: #475569;
   line-height: 1.44;
-  margin-top: 7px;
+  margin-top: 6px;
   font-style: italic;
 }
-.jet-mag-gold-box {
+.jet-blk-imagem-fonte {
+  font-style: normal;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* Bloco: Caixa Destacada / Flutuante */
+.jet-blk-caixa {
+  border-radius: 6px;
+  padding: 18px 20px;
+  height: 100%;
+  box-sizing: border-box;
+}
+.jet-blk-caixa.estilo-dourado {
   background: linear-gradient(155deg, #f3be4c 0%, #e0a629 100%);
   color: #0f2537;
-  border-radius: 5px;
-  padding: 18px 18px 16px 18px;
 }
-.jet-mag-gold-box h4 {
+.jet-blk-caixa.estilo-azul {
+  background: #0f2537;
+  color: #f8fafc;
+}
+.jet-blk-caixa.estilo-papel {
+  background: #faf8f5;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #c8942b;
+  color: #1e293b;
+}
+.jet-blk-caixa h4 {
   font-family: "Newsreader", Georgia, serif;
   font-size: 1.12rem;
   font-weight: 800;
   margin: 0 0 8px 0;
-  color: #0f2537;
+  line-height: 1.24;
 }
-.jet-mag-gold-box ul,
-.jet-mag-list {
+.jet-blk-caixa.estilo-azul h4 { color: #f3be4c; }
+.jet-blk-caixa-body {
+  font-size: 0.86rem;
+  line-height: 1.56;
+}
+.jet-blk-caixa-body p { margin: 0 0 8px 0; }
+.jet-blk-caixa-body p:last-child { margin-bottom: 0; }
+.jet-blk-caixa-body ul, .jet-blk-caixa-body ol { margin: 4px 0 0 0; padding-left: 18px; }
+.jet-blk-caixa-body li { margin-bottom: 5px; }
+
+/* Bloco: Citação */
+.jet-blk-citacao {
+  border-left: 4px solid #c8942b;
+  background: #faf8f5;
+  padding: 15px 18px;
+  border-radius: 0 6px 6px 0;
+}
+.jet-blk-citacao blockquote {
   margin: 0;
-  padding-left: 17px;
-  font-size: 0.83rem;
-  line-height: 1.5;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.10rem;
+  font-style: italic;
+  color: #0f2537;
+  line-height: 1.48;
 }
-.jet-mag-gold-box li,
-.jet-mag-list li {
-  margin-bottom: 6px;
+.jet-blk-citacao cite {
+  display: block;
+  margin-top: 7px;
+  font-size: 0.76rem;
+  font-style: normal;
+  font-weight: 700;
+  color: #9a6c11;
 }
-.jet-mag-kpi-big {
+
+/* Bloco: Cartão KPI */
+.jet-blk-kpi {
+  border-radius: 6px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  box-sizing: border-box;
+}
+.jet-blk-kpi.tema-azul { background: #0f2537; color: #ffffff; border-bottom: 3px solid #c8942b; }
+.jet-blk-kpi.tema-dourado { background: linear-gradient(155deg, #f3be4c 0%, #e0a629 100%); color: #0f2537; }
+.jet-blk-kpi.tema-claro { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0f2537; color: #0f2537; }
+.jet-blk-kpi-val {
   font-family: "Newsreader", Georgia, serif;
   font-size: 2.05rem;
   font-weight: 800;
   line-height: 1.05;
-  color: #0f2537;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
-.jet-mag-kpi-lbl {
+.jet-blk-kpi.tema-azul .jet-blk-kpi-val { color: #f3be4c; }
+.jet-blk-kpi-lbl {
   font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  opacity: 0.85;
+  letter-spacing: 0.05em;
+  opacity: 0.88;
 }
-.jet-mag-navy-box {
-  background: #0f2537;
-  color: #f8fafc;
-  border-radius: 5px;
-  padding: 22px 22px 18px 22px;
+.jet-blk-kpi-delta {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0.92;
 }
-.jet-mag-navy-box h3,
-.jet-mag-navy-box h4 {
-  color: #ffffff;
+
+/* Bloco: Gráfico Interativo */
+.jet-blk-grafico {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+.jet-blk-grafico-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.jet-blk-grafico-head h4 {
   font-family: "Newsreader", Georgia, serif;
-}
-.jet-mag-navy-box .jet-mag-kpi-big {
-  color: #f3be4c;
-}
-.jet-mag-quote {
-  border-left: 3.5px solid #c8942b;
-  background: #faf8f5;
-  padding: 12px 16px;
-  margin: 14px 0;
-  font-family: "Newsreader", Georgia, serif;
-  font-size: 1.03rem;
-  font-style: italic;
+  font-size: 1.02rem;
+  font-weight: 800;
   color: #0f2537;
-  line-height: 1.48;
+  margin: 0;
+}
+.jet-blk-grafico-unit {
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 600;
+}
+.jet-blk-grafico-canvas-box {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 220px;
+}
+.jet-blk-grafico-fonte,
+.jet-blk-tabela-fonte {
+  font-size: 0.72rem;
+  color: #64748b;
+  font-style: italic;
+  margin-top: 8px;
+}
+
+/* Bloco: Mini Tabela Editável */
+.jet-blk-tabela {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 14px 16px;
+  box-sizing: border-box;
+}
+.jet-blk-tabela h4 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #0f2537;
+  margin: 0 0 10px 0;
+}
+.jet-blk-tabela-scroll {
+  overflow-x: auto;
+}
+.jet-blk-tabela table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.80rem;
+}
+.jet-blk-tabela th {
+  background: #0f2537;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 2px solid #c8942b;
+}
+.jet-blk-tabela td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+}
+.jet-blk-tabela tbody tr:nth-child(even) {
+  background: #faf8f5;
+}
+
+/* Bloco: Divisor & Botão CTA */
+.jet-blk-divisor {
+  border: none;
+  border-top: 1.5px solid #cbd5e1;
+  margin: 6px 0;
+}
+.jet-blk-cta-wrap {
+  display: flex;
+  justify-content: flex-start;
+  padding: 4px 0;
+}
+.jet-mag-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 5px;
+  background: #0f2537;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.80rem;
+  text-decoration: none !important;
+  border-bottom: 2px solid #c8942b;
+  transition: opacity 0.16s ease;
+}
+.jet-mag-cta:hover { opacity: 0.9; }
+
+/* Rodapé de Assuntos Relacionados (Estilo Print 4) + Autoria */
+.jet-mag-tags-band {
+  padding: 12px 30px 18px 30px;
+  border-top: 1px solid #f1f5f9;
+}
+.jet-mag-tags-band h5 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0f2537;
+  margin: 0 0 9px 0;
+}
+.jet-mag-tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.jet-mag-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 13px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f2537;
+  font-size: 0.76rem;
+  font-weight: 600;
 }
 .jet-mag-footer {
   display: flex;
@@ -191,425 +591,1292 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  padding: 14px 30px;
+  padding: 13px 30px;
   background: #faf8f5;
   border-top: 1px solid #e2e8f0;
-  font-size: 0.80rem;
+  font-size: 0.79rem;
   color: #475569;
 }
-.jet-mag-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border-radius: 4px;
-  background: #0f2537;
-  color: #ffffff !important;
-  font-weight: 700;
-  font-size: 0.78rem;
-  text-decoration: none !important;
-  transition: background 0.16s ease;
-}
-.jet-mag-cta:hover {
-  background: #1a3a54;
-}
 
-/* --- LAYOUT 01 (Inspiração Imagem 1: Smart Investments) --- */
-.l01-ribbon {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 18px;
-}
-.l01-ribbon-tag {
-  border-left: 6px solid #e0a629;
-  padding-left: 10px;
-  font-weight: 800;
-  font-size: 0.82rem;
-  color: #0f2537;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.l01-ribbon-bar {
-  height: 18px;
-  background: #e0a629;
-  border-radius: 2px;
-}
-.l01-top-grid {
-  display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 24px;
-  align-items: stretch;
-  margin-bottom: 24px;
-}
-.l01-hero-overlay {
-  position: relative;
-  min-height: 315px;
-  border-radius: 4px;
-  overflow: hidden;
-  border-bottom: 5px solid #e0a629;
-  display: flex;
-  flex-direction: column;
-}
-.l01-hero-overlay img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.l01-hero-scrim {
-  position: relative;
-  z-index: 2;
-  flex: 1 1 auto;
-  min-height: 315px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 24px 24px 22px 24px;
-  box-sizing: border-box;
-  background: linear-gradient(180deg, rgba(15,37,55,0.12) 0%, rgba(15,37,55,0.86) 100%);
-  color: #ffffff;
-}
-.l01-hero-scrim h2 {
-  font-family: "Newsreader", Georgia, serif;
-  font-size: clamp(1.36rem, 1.85vw, 1.82rem);
-  font-weight: 800;
-  line-height: 1.18;
-  margin: 0;
-  color: #ffffff;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.45);
-}
-.l01-bot-grid {
-  display: grid;
-  grid-template-columns: 1fr 0.95fr 1fr;
-  gap: 22px;
-  align-items: start;
-}
-
-/* --- LAYOUT 02 (Inspiração Imagem 2: TaxMasters) --- */
-.l02-color-bar {
-  background: linear-gradient(90deg, #9a6c11 0%, #c8942b 100%);
-  color: #ffffff;
-  padding: 7px 30px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.l02-top-grid {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 24px;
-  align-items: start;
-  margin-bottom: 22px;
-}
-.l02-title-underline {
-  border-bottom: 3.5px solid #9a6c11;
-  padding-bottom: 12px;
-  margin-bottom: 14px;
-}
-.l02-bot-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  padding-top: 18px;
-  border-top: 1.5px solid #cbd5e1;
-}
-.l02-col + .l02-col {
-  border-left: 1px solid #e2e8f0;
-  padding-left: 20px;
-}
-
-/* --- LAYOUT 03 (Inspiração Imagem 3: Finovate) --- */
-.l03-banner {
-  position: relative;
-  min-height: 300px;
-  border-radius: 4px;
-  overflow: hidden;
-  margin-bottom: 24px;
-}
-.l03-banner img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.l03-banner-inner {
-  position: relative;
-  z-index: 2;
-  min-height: 300px;
-  box-sizing: border-box;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 26px 28px;
-  background: linear-gradient(95deg, rgba(15,37,55,0.88) 0%, rgba(15,37,55,0.52) 55%, rgba(15,37,55,0.18) 100%);
-}
-.l03-banner-title {
-  max-width: 660px;
-  color: #ffffff;
-}
-.l03-banner-title h2 {
-  font-family: "Newsreader", Georgia, serif;
-  font-size: clamp(1.7rem, 2.5vw, 2.35rem);
-  font-weight: 800;
-  line-height: 1.08;
-  margin: 6px 0 0 0;
-  color: #ffffff;
-}
-.l03-kpi-card {
-  background: #ffffff;
-  border-radius: 5px;
-  padding: 14px 18px;
-  min-width: 185px;
-  max-width: 240px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.22);
-  border-top: 4px solid #c8942b;
-}
-.l03-bot-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 26px;
-  align-items: stretch;
-}
-.l03-gold-heading {
-  font-family: "Newsreader", Georgia, serif;
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #9a6c11;
-  margin: 14px 0 6px 0;
-}
-
-/* --- LAYOUT 04 (Capa + 3 Colunas + Fotos Empilhadas) --- */
-.l04-masthead {
-  text-align: center;
-  border-top: 3px solid #0f2537;
-  border-bottom: 1.5px solid #0f2537;
-  padding: 18px 16px;
-  margin-bottom: 22px;
-}
-.l04-cols {
-  display: grid;
-  grid-template-columns: 1.05fr 1.15fr 0.95fr;
-  gap: 22px;
-  align-items: start;
-}
-
-/* --- LAYOUT 05 (Mosaico em Z) --- */
-.l05-row-a {
-  display: grid;
-  grid-template-columns: 0.9fr 1.2fr;
-  gap: 24px;
-  margin-bottom: 22px;
-  align-items: stretch;
-}
-.l05-row-b {
-  display: grid;
-  grid-template-columns: 0.85fr 1.25fr;
-  gap: 24px;
-  align-items: start;
-}
-.l05-prose-2col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-}
-
-/* --- LAYOUT 06 (Sidebar Azul-Petróleo à Esquerda + Revista Direita) --- */
-.l06-wrap {
-  display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
-}
-.l06-sidebar {
-  background: #0b3948;
-  color: #f1f5f9;
-  padding: 26px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.l06-main {
-  padding: 26px 30px;
-}
-.l06-2col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-top: 16px;
-}
-
-/* --- LAYOUT 07 (Tríptico Visual + Capitular em 3 Colunas) --- */
-.l07-strip {
-  display: grid;
-  grid-template-columns: 1.35fr 0.95fr 0.65fr;
-  gap: 14px;
-  margin-bottom: 22px;
-  align-items: stretch;
-}
-.l07-cols-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-.l07-dropcap::first-letter {
-  font-family: "Newsreader", Georgia, serif;
-  font-size: 3.1rem;
-  font-weight: 800;
-  float: left;
-  line-height: 0.85;
-  padding-right: 8px;
-  padding-top: 4px;
-  color: #0f2537;
-}
-
-/* --- LAYOUT 08 (Ilha Central Fotográfica) --- */
-.l08-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr 1fr;
-  gap: 22px;
-  align-items: start;
-}
-
-/* --- LAYOUT 09 (Coluna Vertical Direita + Dupla Caixa) --- */
-.l09-wrap {
-  display: grid;
-  grid-template-columns: 1.35fr 0.95fr;
-  gap: 24px;
-  align-items: stretch;
-}
-.l09-twin-boxes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin-top: 16px;
-}
-.l09-tall-photo {
-  position: relative;
-  min-height: 520px;
-  border-radius: 5px;
-  overflow: hidden;
-}
-.l09-tall-photo img.bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.l09-tall-overlay {
-  position: relative;
-  z-index: 2;
-  height: 100%;
-  min-height: 520px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: linear-gradient(180deg, rgba(15,37,55,0.68) 0%, rgba(15,37,55,0.18) 50%, rgba(15,37,55,0.88) 100%);
-  color: #ffffff;
-}
-
-/* --- LAYOUT 10 (Coluna Fixa Esquerda + Grid Modular 2x2) --- */
-.l10-wrap {
-  display: grid;
-  grid-template-columns: 0.72fr 1.28fr;
-  gap: 24px;
-  align-items: start;
-}
-.l10-mod-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-}
-.l10-tile {
-  background: #faf8f5;
-  border: 1px solid #e2e8f0;
-  border-radius: 5px;
-  padding: 16px;
-}
-
-@media (max-width: 1120px) {
-  .l06-wrap, .l09-wrap, .l10-wrap { grid-template-columns: 1fr; }
-  .l07-strip, .l07-cols-3, .l08-grid, .l04-cols, .l01-bot-grid, .l02-bot-grid { grid-template-columns: 1fr; }
-  .l02-col + .l02-col { border-left: none; padding-left: 0; border-top: 1px solid #e2e8f0; padding-top: 14px; }
-}
-@media (max-width: 820px) {
-  .l01-top-grid, .l02-top-grid, .l03-bot-grid, .l05-row-a, .l05-row-b, .l05-prose-2col, .l06-2col, .l09-twin-boxes, .l10-mod-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 900px) {
+  .jet-mag-core-header,
+  .jet-mag-blocks-wrap,
+  .jet-mag-tags-band,
+  .jet-mag-footer {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
   }
-  .l03-banner-inner { flex-direction: column; align-items: flex-start; }
-  .jet-mag-body { padding: 18px 16px; }
-  .jet-mag-topbar, .jet-mag-footer { padding: 12px 16px; }
+  .jet-col-3, .jet-col-4, .jet-col-5, .jet-col-6, .jet-col-7, .jet-col-8, .jet-col-9 {
+    grid-column: span 12 !important;
+  }
 }
-
 </style>
 </head>
 <body>
   <div class="cat-bar">
-    <div><strong>LAYOUT 09 DE 10:</strong> Coluna Fotográfica Vertical &amp; Dupla Caixa <span style="opacity:0.8;font-size:0.82rem;">— Use <code>LAYOUT: 09</code> no arquivo .txt</span></div>
-    <div><a href="CATALOGO_10_LAYOUTS.html">← Ver Todos os 10 Layouts no Catálogo</a></div>
+    <div><strong id="lay-title">LAYOUT 09 DE 11</strong> <span style="opacity:0.85;font-size:0.82rem;" id="lay-desc"></span></div>
+    <div><a href="CATALOGO_11_LAYOUTS.html">← Ver Todos os 11 Layouts no Catálogo</a></div>
   </div>
-  <div class="cat-stage"><article class="jet-mag-sheet" data-layout="09">
-    <div class="jet-mag-topbar">
-      <span class="jet-mag-topbar-brand"><span class="jet-mag-mini-badge">JET</span> SILVICULTURA &amp; BIOECONOMIA • PEVS / IBGE</span>
-      <span style="background:#f3be4c;color:#0f2537;padding:2px 8px;border-radius:3px;font-weight:800;">Layout 09 • Coluna Fotográfica Vertical &amp; Dupla Caixa</span>
-    </div>
-      <div class="jet-mag-body">
-        <div class="l09-wrap">
-          <div style="display:flex;flex-direction:column;justify-content:space-between;">
-            <div>
-              <span class="jet-mag-kicker">SILVICULTURA &amp; BIOECONOMIA • PEVS / IBGE &nbsp;•&nbsp; 24 de Novembro de 2026</span>
-              <h2 class="jet-mag-h1" style="font-size:clamp(1.55rem,2.2vw,2.05rem);">Silvicultura e Extração Vegetal Somam R$ 183,4 Milhões com Expansão de Florestas Plantadas</h2>
-              <p class="jet-mag-sub">Levantamento anual da PEVS/IBGE destaca 132,8 mil hectares de florestas comerciais ao lado das cadeias tradicionais do babaçu e da bioeconomia do Cerrado.</p>
-              <div class="l05-prose-2col" style="margin-top:12px;">
-                <div>
-                  <h3 class="jet-mag-h3">Silvicultura Comercial e Demanda Industrial</h3>
-                  <p class="jet-mag-p">Segundo a Pesquisa da Extração Vegetal e da Silvicultura (PEVS/IBGE), o Tocantins soma R$ 183,4 milhões em valor bruto de produção florestal, impulsionado principalmente pela madeira em tora, lenha energética e carvão vegetal oriundos de áreas manejadas.</p>
-                  <p class="jet-mag-p">A área ocupada por florestas plantadas alcança 132,8 mil hectares, com forte presença de maciços de eucalipto destinados ao suprimento industrial, siderurgia verde e secagem de grãos em armazéns agrícolas.</p>
-                </div>
-                <div>
-                  <h3 class="jet-mag-h3">Extrativismo do Cerrado e Transição Amazônica</h3>
-                  <p class="jet-mag-p">Na vertente do extrativismo vegetal não madeireiro, o aproveitamento integral do babaçu, do buriti e do pequi mantém papel relevante na composição de renda da agricultura familiar em municípios do norte e sudeste tocantinense.</p>
-                  <p class="jet-mag-p">O acompanhamento conjunto das séries municipais da PEVS permite mapear oportunidades para créditos ambientais, certificação florestal e agroindústrias regionais de biocosméticos.</p>
-                </div>
-              </div>
+  <div class="cat-stage" id="cat-stage"></div>
+  <script>/* ==============================================================================
+   JORNAL ECONÔMICO DO TOCANTINS (JET) — RENDERIZADOR UNIVERSAL DE FEEDS (JS)
+   Compartilhado entre o Site Público (news.html) e o JET Feed Studio
+   Suporta os 11 Layouts (01–10 Revista + 11 Padrão Jornal) e Blocos Livres 12-Col
+   ============================================================================== */
+
+(function (global) {
+  "use strict";
+
+  const THEMES = [
+    "Lavouras",
+    "Pecuária",
+    "Silvicultura e Extração Vegetal",
+    "Comércio Exterior",
+    "Mercado de Trabalho",
+    "Dinâmica Empresarial",
+    "Clima e Queimadas",
+    "Indicadores Próprios (IPAR / ICEX)",
+    "Macroeconomia Tocantins"
+  ];
+
+  const AUTHORS_PRESETS = [
+    { nome: "Lorenzo Costa", cargo: "Economista / Analista de Dados JET" },
+    { nome: "Tarcisio Iago", cargo: "Economista JET" },
+    { nome: "Lorenzo Costa & Tarcisio Iago", cargo: "Economistas JET" },
+    { nome: "Equipe Econômica JET", cargo: "Jornal Econômico do Tocantins" }
+  ];
+
+  let uidCounter = 1;
+  function nextBlockId() {
+    uidCounter += 1;
+    return "blk_" + Date.now().toString(36) + "_" + uidCounter;
+  }
+
+  function escHtml(str) {
+    if (str === null || str === undefined) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function sanitizeRichHtml(html) {
+    if (!html) return "";
+    const tmp = document.createElement("div");
+    tmp.innerHTML = String(html);
+    const allowedTags = new Set(["P", "BR", "STRONG", "B", "EM", "I", "U", "S", "UL", "OL", "LI", "A", "SPAN", "H4", "DIV"]);
+    function cleanNode(node) {
+      const children = Array.from(node.childNodes);
+      for (const ch of children) {
+        if (ch.nodeType === Node.TEXT_NODE) continue;
+        if (ch.nodeType !== Node.ELEMENT_NODE) {
+          node.removeChild(ch);
+          continue;
+        }
+        if (!allowedTags.has(ch.tagName)) {
+          const frag = document.createDocumentFragment();
+          cleanNode(ch);
+          while (ch.firstChild) frag.appendChild(ch.firstChild);
+          node.replaceChild(frag, ch);
+          continue;
+        }
+        const attrs = Array.from(ch.attributes);
+        for (const a of attrs) {
+          const name = a.name.toLowerCase();
+          if (ch.tagName === "A" && (name === "href" || name === "target" || name === "rel")) {
+            if (name === "href" && !/^(https?:|mailto:|#|\/|agro\.html|index\.html|news\.html|boletins\.html)/i.test(a.value.trim())) {
+              ch.removeAttribute(a.name);
+            }
+          } else if (name === "style") {
+            const safeParts = [];
+            if (ch.style.color) safeParts.push("color:" + ch.style.color);
+            if (ch.style.textAlign) safeParts.push("text-align:" + ch.style.textAlign);
+            if (ch.style.fontWeight) safeParts.push("font-weight:" + ch.style.fontWeight);
+            if (ch.style.fontSize) safeParts.push("font-size:" + ch.style.fontSize);
+            if (safeParts.length) ch.setAttribute("style", safeParts.join(";"));
+            else ch.removeAttribute("style");
+          } else {
+            ch.removeAttribute(a.name);
+          }
+        }
+        if (ch.tagName === "A") {
+          ch.setAttribute("rel", "noopener noreferrer");
+        }
+        cleanNode(ch);
+      }
+    }
+    cleanNode(tmp);
+    return tmp.innerHTML;
+  }
+
+  function resolveImgUrl(src, prefix) {
+    const s = String(src || "").trim();
+    if (!s) return "";
+    if (/^(https?:|data:|blob:)/i.test(s)) return s;
+    const clean = s.replace(/\\/g, "/").replace(/^\.\//, "");
+    if (prefix === "../") {
+      if (clean.startsWith("feed/")) return "../" + clean;
+      return "../../" + clean;
+    }
+    if (prefix) return prefix + clean;
+    return clean;
+  }
+
+  function makeBlock(tipo, colSpan, dados, extra) {
+    return Object.assign({
+      id: nextBlockId(),
+      tipo: tipo,
+      colSpan: colSpan || 12,
+      minHeight: (extra && extra.minHeight) || null,
+      slot: (extra && extra.slot) || null,
+      dados: dados || {}
+    }, extra || {});
+  }
+
+  const LAYOUTS = {
+    "01": {
+      id: "01",
+      nome: "Newsletter Clássica & Caixa Dourada",
+      descricao: "Foto principal com título sobreposto à esquerda, texto introdutório à direita e 3 colunas na base com foto central e caixa dourada.",
+      svg: '<svg viewBox="0 0 80 56"><rect x="4" y="4" width="72" height="5" fill="#e0a629"/><rect x="4" y="12" width="42" height="18" fill="#0f2537"/><rect x="49" y="12" width="27" height="18" fill="#cbd5e1"/><rect x="4" y="34" width="22" height="18" fill="#e2e8f0"/><rect x="29" y="34" width="22" height="18" fill="#64748b"/><rect x="54" y="34" width="22" height="18" fill="#f3be4c"/></svg>'
+    },
+    "02": {
+      id: "02",
+      nome: "Manchete Empilhada & Destaques",
+      descricao: "Faixa dourada no topo, foto grande à esquerda, intertítulo/texto à direita e 3 colunas abaixo com caixa de destaques.",
+      svg: '<svg viewBox="0 0 80 56"><rect x="4" y="4" width="72" height="5" fill="#9a6c11"/><rect x="4" y="12" width="38" height="19" fill="#64748b"/><rect x="45" y="12" width="31" height="19" fill="#e2e8f0"/><rect x="4" y="34" width="22" height="18" fill="#cbd5e1"/><rect x="29" y="34" width="22" height="18" fill="#cbd5e1"/><rect x="54" y="34" width="22" height="18" fill="#0f2537"/></svg>'
+    },
+    "03": {
+      id: "03",
+      nome: "Banner Panorâmico & Coluna Azul-Marinho",
+      descricao: "Banner largo de capa com KPI em destaque, seguido por texto à esquerda e painel Azul-Marinho à direita.",
+      svg: '<svg viewBox="0 0 80 56"><rect x="4" y="4" width="52" height="18" fill="#0f2537"/><rect x="59" y="4" width="17" height="18" fill="#f3be4c"/><rect x="4" y="25" width="35" height="27" fill="#e2e8f0"/><rect x="42" y="25" width="34" height="27" fill="#0f2537"/></svg>'
+    },
+    "04": {
+      id: "04",
+      nome: "Capa de Revista & Painel de Indicadores",
+      descricao: "Cabeçalho centralizado com filete duplo e corpo em 3 blocos: texto/citação à esquerda, foto ao centro e caixa/KPI à direita.",
+      svg: '<svg viewBox="0 0 80 56"><rect x="16" y="4" width="48" height="6" fill="#0f2537"/><rect x="4" y="14" width="23" height="38" fill="#e2e8f0"/><rect x="30" y="14" width="20" height="38" fill="#64748b"/><rect x="53" y="14" width="23" height="38" fill="#0f2537"/></svg>'
+    },
+    "05": {
+      id: "05",
+      nome: "Mosaico Cruzado em Z",
+      descricao: "Texto à esquerda e foto com legenda sobreposta à direita no topo; foto secundária à esquerda e análise à direita na base.",
+      svg: '<svg viewBox="0 0 80 56"><rect x="4" y="4" width="34" height="22" fill="#e2e8f0"/><rect x="41" y="4" width="35" height="22" fill="#0f2537"/><rect x="4" y="30" width="35" height="22" fill="#64748b"/><rect x="41" y="30" width="35" height="22" fill="#cbd5e1"/></svg>'
+    },
+    "06": {
+      id: "06",
+      nome: "Dossiê com Sidebar Azul-Petróleo",
+      descricao: "Coluna lateral de destaque à esquerda combinada com foto ampla e prosa analítica à direita.",
+      svg: '<svg viewBox="0 0 80 56"><rect x="4" y="4" width="24" height="48" fill="#0f2537"/><rect x="32" y="4" width="44" height="20" fill="#64748b"/><rect x="32" y="28" width="44" height="24" fill="#e2e8f0"/></svg>'
+    },
+    "07": {
+      id: "07",
+      nome: "Faixa Fotográfica & Capitular",
+      descricao: "Faixa superior com duas fotos e KPI dourado, abrindo para texto editorial com capitular destacada.",
+      svg: '<svg viewBox="0 0 80 56"><rect x="4" y="4" width="26" height="19" fill="#64748b"/><rect x="33" y="4" width="24" height="19" fill="#94a3b8"/><rect x="60" y="4" width="16" height="19" fill="#f3be4c"/><rect x="4" y="27" width="34" height="25" fill="#e2e8f0"/><rect x="41" y="27" width="35" height="25" fill="#cbd5e1"/></svg>'
+    },
+    "08": {
+      id: "08",
+      nome: "Ilha Fotográfica Central",
+      descricao: "Coluna central ocupada por foto alta e caixa dourada, cercada por texto analítico nas laterais.",
+      svg: '<svg viewBox="0 0 80 56"><rect x="4" y="4" width="22" height="48" fill="#e2e8f0"/><rect x="29" y="4" width="22" height="28" fill="#64748b"/><rect x="29" y="34" width="22" height="18" fill="#f3be4c"/><rect x="54" y="4" width="22" height="48" fill="#cbd5e1"/></svg>'
+    },
+    "09": {
+      id: "09",
+      nome: "Coluna Fotográfica Vertical & Dupla Caixa",
+      descricao: "Análise e caixas comparativas (Azul-Marinho + Dourada) à esquerda com fotografia vertical à direita.",
+      svg: '<svg viewBox="0 0 80 56"><rect x="4" y="4" width="44" height="24" fill="#e2e8f0"/><rect x="4" y="32" width="20" height="20" fill="#0f2537"/><rect x="28" y="32" width="20" height="20" fill="#f3be4c"/><rect x="52" y="4" width="24" height="48" fill="#64748b"/></svg>'
+    },
+    "10": {
+      id: "10",
+      nome: "Caderno Executivo Modular (2×2)",
+      descricao: "Bloco analítico e KPI à esquerda ao lado de mosaico 2×2 combinando fotos, texto e caixa à direita.",
+      svg: '<svg viewBox="0 0 80 56"><rect x="4" y="4" width="24" height="48" fill="#0f2537"/><rect x="31" y="4" width="21" height="22" fill="#64748b"/><rect x="55" y="4" width="21" height="22" fill="#e2e8f0"/><rect x="31" y="30" width="21" height="22" fill="#cbd5e1"/><rect x="55" y="30" width="21" height="22" fill="#f3be4c"/></svg>'
+    },
+    "11": {
+      id: "11",
+      nome: "Padrão Jornal (Horizontal Clássico)",
+      descricao: "Estilo portal de notícias tradicional: foto ampla com crédito abaixo, mini parágrafos horizontais, intertítulos em negrito e tags.",
+      svg: '<svg viewBox="0 0 80 56"><rect x="10" y="4" width="60" height="20" rx="2" fill="#64748b"/><rect x="10" y="28" width="60" height="5" fill="#cbd5e1"/><rect x="10" y="35" width="46" height="4" fill="#0f2537"/><rect x="10" y="42" width="60" height="5" fill="#e2e8f0"/><rect x="10" y="50" width="16" height="3" rx="1.5" fill="#c8942b"/><rect x="28" y="50" width="16" height="3" rx="1.5" fill="#c8942b"/></svg>'
+    }
+  };
+
+  function getPresetBlueprint(layoutId) {
+    switch (layoutId) {
+      case "02":
+        return [
+          { tipo: "imagem", colSpan: 7, minHeight: 280, overlay: false },
+          { tipo: "texto", colSpan: 5 },
+          { tipo: "texto", colSpan: 4 },
+          { tipo: "intertitulo", colSpan: 4 },
+          { tipo: "caixa", colSpan: 4, estilo: "azul" }
+        ];
+      case "03":
+        return [
+          { tipo: "imagem", colSpan: 8, minHeight: 290, overlay: true },
+          { tipo: "kpi", colSpan: 4, tema: "dourado" },
+          { tipo: "texto", colSpan: 6 },
+          { tipo: "caixa", colSpan: 6, estilo: "azul" },
+          { tipo: "imagem", colSpan: 12, minHeight: 220, overlay: false }
+        ];
+      case "04":
+        return [
+          { tipo: "texto", colSpan: 4 },
+          { tipo: "imagem", colSpan: 4, minHeight: 260, overlay: false },
+          { tipo: "kpi", colSpan: 4, tema: "azul" },
+          { tipo: "citacao", colSpan: 6 },
+          { tipo: "caixa", colSpan: 6, estilo: "dourado" }
+        ];
+      case "05":
+        return [
+          { tipo: "texto", colSpan: 6 },
+          { tipo: "imagem", colSpan: 6, minHeight: 260, overlay: true },
+          { tipo: "imagem", colSpan: 5, minHeight: 250, overlay: false },
+          { tipo: "texto", colSpan: 7 }
+        ];
+      case "06":
+        return [
+          { tipo: "caixa", colSpan: 4, estilo: "azul" },
+          { tipo: "imagem", colSpan: 8, minHeight: 260, overlay: false },
+          { tipo: "kpi", colSpan: 4, tema: "dourado" },
+          { tipo: "texto", colSpan: 8 }
+        ];
+      case "07":
+        return [
+          { tipo: "imagem", colSpan: 5, minHeight: 210, overlay: false },
+          { tipo: "imagem", colSpan: 4, minHeight: 210, overlay: false },
+          { tipo: "kpi", colSpan: 3, tema: "dourado" },
+          { tipo: "texto", colSpan: 6, lead: true },
+          { tipo: "texto", colSpan: 6 }
+        ];
+      case "08":
+        return [
+          { tipo: "texto", colSpan: 4 },
+          { tipo: "imagem", colSpan: 4, minHeight: 280, overlay: false },
+          { tipo: "texto", colSpan: 4 },
+          { tipo: "caixa", colSpan: 12, estilo: "dourado" }
+        ];
+      case "09":
+        return [
+          { tipo: "texto", colSpan: 7 },
+          { tipo: "imagem", colSpan: 5, minHeight: 340, overlay: false },
+          { tipo: "caixa", colSpan: 6, estilo: "azul" },
+          { tipo: "caixa", colSpan: 6, estilo: "dourado" }
+        ];
+      case "10":
+        return [
+          { tipo: "kpi", colSpan: 4, tema: "azul" },
+          { tipo: "imagem", colSpan: 4, minHeight: 220, overlay: false },
+          { tipo: "texto", colSpan: 4 },
+          { tipo: "citacao", colSpan: 4 },
+          { tipo: "imagem", colSpan: 4, minHeight: 220, overlay: false },
+          { tipo: "caixa", colSpan: 4, estilo: "dourado" }
+        ];
+      case "11":
+        return [
+          { tipo: "imagem", colSpan: 12, minHeight: 370, overlay: false },
+          { tipo: "texto", colSpan: 12 },
+          { tipo: "intertitulo", colSpan: 12 },
+          { tipo: "texto", colSpan: 12 },
+          { tipo: "citacao", colSpan: 12 }
+        ];
+      case "01":
+      default:
+        return [
+          { tipo: "imagem", colSpan: 7, minHeight: 290, overlay: true },
+          { tipo: "texto", colSpan: 5 },
+          { tipo: "texto", colSpan: 4 },
+          { tipo: "imagem", colSpan: 4, minHeight: 210, overlay: false },
+          { tipo: "caixa", colSpan: 4, estilo: "dourado" }
+        ];
+    }
+  }
+
+  function createEmptyBlockData(spec) {
+    switch (spec.tipo) {
+      case "texto":
+        return makeBlock("texto", spec.colSpan, { html: "" }, { isLead: !!spec.lead });
+      case "intertitulo":
+        return makeBlock("intertitulo", spec.colSpan, { titulo: "", subtitulo: "" });
+      case "imagem":
+        return makeBlock("imagem", spec.colSpan, { src: "", overlayTitulo: spec.overlay ? "" : "", usarOverlay: !!spec.overlay, legenda: "", fonte: "" }, { minHeight: spec.minHeight || 240 });
+      case "caixa":
+        return makeBlock("caixa", spec.colSpan, { titulo: "", html: "", estilo: spec.estilo || "dourado" });
+      case "citacao":
+        return makeBlock("citacao", spec.colSpan, { texto: "", autor: "" });
+      case "kpi":
+        return makeBlock("kpi", spec.colSpan, { valor: "", rotulo: "", detalhe: "", tema: spec.tema || "azul" });
+      case "grafico":
+        return makeBlock("grafico", spec.colSpan, {
+          tipoGrafico: "bar",
+          titulo: "",
+          unidade: "",
+          fonte: "",
+          labels: ["2023", "2024", "2025"],
+          series: [{ nome: "Série 1", cor: "#0f2537", valores: [100, 115, 130] }]
+        }, { minHeight: spec.minHeight || 270 });
+      case "tabela":
+        return makeBlock("tabela", spec.colSpan, {
+          titulo: "",
+          colunas: ["Indicador", "Período Ant.", "Atual", "Var. %"],
+          linhas: [["Item 1", "", "", ""], ["Item 2", "", "", ""]],
+          fonte: ""
+        });
+      case "cta":
+        return makeBlock("cta", spec.colSpan, { texto: "", url: "agro.html" });
+      case "divisor":
+        return makeBlock("divisor", spec.colSpan, {});
+      default:
+        return makeBlock("texto", spec.colSpan, { html: "" });
+    }
+  }
+
+  function buildBlankPost(layoutId) {
+    const lid = LAYOUTS[layoutId] ? layoutId : "01";
+    const bp = getPresetBlueprint(lid);
+    return {
+      id: "post_" + Date.now().toString(36),
+      status: "draft",
+      tema: "",
+      data_iso: new Date().toISOString().slice(0, 10),
+      data_extenso: formatDatePt(new Date().toISOString().slice(0, 10)),
+      autor: "",
+      cargo_autor: "Economista JET",
+      titulo: "",
+      subtitulo: "",
+      capa_url: "",
+      tags: [],
+      layout_base: lid,
+      layout_customizado: false,
+      blocos: bp.map(createEmptyBlockData)
+    };
+  }
+
+  // Remapeia blocos existentes ao trocar de Layout preservando todo o conteúdo já escrito
+  function applyLayoutPresetToPost(post, newLayoutId) {
+    const lid = LAYOUTS[newLayoutId] ? newLayoutId : "01";
+    const oldBlocks = Array.isArray(post.blocos) ? post.blocos.map(b => JSON.parse(JSON.stringify(b))) : [];
+    const bp = getPresetBlueprint(lid);
+    const pool = {};
+    oldBlocks.forEach(b => {
+      if (!pool[b.tipo]) pool[b.tipo] = [];
+      pool[b.tipo].push(b);
+    });
+
+    const newBlocks = bp.map(spec => {
+      const matchList = pool[spec.tipo];
+      if (matchList && matchList.length > 0) {
+        const reused = matchList.shift();
+        reused.colSpan = spec.colSpan;
+        if (spec.minHeight) reused.minHeight = spec.minHeight;
+        if (spec.tipo === "imagem" && reused.dados) reused.dados.usarOverlay = !!spec.overlay;
+        if (spec.tipo === "caixa" && reused.dados && spec.estilo) reused.dados.estilo = spec.estilo;
+        if (spec.tipo === "kpi" && reused.dados && spec.tema) reused.dados.tema = spec.tema;
+        if (spec.tipo === "texto") reused.isLead = !!spec.lead;
+        return reused;
+      }
+      return createEmptyBlockData(spec);
+    });
+
+    // Blocos extras criados pelo redator (ex: gráficos, tabelas, fotos adicionais) permanecem preservados na sequência
+    Object.keys(pool).forEach(k => {
+      pool[k].forEach(extraBlk => newBlocks.push(extraBlk));
+    });
+
+    post.layout_base = lid;
+    post.blocos = newBlocks;
+    return post;
+  }
+
+  const MESES_PT = [
+    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+  ];
+
+  function formatDatePt(isoStr) {
+    if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "";
+    const parts = isoStr.split("-");
+    const y = parts[0];
+    const m = parseInt(parts[1], 10);
+    const d = parseInt(parts[2], 10);
+    return `${String(d).padStart(2, "0")} de ${MESES_PT[m - 1] || ""} de ${y}`;
+  }
+
+  const chartInstances = new Map();
+
+  // Plugin leve do Chart.js para exibir sempre rótulos numéricos sobre barras/pontos
+  const jetValueLabelsPlugin = {
+    id: "jetValueLabels",
+    afterDatasetsDraw(chart) {
+      const ctx = chart.ctx;
+      const chartType = chart.config.type;
+      ctx.save();
+      ctx.font = "700 10.5px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+
+      chart.data.datasets.forEach((dataset, dsIdx) => {
+        const meta = chart.getDatasetMeta(dsIdx);
+        if (!meta || meta.hidden) return;
+        meta.data.forEach((el, idx) => {
+          const val = dataset.data[idx];
+          if (val === null || val === undefined || isNaN(val)) return;
+          const labelTxt = Number(val).toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+          const pos = el.tooltipPosition();
+          if (chartType === "doughnut" || chartType === "pie") {
+            ctx.fillStyle = "#ffffff";
+            ctx.textBaseline = "middle";
+            ctx.fillText(labelTxt, pos.x, pos.y);
+          } else if (chart.options.indexAxis === "y") {
+            ctx.fillStyle = "#0f2537";
+            ctx.textAlign = "left";
+            ctx.textBaseline = "middle";
+            ctx.fillText(labelTxt, pos.x + 6, pos.y);
+          } else {
+            ctx.fillStyle = dsIdx === 0 ? "#0f2537" : "#9a6c11";
+            ctx.textBaseline = "bottom";
+            ctx.fillText(labelTxt, pos.x, pos.y - 4);
+          }
+        });
+      });
+      ctx.restore();
+    }
+  };
+
+  function mountBlockChart(canvasEl, blk) {
+    if (!global.Chart || !canvasEl) return;
+    const prev = chartInstances.get(canvasEl);
+    if (prev) {
+      try { prev.destroy(); } catch (_) {}
+      chartInstances.delete(canvasEl);
+    }
+    const d = blk.dados || {};
+    const tipo = d.tipoGrafico || "bar";
+    const isHorizontal = tipo === "horizontalBar";
+    const realType = isHorizontal ? "bar" : tipo;
+    const palette = ["#0f2537", "#c8942b", "#0b3948", "#16a34a", "#64748b"];
+    const datasets = (d.series || []).map((s, idx) => {
+      const cor = s.cor || palette[idx % palette.length];
+      return {
+        label: s.nome || ("Série " + (idx + 1)),
+        data: (s.valores || []).map(v => Number(v) || 0),
+        backgroundColor: realType === "doughnut" ? palette : (realType === "line" ? "rgba(15,37,55,0.12)" : cor),
+        borderColor: cor,
+        borderWidth: realType === "line" ? 2.5 : 1,
+        tension: 0.25,
+        fill: false,
+        borderRadius: realType === "bar" ? 4 : 0
+      };
+    });
+
+    const instance = new global.Chart(canvasEl.getContext("2d"), {
+      type: realType,
+      data: {
+        labels: d.labels || [],
+        datasets: datasets
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        indexAxis: isHorizontal ? "y" : "x",
+        layout: { padding: { top: 20, right: isHorizontal ? 38 : 14, left: 6, bottom: 4 } },
+        plugins: {
+          legend: {
+            display: datasets.length > 1 || realType === "doughnut",
+            position: "bottom",
+            labels: { boxWidth: 11, font: { size: 11, family: "Plus Jakarta Sans" } }
+          },
+          tooltip: { enabled: true }
+        },
+        scales: realType === "doughnut" ? {} : {
+          x: {
+            grid: { display: isHorizontal, color: "#f1f5f9" },
+            ticks: { font: { size: 10.5 } }
+          },
+          y: {
+            grid: { display: !isHorizontal, color: "#f1f5f9" },
+            ticks: { font: { size: 10.5 } },
+            grace: "15%"
+          }
+        }
+      },
+      plugins: [jetValueLabelsPlugin]
+    });
+    chartInstances.set(canvasEl, instance);
+  }
+
+  function renderBlockInnerHtml(blk, opts) {
+    const imgPrefix = (opts && opts.imgPrefix) || "";
+    const editable = !!(opts && opts.editable);
+    const d = blk.dados || {};
+
+    switch (blk.tipo) {
+      case "texto": {
+        const html = sanitizeRichHtml(d.html || "");
+        const leadCls = blk.isLead ? " jet-is-lead" : "";
+        if (editable) {
+          return `<div class="jet-blk-texto${leadCls} jet-ed-rich" contenteditable="true" data-field="html" data-placeholder="Digite os parágrafos da análise econômica aqui (selecione o texto para formatar)...">${html}</div>`;
+        }
+        return `<div class="jet-blk-texto${leadCls}">${html || "<p></p>"}</div>`;
+      }
+
+      case "intertitulo": {
+        if (editable) {
+          return `
+            <div class="jet-blk-intertitulo">
+              <h3 contenteditable="true" class="jet-ed-inline" data-field="titulo" data-placeholder="Digite o intertítulo da seção...">${escHtml(d.titulo || "")}</h3>
+              ${d.subtitulo !== undefined ? `<p contenteditable="true" class="jet-ed-inline" data-field="subtitulo" data-placeholder="Subtítulo opcional da seção...">${escHtml(d.subtitulo || "")}</p>` : ""}
+            </div>`;
+        }
+        return `
+          <div class="jet-blk-intertitulo">
+            <h3>${escHtml(d.titulo || "")}</h3>
+            ${d.subtitulo ? `<p>${escHtml(d.subtitulo)}</p>` : ""}
+          </div>`;
+      }
+
+      case "imagem": {
+        const src = resolveImgUrl(d.src || "", imgPrefix);
+        const hStyle = blk.minHeight ? `height:${parseInt(blk.minHeight, 10)}px;` : "min-height:220px;";
+        const focusPos = d.focusPos || "50% 50%";
+        const hasOverlay = !!(d.usarOverlay && (d.overlayTitulo || editable));
+        const innerImg = src
+          ? `<img src="${escHtml(src)}" alt="${escHtml(d.legenda || "Imagem da matéria")}" style="object-position:${escHtml(focusPos)};" />`
+          : `<div class="jet-blk-imagem-empty"><span>Nenhuma imagem selecionada</span><small>${editable ? "Use o botão 'Enviar Imagem do PC' no painel do bloco ou clique para escolher" : ""}</small></div>`;
+        const overlayHtml = hasOverlay
+          ? `<div class="jet-blk-imagem-overlay">${editable
+              ? `<h4 contenteditable="true" class="jet-ed-inline" style="pointer-events:auto;width:100%;" data-field="overlayTitulo" data-placeholder="Título sobreposto na imagem...">${escHtml(d.overlayTitulo || "")}</h4>`
+              : `<h4>${escHtml(d.overlayTitulo || "")}</h4>`
+            }</div>`
+          : "";
+        const capHtml = editable
+          ? `<div class="jet-blk-imagem-caption"><span contenteditable="true" class="jet-ed-inline" data-field="legenda" data-placeholder="Legenda da imagem...">${escHtml(d.legenda || "")}</span> · <span contenteditable="true" class="jet-ed-inline jet-blk-imagem-fonte" data-field="fonte" data-placeholder="Foto: Crédito / Fonte">${escHtml(d.fonte || "")}</span></div>`
+          : ((d.legenda || d.fonte)
+              ? `<div class="jet-blk-imagem-caption">${escHtml(d.legenda || "")}${d.legenda && d.fonte ? " — " : ""}${d.fonte ? `<span class="jet-blk-imagem-fonte">${escHtml(d.fonte)}</span>` : ""}</div>`
+              : "");
+        return `
+          <div class="jet-blk-imagem">
+            <div class="jet-blk-imagem-frame" style="${hStyle}">${innerImg}${overlayHtml}</div>
+            ${capHtml}
+          </div>`;
+      }
+
+      case "caixa": {
+        const est = d.estilo || "dourado";
+        const bodyHtml = sanitizeRichHtml(d.html || "");
+        if (editable) {
+          return `
+            <div class="jet-blk-caixa estilo-${escHtml(est)}">
+              <h4 contenteditable="true" class="jet-ed-inline" data-field="titulo" data-placeholder="Título da caixa destacada...">${escHtml(d.titulo || "")}</h4>
+              <div class="jet-blk-caixa-body jet-ed-rich" contenteditable="true" data-field="html" data-placeholder="Escreva pontos-chave ou informações de destaque...">${bodyHtml}</div>
+            </div>`;
+        }
+        return `
+          <div class="jet-blk-caixa estilo-${escHtml(est)}">
+            ${d.titulo ? `<h4>${escHtml(d.titulo)}</h4>` : ""}
+            <div class="jet-blk-caixa-body">${bodyHtml}</div>
+          </div>`;
+      }
+
+      case "citacao": {
+        if (editable) {
+          return `
+            <div class="jet-blk-citacao">
+              <blockquote contenteditable="true" class="jet-ed-inline" data-field="texto" data-placeholder="Digite uma citação ou frase de destaque...">${escHtml(d.texto || "")}</blockquote>
+              <cite contenteditable="true" class="jet-ed-inline" data-field="autor" data-placeholder="Fonte ou autor da citação (opcional)...">${escHtml(d.autor || "")}</cite>
+            </div>`;
+        }
+        return `
+          <div class="jet-blk-citacao">
+            <blockquote>${escHtml(d.texto || "")}</blockquote>
+            ${d.autor ? `<cite>${escHtml(d.autor)}</cite>` : ""}
+          </div>`;
+      }
+
+      case "kpi": {
+        const tm = d.tema || "azul";
+        if (editable) {
+          return `
+            <div class="jet-blk-kpi tema-${escHtml(tm)}">
+              <div class="jet-blk-kpi-val jet-ed-inline" contenteditable="true" data-field="valor" data-placeholder="0,0 Mi">${escHtml(d.valor || "")}</div>
+              <div class="jet-blk-kpi-lbl jet-ed-inline" contenteditable="true" data-field="rotulo" data-placeholder="Rótulo do indicador">${escHtml(d.rotulo || "")}</div>
+              <div class="jet-blk-kpi-delta jet-ed-inline" contenteditable="true" data-field="detalhe" data-placeholder="Variação ou contexto (opcional)">${escHtml(d.detalhe || "")}</div>
+            </div>`;
+        }
+        return `
+          <div class="jet-blk-kpi tema-${escHtml(tm)}">
+            <div class="jet-blk-kpi-val">${escHtml(d.valor || "")}</div>
+            <div class="jet-blk-kpi-lbl">${escHtml(d.rotulo || "")}</div>
+            ${d.detalhe ? `<div class="jet-blk-kpi-delta">${escHtml(d.detalhe)}</div>` : ""}
+          </div>`;
+      }
+
+      case "grafico": {
+        const hBox = blk.minHeight ? `${Math.max(190, parseInt(blk.minHeight, 10) - 65)}px` : "230px";
+        return `
+          <div class="jet-blk-grafico">
+            <div class="jet-blk-grafico-head">
+              <h4>${escHtml(d.titulo || "Gráfico Analítico")}</h4>
+              ${d.unidade ? `<span class="jet-blk-grafico-unit">${escHtml(d.unidade)}</span>` : ""}
             </div>
-            <div class="l09-twin-boxes">
-              <div class="jet-mag-navy-box">
-                <div class="jet-mag-kpi-big">R$ 183,4 Mi</div>
-                <div class="jet-mag-kpi-lbl" style="color:#cbd5e1;margin-bottom:8px;">Valor Total da Produção Florestal e Extrativa (PEVS)</div>
-                <div style="font-size:0.80rem;font-style:italic;color:#e2e8f0;">“Os 132,8 mil hectares de florestas plantadas convivem com cadeias extrativas nativas de forte capilaridade social no Bico do Papagaio.”</div>
-              </div>
-              <div class="jet-mag-gold-box">
-                <h4>Síntese Florestal (PEVS)</h4>
-                <ul class="jet-mag-list"><li>Produção anual total apurada atinge R$ 183,4 milhões no Estado.</li><li>Área de florestas plantadas alcança 132,8 mil hectares consolidados.</li><li>Extrativismo vegetal preserva cadeias socioprodutivas no Cerrado e Bico do Papagaio.</li></ul>
-              </div>
+            <div class="jet-blk-grafico-canvas-box" style="height:${hBox};">
+              <canvas data-chart-block="${escHtml(blk.id)}"></canvas>
             </div>
+            ${d.fonte ? `<div class="jet-blk-grafico-fonte">${escHtml(d.fonte)}</div>` : ""}
+          </div>`;
+      }
+
+      case "tabela": {
+        const cols = Array.isArray(d.colunas) ? d.colunas : [];
+        const rows = Array.isArray(d.linhas) ? d.linhas : [];
+        const ths = cols.map(c => `<th>${escHtml(c)}</th>`).join("");
+        const trs = rows.map(r => `<tr>${cols.map((_, ci) => `<td>${escHtml((r && r[ci]) || "")}</td>`).join("")}</tr>`).join("");
+        return `
+          <div class="jet-blk-tabela">
+            ${d.titulo ? `<h4>${escHtml(d.titulo)}</h4>` : ""}
+            <div class="jet-blk-tabela-scroll">
+              <table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>
+            </div>
+            ${d.fonte ? `<div class="jet-blk-tabela-fonte">${escHtml(d.fonte)}</div>` : ""}
+          </div>`;
+      }
+
+      case "cta": {
+        const txt = d.texto || "Explorar Painel Agropecuário →";
+        const url = d.url || "agro.html";
+        return `<div class="jet-blk-cta-wrap"><a href="${escHtml(url)}" class="jet-mag-cta">${escHtml(txt)}</a></div>`;
+      }
+
+      case "divisor":
+        return `<hr class="jet-blk-divisor" />`;
+
+      default:
+        return `<div class="jet-blk-texto">${sanitizeRichHtml(d.html || "")}</div>`;
+    }
+  }
+
+  function isBlockEmpty(blk) {
+    if (!blk || !blk.dados) return true;
+    const d = blk.dados;
+    const stripHtml = s => String(s || "").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim();
+    switch (blk.tipo) {
+      case "texto": return !stripHtml(d.html);
+      case "intertitulo": return !String(d.titulo || "").trim() && !String(d.subtitulo || "").trim();
+      case "imagem": return !String(d.src || "").trim();
+      case "caixa": return !String(d.titulo || "").trim() && !stripHtml(d.html);
+      case "citacao": return !String(d.texto || "").trim();
+      case "kpi": return !String(d.valor || "").trim() && !String(d.rotulo || "").trim();
+      case "cta": return !String(d.texto || "").trim();
+      case "grafico": return !Array.isArray(d.labels) || d.labels.length === 0;
+      case "tabela": return !Array.isArray(d.linhas) || d.linhas.length === 0;
+      default: return false;
+    }
+  }
+
+  function renderPost(containerEl, post, opts) {
+    if (!containerEl || !post) return;
+    const options = opts || {};
+    const layoutId = LAYOUTS[post.layout_base] ? post.layout_base : "01";
+    const dataExt = post.data_extenso || formatDatePt(post.data_iso) || "";
+    const tema = post.tema || "Agronegócio";
+    const autor = post.autor || "";
+    const cargo = post.cargo_autor || "";
+    const titulo = post.titulo || (options.editable ? "Sem título definido" : "");
+    const subtitulo = post.subtitulo || "";
+    const tags = Array.isArray(post.tags) ? post.tags.filter(Boolean) : [];
+    const rawBlocks = Array.isArray(post.blocos) ? post.blocos : [];
+    const blocks = options.editable ? rawBlocks : rawBlocks.filter(b => !isBlockEmpty(b));
+
+    const ribbonHtml = layoutId === "01"
+      ? `<div class="jet-mag-layout-ribbon"><div class="jet-mag-ribbon-tag">${escHtml(tema)}</div><div class="jet-mag-ribbon-bar"></div></div>`
+      : "";
+
+    const tagsHtml = tags.length > 0
+      ? `<div class="jet-mag-tags-band">
+           <h5>Assuntos Relacionados</h5>
+           <div class="jet-mag-tags-list">${tags.map(t => `<span class="jet-mag-tag-chip">${escHtml(t)}</span>`).join("")}</div>
+         </div>`
+      : "";
+
+    const blocksHtml = blocks.map((blk, idx) => {
+      const span = Math.min(12, Math.max(3, parseInt(blk.colSpan || 12, 10)));
+      const inner = renderBlockInnerHtml(blk, options);
+      if (options.renderBlockWrapper) {
+        return options.renderBlockWrapper(blk, idx, span, inner);
+      }
+      return `<div class="jet-blk-cell jet-col-${span}" data-block-id="${escHtml(blk.id)}">${inner}</div>`;
+    }).join("\n");
+
+    containerEl.innerHTML = `
+      <article class="jet-mag-sheet" data-layout="${escHtml(layoutId)}">
+        <div class="jet-mag-topbar">
+          <div class="jet-mag-topbar-brand">
+            <span class="jet-mag-mini-badge">JET</span>
+            <span>Jornal Econômico do Tocantins</span>
           </div>
-          <div class="l09-tall-photo">
-            <img class="bg" src="../imagens/silvicultura_eucalipto_to.jpg" alt="Base Florestal Plantada no Tocantins" />
-            <div class="l09-tall-overlay">
-              <div>
-                <span style="display:inline-block;background:#c8942b;color:#0f2537;padding:3px 9px;border-radius:3px;font-size:0.68rem;font-weight:800;text-transform:uppercase;">Florestal &amp; PEVS</span>
-                <h3 style="font-family:'Newsreader',serif;font-size:1.35rem;font-weight:800;color:#ffffff;margin:10px 0 0 0;">Base Florestal Plantada no Tocantins</h3>
-              </div>
-              <div style="background:rgba(15,37,55,0.86);border:1px solid rgba(255,255,255,0.2);border-radius:4px;padding:10px;">
-                <div class="jet-mag-photo-frame" style="height:105px;margin-bottom:6px;">
-                  <img src="../imagens/cerrado_extrativismo_to.jpg" alt="Extrativismo sustentável de amêndoas de babaçu, pequi e produtos não madeireiros gera renda em comunidades rurais." />
-                </div>
-                <div style="font-size:0.75rem;color:#e2e8f0;line-height:1.4;">Extrativismo sustentável de amêndoas de babaçu, pequi e produtos não madeireiros gera renda em comunidades rurais.</div>
-              </div>
-            </div>
+          <div class="jet-mag-topbar-meta">
+            <span class="jet-mag-tema-pill">${escHtml(tema)}</span>
+            <span>${escHtml(dataExt)}</span>
           </div>
         </div>
-      </div>
-    <div class="jet-mag-footer">
-      <div>Por <strong>Lorenzo Costa</strong> • Economista JET &nbsp;|&nbsp; <span style="color:#64748b;">24 de Novembro de 2026 (Layout 09)</span></div>
-      <a href="../../index.html#banco-de-dados" class="jet-mag-cta">Baixar Série Histórica da PEVS no Banco de Dados →</a>
-    </div></article></div>
+        ${ribbonHtml}
+        <header class="jet-mag-core-header">
+          <span class="jet-mag-core-kicker">${escHtml(tema)}</span>
+          <h1 class="jet-mag-core-title">${escHtml(titulo)}</h1>
+          ${subtitulo ? `<p class="jet-mag-core-sub">${escHtml(subtitulo)}</p>` : ""}
+          <div class="jet-mag-core-byline">
+            ${autor ? `<span>Por <strong>${escHtml(autor)}</strong>${cargo ? ` • ${escHtml(cargo)}` : ""}</span>` : ""}
+            ${dataExt ? `<span>Publicado em ${escHtml(dataExt)}</span>` : ""}
+          </div>
+        </header>
+        <div class="jet-mag-blocks-wrap">
+          <div class="jet-mag-grid" data-jet-grid="true">
+            ${blocksHtml}
+          </div>
+        </div>
+        ${tagsHtml}
+        <footer class="jet-mag-footer">
+          <div>
+            <strong>${escHtml(autor || "Equipe Econômica JET")}</strong>
+            ${cargo ? ` &nbsp;·&nbsp; ${escHtml(cargo)}` : ""}
+            ${dataExt ? ` &nbsp;·&nbsp; ${escHtml(dataExt)}` : ""}
+          </div>
+          <div>
+            <span>Jornal Econômico do Tocantins • Editoria ${escHtml(tema)}</span>
+          </div>
+        </footer>
+      </article>
+    `;
+
+    // Monta os gráficos Chart.js dentro do artigo renderizado
+    blocks.forEach(blk => {
+      if (blk.tipo === "grafico") {
+        const cvs = containerEl.querySelector(`canvas[data-chart-block="${blk.id}"]`);
+        if (cvs) mountBlockChart(cvs, blk);
+      }
+    });
+  }
+
+  global.JETFeedRenderer = {
+    THEMES,
+    AUTHORS_PRESETS,
+    LAYOUTS,
+    escHtml,
+    sanitizeRichHtml,
+    resolveImgUrl,
+    formatDatePt,
+    nextBlockId,
+    makeBlock,
+    createEmptyBlockData,
+    buildBlankPost,
+    applyLayoutPresetToPost,
+    mountBlockChart,
+    renderBlockInnerHtml,
+    renderPost
+  };
+})(window);</script>
+  <script>
+    (function() {
+      const posts = [
+  {
+    "id": "2026-11-30_safra_conab_lspa",
+    "status": "published",
+    "tema": "Lavouras",
+    "data_iso": "2026-11-30",
+    "data_extenso": "30 de Novembro de 2026",
+    "autor": "Lorenzo Costa & Tarcisio Iago",
+    "cargo_autor": "Economistas JET",
+    "titulo": "Sucessão Soja-Milho 2ª Safra Eleva Produção do Tocantins ao Recorde de 9,23 Milhões de Toneladas",
+    "subtitulo": "Ganho de escala produtiva por hectare supera a expansão física de área colhida na última década e consolida os polos agrícolas tocantinenses no corredor exportador do Arco Norte.",
+    "capa_url": "feed/imagens/soja_colheita_to.jpg",
+    "tags": [
+      "Lavouras",
+      "Tocantins",
+      "Safra & Grãos"
+    ],
+    "layout_base": "01",
+    "layout_customizado": false,
+    "criado_em": "2026-11-30T12:00:00Z",
+    "atualizado_em": "2026-12-05T00:58:52Z",
+    "blocos": [
+      {
+        "id": "2026-11-30_safra_conab_lspa_b1",
+        "tipo": "imagem",
+        "colSpan": 7,
+        "dados": {
+          "src": "feed/imagens/soja_colheita_to.jpg",
+          "overlayTitulo": "Safra Tocantinense Supera Marca de 9,23 Mi de Toneladas",
+          "usarOverlay": true,
+          "legenda": "Colheita mecanizada em talhões de dupla safra nos polos de Campos Lindos, Porto Nacional e Pedro Afonso.",
+          "fonte": "Acervo JET"
+        },
+        "minHeight": 290
+      },
+      {
+        "id": "2026-11-30_safra_conab_lspa_b2",
+        "tipo": "texto",
+        "colSpan": 5,
+        "dados": {
+          "html": "<p><strong>Ganho de Produtividade e Dupla Safra no Cerrado<\/strong><\/p><p>Os números consolidados da CONAB e do LSPA/IBGE confirmam uma mudança estrutural no padrão produtivo do campo tocantinense: enquanto a área plantada avançou de 1,30 milhão para 2,40 milhões de hectares em dez anos, o volume físico de grãos saltou de 4,34 milhões para 9,23 milhões de toneladas.<\/p><p>Esse descolamento entre volume e área traduz a consolidação do sistema soja precoce + milho segunda safra (safrinha) nos mesmos talhões agrícolas, elevando a produtividade média e diluindo custos fixos com maquinário, assistência técnica e infraestrutura de pós-colheita.<\/p>"
+        },
+        "isLead": true
+      },
+      {
+        "id": "2026-11-30_safra_conab_lspa_b3",
+        "tipo": "texto",
+        "colSpan": 4,
+        "dados": {
+          "html": "<p><strong>Concentração em Polos e Escoamento pelo Arco Norte<\/strong><\/p><p>Municípios como Campos Lindos, Pedro Afonso, Porto Nacional e Silvanópolis respondem pela maior parcela do valor bruto agrícola estadual, sustentado também pela estabilidade produtiva do arroz irrigado nas várzeas do Formoso e de Lagoa da Confusão.<\/p><p>Com a integração entre pátios ferroviários da Norte-Sul e os portos do Arco Norte, a cadeia de grãos ganha previsibilidade logística e maior margem líquida para reinvestimento na safra 2026/27.<\/p>"
+        }
+      },
+      {
+        "id": "2026-11-30_safra_conab_lspa_b4",
+        "tipo": "imagem",
+        "colSpan": 4,
+        "dados": {
+          "src": "feed/imagens/logistica_graos_to.jpg",
+          "overlayTitulo": "",
+          "usarOverlay": false,
+          "legenda": "Ampliação da capacidade estática de armazenagem e terminais ferroviários reduz o frete rural na entressafra.",
+          "fonte": "Acervo JET"
+        },
+        "minHeight": 220
+      },
+      {
+        "id": "2026-11-30_safra_conab_lspa_b5",
+        "tipo": "caixa",
+        "colSpan": 4,
+        "dados": {
+          "titulo": "Destaques da Safra",
+          "html": "<ul><li>Soja em grão supera 5,08 milhões de toneladas na estimativa LSPA/IBGE.<\/li><li>Milho 2ª safra consolida o segundo maior volume físico da pauta estadual.<\/li><li>Valor Bruto da PAM supera R$ 15,07 bilhões em toda a rede municipal.<\/li><\/ul>",
+          "estilo": "dourado"
+        }
+      },
+      {
+        "id": "2026-11-30_safra_conab_lspa_b7",
+        "tipo": "citacao",
+        "colSpan": 8,
+        "dados": {
+          "texto": "O volume colhido no Tocantins cresceu 112,7% em dez safras, superando com folga a expansão de 84,6% da área plantada.",
+          "autor": "Lorenzo Costa & Tarcisio Iago"
+        }
+      },
+      {
+        "id": "2026-11-30_safra_conab_lspa_b6",
+        "tipo": "kpi",
+        "colSpan": 4,
+        "dados": {
+          "valor": "9,23 Mi t",
+          "rotulo": "Produção Total de Grãos • Safra 2025/26 (CONAB)",
+          "detalhe": "SAFRA & LOGÍSTICA • CONAB / LSPA",
+          "tema": "azul"
+        }
+      },
+      {
+        "id": "2026-11-30_safra_conab_lspa_b8",
+        "tipo": "cta",
+        "colSpan": 12,
+        "dados": {
+          "texto": "Explorar Lavouras e Safra no Painel Agropecuário →",
+          "url": "agro.html#lavouras-e-safra"
+        }
+      }
+    ]
+  },
+  {
+    "id": "2026-11-28_comex_forecast",
+    "status": "published",
+    "tema": "Comércio Exterior",
+    "data_iso": "2026-11-28",
+    "data_extenso": "28 de Novembro de 2026",
+    "autor": "Lorenzo Costa & Tarcisio Iago",
+    "cargo_autor": "Economistas JET",
+    "titulo": "Agropecuária Responde por 95,2% da Pauta Exportadora e Projeta US$ 3,69 Bilhões até 2030",
+    "subtitulo": "Índices próprios do ICEX-Agro JET mostram sustentação de receitas cambiais mesmo após oscilações nos preços internacionais das commodities agrícolas e proteicas.",
+    "capa_url": "feed/imagens/exportacao_porto_graos.jpg",
+    "tags": [
+      "Comércio Exterior",
+      "Tocantins",
+      "Comércio Exterior"
+    ],
+    "layout_base": "03",
+    "layout_customizado": false,
+    "criado_em": "2026-11-28T12:00:00Z",
+    "atualizado_em": "2026-12-05T00:58:52Z",
+    "blocos": [
+      {
+        "id": "2026-11-28_comex_forecast_b1",
+        "tipo": "imagem",
+        "colSpan": 8,
+        "dados": {
+          "src": "feed/imagens/exportacao_porto_graos.jpg",
+          "overlayTitulo": "Panorama Exportador Tocantinense",
+          "usarOverlay": true,
+          "legenda": "Embarque graneleiro para os mercados asiático e europeu consolida superávit comercial líquido do setor primário.",
+          "fonte": "Acervo JET"
+        },
+        "minHeight": 290
+      },
+      {
+        "id": "2026-11-28_comex_forecast_b6",
+        "tipo": "kpi",
+        "colSpan": 4,
+        "dados": {
+          "valor": "95,2%",
+          "rotulo": "Participação da Agropecuária nas Exportações do Estado",
+          "detalhe": "COMÉRCIO EXTERIOR & PROJEÇÕES • COMEX STAT / FORECAST",
+          "tema": "dourado"
+        }
+      },
+      {
+        "id": "2026-11-28_comex_forecast_b2",
+        "tipo": "texto",
+        "colSpan": 6,
+        "dados": {
+          "html": "<p><strong>Dinâmica de Preço, Quantum e Receita no ICEX-Agro<\/strong><\/p><p>Segundo o indicador proprietário ICEX-Agro JET (base fixa 2019 = 100), o índice de receita externa atingiu 233,1 pontos em 2026, apoiado fortemente pela expansão física do volume embarcado (Índice de Quantum em 171,4 pontos) frente a um índice de preços médios de 136,1 pontos.<\/p><p>Na ponta importadora, as compras externas do agronegócio permanecem concentradas em fertilizantes NPK, defensivos agrícolas e componentes mecânicos, preservando elevado saldo comercial líquido ao Estado em todos os doze meses analisados.<\/p>"
+        },
+        "isLead": true
+      },
+      {
+        "id": "2026-11-28_comex_forecast_b5",
+        "tipo": "caixa",
+        "colSpan": 6,
+        "dados": {
+          "titulo": "Indicadores-Chave Comex",
+          "html": "<ul><li>Receita ICEX-Agro em 233,1 pts e Quantum físico em 171,4 pts (base 2019 = 100).<\/li><li>Cenário Base 2030 estima US$ 3,69 Bi em exportações agropecuárias.<\/li><li>Cenário Otimista alcança US$ 4,26 Bi com expansão do complexo soja e carnes.<\/li><\/ul>",
+          "estilo": "azul"
+        }
+      },
+      {
+        "id": "2026-11-28_comex_forecast_b4",
+        "tipo": "imagem",
+        "colSpan": 5,
+        "dados": {
+          "src": "feed/imagens/containers_comex_agro.jpg",
+          "overlayTitulo": "",
+          "usarOverlay": false,
+          "legenda": "Movimentação conteinerizada de carnes bovinas e subprodutos amplia diversificação geográfica de destinos.",
+          "fonte": "Acervo JET"
+        },
+        "minHeight": 220
+      },
+      {
+        "id": "2026-11-28_comex_forecast_b3",
+        "tipo": "texto",
+        "colSpan": 7,
+        "dados": {
+          "html": "<p><strong>Trajetórias Econométricas do Boletim FORECAST (2027–2030)<\/strong><\/p><p>A modelagem de cenários do Boletim FORECAST projeta que as vendas externas agropecuárias devem avançar dos atuais patamares para US$ 3,69 bilhões em 2030 no cenário de referência, podendo alcançar US$ 4,26 bilhões sob condições favoráveis de câmbio e demanda asiática.<\/p><p>Esse desempenho ancora a entrada de divisas na economia estadual e reforça a necessidade de agregação de valor industrial em carnes, farelo, óleo vegetal e bioenergia.<\/p>"
+        }
+      },
+      {
+        "id": "2026-11-28_comex_forecast_b8",
+        "tipo": "cta",
+        "colSpan": 12,
+        "dados": {
+          "texto": "Abrir Comércio Exterior no Painel Agropecuário →",
+          "url": "agro.html#comercio-exterior-agro"
+        }
+      }
+    ]
+  },
+  {
+    "id": "2026-11-26_pecuaria_proteina",
+    "status": "published",
+    "tema": "Pecuária",
+    "data_iso": "2026-11-26",
+    "data_extenso": "26 de Novembro de 2026",
+    "autor": "Tarcisio Iago & Lorenzo Costa",
+    "cargo_autor": "Economistas JET",
+    "titulo": "Rebanho Bovino Atinge 11,53 Milhões de Cabeças e Cadeia de Proteína Integra Carne, Leite e Ovos",
+    "subtitulo": "Dados combinados da PPM, Abate Frigorífico, Leite Industrial (PTL) e Ovos Comerciais (POG) revelam maior conversão de grãos em proteína animal dentro do Estado.",
+    "capa_url": "feed/imagens/pecuaria_bovinos_to.jpg",
+    "tags": [
+      "Pecuária",
+      "Tocantins",
+      "Pecuária & Proteína"
+    ],
+    "layout_base": "02",
+    "layout_customizado": false,
+    "criado_em": "2026-11-26T12:00:00Z",
+    "atualizado_em": "2026-12-05T00:58:52Z",
+    "blocos": [
+      {
+        "id": "2026-11-26_pecuaria_proteina_b1",
+        "tipo": "imagem",
+        "colSpan": 7,
+        "dados": {
+          "src": "feed/imagens/pecuaria_bovinos_to.jpg",
+          "overlayTitulo": "Intensificação Pecuária no Tocantins",
+          "usarOverlay": false,
+          "legenda": "Rebanho bovino tocantinense cresce com ganhos de lotação por hectare e maior giro frigorífico trimestral.",
+          "fonte": "Acervo JET"
+        },
+        "minHeight": 290
+      },
+      {
+        "id": "2026-11-26_pecuaria_proteina_b6",
+        "tipo": "kpi",
+        "colSpan": 5,
+        "dados": {
+          "valor": "11,53 Mi",
+          "rotulo": "Efetivo Bovino Estadual (Cabeças — PPM/IBGE)",
+          "detalhe": "PECUÁRIA, LEITE & AVICULTURA • PPM / ABATE / PTL / POG",
+          "tema": "azul"
+        }
+      },
+      {
+        "id": "2026-11-26_pecuaria_proteina_b2",
+        "tipo": "texto",
+        "colSpan": 4,
+        "dados": {
+          "html": "<p><strong>Bovinocultura de Corte e Abates Inspecionados<\/strong><\/p><p>O efetivo bovino registrado pela Pesquisa da Pecuária Municipal (PPM) alcançou 11,53 milhões de cabeças, acompanhado por 362.539 animais abatidos sob inspeção no trimestre mais recente da pesquisa ABATE, equivalente a 91,1 mil toneladas de carcaças produzidas.<\/p><p>O ritmo trimestral reflete o encurtamento do ciclo de recria e engorda via suplementação proteica e confinamento estratégico próximo às áreas produtoras de milho segunda safra.<\/p>"
+        },
+        "isLead": true
+      },
+      {
+        "id": "2026-11-26_pecuaria_proteina_b3",
+        "tipo": "texto",
+        "colSpan": 4,
+        "dados": {
+          "html": "<p><strong>Bacias Leiteiras (PTL) e Avicultura de Postura (POG)<\/strong><\/p><p>Na pecuária leiteira, os estabelecimentos inspecionados captaram 23,2 milhões de litros de leite cru no trimestre apurado pela PTL/IBGE, mantendo suprimento contínuo às indústrias de laticínios do norte e centro do Estado.<\/p><p>Complementarmente, a Pesquisa de Produção de Ovos de Galinha (POG — Tabela 915) evidencia um parque de postura próximo de 1,97 milhão de aves poedeiras e produção superior a 12,17 milhões de dúzias por trimestre, consolidando o elo entre lavoura de grãos e proteína animal.<\/p>"
+        }
+      },
+      {
+        "id": "2026-11-26_pecuaria_proteina_b5",
+        "tipo": "caixa",
+        "colSpan": 4,
+        "dados": {
+          "titulo": "Destaques da Proteína Animal",
+          "html": "<ul><li>1. Rebanho Bovino (PPM): 11,53 milhões de cabeças em todo o Tocantins.<\/li><li>2. Abate Trimestral (ABATE): 362.539 cabeças e 91,1 mil toneladas de carcaça.<\/li><li>3. Leite & Ovos (PTL/POG): 23,2 Mi litros de leite e 12,17 Mi dúzias de ovos/trim.<\/li><\/ul>",
+          "estilo": "azul"
+        }
+      },
+      {
+        "id": "2026-11-26_pecuaria_proteina_b4",
+        "tipo": "imagem",
+        "colSpan": 12,
+        "dados": {
+          "src": "feed/imagens/leite_ovos_proteina_to.jpg",
+          "overlayTitulo": "",
+          "usarOverlay": false,
+          "legenda": "Bacias leiteiras monitoradas pela PTL e granjas comerciais da POG ampliam a oferta regional de proteína.",
+          "fonte": "Acervo JET"
+        },
+        "minHeight": 220
+      },
+      {
+        "id": "2026-11-26_pecuaria_proteina_b8",
+        "tipo": "cta",
+        "colSpan": 12,
+        "dados": {
+          "texto": "Acessar Aba Pecuária e Abate no Painel →",
+          "url": "agro.html#pecuaria-e-abate"
+        }
+      }
+    ]
+  },
+  {
+    "id": "2026-11-24_pevs_florestal",
+    "status": "published",
+    "tema": "Silvicultura e Extração Vegetal",
+    "data_iso": "2026-11-24",
+    "data_extenso": "24 de Novembro de 2026",
+    "autor": "Lorenzo Costa",
+    "cargo_autor": "Economista JET",
+    "titulo": "Silvicultura e Extração Vegetal Somam R$ 183,4 Milhões com Expansão de Florestas Plantadas",
+    "subtitulo": "Levantamento anual da PEVS/IBGE destaca 132,8 mil hectares de florestas comerciais ao lado das cadeias tradicionais do babaçu e da bioeconomia do Cerrado.",
+    "capa_url": "feed/imagens/silvicultura_eucalipto_to.jpg",
+    "tags": [
+      "Silvicultura e Extração Vegetal",
+      "Tocantins",
+      "Florestal & PEVS"
+    ],
+    "layout_base": "06",
+    "layout_customizado": false,
+    "criado_em": "2026-11-24T12:00:00Z",
+    "atualizado_em": "2026-12-05T00:58:52Z",
+    "blocos": [
+      {
+        "id": "2026-11-24_pevs_florestal_b5",
+        "tipo": "caixa",
+        "colSpan": 4,
+        "dados": {
+          "titulo": "Síntese Florestal (PEVS)",
+          "html": "<ul><li>Produção anual total apurada atinge R$ 183,4 milhões no Estado.<\/li><li>Área de florestas plantadas alcança 132,8 mil hectares consolidados.<\/li><li>Extrativismo vegetal preserva cadeias socioprodutivas no Cerrado e Bico do Papagaio.<\/li><\/ul>",
+          "estilo": "azul"
+        }
+      },
+      {
+        "id": "2026-11-24_pevs_florestal_b1",
+        "tipo": "imagem",
+        "colSpan": 8,
+        "dados": {
+          "src": "feed/imagens/silvicultura_eucalipto_to.jpg",
+          "overlayTitulo": "Base Florestal Plantada no Tocantins",
+          "usarOverlay": false,
+          "legenda": "Talhões de eucalipto voltados para energia industrial, celulose e madeira tratada compõem a fronteira florestal estadual.",
+          "fonte": "Acervo JET"
+        },
+        "minHeight": 290
+      },
+      {
+        "id": "2026-11-24_pevs_florestal_b6",
+        "tipo": "kpi",
+        "colSpan": 4,
+        "dados": {
+          "valor": "R$ 183,4 Mi",
+          "rotulo": "Valor Total da Produção Florestal e Extrativa (PEVS)",
+          "detalhe": "SILVICULTURA & BIOECONOMIA • PEVS / IBGE",
+          "tema": "dourado"
+        }
+      },
+      {
+        "id": "2026-11-24_pevs_florestal_b2",
+        "tipo": "texto",
+        "colSpan": 8,
+        "dados": {
+          "html": "<p><strong>Silvicultura Comercial e Demanda Industrial<\/strong><\/p><p>Segundo a Pesquisa da Extração Vegetal e da Silvicultura (PEVS/IBGE), o Tocantins soma R$ 183,4 milhões em valor bruto de produção florestal, impulsionado principalmente pela madeira em tora, lenha energética e carvão vegetal oriundos de áreas manejadas.<\/p><p>A área ocupada por florestas plantadas alcança 132,8 mil hectares, com forte presença de maciços de eucalipto destinados ao suprimento industrial, siderurgia verde e secagem de grãos em armazéns agrícolas.<\/p>"
+        },
+        "isLead": true
+      },
+      {
+        "id": "2026-11-24_pevs_florestal_b4",
+        "tipo": "imagem",
+        "colSpan": 5,
+        "dados": {
+          "src": "feed/imagens/cerrado_extrativismo_to.jpg",
+          "overlayTitulo": "",
+          "usarOverlay": false,
+          "legenda": "Extrativismo sustentável de amêndoas de babaçu, pequi e produtos não madeireiros gera renda em comunidades rurais.",
+          "fonte": "Acervo JET"
+        },
+        "minHeight": 220
+      },
+      {
+        "id": "2026-11-24_pevs_florestal_b3",
+        "tipo": "texto",
+        "colSpan": 7,
+        "dados": {
+          "html": "<p><strong>Extrativismo do Cerrado e Transição Amazônica<\/strong><\/p><p>Na vertente do extrativismo vegetal não madeireiro, o aproveitamento integral do babaçu, do buriti e do pequi mantém papel relevante na composição de renda da agricultura familiar em municípios do norte e sudeste tocantinense.<\/p><p>O acompanhamento conjunto das séries municipais da PEVS permite mapear oportunidades para créditos ambientais, certificação florestal e agroindústrias regionais de biocosméticos.<\/p>"
+        }
+      },
+      {
+        "id": "2026-11-24_pevs_florestal_b8",
+        "tipo": "cta",
+        "colSpan": 12,
+        "dados": {
+          "texto": "Baixar Série Histórica da PEVS no Banco de Dados →",
+          "url": "index.html#banco-de-dados"
+        }
+      }
+    ]
+  },
+  {
+    "id": "2026-11-22_trabalho_empresas_agro",
+    "status": "published",
+    "tema": "Mercado de Trabalho",
+    "data_iso": "2026-11-22",
+    "data_extenso": "22 de Novembro de 2026",
+    "autor": "Tarcisio Iago",
+    "cargo_autor": "Economista JET",
+    "titulo": "Agropecuária Mantém 31,8 Mil Vínculos Formais e Supera 3,78 Mil Empresas Rurais Ativas no Estado",
+    "subtitulo": "Sazonalidade de entressafra ajusta contratações no Novo CAGED enquanto o estoque de CNPJs na Seção A da CNAE registra crescimento líquido positivo.",
+    "capa_url": "feed/imagens/emprego_agro_tecnologia.jpg",
+    "tags": [
+      "Mercado de Trabalho",
+      "Tocantins",
+      "Trabalho & Empresas"
+    ],
+    "layout_base": "09",
+    "layout_customizado": false,
+    "criado_em": "2026-11-22T12:00:00Z",
+    "atualizado_em": "2026-12-05T00:58:52Z",
+    "blocos": [
+      {
+        "id": "2026-11-22_trabalho_empresas_agro_b2",
+        "tipo": "texto",
+        "colSpan": 7,
+        "dados": {
+          "html": "<p><strong>Dinâmica Salarial e Sazonalidade do Emprego (CNAE Seção A)<\/strong><\/p><p>Os microdados consolidados do Novo CAGED e da RAIS apontam um estoque formal de 31.880 postos de trabalho distribuídos em 7.532 estabelecimentos empregadores rurais, com salário médio de admissão de R$ 2.438,64 nos registros mais recentes.<\/p><p>Embora o acumulado de 12 meses apresente saldo sazonal de -1.329 vagas devido à desmobilização após janelas de colheita e plantio em grandes municípios graneleiros, a qualificação técnica exigida para operadores e agrônomos sustenta patamares salariais crescentes.<\/p>"
+        },
+        "isLead": true
+      },
+      {
+        "id": "2026-11-22_trabalho_empresas_agro_b1",
+        "tipo": "imagem",
+        "colSpan": 5,
+        "dados": {
+          "src": "feed/imagens/emprego_agro_tecnologia.jpg",
+          "overlayTitulo": "Modernização e Qualificação no Trabalho Rural",
+          "usarOverlay": false,
+          "legenda": "Operação mecanizada e agricultura de precisão elevam o salário médio inicial nas propriedades rurais do Tocantins.",
+          "fonte": "Acervo JET"
+        },
+        "minHeight": 290
+      },
+      {
+        "id": "2026-11-22_trabalho_empresas_agro_b6",
+        "tipo": "kpi",
+        "colSpan": 6,
+        "dados": {
+          "valor": "31.880",
+          "rotulo": "Vínculos Formais Ativos em 7.532 Fazendas Empregadoras",
+          "detalhe": "TRABALHO & EMPRESAS RURAIS • NOVO CAGED / RAIS / CNPJ",
+          "tema": "azul"
+        }
+      },
+      {
+        "id": "2026-11-22_trabalho_empresas_agro_b5",
+        "tipo": "caixa",
+        "colSpan": 6,
+        "dados": {
+          "titulo": "Trabalho & Empresas (CNAE A)",
+          "html": "<ul><li>31.880 postos formais e salário médio de admissão de R$ 2.438,64.<\/li><li>3.789 empresas ativas na Seção A (saldo positivo nos últimos 12 meses).<\/li><li>Divisão 01 reúne 3.475 CNPJs ativos, seguida de Florestal (253) e Pesca (61).<\/li><\/ul>",
+          "estilo": "dourado"
+        }
+      },
+      {
+        "id": "2026-11-22_trabalho_empresas_agro_b4",
+        "tipo": "imagem",
+        "colSpan": 5,
+        "dados": {
+          "src": "feed/imagens/empresas_agro_gestao.jpg",
+          "overlayTitulo": "",
+          "usarOverlay": false,
+          "legenda": "Formalização empresarial na agropecuária reflete maior profissionalização societária e acesso ao crédito rural.",
+          "fonte": "Acervo JET"
+        },
+        "minHeight": 220
+      },
+      {
+        "id": "2026-11-22_trabalho_empresas_agro_b3",
+        "tipo": "texto",
+        "colSpan": 7,
+        "dados": {
+          "html": "<p><strong>Demografia Empresarial e Expansão de CNPJs Agropecuários<\/strong><\/p><p>Pelo lado societário, os registros da Receita Federal e do Mapa de Empresas contabilizam 3.789 empresas ativas na Seção A, concentradas em Agricultura e Pecuária (3.475 CNPJs), Produção Florestal (253) e Pesca e Aquicultura (61).<\/p><p>Entre os portes empresariais, destacam-se 1.366 Microempresas (ME), 973 empreendimentos de Médio e Grande porte e 959 MEIs rurais, evidenciando o amadurecimento gerencial do agronegócio tocantinense.<\/p>"
+        }
+      },
+      {
+        "id": "2026-11-22_trabalho_empresas_agro_b8",
+        "tipo": "cta",
+        "colSpan": 12,
+        "dados": {
+          "texto": "Explorar Mercado de Trabalho Agro no Painel →",
+          "url": "agro.html#mercado-de-trabalho-agro"
+        }
+      }
+    ]
+  }
+];
+      const basePost = JSON.parse(JSON.stringify(posts[(9 - 1) % posts.length]));
+      const info = window.JETFeedRenderer.LAYOUTS["09"];
+      document.getElementById("lay-title").textContent = "LAYOUT 09 DE 11 — " + info.nome;
+      document.getElementById("lay-desc").textContent = " • " + info.descricao;
+      window.JETFeedRenderer.applyLayoutPresetToPost(basePost, "09");
+      window.JETFeedRenderer.renderPost(document.getElementById("cat-stage"), basePost, { imgPrefix: "../" });
+    })();
+  </script>
 </body>
 </html>
