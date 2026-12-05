@@ -183,23 +183,37 @@ main#quarto-document-content.content {
 }
 .jet-feed-workspace {
   display: grid !important;
-  grid-template-columns: 335px minmax(0, 1fr) !important;
-  gap: 24px;
+  grid-template-columns: 260px minmax(0, 880px) 260px !important;
+  justify-content: center;
+  gap: 28px;
   align-items: start;
   width: 100%;
+}
+.jet-feed-center-col {
+  min-width: 0;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+.jet-feed-spacer {
+  min-width: 0;
+  pointer-events: none;
 }
 .jet-news-rail {
   background: #ffffff;
   border: 1px solid var(--jet-rule);
   border-top: 3.5px solid var(--jet-navy);
   border-radius: 6px;
-  padding: 16px;
+  padding: 14px;
   position: sticky;
   top: 70px;
   max-height: calc(100vh - 92px);
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 10px;
   box-shadow: 0 6px 18px rgba(15, 37, 55, 0.04);
   box-sizing: border-box;
   min-width: 0;
@@ -946,10 +960,226 @@ main#quarto-document-content.content {
   }
 }
 
+@media (max-width: 1320px) {
+  .jet-feed-workspace {
+    grid-template-columns: 250px minmax(0, 1fr) !important;
+    gap: 22px;
+  }
+  .jet-feed-spacer {
+    display: none !important;
+  }
+}
+
 @media (max-width: 1020px) {
   .jet-feed-workspace { grid-template-columns: 1fr !important; }
   .jet-news-rail { position: static; max-height: none; }
   .jet-news-nav-list { max-height: 290px; }
+}
+
+/* Seção Permanente: Top 5 Mais Lidas na Semana (Abaixo do Feed) */
+.jet-most-read-wrap {
+  width: 100%;
+  padding-top: 22px;
+  border-top: 2px solid var(--jet-navy);
+}
+.jet-most-read-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.jet-most-read-head small {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--jet-gold-deep);
+  margin-bottom: 2px;
+}
+.jet-most-read-head h2 {
+  font-family: var(--jet-serif);
+  font-size: 1.48rem;
+  font-weight: 800;
+  color: var(--jet-navy);
+  margin: 0;
+}
+.jet-most-read-list {
+  display: flex;
+  flex-direction: column;
+}
+.jet-most-read-item {
+  display: grid;
+  grid-template-columns: minmax(220px, 310px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #dbe2ea;
+  padding: 20px 0;
+  cursor: pointer;
+  transition: opacity 0.16s ease;
+}
+.jet-most-read-item:first-child {
+  padding-top: 8px;
+}
+.jet-most-read-item:last-child {
+  border-bottom: none;
+}
+.jet-most-read-item:hover .jet-most-read-title {
+  color: #9a6c11;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.jet-most-read-photo {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #e2e8f0;
+  display: block;
+}
+.jet-most-read-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.jet-most-read-kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #334155;
+  letter-spacing: 0.01em;
+}
+.jet-most-read-title {
+  font-family: var(--jet-sans);
+  font-size: 1.24rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #0f2537;
+  margin: 0;
+  transition: color 0.15s ease;
+}
+.jet-most-read-snippet {
+  margin: 2px 0 0 0;
+  font-size: 0.87rem;
+  line-height: 1.48;
+  color: #475569;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+.jet-most-read-bullet {
+  color: #9a6c11;
+  font-weight: 900;
+  line-height: 1.35;
+  flex-shrink: 0;
+}
+.jet-most-read-meta {
+  font-size: 0.74rem;
+  color: #64748b;
+  margin-top: 4px;
+}
+@media (max-width: 720px) {
+  .jet-most-read-item {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .jet-most-read-title {
+    font-size: 1.08rem;
+  }
+}
+
+/* ==============================================================================
+   TESTE TEMPORÁRIO: BASE PLANA ÚNICA (SEM CARDS FLUTUANTES)
+   Para reverter aos cards flutuantes, basta remover a classe `jet-flat-test`.
+   ============================================================================== */
+html:has(body.jet-flat-test),
+body.jet-flat-test {
+  background-color: #ffffff !important;
+}
+body.jet-flat-test .jet-eco-topbar {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+}
+body.jet-flat-test .jet-feed-head {
+  border-bottom: 1px solid #cbd5e1;
+}
+body.jet-flat-test .jet-news-rail {
+  background: transparent;
+  border: none;
+  border-top: 2px solid var(--jet-navy);
+  border-right: 1px solid #e2e8f0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 16px 12px 0;
+}
+body.jet-flat-test .jet-news-nav-item {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #e2e8f0;
+  border-radius: 0;
+  padding: 10px 22px 10px 6px;
+}
+body.jet-flat-test .jet-news-nav-item:hover {
+  background: #f8fafc;
+}
+body.jet-flat-test .jet-news-nav-item.active {
+  background: #f1f5f9;
+  color: var(--jet-navy);
+  box-shadow: inset 3px 0 0 var(--jet-gold);
+}
+body.jet-flat-test .jet-news-nav-item.active .jet-news-nav-title {
+  color: var(--jet-navy);
+}
+body.jet-flat-test .jet-news-nav-item.active .jet-news-nav-tag {
+  color: var(--jet-gold-deep);
+}
+body.jet-flat-test .jet-news-nav-item.active .jet-news-nav-date {
+  color: #475569;
+}
+body.jet-flat-test .jet-mag-sheet {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+body.jet-flat-test .jet-mag-topbar {
+  background: transparent;
+  padding-left: 0;
+  padding-right: 0;
+  border-bottom: 1px solid #cbd5e1;
+}
+body.jet-flat-test .jet-mag-core-header {
+  padding-left: 0;
+  padding-right: 0;
+}
+body.jet-flat-test .jet-mag-blocks-wrap {
+  padding-left: 0;
+  padding-right: 0;
+}
+body.jet-flat-test .jet-mag-tags-band {
+  padding-left: 0;
+  padding-right: 0;
+}
+body.jet-flat-test .jet-mag-footer {
+  background: transparent;
+  padding-left: 0;
+  padding-right: 0;
+  border-top: 1px solid #cbd5e1;
+}
+@media (max-width: 1020px) {
+  body.jet-flat-test .jet-news-rail {
+    border-right: none;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 12px 0 16px 0;
+  }
 }
 </style>
 
@@ -1015,7 +1245,12 @@ main#quarto-document-content.content {
     <div class="jet-news-nav-list" id="feed-nav-list"></div>
   </div>
 
-  <div class="jet-feed-stage" id="feed-stage"></div>
+  <div class="jet-feed-center-col">
+    <div class="jet-feed-stage" id="feed-stage"></div>
+    <section class="jet-most-read-wrap" id="feed-most-read" aria-label="Mais lidas na semana"></section>
+  </div>
+
+  <div class="jet-feed-spacer" aria-hidden="true"></div>
 </div>
 
 <script id="jet-feed-fallback-json" type="application/json">
@@ -2274,12 +2509,16 @@ main#quarto-document-content.content {
 </script>
 <script>
 (function() {
+  // TESTE TEMPORÁRIO: ativa layout em base plana única (remova esta linha para voltar aos cards flutuantes)
+  document.body.classList.add("jet-flat-test");
+
   const R = window.JETFeedRenderer;
   const navListEl = document.getElementById("feed-nav-list");
   const pillsEl = document.getElementById("feed-topic-pills");
   const temaSelEl = document.getElementById("feed-tema-select");
   const searchEl = document.getElementById("feed-busca-input");
   const stageEl = document.getElementById("feed-stage");
+  const mostReadEl = document.getElementById("feed-most-read");
 
   let allPosts = [];
   let filteredPosts = [];
@@ -2301,7 +2540,78 @@ main#quarto-document-content.content {
     return diff >= -1.5 && diff <= 7.5;
   }
 
-  function ativarPost(postId, updateHash) {
+  function stripHtmlText(html) {
+    if (!html) return "";
+    const d = document.createElement("div");
+    d.innerHTML = String(html);
+    return (d.textContent || d.innerText || "").replace(/\s+/g, " ").trim();
+  }
+
+  function extractPostSnippet(post) {
+    let txt = "";
+    if (Array.isArray(post.blocos)) {
+      for (const b of post.blocos) {
+        if (b && (b.tipo === "texto" || b.tipo === "caixa") && b.dados && b.dados.html) {
+          txt = stripHtmlText(b.dados.html);
+          if (txt.length > 35) break;
+        }
+      }
+    }
+    if (!txt) txt = stripHtmlText(post.subtitulo || "");
+    if (!txt) return "";
+    if (txt.length <= 155) return txt;
+    const cut = txt.slice(0, 155);
+    const lastSpace = cut.lastIndexOf(" ");
+    return (lastSpace > 90 ? cut.slice(0, lastSpace) : cut).trim() + "...";
+  }
+
+  function renderMostReadBottom() {
+    if (!mostReadEl || !allPosts.length) {
+      if (mostReadEl) mostReadEl.innerHTML = "";
+      return;
+    }
+    const ranked = allPosts
+      .slice()
+      .sort((a, b) => {
+        const va = Number(a.views_semana || a.views || 0);
+        const vb = Number(b.views_semana || b.views || 0);
+        if (vb !== va) return vb - va;
+        return String(b.data_iso || "").localeCompare(String(a.data_iso || ""));
+      });
+    const others = ranked.filter(p => p.id !== activePostId);
+    const top5 = (others.length >= 5 ? others : ranked).slice(0, 5);
+
+    const cardsHtml = top5.map(p => {
+      const thumb = p.capa_url ? R.resolveImgUrl(p.capa_url, "") : "feed/imagens/soja_colheita_to.jpg";
+      const dt = p.data_extenso || R.formatDatePt(p.data_iso) || p.data_iso || "";
+      const snippet = extractPostSnippet(p);
+      return `
+        <button type="button" class="jet-most-read-item" data-post-id="${R.escHtml(p.id)}">
+          <img src="${R.escHtml(thumb)}" alt="${R.escHtml(p.titulo)}" class="jet-most-read-photo" loading="lazy" decoding="async" />
+          <div class="jet-most-read-body">
+            <span class="jet-most-read-kicker">${R.escHtml(p.tema || "Economia TO")}</span>
+            <h3 class="jet-most-read-title">${R.escHtml(p.titulo)}</h3>
+            ${snippet ? `<p class="jet-most-read-snippet"><span class="jet-most-read-bullet">•</span><span>${R.escHtml(snippet)}</span></p>` : ""}
+            <span class="jet-most-read-meta">${R.escHtml(dt)} — Em ${R.escHtml(p.tema || "Feed JET")}${p.autor ? ` · Por ${R.escHtml(p.autor)}` : ""}</span>
+          </div>
+        </button>`;
+    }).join("");
+
+    mostReadEl.innerHTML = `
+      <div class="jet-most-read-head">
+        <div>
+          <small>Destaques da Semana · Top 5 JET</small>
+          <h2>Mais Lidas na Semana</h2>
+        </div>
+      </div>
+      <div class="jet-most-read-list">${cardsHtml}</div>`;
+
+    Array.from(mostReadEl.querySelectorAll(".jet-most-read-item")).forEach(btn => {
+      btn.addEventListener("click", () => ativarPost(btn.getAttribute("data-post-id"), true, true));
+    });
+  }
+
+  function ativarPost(postId, updateHash, scrollToTop) {
     const post = allPosts.find(p => p.id === postId) || filteredPosts[0] || allPosts[0];
     if (!post) {
       stageEl.innerHTML = '<div class="jet-feed-empty-state">Nenhuma matéria encontrada para os filtros selecionados.</div>';
@@ -2312,10 +2622,11 @@ main#quarto-document-content.content {
       btn.classList.toggle("active", btn.getAttribute("data-post-id") === post.id);
     });
     R.renderPost(stageEl, post, { imgPrefix: "" });
+    renderMostReadBottom();
     if (updateHash) {
       try { history.replaceState(null, "", "#artigo-" + post.id); } catch (_) {}
     }
-    if (window.innerWidth <= 1020 && updateHash) {
+    if (scrollToTop || (window.innerWidth <= 1020 && updateHash)) {
       stageEl.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
@@ -2346,7 +2657,7 @@ main#quarto-document-content.content {
           <div class="jet-news-nav-meta">
             <span class="jet-news-nav-tag">${R.escHtml(p.tema || "Geral")}</span>
             <strong class="jet-news-nav-title">${R.escHtml(p.titulo)}</strong>
-            <span class="jet-news-nav-date">${R.escHtml(dt)} &nbsp;·&nbsp; Layout ${R.escHtml(p.layout_base || "01")}</span>
+            <span class="jet-news-nav-date">${R.escHtml(dt)}</span>
           </div>
         </button>`;
     }).join("");
