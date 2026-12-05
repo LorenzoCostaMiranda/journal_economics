@@ -26,8 +26,8 @@ A comunicação analítica do **Jornal Econômico do Tocantins (JET)** funciona 
 A redação do **`Feed`** agora é **100% visual (estilo Word + diagramador modular)** e acontece dentro do **ambiente privado da equipe (`JET Feed Studio`)**, separado do site público.
 
 ### 2.1. Como Abrir o JET Feed Studio
-- **Localmente no computador da redação:** dê um duplo clique em **`D:\JET_Feed_Studio\Abrir_JET_Feed_Studio.bat`**. O navegador abrirá em `http://127.0.0.1:4321` conectado diretamente a `D:\Journal`.
-- **Online de qualquer computador:** abra o endereço web privado do **JET Feed Studio** e informe o Token de Acesso da equipe (Fine-Grained PAT do GitHub com permissão de leitura e escrita em `journal_economics`). Consulte `D:\JET_Feed_Studio\GUIA_STUDIO_EQUIPE.md` para instruções de configuração inicial.
+- **Localmente no computador da redação (sem token):** dê um duplo clique em **`D:\Journal\Abrir_JET_Feed_Studio.bat`**. O navegador abrirá em `http://127.0.0.1:4321/studio/` conectado diretamente a `D:\Journal`.
+- **Online de qualquer computador (com token):** abra o endereço privado **`https://lorenzocostamiranda.github.io/journal_economics/studio/`** (oculto dos menus públicos do site) e informe o Token de Acesso da equipe (Fine-Grained PAT do GitHub com permissão de leitura e escrita em `journal_economics`). Consulte `D:\Journal\studio\GUIA_STUDIO_EQUIPE.md` para instruções de geração única do token.
 
 ### 2.2. Ambiente 1 — Studio Editor Visual (Passo a Passo)
 1. **Início em Branco (Layout 01):** ao abrir, o editor inicia vazio (sem texto e sem imagem pré-preenchida) no **Layout 01**.
@@ -40,7 +40,7 @@ A redação do **`Feed`** agora é **100% visual (estilo Word + diagramador modu
    - Trocar o layout **preserva todo o conteúdo que você já inseriu** e apenas reorganiza os blocos.
 4. **Diagramação Livre & Ferramentas Profissionais (Estilo Word):**
    - **Barra superior estilo Word:** negrito, itálico, sublinhado, listas (`•` / `1.`), alinhamento, cores oficiais JET, inserção de links e desfazer/refazer.
-   - **Movimentação & Redimensionamento:** arraste blocos pela alça `⋮⋮` (ou `↑` / `↓`), escolha a largura de cada bloco (`3/12`, `4/12`, `6/12`, `8/12`, `Total 12/12`) para colocar boxes lado a lado e arraste a borda inferior para ajustar a altura de fotos e gráficos.
+   - **Movimentação & Redimensionamento Horizontal/Vertical:** arraste blocos pela alça `⋮⋮` (ou `↑` / `↓`), **arraste a borda direita** de qualquer bloco para ajustar a largura horizontal de `3/12` a `12/12` colunas (ou use os botões rápidos / Inspetor) colocando elementos lado a lado, e **arraste a borda inferior** para ajustar a altura de fotos, gráficos, KPIs e caixas destacadas.
    - **Paleta `+ Adicionar Elemento`:** adicione a qualquer momento blocos de **Texto**, **Intertítulo**, **Imagem do Computador**, **Caixa Destacada**, **Citação**, **KPI**, **Gráfico Interativo** (sem código, estilo planilhinha), **Mini Tabela**, **Botão CTA** e **Divisor**.
 5. **Salvar Rascunho, Pré-visualizar ou Publicar:**
    - **`Salvar Rascunho`**: guarda em `feed/rascunhos.json` para retomar depois.

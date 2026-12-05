@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JET Feed Studio — Ambiente Privado de Redação &amp; CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;0,6..72,800;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="../feed/jet_feed_styles.css" />
+  <link rel="stylesheet" href="studio.css" />
+</head>
+<body>
+  <!-- BARRA SUPERIOR DO STUDIO -->
+  <header class="st-topbar">
+    <div class="st-brand">
+      <span class="st-monogram">JET</span>
+      <div class="st-brand-txt">
+        <strong>JET Feed Studio</strong>
+        <span>Redação Visual &amp; Gerenciador Editorial (Uso Interno)</span>
+      </div>
+    </div>
+
+    <div class="st-env-tabs" role="tablist" aria-label="Alternar ambiente do Studio">
+      <button type="button" class="st-env-tab active" data-env="editor" id="tab-env-editor">1. Studio Editor (Word)</button>
+      <button type="button" class="st-env-tab" data-env="manager" id="tab-env-manager">2. Gerenciador de Feeds</button>
+    </div>
+
+    <div class="st-topbar-actions">
+      <button type="button" class="st-conn-pill offline" id="btn-conn-status" title="Configurar acesso/conexão">Verificando conexão...</button>
+      <button type="button" class="st-btn st-btn-ghost" id="btn-novo-feed">+ Novo em Branco</button>
+      <button type="button" class="st-btn st-btn-draft" id="btn-salvar-rascunho">Salvar Rascunho</button>
+      <button type="button" class="st-btn st-btn-ghost" id="btn-preview-leitor">Pré-visualizar</button>
+      <button type="button" class="st-btn st-btn-publish" id="btn-publicar-site">Publicar no Site Oficial</button>
+    </div>
+  </header>
+
+  <!-- AMBIENTE 1: STUDIO EDITOR VISUAL -->
+  <section id="env-editor">
+    <!-- Barra de Formatação Estilo Word -->
+    <div class="st-word-bar" id="word-toolbar" role="toolbar" aria-label="Ferramentas de formatação de texto">
+      <div class="st-wb-group">
+        <button type="button" class="st-wb-btn" id="btn-undo" title="Desfazer alteração">↶ Desfazer</button>
+        <button type="button" class="st-wb-btn" id="btn-redo" title="Refazer alteração">↷ Refazer</button>
+      </div>
+      <div class="st-wb-group">
+        <button type="button" class="st-wb-btn" data-cmd="bold" title="Negrito"><b>N</b></button>
+        <button type="button" class="st-wb-btn" data-cmd="italic" title="Itálico"><i>I</i></button>
+        <button type="button" class="st-wb-btn" data-cmd="underline" title="Sublinhado"><u>S</u></button>
+        <button type="button" class="st-wb-btn" data-cmd="removeFormat" title="Limpar formatação">Limpar</button>
+      </div>
+      <div class="st-wb-group">
+        <button type="button" class="st-wb-btn" data-cmd="justifyLeft" title="Alinhar à Esquerda">Esq.</button>
+        <button type="button" class="st-wb-btn" data-cmd="justifyCenter" title="Centralizar">Centro</button>
+        <button type="button" class="st-wb-btn" data-cmd="justifyRight" title="Alinhar à Direita">Dir.</button>
+        <button type="button" class="st-wb-btn" data-cmd="justifyFull" title="Justificar">Just.</button>
+      </div>
+      <div class="st-wb-group">
+        <button type="button" class="st-wb-btn" data-cmd="insertUnorderedList" title="Lista com marcadores">• Lista</button>
+        <button type="button" class="st-wb-btn" data-cmd="insertOrderedList" title="Lista numerada">1. Lista</button>
+        <button type="button" class="st-wb-btn" id="btn-insert-link" title="Inserir link em texto selecionado">Link</button>
+      </div>
+      <div class="st-wb-group">
+        <span style="font-size:0.69rem;color:#64748b;font-weight:700;margin-right:3px;">Cor:</span>
+        <button type="button" class="st-color-dot" data-color="#1e293b" style="background:#1e293b;" title="Cinza Escuro Padrão"></button>
+        <button type="button" class="st-color-dot" data-color="#0f2537" style="background:#0f2537;" title="Azul-Marinho JET"></button>
+        <button type="button" class="st-color-dot" data-color="#9a6c11" style="background:#9a6c11;" title="Dourado JET"></button>
+        <button type="button" class="st-color-dot" data-color="#15803d" style="background:#15803d;" title="Verde Alta"></button>
+        <button type="button" class="st-color-dot" data-color="#b91c1c" style="background:#b91c1c;" title="Vermelho Baixa"></button>
+      </div>
+      <span class="st-status-chip draft" id="editor-status-chip">Novo Feed em Branco • Layout 01</span>
+    </div>
+
+    <div class="st-editor-workspace">
+      <!-- PALETA ESQUERDA: INSERIR ELEMENTOS -->
+      <aside class="st-panel-card st-panel-sticky" aria-label="Inserir elementos">
+        <h3 class="st-panel-title">+ Adicionar Elemento</h3>
+        <p class="st-panel-sub">Clique em qualquer elemento abaixo para inserir no feed (ou abaixo do bloco selecionado).</p>
+        <div class="st-palette-grid">
+          <button type="button" class="st-pal-btn" data-add-block="texto">
+            <strong>Texto / Mini Parágrafos</strong>
+            <span>Editor rico estilo Word para redação</span>
+          </button>
+          <button type="button" class="st-pal-btn" data-add-block="intertitulo">
+            <strong>Intertítulo de Seção</strong>
+            <span>Título serifado para quebrar blocos</span>
+          </button>
+          <button type="button" class="st-pal-btn" data-add-block="imagem">
+            <strong>Imagem do Computador</strong>
+            <span>Foto com legenda, fonte e título opcional</span>
+          </button>
+          <button type="button" class="st-pal-btn" data-add-block="caixa">
+            <strong>Caixa Destacada / Box</strong>
+            <span>Box Dourado, Azul-Marinho ou Papel</span>
+          </button>
+          <button type="button" class="st-pal-btn" data-add-block="citacao">
+            <strong>Citação / Frase de Impacto</strong>
+            <span>Aspas editoriais com filete dourado</span>
+          </button>
+          <button type="button" class="st-pal-btn" data-add-block="kpi">
+            <strong>Cartão KPI (Indicador)</strong>
+            <span>Número em destaque + rótulo</span>
+          </button>
+          <button type="button" class="st-pal-btn" data-add-block="grafico">
+            <strong>Gráfico Interativo</strong>
+            <span>Barras, Linha ou Rosca com valores</span>
+          </button>
+          <button type="button" class="st-pal-btn" data-add-block="tabela">
+            <strong>Mini Tabela</strong>
+            <span>Tabela editável com linhas e colunas</span>
+          </button>
+          <button type="button" class="st-pal-btn" data-add-block="cta">
+            <strong>Botão de Link (Painel)</strong>
+            <span>Botão direcionando ao Painel/Boletim</span>
+          </button>
+          <button type="button" class="st-pal-btn" data-add-block="divisor">
+            <strong>Divisor Horizontal</strong>
+            <span>Linha sutil separadora entre seções</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- CENTRO: CABEÇALHO CORE TRAVADO + FOLHA EDITÁVEL -->
+      <main class="st-center-col">
+        <!-- Campos CORE Obrigatórios e Travados -->
+        <section class="st-core-card" aria-label="Informações Obrigatórias Travadas do Feed">
+          <div class="st-core-head">
+            <h2>Informações Obrigatórias do Feed (Core Travado)</h2>
+            <span class="st-lock-badge">Fixo em Todos os Layouts</span>
+          </div>
+          <div class="st-core-grid">
+            <div class="st-fg" style="grid-column: span 4;">
+              <label for="core-tema">Tema <span class="st-req">*</span></label>
+              <select id="core-tema" class="st-select"></select>
+            </div>
+            <div class="st-fg" style="grid-column: span 3;">
+              <label for="core-data">Data de Publicação <span class="st-req">*</span></label>
+              <input type="date" id="core-data" class="st-input" />
+            </div>
+            <div class="st-fg" style="grid-column: span 3;">
+              <label for="core-autor-preset">Autoria <span class="st-req">*</span></label>
+              <select id="core-autor-preset" class="st-select"></select>
+            </div>
+            <div class="st-fg" style="grid-column: span 2;">
+              <label for="core-cargo">Cargo / Crédito</label>
+              <input type="text" id="core-cargo" class="st-input" placeholder="Economista JET" />
+            </div>
+
+            <div class="st-fg st-hidden" id="core-autor-custom-wrap" style="grid-column: span 12;">
+              <label for="core-autor-custom">Nome do(s) Autor(es) <span class="st-req">*</span></label>
+              <input type="text" id="core-autor-custom" class="st-input" placeholder="Ex.: Maria Clara &amp; Lorenzo Costa" />
+            </div>
+
+            <div class="st-fg" style="grid-column: span 8;">
+              <label for="core-titulo">Título Principal (Manchete) <span class="st-req">*</span></label>
+              <input type="text" id="core-titulo" class="st-input" placeholder="Digite a manchete principal da matéria..." />
+            </div>
+            <div class="st-fg" style="grid-column: span 4;">
+              <label>Foto de Capa / Miniatura <span class="st-req">*</span></label>
+              <div class="st-capa-row">
+                <img id="core-capa-preview" class="st-capa-mini" alt="Capa" src="" />
+                <button type="button" class="st-btn st-btn-draft st-btn-sm" id="btn-core-capa-pc">Enviar do PC</button>
+                <button type="button" class="st-btn st-btn-draft st-btn-sm" id="btn-core-capa-acervo">Acervo</button>
+              </div>
+            </div>
+
+            <div class="st-fg" style="grid-column: span 7;">
+              <label for="core-subtitulo">Linha Fina / Subtítulo</label>
+              <input type="text" id="core-subtitulo" class="st-input" placeholder="Resumo curto que aparece logo abaixo do título..." />
+            </div>
+            <div class="st-fg" style="grid-column: span 5;">
+              <label for="core-tags">Assuntos Relacionados (separados por vírgula)</label>
+              <input type="text" id="core-tags" class="st-input" placeholder="Ex.: Soja, CONAB, Arco Norte, Porto Nacional" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Folha Modular WYSIWYG -->
+        <section class="st-canvas-wrap">
+          <div id="editor-canvas-sheet"></div>
+        </section>
+      </main>
+
+      <!-- DIREITA: SELETOR DE 11 LAYOUTS + PROPRIEDADES DO BLOCO -->
+      <aside class="st-panel-card st-panel-sticky" aria-label="Layouts e Propriedades">
+        <h3 class="st-panel-title">Escolher Layout (11 Modelos)</h3>
+        <p class="st-panel-sub">Troque o layout mantendo tudo o que já escreveu ou molde livremente na página.</p>
+        <div class="st-layouts-grid" id="studio-layouts-picker"></div>
+
+        <h3 class="st-panel-title" style="margin-top:6px;">Propriedades do Bloco</h3>
+        <div class="st-prop-box" id="studio-block-inspector">
+          <p class="st-panel-sub">Clique em qualquer elemento na folha para ajustar largura, altura, imagem, cor ou dados.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- AMBIENTE 2: GERENCIADOR AVANÇADO DE FEEDS (CMS) -->
+  <section id="env-manager" class="st-manager-wrap st-hidden">
+    <div class="st-mgr-stats" id="mgr-stats-bar">
+      <div class="st-stat-card"><small>Publicados no Site</small><strong id="stat-pub">0</strong></div>
+      <div class="st-stat-card gold"><small>Rascunhos Salvos</small><strong id="stat-drf">0</strong></div>
+      <div class="st-stat-card"><small>Temas Ativos</small><strong id="stat-temas">0</strong></div>
+      <div class="st-stat-card"><small>Exibidos no Filtro</small><strong id="stat-visiveis">0</strong></div>
+    </div>
+
+    <div class="st-mgr-filters">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h2 style="font-family:var(--st-serif);margin:0;color:var(--st-navy);font-size:1.25rem;">Gerenciador Completo de Publicações &amp; Rascunhos</h2>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="st-btn st-btn-draft st-btn-sm" id="btn-mgr-refresh">↻ Atualizar Lista</button>
+          <button type="button" class="st-btn st-btn-primary st-btn-sm" id="btn-mgr-new">+ Criar Nova Matéria</button>
+        </div>
+      </div>
+
+      <div class="st-mgr-fgrid">
+        <div class="st-fg" style="grid-column: span 2;">
+          <label for="mgr-search">Busca Livre</label>
+          <input type="search" id="mgr-search" class="st-input" placeholder="Título, assunto, tags ou trecho..." />
+        </div>
+        <div class="st-fg">
+          <label for="mgr-tema">Tema</label>
+          <select id="mgr-tema" class="st-select"><option value="ALL">Todos os temas</option></select>
+        </div>
+        <div class="st-fg">
+          <label for="mgr-status">Status</label>
+          <select id="mgr-status" class="st-select">
+            <option value="ALL">Todos</option>
+            <option value="published">Publicados no Site</option>
+            <option value="draft">Rascunhos</option>
+          </select>
+        </div>
+        <div class="st-fg">
+          <label for="mgr-autor">Autor</label>
+          <select id="mgr-autor" class="st-select"><option value="ALL">Todos os autores</option></select>
+        </div>
+        <div class="st-fg">
+          <label for="mgr-layout">Layout</label>
+          <select id="mgr-layout" class="st-select"><option value="ALL">Todos (01–11)</option></select>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:4px;">
+        <div class="st-period-pills">
+          <span style="font-size:0.72rem;font-weight:700;color:var(--st-navy);margin-right:4px;">Período:</span>
+          <input type="date" id="mgr-date-from" class="st-input" style="width:auto;padding:4px 8px;font-size:0.75rem;" />
+          <span style="font-size:0.75rem;color:var(--st-muted);">até</span>
+          <input type="date" id="mgr-date-to" class="st-input" style="width:auto;padding:4px 8px;font-size:0.75rem;" />
+          <button type="button" class="st-pill-btn active" data-period="all">Tudo</button>
+          <button type="button" class="st-pill-btn" data-period="today">Hoje</button>
+          <button type="button" class="st-pill-btn" data-period="7d">7 dias</button>
+          <button type="button" class="st-pill-btn" data-period="30d">30 dias</button>
+          <button type="button" class="st-pill-btn" data-period="year">Este ano</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <label for="mgr-sort" style="font-size:0.72rem;font-weight:700;color:var(--st-navy);">Ordenar:</label>
+          <select id="mgr-sort" class="st-select" style="width:auto;padding:4px 8px;font-size:0.75rem;">
+            <option value="date_desc">Mais recentes primeiro</option>
+            <option value="date_asc">Mais antigos primeiro</option>
+            <option value="title_asc">Título A–Z</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="st-mgr-list" id="mgr-list"></div>
+  </section>
+
+  <!-- MODAL DE ACESSO / CONFIGURAÇÃO HÍBRIDA -->
+  <div class="st-modal-backdrop" id="modal-auth">
+    <div class="st-modal" style="max-width:540px;">
+      <div class="st-modal-head">
+        <h3>Acesso Restrito — JET Feed Studio</h3>
+      </div>
+      <div class="st-modal-body" style="display:flex;flex-direction:column;gap:12px;">
+        <p style="margin:0;font-size:0.84rem;color:#475569;line-height:1.5;">
+          Ambiente exclusivo da equipe editorial para criação e publicação de feeds no site oficial do <strong>Jornal Econômico do Tocantins</strong>.
+        </p>
+        <div id="auth-local-banner" class="st-hidden" style="background:#dcfce7;border:1px solid #86efac;color:#166534;padding:10px 12px;border-radius:6px;font-size:0.82rem;font-weight:600;">
+          Servidor Local da Redação detectado em <code>127.0.0.1</code> — pronto para criar, salvar rascunhos e publicar direto em <code>D:/Journal</code>.
+        </div>
+        <div id="auth-github-fields" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="st-fg">
+            <label for="auth-token">Chave de Acesso da Equipe (GitHub Fine-Grained Token)</label>
+            <input type="password" id="auth-token" class="st-input" placeholder="github_pat_..." />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div class="st-fg"><label for="auth-owner">Usuário GitHub</label><input type="text" id="auth-owner" class="st-input" value="LorenzoCostaMiranda" /></div>
+            <div class="st-fg"><label for="auth-repo">Repositório</label><input type="text" id="auth-repo" class="st-input" value="journal_economics" /></div>
+            <div class="st-fg"><label for="auth-branch">Branch</label><input type="text" id="auth-branch" class="st-input" value="main" /></div>
+          </div>
+        </div>
+        <div class="st-fg">
+          <label for="auth-editor-name">Seu Nome (pré-selecionado na autoria)</label>
+          <input type="text" id="auth-editor-name" class="st-input" placeholder="Ex.: Lorenzo Costa" />
+        </div>
+        <div id="auth-local-push-opt" class="st-hidden" style="display:flex;align-items:center;gap:8px;font-size:0.80rem;">
+          <input type="checkbox" id="auth-auto-push" checked />
+          <label for="auth-auto-push">Ao clicar em "Publicar no Site Oficial", enviar automaticamente ao GitHub (`git push`)</label>
+        </div>
+        <div id="auth-error-msg" style="color:#b91c1c;font-size:0.80rem;font-weight:700;" class="st-hidden"></div>
+      </div>
+      <div class="st-modal-foot">
+        <button type="button" class="st-btn st-btn-draft st-hidden" id="btn-auth-close">Fechar</button>
+        <button type="button" class="st-btn st-btn-publish" id="btn-auth-connect">Entrar e Carregar Feeds</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PRÉ-VISUALIZAÇÃO COMO LEITOR -->
+  <div class="st-modal-backdrop st-hidden" id="modal-preview">
+    <div class="st-modal xl">
+      <div class="st-modal-head">
+        <h3>Pré-visualização Oficial (Fiel ao Site)</h3>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="st-btn st-btn-ghost st-btn-sm active" id="btn-prev-desktop">Desktop</button>
+          <button type="button" class="st-btn st-btn-ghost st-btn-sm" id="btn-prev-mobile">Celular (390px)</button>
+          <button type="button" class="st-btn st-btn-ghost st-btn-sm" id="btn-close-preview">Fechar ✕</button>
+        </div>
+      </div>
+      <div class="st-modal-body" style="background:#faf8f5;">
+        <div id="preview-stage" style="margin:0 auto;transition:max-width 0.2s ease;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITOR DE GRÁFICO -->
+  <div class="st-modal-backdrop st-hidden" id="modal-chart">
+    <div class="st-modal xl" style="max-width:960px;">
+      <div class="st-modal-head">
+        <h3>Editor Visual de Gráfico (Sem Código)</h3>
+        <button type="button" class="st-btn st-btn-ghost st-btn-sm" id="btn-close-chart">Fechar ✕</button>
+      </div>
+      <div class="st-modal-body" style="display:grid;grid-template-columns:1.1fr 1fr;gap:18px;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div class="st-fg">
+              <label for="ch-tipo">Tipo de Gráfico</label>
+              <select id="ch-tipo" class="st-select">
+                <option value="bar">Barras Verticais</option>
+                <option value="horizontalBar">Barras Horizontais</option>
+                <option value="line">Linhas</option>
+                <option value="doughnut">Rosca / Participação</option>
+              </select>
+            </div>
+            <div class="st-fg">
+              <label for="ch-unit">Unidade</label>
+              <input type="text" id="ch-unit" class="st-input" placeholder="Ex.: Mi toneladas / R$ milhões" />
+            </div>
+          </div>
+          <div class="st-fg"><label for="ch-title">Título do Gráfico</label><input type="text" id="ch-title" class="st-input" /></div>
+          <div class="st-fg"><label for="ch-fonte">Fonte</label><input type="text" id="ch-fonte" class="st-input" placeholder="Ex.: Fonte: IBGE / CONAB" /></div>
+          <div class="st-fg">
+            <label for="ch-s1-name">Nome da Série Principal</label>
+            <input type="text" id="ch-s1-name" class="st-input" value="Tocantins" />
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:0.78rem;color:var(--st-navy);">Dados (Rótulos e Valores)</strong>
+              <button type="button" class="st-btn st-btn-draft st-btn-sm" id="btn-ch-add-row">+ Ponto</button>
+            </div>
+            <table class="st-table-ed-grid" id="ch-data-table"></table>
+          </div>
+        </div>
+        <div style="background:#faf8f5;border:1px solid var(--st-border);border-radius:6px;padding:12px;display:flex;flex-direction:column;">
+          <strong style="font-size:0.76rem;color:var(--st-navy);margin-bottom:8px;">Prévia ao Vivo (com rótulos numéricos)</strong>
+          <div style="flex:1;min-height:280px;" id="ch-live-preview"></div>
+        </div>
+      </div>
+      <div class="st-modal-foot">
+        <button type="button" class="st-btn st-btn-draft" id="btn-cancel-chart">Cancelar</button>
+        <button type="button" class="st-btn st-btn-publish" id="btn-save-chart">Aplicar Gráfico no Feed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITOR DE MINI TABELA -->
+  <div class="st-modal-backdrop st-hidden" id="modal-table">
+    <div class="st-modal" style="max-width:860px;">
+      <div class="st-modal-head">
+        <h3>Editor de Mini Tabela</h3>
+        <button type="button" class="st-btn st-btn-ghost st-btn-sm" id="btn-close-table">Fechar ✕</button>
+      </div>
+      <div class="st-modal-body" style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="st-fg"><label for="tb-title">Título da Tabela</label><input type="text" id="tb-title" class="st-input" /></div>
+          <div class="st-fg"><label for="tb-fonte">Fonte</label><input type="text" id="tb-fonte" class="st-input" placeholder="Ex.: Fonte: IBGE / PAM" /></div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="st-btn st-btn-draft st-btn-sm" id="btn-tb-add-row">+ Linha</button>
+          <button type="button" class="st-btn st-btn-draft st-btn-sm" id="btn-tb-del-row">- Linha</button>
+          <button type="button" class="st-btn st-btn-draft st-btn-sm" id="btn-tb-add-col">+ Coluna</button>
+          <button type="button" class="st-btn st-btn-draft st-btn-sm" id="btn-tb-del-col">- Coluna</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="st-table-ed-grid" id="tb-edit-grid"></table>
+        </div>
+      </div>
+      <div class="st-modal-foot">
+        <button type="button" class="st-btn st-btn-draft" id="btn-cancel-table">Cancelar</button>
+        <button type="button" class="st-btn st-btn-publish" id="btn-save-table">Aplicar Tabela no Feed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ACERVO DE IMAGENS + UPLOAD -->
+  <div class="st-modal-backdrop st-hidden" id="modal-gallery">
+    <div class="st-modal" style="max-width:820px;">
+      <div class="st-modal-head">
+        <h3>Selecionar Imagem (Computador ou Acervo JET)</h3>
+        <button type="button" class="st-btn st-btn-ghost st-btn-sm" id="btn-close-gallery">Fechar ✕</button>
+      </div>
+      <div class="st-modal-body" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="background:#faf6ee;border:1.5px dashed var(--st-gold);border-radius:7px;padding:16px;text-align:center;">
+          <strong style="display:block;font-size:0.88rem;color:var(--st-navy);margin-bottom:6px;">Enviar Nova Imagem do Computador</strong>
+          <p style="margin:0 0 10px 0;font-size:0.76rem;color:#64748b;">Otimizada automaticamente para carregamento rápido no site.</p>
+          <input type="file" id="gallery-file-input" accept="image/*" class="st-hidden" />
+          <button type="button" class="st-btn st-btn-primary" id="btn-gallery-upload">Escolher Arquivo do Computador</button>
+        </div>
+        <div>
+          <strong style="display:block;font-size:0.80rem;color:var(--st-navy);margin-bottom:8px;">Imagens Disponíveis em feed/imagens/</strong>
+          <div class="st-gallery-grid" id="gallery-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMAÇÃO DE EXCLUSÃO -->
+  <div class="st-modal-backdrop st-hidden" id="modal-confirm-del">
+    <div class="st-modal" style="max-width:460px;">
+      <div class="st-modal-head"><h3>Confirmar Exclusão</h3></div>
+      <div class="st-modal-body">
+        <p id="del-confirm-msg" style="margin:0;font-size:0.88rem;line-height:1.55;color:#334155;"></p>
+      </div>
+      <div class="st-modal-foot">
+        <button type="button" class="st-btn st-btn-draft" id="btn-del-cancel">Cancelar</button>
+        <button type="button" class="st-btn st-btn-danger" id="btn-del-confirm">Excluir Permanentemente</button>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="hidden-block-img-input" accept="image/*" class="st-hidden" />
+  <div id="st-toast-box"></div>
+
+  <script src="../feed/jet_feed_renderer.js"></script>
+  <script src="studio_storage.js"></script>
+  <script src="studio_app.js"></script>
+</body>
+</html>

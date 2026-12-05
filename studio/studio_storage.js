@@ -1,0 +1,324 @@
+/* ==============================================================================
+   JET FEED STUDIO — ADAPTADOR HÍBRIDO DE ARMAZENAMENTO E PUBLICAÇÃO
+   Suporta automaticamente:
+     1. Modo Local (Servidor R httpuv em 127.0.0.1:4321 gravando direto em D:/Journal/feed)
+     2. Modo Online (GitHub REST API gravando JSON e imagens direto no repositório oficial)
+   ============================================================================== */
+
+(function (global) {
+  "use strict";
+
+  const STORAGE_KEY = "jet_feed_studio_config_v1";
+
+  const DEFAULT_CONFIG = {
+    mode: "auto", // "local" | "github" | "auto"
+    owner: "LorenzoCostaMiranda",
+    repo: "journal_economics",
+    branch: "main",
+    token: "",
+    editorName: "Equipe Econômica JET",
+    autoGitPush: true
+  };
+
+  function loadConfig() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return Object.assign({}, DEFAULT_CONFIG);
+      return Object.assign({}, DEFAULT_CONFIG, JSON.parse(raw));
+    } catch (_) {
+      return Object.assign({}, DEFAULT_CONFIG);
+    }
+  }
+
+  function saveConfig(cfg) {
+    const clean = Object.assign({}, loadConfig(), cfg);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+    return clean;
+  }
+
+  function clearToken() {
+    const cfg = loadConfig();
+    cfg.token = "";
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+  }
+
+  // Converte UTF-8 <-> Base64 de forma segura para acentos em português
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function base64ToUtf8(b64) {
+    const clean = String(b64 || "").replace(/\s/g, "");
+    const bin = atob(clean);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+
+  // Otimiza foto selecionada do PC via Canvas (largura max 1600px, JPEG/WebP leve)
+  function processLocalImageFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file) return reject(new Error("Nenhum arquivo selecionado."));
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("Falha ao ler arquivo de imagem."));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("Formato de imagem inválido."));
+        img.onload = () => {
+          const maxW = 1600;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxW) {
+            h = Math.round((h * maxW) / w);
+            w = maxW;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+
+          // Usa JPEG 86% para ampla compatibilidade offline/Quarto/mobile
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.86);
+          const base64 = dataUrl.split(",")[1];
+          const baseName = (file.name || "imagem")
+            .replace(/\.[^.]+$/, "")
+            .toLowerCase()
+            .replace(/[^a-z0-9_-]+/g, "_")
+            .replace(/^_+|_+$/g, "") || "foto";
+          const fileName = `${new Date().toISOString().slice(0, 10).replace(/-/g, "")}_${baseName}_${Date.now().toString(36).slice(-4)}.jpg`;
+          resolve({
+            fileName: fileName,
+            relPath: "feed/imagens/" + fileName,
+            dataUrl: dataUrl,
+            base64: base64,
+            width: w,
+            height: h
+          });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  let activeMode = null; // "local" | "github"
+
+  async function detectLocalServer() {
+    if (window.location.protocol === "file:") return false;
+    try {
+      const r = await fetch("/api/health", { cache: "no-store" });
+      if (!r.ok) return false;
+      const j = await r.json();
+      return !!(j && j.ok);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function ghRequest(path, opts) {
+    const cfg = loadConfig();
+    if (!cfg.token) throw new Error("Token do GitHub não configurado.");
+    const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`;
+    const headers = Object.assign({
+      "Accept": "application/vnd.github+json",
+      "Authorization": "Bearer " + cfg.token.trim()
+    }, (opts && opts.headers) || {});
+    const res = await fetch(url + ((opts && opts.method === "POST" || (opts && opts.method === "PUT")) ? "" : `?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`), Object.assign({}, opts, { headers }));
+    return res;
+  }
+
+  async function ghGetJson(path) {
+    const res = await ghRequest(path, { method: "GET" });
+    if (res.status === 404) return { data: [], sha: null };
+    if (!res.ok) {
+      const errTxt = await res.text();
+      throw new Error(`Erro GitHub (${res.status}): ${errTxt.slice(0, 160)}`);
+    }
+    const j = await res.json();
+    const rawText = base64ToUtf8(j.content || "");
+    return { data: JSON.parse(rawText || "[]"), sha: j.sha };
+  }
+
+  async function ghPutContent(path, base64Content, message, shaKnown) {
+    const cfg = loadConfig();
+    let sha = shaKnown;
+    if (!sha) {
+      const chk = await ghRequest(path, { method: "GET" });
+      if (chk.ok) {
+        const j = await chk.json();
+        sha = j.sha;
+      }
+    }
+    const body = {
+      message: message,
+      content: base64Content,
+      branch: cfg.branch
+    };
+    if (sha) body.sha = sha;
+    const putUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`;
+    const res = await fetch(putUrl, {
+      method: "PUT",
+      headers: {
+        "Accept": "application/vnd.github+json",
+        "Authorization": "Bearer " + cfg.token.trim(),
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) {
+      const errTxt = await res.text();
+      throw new Error(`Falha ao gravar ${path} no GitHub (${res.status}): ${errTxt.slice(0, 180)}`);
+    }
+    return res.json();
+  }
+
+  const StudioStorage = {
+    async initMode() {
+      const isLocal = await detectLocalServer();
+      activeMode = isLocal ? "local" : "github";
+      return activeMode;
+    },
+
+    getMode() {
+      return activeMode || "github";
+    },
+
+    getConfig: loadConfig,
+    saveConfig: saveConfig,
+    clearToken: clearToken,
+    processLocalImageFile: processLocalImageFile,
+
+    async testConnection(tempCfg) {
+      if (await detectLocalServer()) {
+        activeMode = "local";
+        return { ok: true, mode: "local", msg: "Servidor Local JET conectado em D:/Journal." };
+      }
+      const cfg = saveConfig(tempCfg || {});
+      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}`;
+      const res = await fetch(url, {
+        headers: {
+          "Accept": "application/vnd.github+json",
+          "Authorization": "Bearer " + cfg.token.trim()
+        }
+      });
+      if (!res.ok) {
+        throw new Error("Token inválido ou sem permissão de acesso ao repositório.");
+      }
+      const repoInfo = await res.json();
+      if (repoInfo.permissions && !repoInfo.permissions.push) {
+        throw new Error("O token tem acesso apenas de leitura (precisa de permissão Contents: Read & Write).");
+      }
+      activeMode = "github";
+      return { ok: true, mode: "github", msg: `Conectado a ${repoInfo.full_name}` };
+    },
+
+    async loadAllData() {
+      if (activeMode === "local") {
+        const res = await fetch("/api/data?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("Erro ao carregar dados locais.");
+        return res.json();
+      }
+      const [pubObj, drfObj] = await Promise.all([
+        ghGetJson("feed/publicacoes.json"),
+        ghGetJson("feed/rascunhos.json")
+      ]);
+      return {
+        publicacoes: Array.isArray(pubObj.data) ? pubObj.data : [],
+        rascunhos: Array.isArray(drfObj.data) ? drfObj.data : [],
+        imagens: await this.listImages()
+      };
+    },
+
+    async listImages() {
+      if (activeMode === "local") {
+        const res = await fetch("/api/images?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return [];
+        const j = await res.json();
+        return j.imagens || [];
+      }
+      try {
+        const res = await ghRequest("feed/imagens", { method: "GET" });
+        if (!res.ok) return [];
+        const arr = await res.json();
+        return (Array.isArray(arr) ? arr : [])
+          .filter(it => /\.(jpg|jpeg|png|webp)$/i.test(it.name || ""))
+          .map(it => ({
+            name: it.name,
+            relPath: "feed/imagens/" + it.name,
+            previewUrl: it.download_url || ("../feed/imagens/" + it.name)
+          }));
+      } catch (_) {
+        return [];
+      }
+    },
+
+    resolveImageForStudio(src) {
+      const s = String(src || "").trim();
+      if (!s) return "";
+      if (/^(https?:|data:|blob:)/i.test(s)) return s;
+      const clean = s.replace(/\\/g, "/").replace(/^\.\//, "");
+      if (activeMode === "local") {
+        return "../" + clean;
+      }
+      const cfg = loadConfig();
+      return `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${clean}`;
+    },
+
+    async uploadImage(fileObj) {
+      if (activeMode === "local") {
+        const res = await fetch("/api/upload-image", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fileName: fileObj.fileName, base64: fileObj.base64 })
+        });
+        const j = await res.json();
+        if (!res.ok || !j.ok) throw new Error(j.error || "Erro ao salvar imagem localmente.");
+        return j.relPath;
+      }
+      await ghPutContent(fileObj.relPath, fileObj.base64, `chore(feed): upload imagem ${fileObj.fileName}`);
+      return fileObj.relPath;
+    },
+
+    async saveDrafts(rascunhosList, commitMsg) {
+      const payload = JSON.stringify(rascunhosList, null, 2);
+      if (activeMode === "local") {
+        const res = await fetch("/api/save-drafts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ rascunhos: rascunhosList, commitMsg: commitMsg || "chore(feed): atualiza rascunhos" })
+        });
+        const j = await res.json();
+        if (!res.ok || !j.ok) throw new Error(j.error || "Erro ao salvar rascunhos.");
+        return j;
+      }
+      await ghPutContent("feed/rascunhos.json", utf8ToBase64(payload), commitMsg || "chore(feed): atualiza rascunhos no Studio");
+      return { ok: true };
+    },
+
+    async savePublished(publicacoesList, commitMsg, pushNow) {
+      const payload = JSON.stringify(publicacoesList, null, 2);
+      if (activeMode === "local") {
+        const res = await fetch("/api/save-published", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            publicacoes: publicacoesList,
+            commitMsg: commitMsg || "feat(feed): atualiza publicacoes via JET Feed Studio",
+            gitPush: pushNow !== false && !!loadConfig().autoGitPush
+          })
+        });
+        const j = await res.json();
+        if (!res.ok || !j.ok) throw new Error(j.error || "Erro ao publicar localmente.");
+        return j;
+      }
+      await ghPutContent("feed/publicacoes.json", utf8ToBase64(payload), commitMsg || "feat(feed): publica/atualiza materia via JET Feed Studio");
+      return { ok: true, pushed: true };
+    }
+  };
+
+  global.JETStudioStorage = StudioStorage;
+})(window);

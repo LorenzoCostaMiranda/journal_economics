@@ -225,6 +225,8 @@
 .jet-col-7  { grid-column: span 7; }
 .jet-col-8  { grid-column: span 8; }
 .jet-col-9  { grid-column: span 9; }
+.jet-col-10 { grid-column: span 10; }
+.jet-col-11 { grid-column: span 11; }
 .jet-col-12 { grid-column: span 12; }
 
 /* Bloco: Texto / Mini Parágrafos */
@@ -591,7 +593,7 @@
     padding-left: 16px !important;
     padding-right: 16px !important;
   }
-  .jet-col-3, .jet-col-4, .jet-col-5, .jet-col-6, .jet-col-7, .jet-col-8, .jet-col-9 {
+  .jet-col-3, .jet-col-4, .jet-col-5, .jet-col-6, .jet-col-7, .jet-col-8, .jet-col-9, .jet-col-10, .jet-col-11 {
     grid-column: span 12 !important;
   }
 }
