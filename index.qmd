@@ -680,16 +680,6 @@ catalogo_banco_agro <- if (file.exists("dados/catalogo_banco_agro.rds")) {
   list()
 }
 
-# Carrega série oficial do IPAR-TO (Indicador Próprio Agropecuário do Tocantins)
-if (!file.exists("dados/ipar_to.rds") && file.exists("scripts/atualizar_ipar_to.R")) {
-  tryCatch({
-    env_ipar_idx <- new.env(parent = globalenv())
-    sys.source("scripts/atualizar_ipar_to.R", envir = env_ipar_idx)
-    env_ipar_idx$atualizar_ipar_jet()
-  }, error = function(e) NULL)
-}
-ipar_to <- if (file.exists("dados/ipar_to.rds")) readRDS("dados/ipar_to.rds") else NULL
-
 # ==============================================================================
 # 🎛️ PAINEL MANUAL DE CONTROLE DE ATUALIZAÇÕES DAS PESQUISAS (SELO "ATUALIZADO")
 # ------------------------------------------------------------------------------
@@ -712,8 +702,7 @@ datas_atualizacao <- list(
   dt_cnpj      = if (!is.null(reg_central_jet$cnpj))      reg_central_jet$cnpj      else "21/10/2026", # CNPJs / Receita Federal -> Visão Geral e Dinâmica Empresarial
   dt_pib_br    = if (!is.null(reg_central_jet$pib_br))    reg_central_jet$pib_br    else "03/09/2026", # PIB Nacional (IBGE) -> PIB (TO) (Brasil)
   dt_comex     = if (!is.null(reg_central_jet$comex))     reg_central_jet$comex     else format(Sys.Date(), "%d/%m/%Y"), # COMEX-STAT (MDIC) -> Todos os elementos de Comércio Exterior
-  dt_sefaz     = if (!is.null(reg_central_jet$sefaz))     reg_central_jet$sefaz     else "12/04/2026", # SEFAZ-TO -> Visão Geral e Todos os elementos de Finanças
-  dt_iper      = if (!is.null(reg_central_jet$iper))      reg_central_jet$iper      else if (!is.null(ipar_to$ultima_atualizacao)) ipar_to$ultima_atualizacao else "18/11/2026"  # IPER-TO / IPAR-TO -> Indicadores Próprios
+  dt_sefaz     = if (!is.null(reg_central_jet$sefaz))     reg_central_jet$sefaz     else "12/04/2026" # SEFAZ-TO -> Visão Geral e Todos os elementos de Finanças
 )
 
 # Atalhos diretos para uso nas caixas e gráficos
@@ -726,7 +715,6 @@ dt_cnpj      <- datas_atualizacao$dt_cnpj
 dt_pib_br    <- datas_atualizacao$dt_pib_br
 dt_comex     <- datas_atualizacao$dt_comex
 dt_sefaz     <- datas_atualizacao$dt_sefaz
-dt_iper      <- datas_atualizacao$dt_iper
 
 # Função que verifica se a data está no período de 1 semana (7 dias) para o selo "!" (.atualizado)
 # e SEMPRE anexa a classe dt-up-DD-MM-AAAA para exibir a data tímida nas ValueBoxes
@@ -1187,229 +1175,6 @@ body[data-jet-view="painel"] {
   width: 100% !important;
   max-width: none !important;
 }
-/* ==========================================================================
-   ABA IPER-TO / IPAR-TO: ROLAGEM CONFORTÁVEL E NOTAS METODOLÓGICAS
-   ========================================================================== */
-body.quarto-dashboard:has(#iper-to.active),
-.quarto-dashboard-content:has(#iper-to.active),
-.bslib-sidebar-layout:has(#iper-to.active),
-.bslib-sidebar-layout > .main:has(#iper-to.active),
-.bslib-sidebar-layout > .main > .sidebar-content:has(#iper-to.active),
-.tab-content:has(#iper-to.active) {
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  overflow-y: visible !important;
-  overflow-x: hidden !important;
-  flex: 0 0 auto !important;
-}
-html:has(#iper-to.active),
-body.quarto-dashboard:has(#iper-to.active) {
-  overflow-y: auto !important;
-}
-#iper-to.dashboard-page.active {
-  display: block !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  flex: 0 0 auto !important;
-  overflow: visible !important;
-  padding-bottom: 24px !important;
-}
-#iper-to.dashboard-page.active > .bslib-grid {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 14px !important;
-  height: auto !important;
-  max-height: none !important;
-  max-width: 100% !important;
-}
-#iper-to.dashboard-page.active > .bslib-grid > .bslib-grid {
-  flex: 0 0 auto !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  max-width: 100% !important;
-}
-#iper-to .bslib-grid > * {
-  min-width: 0 !important;
-}
-#iper-to .card {
-  max-width: 100% !important;
-  box-sizing: border-box !important;
-  flex: 0 0 auto !important;
-  overflow: hidden !important;
-}
-#iper-to .card:not(.bslib-value-box):not([data-full-screen="true"]):has(.plotly.html-widget) {
-  min-height: 320px !important;
-  height: 320px !important;
-}
-#iper-to .card:not(.bslib-value-box):not([data-full-screen="true"]):has(.ipar-doc-card) {
-  height: auto !important;
-  min-height: 320px !important;
-  max-height: none !important;
-}
-#iper-to .card:has(.ipar-doc-card) > .card-body {
-  display: block !important;
-  height: auto !important;
-  max-height: none !important;
-  flex: 0 0 auto !important;
-  overflow: visible !important;
-}
-.ipar-doc-card {
-  padding: 12px 16px;
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  overflow-wrap: break-word;
-}
-.ipar-ctrl-inline {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  padding: 2px 6px 4px 6px;
-  flex-shrink: 0;
-}
-.card:has(.ipar-ctrl-inline) > .card-body {
-  display: flex !important;
-  flex-direction: column !important;
-  overflow: hidden !important;
-}
-.card:has(.ipar-ctrl-inline) .plotly.html-widget {
-  flex: 1 1 auto !important;
-  min-height: 0 !important;
-  width: 100% !important;
-}
-.ipar-geo-select {
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  color: #0f2537;
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  padding: 3px 8px;
-  cursor: pointer;
-  outline: none;
-}
-.ipar-geo-select:focus { border-color: #c8942b; }
-.ipar-notas-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 11px;
-  border-bottom: 1px solid #e2e8f0;
-  padding-bottom: 9px;
-}
-.ipar-nota-btn {
-  appearance: none;
-  border: 1px solid #cbd5e1;
-  background: #f8fafc;
-  color: #334155;
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 7px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-.ipar-nota-btn:hover { border-color: #0f2537; color: #0f2537; }
-.ipar-nota-btn.active {
-  background: #0f2537;
-  color: #ffffff;
-  border-color: #0f2537;
-  box-shadow: inset 0 -2px 0 #c8942b;
-}
-.ipar-nota-panel { display: none; }
-.ipar-nota-panel.active { display: block; }
-.ipar-nota-kicker {
-  font-size: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #9a6c11;
-  display: block;
-  margin-bottom: 3px;
-}
-.ipar-nota-titulo {
-  font-family: "Newsreader", Georgia, serif;
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #0f2537;
-  margin: 0 0 7px 0;
-}
-.ipar-nota-texto {
-  font-size: 11.8px;
-  line-height: 1.58;
-  color: #334155;
-  margin: 0 0 9px 0;
-}
-.ipar-nota-box {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-left: 3.5px solid #c8942b;
-  border-radius: 6px;
-  padding: 8px 11px;
-  margin-bottom: 8px;
-}
-.ipar-nota-box.azul { border-left-color: #0f2537; }
-.ipar-nota-box > strong {
-  display: block;
-  font-size: 11.2px;
-  color: #0f2537;
-  margin-bottom: 2px;
-}
-.ipar-nota-box p, .ipar-nota-box li {
-  font-size: 11px;
-  line-height: 1.48;
-  color: #475569;
-  margin: 0;
-}
-.ipar-nota-box p strong, .ipar-nota-box li strong {
-  display: inline;
-  color: #0f2537;
-  font-weight: 700;
-}
-.ipar-nota-lista {
-  margin: 3px 0 0 16px;
-  padding: 0;
-}
-.ipar-nota-lista li { margin-bottom: 3px; }
-.ipar-rodape-cta {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  flex-wrap: wrap !important;
-  gap: 8px !important;
-  margin-top: 10px !important;
-  padding-top: 9px !important;
-  border-top: 1px dashed #cbd5e1 !important;
-  font-size: 11px !important;
-  color: #475569 !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
-}
-.ipar-link-agro {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: #0f2537;
-  color: #ffffff !important;
-  font-weight: 700;
-  font-size: 10.5px;
-  padding: 6px 11px;
-  border-radius: 6px;
-  text-decoration: none !important;
-  border-bottom: 2px solid #c8942b;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.ipar-link-agro:hover { opacity: 0.92; }
-
 @media (max-height: 820px) and (max-width: 991.98px) {
   .bslib-page-dashboard {
     overflow-y: auto !important;
@@ -1582,21 +1347,6 @@ body.quarto-dashboard:has(#iper-to.active) {
   .card-header {
     padding: 10px 12px !important;
     font-size: 0.92rem !important;
-  }
-
-  /* 7. Aba IPER-TO responsiva */
-  .iper-em-construcao {
-    height: auto !important;
-    min-height: 300px !important;
-    padding: 26px 16px !important;
-    margin: 6px 2px !important;
-  }
-  .iper-em-construcao h3 {
-    font-size: 1.2rem !important;
-  }
-  .iper-em-construcao p {
-    font-size: 0.95rem !important;
-    line-height: 1.5 !important;
   }
 }
 
@@ -2669,8 +2419,7 @@ body[data-jet-view="database"] #jet-database-view {
       h.indexOf("#arrecada") === 0 ||
       h.indexOf("#din") === 0 ||
       h.indexOf("#finan") === 0 ||
-      (h.indexOf("#c") === 0 && h.indexOf("mbio") > -1) ||
-      h.indexOf("#iper") === 0
+      (h.indexOf("#c") === 0 && h.indexOf("mbio") > -1)
     );
     if (h === "#painel") {
       try { history.replaceState(null, "", "#visao-geral"); } catch (_) {}
@@ -3765,309 +3514,6 @@ cat('  </div>\n')
 cat('</div>\n```\n')
 ```
 
-# IPER-TO {#iper-to orientation="rows"}
-
-## Row {height="auto"}
-
-```{r}
-#| content: valuebox
-#| title: "IPAR-TO Dessazonalizado (Base 2019 = 100)"
-#| classes: !expr selo_novo(dt_iper)
-
-res_ipar_idx <- ipar_to$resumo_uf
-list(
-  icon = "speedometer2",
-  color = "#0f2537",
-  value = paste0(fmt_br_num(res_ipar_idx$indice_sa, 1), " pts (", ipar_to$periodo_curto, ")")
-)
-```
-
-```{r}
-#| content: valuebox
-#| title: "Variação Mensal IPAR-TO (Ajuste Sazonal)"
-#| classes: !expr selo_novo(dt_iper)
-
-mom_idx <- res_ipar_idx$var_mom_sa_pct
-ytd_idx <- res_ipar_idx$var_acum_ano_pct
-list(
-  icon = "activity",
-  color = "#0f2537",
-  value = paste0(
-    ifelse(mom_idx >= 0, "+", ""), fmt_br_num(mom_idx, 2), "% (",
-    ifelse(ytd_idx >= 0, "+", ""), fmt_br_num(ytd_idx, 1), "% no ano)"
-  )
-)
-```
-
-```{r}
-#| content: valuebox
-#| title: "Aderência ao VAB Real Agro (IBGE)"
-#| classes: !expr selo_novo(dt_iper)
-
-list(
-  icon = "check2-circle",
-  color = "#0f2537",
-  value = paste0("r = ", fmt_br_num(ipar_to$correlacao_vab_nivel, 3), " (2014–2023)")
-)
-```
-
-```{r}
-#| content: valuebox
-#| title: "Estatística Experimental JET (IPER-TO)"
-#| classes: !expr selo_novo(dt_iper)
-
-list(
-  icon = "layers",
-  color = "#0f2537",
-  value = "Agro (IPAR) Ativo • Demais em Homologação"
-)
-```
-
-## Row {height="auto"}
-
-### IPAR-TO — Índice de Performance Agropecuário Regional do Tocantins (Base 2019 = 100) {width="62%"}
-
-```{r}
-#| title: "IPAR-TO — Índice de Performance Agropecuário Regional do Tocantins (Base 2019 = 100)"
-#| classes: !expr selo_novo(dt_iper)
-
-s_idx <- ipar_to$serie_uf
-s_idx$Data_Plot <- as.Date(s_idx$data_iso)
-idx_rot_m <- unique(c(which(s_idx$mes == 3 & s_idx$ano %% 2 == 0), nrow(s_idx)))
-idx_rot_m <- idx_rot_m[idx_rot_m >= 1 & idx_rot_m <= nrow(s_idx)]
-y_max_idx <- max(c(s_idx$indice_orig, s_idx$indice_sa), na.rm = TRUE) * 1.18
-
-anns_idx <- list(
-  list(
-    x = 0, y = 0, yshift = -34,
-    text = paste0("<i>Elaboração: JET (IPAR-TO • Base 2019 = 100). Ref.: ", ipar_to$periodo_referencia, ".</i>"),
-    showarrow = FALSE, xref = "paper", yref = "paper", xanchor = "left", yanchor = "top",
-    font = list(size = 8.4, color = "#64748b")
-  )
-)
-for (k in idx_rot_m) {
-  eh_ult <- (k == nrow(s_idx))
-  anns_idx[[length(anns_idx) + 1]] <- list(
-    x = s_idx$Data_Plot[k], y = s_idx$indice_sa[k],
-    text = paste0(if (eh_ult) "<b>SA: " else "", fmt_br_num(s_idx$indice_sa[k], 1), if (eh_ult) "</b>" else ""),
-    showarrow = FALSE, yshift = 12, xanchor = "center",
-    bgcolor = "rgba(255,255,255,0.88)", borderpad = 1,
-    font = list(size = if (eh_ult) 9.5 else 8.2, color = "#0f2537")
-  )
-}
-ult_idx <- tail(s_idx, 1)
-anns_idx[[length(anns_idx) + 1]] <- list(
-  x = ult_idx$Data_Plot, y = ult_idx$indice_orig,
-  text = paste0("Orig: ", fmt_br_num(ult_idx$indice_orig, 1)),
-  showarrow = FALSE, yshift = -13, xanchor = "center",
-  bgcolor = "rgba(255,255,255,0.88)", borderpad = 1,
-  font = list(size = 8.5, color = "#9a6c11")
-)
-
-p_ipar_idx <- plot_ly(data = s_idx, x = ~Data_Plot, elementId = "plotly-ipar-index-serie", height = 240) |>
-  add_lines(
-    y = ~indice_orig,
-    name = "Original (Safra)",
-    line = list(color = "rgba(200, 148, 43, 0.72)", width = 1.8, dash = "dot"),
-    text = ~paste0(periodo, "<br>Original: ", fmt_br_num(indice_orig, 1), " pts"),
-    hoverinfo = "text"
-  ) |>
-  add_lines(
-    y = ~indice_sa,
-    name = "Dessazonalizado (Tendência)",
-    line = list(color = "#0f2537", width = 3),
-    text = ~paste0(periodo, "<br>Dessazonalizado: ", fmt_br_num(indice_sa, 1), " pts<br>Var. Mensal: ", ifelse(is.na(var_mom_sa_pct), "--", paste0(ifelse(var_mom_sa_pct >= 0, "+", ""), fmt_br_num(var_mom_sa_pct, 2), "%"))),
-    hoverinfo = "text"
-  ) |>
-  layout(
-    legend = list(orientation = "h", x = 0, xanchor = "left", y = 1.03, yanchor = "bottom", font = list(size = 9.5)),
-    xaxis = list(
-      title = "", type = "date", fixedrange = FALSE,
-      rangeselector = list(
-        buttons = list(
-          list(count = 36, label = "3 anos", step = "month", stepmode = "backward"),
-          list(count = 60, label = "5 anos", step = "month", stepmode = "backward"),
-          list(label = "Tudo", step = "all")
-        ),
-        x = 1, xanchor = "right", y = 1.02, yanchor = "bottom", bgcolor = "#f8fafc", activecolor = "#0f2537", font = list(size = 9.5)
-      )
-    ),
-    yaxis = list(title = list(text = "Índice (2019 = 100)", standoff = 8, font = list(size = 9.8)), range = c(0, y_max_idx), automargin = TRUE, fixedrange = TRUE),
-    margin = list(t = 34, b = 46, l = 54, r = 18),
-    paper_bgcolor = "rgba(0,0,0,0)", plot_bgcolor = "rgba(0,0,0,0)",
-    annotations = anns_idx
-  ) |> config(displayModeBar = FALSE)
-
-geos_ctrl_idx <- names(ipar_to$series_por_geografia)
-sel_ctrl_idx <- htmltools::tags$div(
-  class = "ipar-ctrl-inline",
-  htmltools::tags$label(`for` = "sel-ipar-geo-index", style = "font-size:10.5px;color:#64748b;font-weight:700;margin:0;", "Região:"),
-  htmltools::tags$select(
-    id = "sel-ipar-geo-index", class = "ipar-geo-select",
-    lapply(geos_ctrl_idx, function(g) htmltools::tags$option(value = g, if (g == "Tocantins") "Tocantins (Estado)" else g))
-  )
-)
-htmltools::browsable(htmltools::tagList(sel_ctrl_idx, p_ipar_idx))
-```
-
-### Ranking das 8 Microrregiões — IPAR Dessazonalizado (`r ipar_to$periodo_curto`) {width="38%"}
-
-```{r}
-#| title: "Ranking das 8 Microrregiões — IPAR Dessazonalizado (Base 2019 = 100)"
-#| classes: !expr selo_novo(dt_iper)
-
-rk_idx <- ipar_to$ranking_micro
-rk_idx_ord <- rk_idx[order(rk_idx$indice_sa), ]
-rk_idx_ord$microrregiao <- factor(rk_idx_ord$microrregiao, levels = rk_idx_ord$microrregiao)
-rk_idx_ord$rot_txt <- sprintf("%s (%s%s%%)", fmt_br_num(rk_idx_ord$indice_sa, 1), ifelse(rk_idx_ord$var_mom_sa_pct >= 0, "+", ""), fmt_br_num(rk_idx_ord$var_mom_sa_pct, 1))
-cores_rk_idx <- ifelse(rk_idx_ord$indice_sa >= ipar_to$resumo_uf$indice_sa, "#0f2537", "#0F766E")
-x_max_rk_idx <- max(rk_idx_ord$indice_sa, na.rm = TRUE) * 1.12
-
-plot_ly(
-  data = rk_idx_ord, y = ~microrregiao, x = ~indice_sa, type = "bar", orientation = "h",
-  marker = list(color = cores_rk_idx),
-  text = ~rot_txt, textposition = "inside", insidetextanchor = "end",
-  textfont = list(size = 9.5, color = "#ffffff", family = "Plus Jakarta Sans"),
-  hovertext = ~paste0("<b>", microrregiao, "</b><br>Dessazonalizado: ", fmt_br_num(indice_sa, 1), " pts<br>Original: ", fmt_br_num(indice_orig, 1), " pts<br>Var. Mensal: ", fmt_br_num(var_mom_sa_pct, 2), "%"),
-  hoverinfo = "text"
-) |>
-  layout(
-    xaxis = list(title = "", range = c(0, x_max_rk_idx), fixedrange = TRUE, showgrid = TRUE, gridcolor = "#f1f5f9"),
-    yaxis = list(title = "", automargin = TRUE, fixedrange = TRUE, tickfont = list(size = 9.8)),
-    shapes = list(list(
-      type = "line", x0 = ipar_to$resumo_uf$indice_sa, x1 = ipar_to$resumo_uf$indice_sa,
-      y0 = -0.5, y1 = nrow(rk_idx_ord) - 0.5, line = list(color = "#c8942b", width = 2, dash = "dash")
-    )),
-    margin = list(t = 24, b = 44, l = 10, r = 16),
-    paper_bgcolor = "rgba(0,0,0,0)", plot_bgcolor = "rgba(0,0,0,0)",
-    annotations = list(
-      list(
-        x = ipar_to$resumo_uf$indice_sa, y = 1.02, yref = "paper", showarrow = FALSE,
-        xanchor = "center", yanchor = "bottom",
-        text = paste0("<b>Média TO: ", fmt_br_num(ipar_to$resumo_uf$indice_sa, 1), "</b>"),
-        font = list(size = 8.6, color = "#9a6c11")
-      ),
-      list(
-        x = 0, y = 0, yshift = -26,
-        text = paste0("<i>Tracejado: média TO (", fmt_br_num(ipar_to$resumo_uf$indice_sa, 1), "). Parênteses: var. mensal SA.</i>"),
-        showarrow = FALSE, xref = "paper", yref = "paper", xanchor = "left", yanchor = "top", font = list(size = 8.3, color = "#64748b")
-      )
-    )
-  ) |> config(displayModeBar = FALSE)
-```
-
-## Row {height="auto"}
-
-### Validação Contas Regionais — IPAR-TO Anual vs. VAB Real Agropecuário (IBGE) {width="44%"}
-
-```{r}
-#| title: "Validação Contas Regionais — IPAR-TO vs. VAB Real Agro (IBGE, Base 2019 = 100)"
-#| classes: !expr selo_novo(dt_iper)
-
-vab_idx <- ipar_to$validacao_vab_agro
-y_min_vi <- min(c(vab_idx$ipar_to, vab_idx$vab_real_agro), na.rm = TRUE) * 0.72
-y_max_vi <- max(c(vab_idx$ipar_to, vab_idx$vab_real_agro), na.rm = TRUE) * 1.18
-anns_vi <- list(list(
-  x = 0, y = 0, yshift = -32,
-  text = paste0("<i>Correlação histórica em nível (2014–2023): r = ", fmt_br_num(ipar_to$correlacao_vab_nivel, 3), " contra o VAB Agropecuário Real oficial (IBGE).</i>"),
-  showarrow = FALSE, xref = "paper", yref = "paper", xanchor = "left", yanchor = "top", font = list(size = 8.4, color = "#64748b")
-))
-for (i in seq_len(nrow(vab_idx))) {
-  anns_vi[[length(anns_vi) + 1]] <- list(
-    x = vab_idx$ano[i], y = vab_idx$ipar_to[i],
-    text = fmt_br_num(vab_idx$ipar_to[i], 1),
-    showarrow = FALSE, yshift = 11, xanchor = "center",
-    bgcolor = "rgba(255,255,255,0.85)", borderpad = 1,
-    font = list(size = 8.2, color = "#0f2537")
-  )
-  if (vab_idx$ano[i] != 2019) {
-    anns_vi[[length(anns_vi) + 1]] <- list(
-      x = vab_idx$ano[i], y = vab_idx$vab_real_agro[i],
-      text = fmt_br_num(vab_idx$vab_real_agro[i], 1),
-      showarrow = FALSE, yshift = -12, xanchor = "center",
-      bgcolor = "rgba(255,255,255,0.85)", borderpad = 1,
-      font = list(size = 8.2, color = "#9a6c11")
-    )
-  }
-}
-
-plot_ly(data = vab_idx, x = ~ano) |>
-  add_lines(y = ~ipar_to, name = "IPAR-TO (Média Anual)", line = list(color = "#0f2537", width = 3), marker = list(size = 6)) |>
-  add_lines(y = ~vab_real_agro, name = "VAB Real Agro IBGE", line = list(color = "#c8942b", width = 2.6, dash = "dash"), marker = list(size = 6)) |>
-  layout(
-    legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 1.15, yanchor = "bottom"),
-    xaxis = list(title = "", dtick = 1, fixedrange = TRUE),
-    yaxis = list(title = list(text = "Índice (2019 = 100)", standoff = 8, font = list(size = 10)), range = c(y_min_vi, y_max_vi), automargin = TRUE, fixedrange = TRUE),
-    margin = list(t = 38, b = 48, l = 60, r = 20),
-    paper_bgcolor = "rgba(0,0,0,0)", plot_bgcolor = "rgba(0,0,0,0)",
-    annotations = anns_vi
-  ) |> config(displayModeBar = FALSE)
-```
-
-### Notas Metodológicas do IPAR-TO & Ecossistema IPER-TO {width="56%"}
-
-```{=html}
-<div class="ipar-doc-card">
-  <div class="ipar-notas-tabs" role="tablist" aria-label="Notas Metodológicas do IPAR-TO">
-    <button type="button" class="ipar-nota-btn active" data-ipar-tab="simples">1. Nota Simplificada (Para o Leitor)</button>
-    <button type="button" class="ipar-nota-btn" data-ipar-tab="detalhada">2. Nota Metodológica Completa (Teoria e Processo)</button>
-  </div>
-
-  <div class="ipar-nota-panel active" data-ipar-panel="simples">
-    <span class="ipar-nota-kicker">Guia de Leitura Rápida • Primeiro Pilar Ativo do IPER-TO</span>
-    <h4 class="ipar-nota-titulo">O que é e como interpretar o IPAR-TO?</h4>
-    <p class="ipar-nota-texto">
-      O <strong>IPAR-TO (Índice de Performance Agropecuário Regional do Tocantins)</strong> é o pilar agropecuário do sistema IPER-TO. Trata-se de um termômetro mensal desenvolvido pela equipe do Jornal Econômico do Tocantins para acompanhar o ritmo real da produção física no campo em todo o Estado e em suas 8 microrregiões.
-    </p>
-    <div class="ipar-nota-box">
-      <strong>Por que ele foi criado?</strong>
-      <p>O PIB agropecuário oficial das Contas Regionais é publicado apenas uma vez ao ano e com defasagem próxima de dois anos. O IPAR-TO preenche essa janela temporal, transformando estatísticas oficiais de safra, abate inspecionado, leite, ovos, silvicultura e extrativismo em um acompanhamento mensal e regionalizado.</p>
-    </div>
-    <div class="ipar-nota-box azul">
-      <strong>Como ler a escala (Base 2019 = 100)</strong>
-      <p>O ano de <strong>2019</strong> equivale a <strong>100 pontos</strong>. Uma leitura de <strong>161,1 pontos</strong> na série dessazonalizada significa que o ritmo ajustado de produção física agropecuária está <strong>61,1% acima</strong> da média mensal registrada em 2019.</p>
-    </div>
-    <div class="ipar-nota-box">
-      <strong>Série Original vs. Série Dessazonalizada</strong>
-      <ul class="ipar-nota-lista">
-        <li><strong>Série Original:</strong> reflete o calendário efetivo das colheitas (fortes altas entre fevereiro e abril na safra de soja e em junho na safrinha). Serve para comparar o mesmo mês contra o mesmo mês do ano anterior.</li>
-        <li><strong>Série Dessazonalizada:</strong> filtra os efeitos sazonais típicos de cada época do ano. É a referência correta para comparar um mês com o mês imediatamente anterior e enxergar a tendência do setor.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="ipar-nota-panel" data-ipar-panel="detalhada">
-    <span class="ipar-nota-kicker">Documentação Técnica • Contabilidade Regional &amp; Estatística Aplicada</span>
-    <h4 class="ipar-nota-titulo">Fundamentação Teórica, Fontes e Procedimento Estatístico</h4>
-    <div class="ipar-nota-box azul">
-      <strong>1. Marco Conceitual e Contas Regionais</strong>
-      <p>Alinhado ao Sistema de Contas Nacionais (<em>SNA 2008</em>), ao <em>Quarterly National Accounts Manual</em> (FMI) e à família de indicadores regionais de atividade econômica do Banco Central (IBCR/IBC-Br), o IPAR-TO opera na ótica do produto físico encadeado em volume, aproximando o comportamento mensal do Valor Adicionado Bruto (VAB) real agropecuário do IBGE (<strong>r = 0,977</strong> em nível no período 2014–2023).</p>
-    </div>
-    <div class="ipar-nota-box">
-      <strong>2. Estrutura Produtiva e Distinção entre Fluxo e Estoque</strong>
-      <ul class="ipar-nota-lista">
-        <li><strong>Lavouras:</strong> combina a produção física municipal anual das culturas temporárias e permanentes (PAM/IBGE) com os levantamentos conjunturais mensais de safra (LSPA/IBGE e CONAB) para cobertura atualizada.</li>
-        <li><strong>Pecuária:</strong> separa estritamente <em>fluxo produtivo</em> de <em>estoque patrimonial</em>, medindo abate efetivo e peso de carcaças (bovinos, suínos e aves), captação formal de leite cru resfriado (PTL) e ovos (POG), regionalizados segundo a especialização da PPM/IBGE.</li>
-        <li><strong>Extração Vegetal e Silvicultura:</strong> integra a produção física florestal e extrativa apurada pela PEVS/IBGE.</li>
-      </ul>
-    </div>
-    <div class="ipar-nota-box azul">
-      <strong>3. Desagregação Temporal, Tratamento de Sigilo e Encadeamento</strong>
-      <p>Séries anuais e trimestrais passam por desagregação temporal pelo método <strong>Denton-Cholette</strong> preservando os agregados oficiais sem degraus artificiais entre anos, com calendários fenológicos regionais nas lavouras. Células pontualmente omitidas por sigilo estatístico recebem interpolação consistente. A agregação emprega o <strong>Índice de Laspeyres Encadeado (<em>annual-overlap</em>)</strong> com pesos móveis anuais do Valor Bruto da Produção (VBP) em cada microrregião, evitando viés de pesos fixos diante da expansão de grãos.</p>
-    </div>
-    <div class="ipar-nota-box" style="margin-bottom:0;">
-      <strong>4. Ajuste Sazonal (X-13ARIMA-SEATS) e Escopo Experimental</strong>
-      <p>Estado e 8 microrregiões recebem ajuste sazonal individual em <strong>X-13ARIMA-SEATS</strong> em escala logarítmica, com tratamento automático de observações atípicas e regressores do calendário móvel brasileiro (dias úteis, Carnaval, Sexta-Feira Santa e Corpus Christi), avaliado por sazonalidade residual (<em>M7</em>, <em>Q</em> e teste <em>QS</em>) e autocorrelação. Os blocos setoriais completos de Indústria, Serviços e Mercado de Trabalho do IPER-TO encontram-se em homologação editorial para próximas liberações.</p>
-    </div>
-  </div>
-
-  <div class="ipar-rodape-cta">
-    <span><strong>Ecossistema IPER-TO:</strong> Setor Agropecuário (IPAR-TO) publicado; blocos de Indústria e Serviços em calibração final.</span>
-    <a href="agro.html#indicadores-proprios" class="ipar-link-agro">Abrir no Painel Agropecuário →</a>
-  </div>
-</div>
-```
-
 ```{r}
 #| results: asis
 mercados_json_inline <- if (!is.null(mercados_init)) {
@@ -4080,27 +3526,15 @@ banco_agro_json_inline <- if (length(catalogo_banco_agro) > 0) {
 } else {
   "{}"
 }
-ipar_json_inline <- if (!is.null(ipar_to)) {
-  jsonlite::toJSON(
-    list(
-      periodo_referencia = ipar_to$periodo_referencia,
-      series_por_geografia = ipar_to$series_por_geografia
-    ),
-    auto_unbox = TRUE, digits = 4
-  )
-} else {
-  "null"
-}
 cat(sprintf(
-  '```{=html}\n<script>\nwindow.JET_GATEWAY_STATS = { pib_to: "%s", desocupacao: "%s", saldo_comex: "%s", cnpjs_ativos: "%s", atualizado: "%s" };\nwindow.JET_MERCADOS_INIT = %s;\nwindow.JET_BANCO_AGRO = %s;\nwindow.JET_IPAR_INDEX = %s;\n</script>\n```\n',
+  '```{=html}\n<script>\nwindow.JET_GATEWAY_STATS = { pib_to: "%s", desocupacao: "%s", saldo_comex: "%s", cnpjs_ativos: "%s", atualizado: "%s" };\nwindow.JET_MERCADOS_INIT = %s;\nwindow.JET_BANCO_AGRO = %s;\n</script>\n```\n',
   gsub('"', '', as.character(dados_painel$pib$vb_pib_nominal_to)),
   gsub('"', '', as.character(dados_painel$visao_geral$vb_desocupacao)),
   gsub('"', '', as.character(dados_painel$comex$vb_saldo)),
   gsub('"', '', as.character(dados_painel$empresarial$vb_cnpjs_ativos)),
   gsub('"', '', as.character(dados_painel$ultima_atualizacao)),
   mercados_json_inline,
-  banco_agro_json_inline,
-  ipar_json_inline
+  banco_agro_json_inline
 ))
 ```
 
@@ -5314,8 +4748,7 @@ cat(sprintf(
     "comércio-exterior",
     "arrecadação-estadual",
     "dinâmica-empresarial",
-    "financas-nacionais",
-    "iper-to"
+    "financas-nacionais"
   ]);
 
   const PESQUISAS_BANCO_ORDEM = ["pam", "ppm", "lspa", "conab", "ptl", "abate", "pog", "pevs", "comex_agro"];
@@ -5360,8 +4793,7 @@ cat(sprintf(
       h.indexOf("#arrecada") === 0 ||
       h.indexOf("#din") === 0 ||
       h.indexOf("#finan") === 0 ||
-      (h.indexOf("#c") === 0 && h.indexOf("mbio") > -1) ||
-      h.indexOf("#iper") === 0
+      (h.indexOf("#c") === 0 && h.indexOf("mbio") > -1)
     );
     if (isPainel) return "painel";
     if (h.indexOf("#banco-de-dados") === 0) return "database";
@@ -5862,75 +5294,9 @@ cat(sprintf(
   // ============================================================================
   // 10. INICIALIZAÇÃO ROBUSTA COM SUPORTE TOTAL A DOCUMENT READY & ABAS
   // ============================================================================
-  function iniciarControlesIparIndex() {
-    document.querySelectorAll(".ipar-doc-card").forEach(function(cardDoc) {
-      const btns = cardDoc.querySelectorAll(".ipar-nota-btn");
-      const panels = cardDoc.querySelectorAll(".ipar-nota-panel");
-      btns.forEach(function(b) {
-        b.addEventListener("click", function() {
-          const alvo = this.getAttribute("data-ipar-tab");
-          btns.forEach(x => x.classList.toggle("active", x === this));
-          panels.forEach(p => p.classList.toggle("active", p.getAttribute("data-ipar-panel") === alvo));
-        });
-      });
-    });
-
-    const sel = document.getElementById("sel-ipar-geo-index");
-    const iparPack = window.JET_IPAR_INDEX;
-    if (!sel || !iparPack || !iparPack.series_por_geografia) return;
-    const card = sel.closest(".card");
-    const plotEl = document.getElementById("plotly-ipar-index-serie") || (card && card.querySelector(".plotly.html-widget"));
-    if (!plotEl) return;
-
-    sel.addEventListener("change", function() {
-      const geo = this.value;
-      const s = iparPack.series_por_geografia[geo];
-      if (!s || !window.Plotly) return;
-      const fmt1 = (v) => (v === null || isNaN(v)) ? "--" : Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-      const fmt2 = (v) => (v === null || isNaN(v)) ? "--" : Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      const n = s.data.length;
-      const yMax = Math.max(...s.orig.filter(Number.isFinite), ...s.sa.filter(Number.isFinite)) * 1.18;
-      const hoverOrig = s.periodo.map((p, i) => `${p} • ${geo}<br>Original: ${fmt1(s.orig[i])} pts`);
-      const hoverSa = s.periodo.map((p, i) => `${p} • ${geo}<br>Dessazonalizado: ${fmt1(s.sa[i])} pts<br>Var. Mensal: ${s.mom_sa[i] >= 0 ? "+" : ""}${fmt2(s.mom_sa[i])}%`);
-      const anns = [{
-        x: 0, y: 0, yshift: -34, xref: "paper", yref: "paper", xanchor: "left", yanchor: "top", showarrow: false,
-        text: `<i>Elaboração: JET (IPAR-TO • ${geo} • Base 2019 = 100). Ref.: ${iparPack.periodo_referencia}.</i>`,
-        font: { size: 8.4, color: "#64748b" }
-      }];
-      for (let i = 0; i < n; i++) {
-        const dtStr = s.data[i] || "";
-        const yr = parseInt(dtStr.slice(0, 4), 10);
-        const mo = parseInt(dtStr.slice(5, 7), 10);
-        if ((mo === 3 && yr % 2 === 0) || i === n - 1) {
-          const ehUlt = (i === n - 1);
-          anns.push({
-            x: dtStr, y: s.sa[i], showarrow: false, yshift: 12, xanchor: "center",
-            bgcolor: "rgba(255,255,255,0.88)", borderpad: 1,
-            text: ehUlt ? `<b>SA: ${fmt1(s.sa[i])}</b>` : fmt1(s.sa[i]),
-            font: { size: ehUlt ? 9.5 : 8.2, color: "#0f2537" }
-          });
-        }
-      }
-      anns.push({
-        x: s.data[n - 1], y: s.orig[n - 1], showarrow: false, yshift: -13, xanchor: "center",
-        bgcolor: "rgba(255,255,255,0.88)", borderpad: 1,
-        text: `Orig: ${fmt1(s.orig[n - 1])}`,
-        font: { size: 8.5, color: "#9a6c11" }
-      });
-      const baseLay = Object.assign({}, plotEl.layout || {});
-      baseLay.yaxis = Object.assign({}, baseLay.yaxis || {}, { range: [0, yMax] });
-      baseLay.annotations = anns;
-      window.Plotly.react(plotEl, [
-        { x: s.data, y: s.orig, type: "scatter", mode: "lines", name: "Original (Safra)", line: { color: "rgba(200, 148, 43, 0.72)", width: 1.8, dash: "dot" }, text: hoverOrig, hoverinfo: "text" },
-        { x: s.data, y: s.sa, type: "scatter", mode: "lines", name: "Dessazonalizado (Tendência)", line: { color: "#0f2537", width: 3 }, text: hoverSa, hoverinfo: "text" }
-      ], baseLay, { displayModeBar: false });
-    });
-  }
-
   function iniciarPainel() {
     criarEcossistemaJET();
     injetarControlesGraficoMercados();
-    iniciarControlesIparIndex();
     aplicarDatasAtualizacao();
     aplicarAvisosDessazonalizacao();
     registrarNavegacaoMobile();

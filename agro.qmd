@@ -195,10 +195,150 @@ format:
 .card:hover .bslib-full-screen-enter {
   opacity: 1 !important;
 }
-/* Oculta rigorosamente qualquer legenda inativa do mapa Leaflet (exceto a última = Soja por padrão) */
-.leaflet-bottom.leaflet-left .leaflet-control.info.legend:not(:last-child):not(.legenda-ativa),
-.leaflet-control.info.legend.legenda-oculta {
-  display: none !important;
+/* Mapa SVG exclusivo do Tocantins (139 municípios, zero mapa-múndi) */
+#mapas .card:has(#to-svg-map-wrap) {
+  min-height: 550px !important;
+  height: 100% !important;
+}
+#mapas .card:has(#to-svg-map-wrap) > .card-body {
+  display: block !important;
+  min-height: 500px !important;
+  height: 500px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+.to-svg-map-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 500px !important;
+  min-height: 500px !important;
+  width: 100%;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  background: #f8fafc;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  position: relative;
+}
+.to-svg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+  z-index: 4;
+}
+.to-svg-var-btn {
+  appearance: none;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.to-svg-var-btn:hover {
+  border-color: #0f2537;
+  color: #0f2537;
+}
+.to-svg-var-btn.active {
+  background: #0f2537;
+  color: #ffffff;
+  border-color: #0f2537;
+  box-shadow: inset 0 -2px 0 #c8942b;
+}
+.to-svg-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5f9 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+.to-svg-stage svg {
+  width: 100%;
+  height: 100%;
+  max-height: 432px;
+  display: block;
+  user-select: none;
+}
+.to-mun-path {
+  transition: fill 0.22s ease, stroke-width 0.12s ease;
+  cursor: pointer;
+}
+.to-mun-path:hover,
+.to-mun-path.selected {
+  stroke: #0f2537 !important;
+  stroke-width: 1.9 !important;
+  filter: brightness(0.93);
+}
+.to-svg-legend {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 7px 10px;
+  box-shadow: 0 2px 8px rgba(15, 37, 55, 0.08);
+  font-size: 10.5px;
+  color: #0f2537;
+  pointer-events: none;
+  min-width: 155px;
+}
+.to-svg-legend-title {
+  font-weight: 800;
+  margin-bottom: 4px;
+  font-size: 10.5px;
+}
+.to-svg-legend-bar {
+  height: 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 37, 55, 0.14);
+  margin-bottom: 3px;
+}
+.to-svg-legend-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  color: #475569;
+  font-weight: 600;
+}
+.to-svg-scope-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #475569;
+  pointer-events: none;
+}
+.to-svg-tooltip {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  display: none;
+  background: rgba(15, 37, 55, 0.96);
+  color: #ffffff;
+  padding: 8px 11px;
+  border-radius: 7px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11.5px;
+  line-height: 1.45;
+  box-shadow: 0 8px 20px rgba(15, 37, 55, 0.28);
+  border-left: 3px solid #c8942b;
+  max-width: 245px;
 }
 /* Tabela Municipal nativa ocupando 100% do espaço disponível na aba Mapas */
 #mapas .card:has(#tabela-mapas-139) {
@@ -2742,96 +2882,225 @@ list(
 
 ```{r}
 #| title: "Mapa Municipal da Agropecuária no Tocantins (139 Municípios)"
-library(sf)
-library(leaflet)
 library(htmltools)
 
-shp_to <- suppressWarnings(st_read("dados/brutos/tocantins_municipios.geojson", quiet = TRUE))
+gj <- jsonlite::read_json("dados/brutos/tocantins_municipios.geojson", simplifyVector = FALSE)
 mun_df <- agro_dados$mapas$dados_139_mun
-m_sf <- merge(shp_to, mun_df, by.x = "codarea", by.y = "Cod_IBGE_7", all.x = TRUE)
 
-pal_soja <- colorNumeric(palette = c("#faf8f5", "#fde047", "#c8942b", "#0f2537"), domain = m_sf$Soja_Ton)
-pal_bov  <- colorNumeric(palette = c("#faf8f5", "#93c5fd", "#2563eb", "#0f2537"), domain = m_sf$Bovinos_Cabecas)
-pal_exp  <- colorNumeric(palette = c("#faf8f5", "#a7f3d0", "#059669", "#064e3b"), domain = m_sf$Exp_Geral_Mi_USD)
-pal_quei <- colorNumeric(palette = c("#faf8f5", "#fed7aa", "#ea580c", "#7f1d1d"), domain = m_sf$Focos_Queimadas)
+# Bounding box exato do Tocantins (zero mapa-múndi, zero zoom externo)
+lons <- numeric(0); lats <- numeric(0)
+collect_ring_coords <- function(ring) {
+  for (pt in ring) {
+    lons[length(lons) + 1L] <<- as.numeric(pt[[1]])
+    lats[length(lats) + 1L] <<- as.numeric(pt[[2]])
+  }
+}
+for (ft in gj$features) {
+  geom <- ft$geometry
+  if (geom$type == "Polygon") {
+    for (rg in geom$coordinates) collect_ring_coords(rg)
+  } else if (geom$type == "MultiPolygon") {
+    for (poly in geom$coordinates) for (rg in poly) collect_ring_coords(rg)
+  }
+}
+lon_min <- min(lons); lon_max <- max(lons)
+lat_min <- min(lats); lat_max <- max(lats)
+cos_lat <- cos((-10.2) * pi / 180)
+span_x  <- max(1e-6, (lon_max - lon_min) * cos_lat)
+span_y  <- max(1e-6, (lat_max - lat_min))
 
-tip_soja <- sprintf("<strong>%s</strong><br/>Soja: %s toneladas<br/>Área: %s hectares", m_sf$Municipio, fmt_int(m_sf$Soja_Ton), fmt_int(m_sf$Soja_Area_Ha))
-tip_bov  <- sprintf("<strong>%s</strong><br/>Rebanho Bovino: %s cabeças", m_sf$Municipio, fmt_int(m_sf$Bovinos_Cabecas))
-tip_exp  <- sprintf("<strong>%s</strong><br/>Exportações Gerais: US$ %s Mi", m_sf$Municipio, fmt_br(m_sf$Exp_Geral_Mi_USD, 1))
-tip_quei <- sprintf("<strong>%s</strong><br/>Focos de Queimadas: %s focos", m_sf$Municipio, fmt_int(m_sf$Focos_Queimadas))
+svg_w <- 560; svg_h <- 760; pad <- 18
+sc <- min((svg_w - 2 * pad) / span_x, (svg_h - 2 * pad) / span_y)
+off_x <- (svg_w - span_x * sc) / 2
+off_y <- (svg_h - span_y * sc) / 2
 
-m_agro <- leaflet(m_sf, height = 510) |>
-  addProviderTiles(providers$Esri.WorldGrayCanvas, options = providerTileOptions(noWrap = TRUE)) |>
-  setView(lng = -48.3, lat = -10.2, zoom = 6) |>
-  addPolygons(
-    group = "Produção de Soja",
-    fillColor = ~pal_soja(Soja_Ton), weight = 1, opacity = 1, color = "#ffffff", fillOpacity = 0.85,
-    highlightOptions = highlightOptions(weight = 2.5, color = "#0f2537", bringToFront = TRUE),
-    label = lapply(tip_soja, HTML)
-  ) |>
-  addLegend(
-    pal = pal_soja, values = ~Soja_Ton, title = "Soja (toneladas)", position = "bottomleft", labFormat = labelFormat(big.mark = ".")
-  ) |>
-  addPolygons(
-    group = "Pecuária / Bovinos",
-    fillColor = ~pal_bov(Bovinos_Cabecas), weight = 1, opacity = 1, color = "#ffffff", fillOpacity = 0.85,
-    highlightOptions = highlightOptions(weight = 2.5, color = "#0f2537", bringToFront = TRUE),
-    label = lapply(tip_bov, HTML)
-  ) |>
-  addLegend(
-    pal = pal_bov, values = ~Bovinos_Cabecas, title = "Bovinos (cabeças)", position = "bottomleft", labFormat = labelFormat(big.mark = ".")
-  ) |>
-  addPolygons(
-    group = "Exportações Gerais",
-    fillColor = ~pal_exp(Exp_Geral_Mi_USD), weight = 1, opacity = 1, color = "#ffffff", fillOpacity = 0.85,
-    highlightOptions = highlightOptions(weight = 2.5, color = "#0f2537", bringToFront = TRUE),
-    label = lapply(tip_exp, HTML)
-  ) |>
-  addLegend(
-    pal = pal_exp, values = ~Exp_Geral_Mi_USD, title = "Exp. (US$ Mi)", position = "bottomleft", labFormat = labelFormat(big.mark = ".", prefix = "US$ ")
-  ) |>
-  addPolygons(
-    group = "Focos de Queimadas",
-    fillColor = ~pal_quei(Focos_Queimadas), weight = 1, opacity = 1, color = "#ffffff", fillOpacity = 0.85,
-    highlightOptions = highlightOptions(weight = 2.5, color = "#0f2537", bringToFront = TRUE),
-    label = lapply(tip_quei, HTML)
-  ) |>
-  addLegend(
-    pal = pal_quei, values = ~Focos_Queimadas, title = "Focos Queimadas", position = "bottomleft", labFormat = labelFormat(big.mark = ".")
-  ) |>
-  addLayersControl(
-    baseGroups = c("Produção de Soja", "Pecuária / Bovinos", "Exportações Gerais", "Focos de Queimadas"),
-    options = layersControlOptions(collapsed = FALSE)
-  ) |>
-  htmlwidgets::onRender("
-    function(el, x) {
-      var map = this;
-      function alternarLegendas(nome) {
-        var legs = el.querySelectorAll('.info.legend');
-        for (var i = 0; i < legs.length; i++) {
-          legs[i].classList.remove('legenda-ativa');
-          legs[i].classList.add('legenda-oculta');
-          var txt = legs[i].innerText || legs[i].textContent || '';
-          var ativa = false;
-          if (nome.indexOf('Soja') !== -1 && txt.indexOf('Soja') !== -1) ativa = true;
-          else if (nome.indexOf('Bovinos') !== -1 && txt.indexOf('Bovinos') !== -1) ativa = true;
-          else if (nome.indexOf('Exportações') !== -1 && txt.indexOf('Exp.') !== -1) ativa = true;
-          else if (nome.indexOf('Queimadas') !== -1 && txt.indexOf('Focos') !== -1) ativa = true;
-          if (ativa) {
-            legs[i].classList.remove('legenda-oculta');
-            legs[i].classList.add('legenda-ativa');
-          }
-        }
-      }
-      alternarLegendas('Soja');
-      setTimeout(function() { alternarLegendas('Soja'); }, 150);
-      setTimeout(function() { alternarLegendas('Soja'); }, 500);
-      map.on('baselayerchange', function(e) {
-        alternarLegendas(e.name);
-      });
+ring_to_d <- function(ring) {
+  n <- length(ring)
+  if (n < 3) return("")
+  xs <- round(off_x + (vapply(ring, function(p) as.numeric(p[[1]]), numeric(1)) - lon_min) * cos_lat * sc, 1)
+  ys <- round(off_y + (lat_max - vapply(ring, function(p) as.numeric(p[[2]]), numeric(1))) * sc, 1)
+  keep <- c(TRUE, (xs[-1] != xs[-n]) | (ys[-1] != ys[-n]))
+  xs <- xs[keep]; ys <- ys[keep]
+  if (length(xs) < 3) return("")
+  paste0("M", paste(sprintf("%.1f,%.1f", xs, ys), collapse = "L"), "Z")
+}
+
+geom_to_d <- function(geom) {
+  parts <- character(0)
+  if (geom$type == "Polygon") {
+    for (rg in geom$coordinates) { s <- ring_to_d(rg); if (nzchar(s)) parts <- c(parts, s) }
+  } else if (geom$type == "MultiPolygon") {
+    for (poly in geom$coordinates) for (rg in poly) { s <- ring_to_d(rg); if (nzchar(s)) parts <- c(parts, s) }
+  }
+  paste(parts, collapse = " ")
+}
+
+map_color <- function(vals, cols) {
+  ramp <- grDevices::colorRamp(cols)
+  mx <- suppressWarnings(max(vals, na.rm = TRUE))
+  if (!is.finite(mx) || mx <= 0) mx <- 1
+  vapply(vals, function(v) {
+    if (is.na(v) || !is.finite(v)) return("#f1f5f9")
+    t <- min(1, max(0, v / mx))
+    rgb_m <- ramp(t)
+    sprintf("#%02x%02x%02x", round(rgb_m[1]), round(rgb_m[2]), round(rgb_m[3]))
+  }, character(1))
+}
+
+soja_v <- suppressWarnings(as.numeric(mun_df$Soja_Ton))
+bov_v  <- suppressWarnings(as.numeric(mun_df$Bovinos_Cabecas))
+exp_v  <- suppressWarnings(as.numeric(mun_df$Exp_Geral_Mi_USD))
+quei_v <- suppressWarnings(as.numeric(mun_df$Focos_Queimadas))
+
+c_soja <- map_color(soja_v, c("#faf8f5", "#fde047", "#c8942b", "#0f2537"))
+c_bov  <- map_color(bov_v,  c("#faf8f5", "#93c5fd", "#2563eb", "#0f2537"))
+c_exp  <- map_color(exp_v,  c("#faf8f5", "#a7f3d0", "#059669", "#064e3b"))
+c_quei <- map_color(quei_v, c("#faf8f5", "#fed7aa", "#ea580c", "#7f1d1d"))
+
+idx_mun <- match(vapply(gj$features, function(f) as.character(f$properties$codarea), character(1)), as.character(mun_df$Cod_IBGE_7))
+
+paths_html <- vapply(seq_along(gj$features), function(i) {
+  ft <- gj$features[[i]]
+  j <- idx_mun[i]
+  d_str <- geom_to_d(ft$geometry)
+  cod <- as.character(ft$properties$codarea)
+  if (is.na(j)) {
+    return(sprintf('<path class="to-mun-path" data-cod="%s" data-mun="Município" d="%s" fill="#f1f5f9" stroke="#ffffff" stroke-width="0.8" />', cod, d_str))
+  }
+  nm <- htmltools::htmlEscape(as.character(mun_df$Municipio[j]))
+  sprintf(
+    '<path class="to-mun-path" data-cod="%s" data-mun="%s" data-soja="%s" data-area="%s" data-bov="%s" data-exp="%s" data-quei="%s" data-c-soja="%s" data-c-bov="%s" data-c-exp="%s" data-c-quei="%s" d="%s" fill="%s" stroke="#ffffff" stroke-width="0.8" />',
+    cod, nm,
+    fmt_int(mun_df$Soja_Ton[j]),
+    fmt_int(mun_df$Soja_Area_Ha[j]),
+    fmt_int(mun_df$Bovinos_Cabecas[j]),
+    fmt_br(mun_df$Exp_Geral_Mi_USD[j], 1),
+    fmt_int(mun_df$Focos_Queimadas[j]),
+    c_soja[j], c_bov[j], c_exp[j], c_quei[j],
+    d_str, c_soja[j]
+  )
+}, character(1))
+
+max_soja <- fmt_int(max(soja_v, na.rm = TRUE))
+max_bov  <- fmt_int(max(bov_v, na.rm = TRUE))
+max_exp  <- paste0("US$ ", fmt_br(max(exp_v, na.rm = TRUE), 1))
+max_quei <- fmt_int(max(quei_v, na.rm = TRUE))
+
+script_mapa_svg <- sprintf("(function() {
+  var wrap = document.getElementById('to-svg-map-wrap');
+  if (!wrap) return;
+  var paths = wrap.querySelectorAll('.to-mun-path');
+  var btns = wrap.querySelectorAll('.to-svg-var-btn');
+  var legTitle = document.getElementById('to-svg-leg-title');
+  var legBar = document.getElementById('to-svg-leg-bar');
+  var legMax = document.getElementById('to-svg-leg-max');
+  var tip = document.getElementById('to-svg-tooltip');
+  var activeVar = 'soja';
+
+  var META = {
+    soja: {
+      title: 'Soja (toneladas)',
+      grad: 'linear-gradient(90deg, #faf8f5 0%%, #fde047 35%%, #c8942b 70%%, #0f2537 100%%)',
+      maxLbl: %s,
+      fmt: function(p) { return '<strong>Soja:</strong> ' + p.getAttribute('data-soja') + ' t<br><span style=\"color:#cbd5e1;font-size:10.5px;\">Área colhida: ' + p.getAttribute('data-area') + ' ha</span>'; }
+    },
+    bov: {
+      title: 'Bovinos (cabeças)',
+      grad: 'linear-gradient(90deg, #faf8f5 0%%, #93c5fd 35%%, #2563eb 70%%, #0f2537 100%%)',
+      maxLbl: %s,
+      fmt: function(p) { return '<strong>Rebanho Bovino:</strong> ' + p.getAttribute('data-bov') + ' cabeças'; }
+    },
+    exp: {
+      title: 'Exportações (US$ Mi)',
+      grad: 'linear-gradient(90deg, #faf8f5 0%%, #a7f3d0 35%%, #059669 70%%, #064e3b 100%%)',
+      maxLbl: %s,
+      fmt: function(p) { return '<strong>Exportações Gerais:</strong> US$ ' + p.getAttribute('data-exp') + ' Mi'; }
+    },
+    quei: {
+      title: 'Focos de Queimadas',
+      grad: 'linear-gradient(90deg, #faf8f5 0%%, #fed7aa 35%%, #ea580c 70%%, #7f1d1d 100%%)',
+      maxLbl: %s,
+      fmt: function(p) { return '<strong>Focos de Queimadas:</strong> ' + p.getAttribute('data-quei') + ' focos'; }
     }
-  ")
-m_agro
+  };
+
+  function aplicarVariavel(v) {
+    activeVar = v;
+    var m = META[v] || META.soja;
+    for (var i = 0; i < paths.length; i++) {
+      var col = paths[i].getAttribute('data-c-' + v) || '#f1f5f9';
+      paths[i].setAttribute('fill', col);
+    }
+    for (var b = 0; b < btns.length; b++) {
+      btns[b].classList.toggle('active', btns[b].getAttribute('data-metric') === v);
+    }
+    if (legTitle) legTitle.textContent = m.title;
+    if (legBar) legBar.style.background = m.grad;
+    if (legMax) legMax.textContent = m.maxLbl;
+  }
+
+  for (var b = 0; b < btns.length; b++) {
+    btns[b].addEventListener('click', function() {
+      aplicarVariavel(this.getAttribute('data-metric'));
+    });
+  }
+
+  for (var i = 0; i < paths.length; i++) {
+    paths[i].addEventListener('mousemove', function(ev) {
+      if (!tip) return;
+      var m = META[activeVar] || META.soja;
+      var mun = this.getAttribute('data-mun') || '';
+      tip.innerHTML = '<div style=\"font-weight:800;font-size:12.5px;margin-bottom:3px;color:#facc15;\">' + mun + '</div>' + m.fmt(this);
+      tip.style.display = 'block';
+      var x = ev.clientX + 14;
+      var y = ev.clientY - 12;
+      if (x + 250 > window.innerWidth) x = ev.clientX - 240;
+      if (y + 90 > window.innerHeight) y = ev.clientY - 75;
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
+    });
+    paths[i].addEventListener('mouseleave', function() {
+      if (tip) tip.style.display = 'none';
+    });
+  }
+
+  aplicarVariavel('soja');
+})();",
+  jsonlite::toJSON(max_soja, auto_unbox = TRUE),
+  jsonlite::toJSON(max_bov, auto_unbox = TRUE),
+  jsonlite::toJSON(max_exp, auto_unbox = TRUE),
+  jsonlite::toJSON(max_quei, auto_unbox = TRUE)
+)
+
+browsable(tagList(
+  tags$div(
+    id = "to-svg-map-wrap",
+    class = "to-svg-map-wrap",
+    tags$div(
+      class = "to-svg-toolbar",
+      tags$button(type = "button", class = "to-svg-var-btn active", `data-metric` = "soja", "Produção de Soja"),
+      tags$button(type = "button", class = "to-svg-var-btn", `data-metric` = "bov", "Pecuária / Bovinos"),
+      tags$button(type = "button", class = "to-svg-var-btn", `data-metric` = "exp", "Exportações Gerais"),
+      tags$button(type = "button", class = "to-svg-var-btn", `data-metric` = "quei", "Focos de Queimadas")
+    ),
+    tags$div(
+      class = "to-svg-stage",
+      HTML(sprintf(
+        '<svg id="to-svg-choropleth" viewBox="0 0 %d %d" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa coroplético dos 139 municípios do Tocantins">%s</svg>',
+        svg_w, svg_h, paste(paths_html, collapse = "\n")
+      )),
+      tags$div(
+        class = "to-svg-legend",
+        tags$div(id = "to-svg-leg-title", class = "to-svg-legend-title", "Soja (toneladas)"),
+        tags$div(id = "to-svg-leg-bar", class = "to-svg-legend-bar"),
+        tags$div(class = "to-svg-legend-ticks", tags$span("0"), tags$span(id = "to-svg-leg-max", max_soja))
+      ),
+      tags$div(class = "to-svg-scope-badge", "Tocantins · 139 municípios")
+    ),
+    tags$div(id = "to-svg-tooltip", class = "to-svg-tooltip")
+  ),
+  tags$script(HTML(script_mapa_svg))
+))
 ```
 
 ### Ranking Municipal e Consulta Integrada (139 Municípios) {width="52%"}
