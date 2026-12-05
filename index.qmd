@@ -2023,19 +2023,19 @@ body[data-jet-view="database"] #jet-database-view {
   border: 1px solid #cbd5e1;
 }
 
-/* Perfis de Colunistas / Economistas sem Caixas Pesadas */
+/* Perfis de Colunistas / Equipe Editorial sem Caixas Pesadas */
 .jet-team-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
   background: #ffffff;
   border: 1px solid #cbd5e1;
-  padding: 28px 32px;
+  padding: 26px 28px;
 }
 .jet-team-card {
   display: flex;
   align-items: flex-start;
-  gap: 20px;
+  gap: 16px;
   padding-right: 16px;
   border-right: 1px solid #e2e8f0;
 }
@@ -2044,8 +2044,8 @@ body[data-jet-view="database"] #jet-database-view {
   padding-right: 0;
 }
 .jet-team-card img {
-  width: 96px;
-  height: 96px;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
@@ -5175,7 +5175,7 @@ cat(sprintf(
                 <h3>Corpo Editorial</h3>
                 <span class="jet-pillar-num">06</span>
               </div>
-              <p>Apresentação institucional dos economistas responsáveis pela curadoria estatística, modelagem de dados e inteligência setorial do Jornal Econômico do Tocantins.</p>
+              <p>Apresentação institucional da equipe responsável pela curadoria estatística, análise econômica e institucional, modelagem de dados e inteligência setorial do Jornal Econômico do Tocantins.</p>
             </div>
             <span class="jet-pillar-action-link"><span>Conhecer a equipe editorial</span><span>↓</span></span>
           </div>
@@ -5183,8 +5183,8 @@ cat(sprintf(
 
         <div id="jet-equipe-inicio" class="jet-landing-sec-title jet-scroll-reveal" style="margin-top: 8px;">
           <small>Corpo Editorial</small>
-          <h2>Economistas Responsáveis</h2>
-          <p>Análises e estruturação de bases conduzidas por profissionais de economia, aproximando a estatística oficial das decisões do setor produtivo.</p>
+          <h2>Equipe Responsável</h2>
+          <p>Análises, modelagem e visão institucional conduzidas por profissionais de economia e direito, aproximando dados oficiais das decisões do setor produtivo.</p>
         </div>
 
         <div class="jet-team-grid">
@@ -5203,6 +5203,15 @@ cat(sprintf(
               <h3>Lorenzo Costa</h3>
               <span class="jet-team-role">Graduado em Economia</span>
               <p>Graduado em Economia pela UFT e idealizador do Jornal Econômico do Tocantins (JET). Atua na análise macroeconômica, dessazonalização de séries e engenharia de dados públicos.</p>
+            </div>
+          </article>
+
+          <article class="jet-team-card jet-scroll-reveal">
+            <img src="assets/autores/gustavo_guimaraes.jpeg" alt="Gustavo Guimarães — Graduado em Direito" style="object-position: 50% 24%;" />
+            <div class="jet-team-body">
+              <h3>Gustavo Guimarães</h3>
+              <span class="jet-team-role">Graduado em Direito</span>
+              <p>Graduado em Direito e integrante do Jornal Econômico do Tocantins (JET). Atua na análise institucional, regulatória e jurídica aplicada ao ambiente de negócios e ao setor produtivo tocantinense.</p>
             </div>
           </article>
         </div>
