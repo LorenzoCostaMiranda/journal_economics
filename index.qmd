@@ -2496,6 +2496,7 @@ body[data-jet-view="database"] #jet-database-view {
   }
 }
 </style>
+<link rel="stylesheet" href="assets/jet_mobile.css" />
 <script>
 (function(){
   try {
@@ -5284,6 +5285,7 @@ cat(sprintf(
               <h3>Tarcisio Iago</h3>
               <span class="jet-team-role">Economista</span>
               <p>Economista no Jornal Econômico do Tocantins (JET). Dedica-se à análise de conjuntura regional, economia agropecuária, comércio exterior e mercado de trabalho tocantinense.</p>
+              <span class="jet-team-tap-hint">Toque na foto para ampliar</span>
             </div>
           </article>
 
@@ -5293,6 +5295,7 @@ cat(sprintf(
               <h3>Lorenzo Costa</h3>
               <span class="jet-team-role">Graduado em Economia</span>
               <p>Graduado em Economia pela UFT e idealizador do Jornal Econômico do Tocantins (JET). Atua na análise macroeconômica, dessazonalização de séries e engenharia de dados públicos.</p>
+              <span class="jet-team-tap-hint">Toque na foto para ampliar</span>
             </div>
           </article>
 
@@ -5302,6 +5305,7 @@ cat(sprintf(
               <h3>Gustavo Guimarães</h3>
               <span class="jet-team-role">Graduado em Direito</span>
               <p>Graduado em Direito e integrante do Jornal Econômico do Tocantins (JET). Atua na análise institucional, regulatória e jurídica aplicada ao ambiente de negócios e ao setor produtivo tocantinense.</p>
+              <span class="jet-team-tap-hint">Toque na foto para ampliar</span>
             </div>
           </article>
         </div>
@@ -5523,4 +5527,5 @@ cat(sprintf(
 })();
 
 </script>
+<script src="assets/jet_mobile.js" defer></script>
 ```

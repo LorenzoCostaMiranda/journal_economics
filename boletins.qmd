@@ -264,6 +264,7 @@ main#quarto-document-content.content {
 .jet-author-bio { font-size: 0.80rem; color: var(--jet-muted); line-height: 1.5; margin: 0; }
 @media (max-width: 1024px) { .jet-boletins-grid, .jet-bol-info-grid, .jet-author-grid { grid-template-columns: 1fr; } }
 </style>
+<link rel="stylesheet" href="assets/jet_mobile.css" />
 
 
 <header class="jet-eco-topbar">
@@ -444,5 +445,6 @@ main#quarto-document-content.content {
   });
 })();
 </script>
+<script src="assets/jet_mobile.js" defer></script>
 ```
 

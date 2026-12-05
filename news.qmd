@@ -1158,6 +1158,7 @@ body.jet-flat-test .jet-mag-footer {
   }
 }
 </style>
+<link rel="stylesheet" href="assets/jet_mobile.css" />
 
 
 <header class="jet-eco-topbar">
@@ -2715,5 +2716,6 @@ body.jet-flat-test .jet-mag-footer {
     .catch(() => {});
 })();
 </script>
+<script src="assets/jet_mobile.js" defer></script>
 ```
 

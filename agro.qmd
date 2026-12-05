@@ -1012,6 +1012,7 @@ body.quarto-dashboard:has(#mapas.active) {
   font-weight: 700 !important;
 }
 </style>
+<link rel="stylesheet" href="assets/jet_mobile.css" />
 ```
 
 ```{r}
@@ -3564,6 +3565,7 @@ window.JET_AGRO_DATA = %s;
                 try { window.Plotly.Plots.resize(el); } catch (_) {}
               });
             }
+            if (window.JETMobile) window.JETMobile.ajustarPlotly(pane);
             if (window.jQuery && window.jQuery.fn && window.jQuery.fn.dataTable) {
               try { window.jQuery(pane).find("table.dataTable").DataTable().columns.adjust(); } catch (_) {}
             }
@@ -3647,6 +3649,10 @@ window.JET_AGRO_DATA = %s;
         try { window.Plotly.Plots.resize(el); } catch (_) {}
       });
     }
+    if (window.JETMobile) {
+      const activePane = document.querySelector(".dashboard-page.tab-pane.active") || document;
+      window.JETMobile.ajustarPlotly(activePane);
+    }
   }
 
   function iniciarAgro() {
@@ -3679,4 +3685,5 @@ window.JET_AGRO_DATA = %s;
   }
 })();
 </script>
+<script src="assets/jet_mobile.js" defer></script>
 ```

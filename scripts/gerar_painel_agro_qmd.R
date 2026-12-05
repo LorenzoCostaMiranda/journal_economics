@@ -1030,6 +1030,7 @@ qmd_lines <- c(
 '  font-weight: 700 !important;',
 '}',
 '</style>',
+'<link rel="stylesheet" href="assets/jet_mobile.css" />',
 '```',
 '',
 '```{r}',
@@ -3585,6 +3586,7 @@ bloco_abas <- c(
 '                try { window.Plotly.Plots.resize(el); } catch (_) {}',
 '              });',
 '            }',
+'            if (window.JETMobile) window.JETMobile.ajustarPlotly(pane);',
 '            if (window.jQuery && window.jQuery.fn && window.jQuery.fn.dataTable) {',
 '              try { window.jQuery(pane).find("table.dataTable").DataTable().columns.adjust(); } catch (_) {}',
 '            }',
@@ -3668,6 +3670,10 @@ bloco_abas <- c(
 '        try { window.Plotly.Plots.resize(el); } catch (_) {}',
 '      });',
 '    }',
+'    if (window.JETMobile) {',
+'      const activePane = document.querySelector(".dashboard-page.tab-pane.active") || document;',
+'      window.JETMobile.ajustarPlotly(activePane);',
+'    }',
 '  }',
 '',
 '  function iniciarAgro() {',
@@ -3700,6 +3706,7 @@ bloco_abas <- c(
 '  }',
 '})();',
 '</script>',
+'<script src="assets/jet_mobile.js" defer></script>',
 '```'
 )
 

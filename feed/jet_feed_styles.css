@@ -569,7 +569,16 @@
     padding-left: 16px !important;
     padding-right: 16px !important;
   }
+  .jet-mag-block-grid {
+    gap: 14px !important;
+  }
   .jet-col-3, .jet-col-4, .jet-col-5, .jet-col-6, .jet-col-7, .jet-col-8, .jet-col-9, .jet-col-10, .jet-col-11 {
     grid-column: span 12 !important;
+  }
+  .jet-blk-cell {
+    padding: 13px 14px !important;
+  }
+  .jet-blk-grafico canvas {
+    max-height: 270px !important;
   }
 }
