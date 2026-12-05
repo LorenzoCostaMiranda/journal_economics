@@ -3639,6 +3639,9 @@ window.JET_AGRO_DATA = %s;
         { x: s.data, y: s.orig, type: "scatter", mode: "lines", name: "Original (Safra)", line: { color: "rgba(200, 148, 43, 0.72)", width: 1.8, dash: "dot" }, text: hoverOrig, hoverinfo: "text" },
         { x: s.data, y: s.sa, type: "scatter", mode: "lines", name: "Dessazonalizado (Tendência)", line: { color: "#0f2537", width: 3 }, text: hoverSa, hoverinfo: "text" }
       ], baseLay, { displayModeBar: false });
+      plotEl.dataset.jetMobAdjusted = "false";
+      if (plotEl._jetMobSnapshot) plotEl._jetMobSnapshot.annotations = JSON.parse(JSON.stringify(anns));
+      if (window.JETMobile) window.JETMobile.ajustarPlotly(plotEl.closest(".card") || document);
     });
   }
 

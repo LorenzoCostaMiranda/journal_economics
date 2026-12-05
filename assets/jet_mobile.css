@@ -81,15 +81,21 @@
    2. TABLETS & SMARTPHONES (<= 991.98px) — PAINÉIS, MAPAS E ESTRUTURA GERAL
    ============================================================================== */
 @media (max-width: 991.98px) {
-  html,
+  html {
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    overflow-anchor: none;
+  }
   body {
     max-width: 100% !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     -webkit-tap-highlight-color: rgba(200, 148, 43, 0.18);
   }
 
-  /* Libera scroll fluido em painéis Quarto Dashboard (index e agro) */
-  html,
+  /* Libera scroll único da janela nos painéis Quarto Dashboard (index e agro) */
   body.quarto-dashboard,
   body.quarto-dashboard.dashboard-fill,
   .quarto-dashboard-content,
@@ -97,23 +103,23 @@
   .bslib-sidebar-layout > .main,
   .bslib-sidebar-layout > .main > .sidebar-content,
   .tab-content,
-  .tab-content.bslib-grid {
+  .tab-content.bslib-grid,
+  .dashboard-page,
+  .dashboard-page.tab-pane.active,
+  html:has(#mapas.active),
+  body.quarto-dashboard:has(#mapas.active) {
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
     overflow-y: visible !important;
-    overflow-x: hidden !important;
-    display: block !important;
+    overflow-x: clip !important;
   }
   .tab-content > .tab-pane:not(.active) {
     display: none !important;
   }
   .dashboard-page.tab-pane.active {
     display: block !important;
-    height: auto !important;
-    min-height: 0 !important;
     padding: 10px 10px calc(26px + env(safe-area-inset-bottom, 0px)) 10px !important;
-    overflow: visible !important;
   }
 
   /* Desfaz grids rígidos de colunas/linhas do desktop no celular */
@@ -293,23 +299,51 @@
     box-shadow: inset 0 -2.5px 0 #c8942b !important;
   }
 
-  /* Cartões e gráficos fluidos (impede travamento de scroll vertical sobre Plotly) */
-  .card:not(.bslib-value-box) {
+  /* Cartões e gráficos fluidos (vence travas de 325px/662px e impede scroll interno) */
+  body .dashboard-page .card:not(.bslib-value-box):not([data-full-screen="true"]),
+  body .dashboard-page .card:not(.bslib-value-box):not([data-full-screen="true"]):has(.plotly.html-widget),
+  body #mercado-de-trabalho-agro .bslib-grid > .bslib-grid .card:not([data-full-screen="true"]),
+  body #mercado-de-trabalho-agro .bslib-grid[style*="54fr"] > .bslib-grid:first-child .card:not([data-full-screen="true"]),
+  body #mercados-agro .card:not(.bslib-value-box):not([data-full-screen="true"]) {
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
-    overflow: hidden !important;
+    overflow: visible !important;
   }
-  .card:not(.bslib-value-box) > .card-body {
+  body .dashboard-page .card:not(.bslib-value-box):not([data-full-screen="true"]) > .card-body {
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
     padding: 8px 10px !important;
     overflow: visible !important;
   }
+  /* Evita sobreposição do selo vermelho "!" com títulos longos e dicas de rolagem */
+  .dashboard-page .card.atualizado > .card-header,
+  .dashboard-page .card:has(.atualizado) > .card-header {
+    padding-right: 36px !important;
+  }
+  .dashboard-page .card.atualizado .jet-table-scroll-hint,
+  .dashboard-page .card:has(.atualizado) .jet-table-scroll-hint {
+    padding-right: 28px !important;
+  }
+  /* Evita corte lateral do caption de resumo em tabelas DataTables */
+  .dataTables_wrapper caption {
+    max-width: 100% !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    line-height: 1.35 !important;
+    text-align: left !important;
+    display: block !important;
+  }
+  /* Contraste legível no botão ativo de intervalo Plotly (3 anos / 5 anos / Tudo) */
+  .js-plotly-plot .rangeselector .button rect[style*="rgb(15, 37, 55)"] + text,
+  .js-plotly-plot .rangeselector .button rect[fill="#0f2537"] + text {
+    fill: #ffffff !important;
+  }
   .plotly.html-widget {
     touch-action: pan-y !important;
     min-height: 265px !important;
+    height: auto !important;
     width: 100% !important;
   }
   .js-plotly-plot .dragcover,

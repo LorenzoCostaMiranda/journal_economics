@@ -27,7 +27,7 @@
     }
   }
 
-  function quebrarRotulo(txt, maxLen) {
+  function quebrarRotulo(txt, maxLen, maxLines) {
     const s = String(txt || "").trim();
     if (s.length <= maxLen) return s;
     const words = s.split(/\s+/);
@@ -42,27 +42,25 @@
       }
     });
     if (cur) lines.push(cur);
-    return lines.slice(0, 3).join("<br>");
+    return (typeof maxLines === "number" && maxLines > 0 ? lines.slice(0, maxLines) : lines).join("<br>");
   }
 
-  /* 1. Auto-centraliza a aba ativa nos trilhos deslizáveis */
+  /* 1. Auto-centraliza APENAS a faixa horizontal (nunca usa scrollIntoView vertical) */
+  function centralizarBarraHorizontal(nav, act) {
+    if (!nav || !act) return;
+    try {
+      const targetLeft = Math.max(0, act.offsetLeft - Math.max(0, (nav.clientWidth - act.offsetWidth) / 2));
+      nav.scrollLeft = targetLeft;
+    } catch (_) {}
+  }
+
   function centralizarAbasAtivas() {
     if (!isMobileViewport()) return;
     document.querySelectorAll(".jet-eco-nav").forEach(nav => {
-      const act = nav.querySelector(".active");
-      if (act && typeof act.scrollIntoView === "function") {
-        try {
-          act.scrollIntoView({ inline: "center", block: "nearest", behavior: "auto" });
-        } catch (_) {}
-      }
+      centralizarBarraHorizontal(nav, nav.querySelector(".active"));
     });
     document.querySelectorAll("#quarto-dashboard-header .navbar-nav, .quarto-dashboard-header .navbar-nav").forEach(nav => {
-      const act = nav.querySelector(".nav-link.active");
-      if (act && typeof act.scrollIntoView === "function") {
-        try {
-          act.scrollIntoView({ inline: "center", block: "nearest", behavior: "auto" });
-        } catch (_) {}
-      }
+      centralizarBarraHorizontal(nav, nav.querySelector(".nav-link.active"));
     });
   }
 
@@ -75,6 +73,7 @@
 
     root.querySelectorAll(".plotly.html-widget").forEach(el => {
       if (!el.layout || !el.data || el.data.length === 0) return;
+      if (el.dataset.mobileAdjusted === "true" && isMob) return;
       const rect = el.getBoundingClientRect();
       if (rect.width === 0 && !isMob) return;
 
@@ -88,12 +87,25 @@
           xNticks: el.layout.xaxis ? el.layout.xaxis.nticks : null,
           xTickAngle: el.layout.xaxis && typeof el.layout.xaxis.tickangle !== "undefined" ? el.layout.xaxis.tickangle : null,
           xFixed: el.layout.xaxis && typeof el.layout.xaxis.fixedrange !== "undefined" ? el.layout.xaxis.fixedrange : null,
+          x2TickFontSize: el.layout.xaxis2 && el.layout.xaxis2.tickfont ? el.layout.xaxis2.tickfont.size : null,
+          x2Nticks: el.layout.xaxis2 ? el.layout.xaxis2.nticks : null,
+          x2TickAngle: el.layout.xaxis2 && typeof el.layout.xaxis2.tickangle !== "undefined" ? el.layout.xaxis2.tickangle : null,
+          xRangeSel: el.layout.xaxis && el.layout.xaxis.rangeselector ? clonarSeguro(el.layout.xaxis.rangeselector) : null,
           yTickFontSize: el.layout.yaxis && el.layout.yaxis.tickfont ? el.layout.yaxis.tickfont.size : null,
           yTickMode: el.layout.yaxis ? el.layout.yaxis.tickmode : null,
           yFixed: el.layout.yaxis && typeof el.layout.yaxis.fixedrange !== "undefined" ? el.layout.yaxis.fixedrange : null,
+          yDomain: el.layout.yaxis && el.layout.yaxis.domain ? clonarSeguro(el.layout.yaxis.domain) : null,
+          y2Domain: el.layout.yaxis2 && el.layout.yaxis2.domain ? clonarSeguro(el.layout.yaxis2.domain) : null,
+          xTitleText: el.layout.xaxis && el.layout.xaxis.title ? clonarSeguro(el.layout.xaxis.title) : null,
+          yTitleText: el.layout.yaxis && el.layout.yaxis.title ? clonarSeguro(el.layout.yaxis.title) : null,
+          y2TitleText: el.layout.yaxis2 && el.layout.yaxis2.title ? clonarSeguro(el.layout.yaxis2.title) : null,
           legendFontSize: el.layout.legend && el.layout.legend.font ? el.layout.legend.font.size : null,
           legendY: el.layout.legend && typeof el.layout.legend.y !== "undefined" ? el.layout.legend.y : null,
+          legendX: el.layout.legend && typeof el.layout.legend.x !== "undefined" ? el.layout.legend.x : null,
+          legendXAnchor: el.layout.legend ? el.layout.legend.xanchor : null,
           annotations: clonarSeguro(el.layout.annotations || []),
+          shapes: clonarSeguro(el.layout.shapes || []),
+          traceTextPositions: el.data.map(t => (typeof t.textposition !== "undefined" ? t.textposition : null)),
           dragmode: el.layout.dragmode || null,
           traceType: t0.type || ""
         };
@@ -111,16 +123,31 @@
           if (s.xNticks !== null) restore["xaxis.nticks"] = s.xNticks;
           if (s.xTickAngle !== null) restore["xaxis.tickangle"] = s.xTickAngle;
           if (s.xFixed !== null) restore["xaxis.fixedrange"] = s.xFixed;
+          if (s.x2TickFontSize !== null) restore["xaxis2.tickfont.size"] = s.x2TickFontSize;
+          if (s.x2Nticks !== null) restore["xaxis2.nticks"] = s.x2Nticks;
+          if (s.x2TickAngle !== null) restore["xaxis2.tickangle"] = s.x2TickAngle;
+          if (s.xRangeSel) restore["xaxis.rangeselector"] = clonarSeguro(s.xRangeSel);
           if (s.yTickFontSize !== null) restore["yaxis.tickfont.size"] = s.yTickFontSize;
           if (s.yFixed !== null) restore["yaxis.fixedrange"] = s.yFixed;
+          if (s.yDomain) restore["yaxis.domain"] = clonarSeguro(s.yDomain);
+          if (s.y2Domain) restore["yaxis2.domain"] = clonarSeguro(s.y2Domain);
+          if (s.xTitleText) restore["xaxis.title"] = clonarSeguro(s.xTitleText);
+          if (s.yTitleText) restore["yaxis.title"] = clonarSeguro(s.yTitleText);
+          if (s.y2TitleText) restore["yaxis2.title"] = clonarSeguro(s.y2TitleText);
           restore["yaxis.tickmode"] = s.yTickMode || "auto";
           restore["yaxis.tickvals"] = null;
           restore["yaxis.ticktext"] = null;
           if (s.legendFontSize !== null) restore["legend.font.size"] = s.legendFontSize;
           if (s.legendY !== null) restore["legend.y"] = s.legendY;
+          if (s.legendX !== null) restore["legend.x"] = s.legendX;
+          if (s.legendXAnchor) restore["legend.xanchor"] = s.legendXAnchor;
           if (s.dragmode !== null) restore.dragmode = s.dragmode;
           if (s.annotations && s.annotations.length > 0) restore.annotations = clonarSeguro(s.annotations);
+          if (s.shapes && s.shapes.length > 0) restore.shapes = clonarSeguro(s.shapes);
           try {
+            s.traceTextPositions.forEach((tp, idx) => {
+              if (tp !== null) global.Plotly.restyle(el, { textposition: tp }, [idx]);
+            });
             global.Plotly.relayout(el, restore);
             global.Plotly.Plots.resize(el);
           } catch (_) {}
@@ -136,21 +163,48 @@
         "xaxis.fixedrange": true,
         "yaxis.fixedrange": true
       };
+      const hasRangeSelector = Boolean(snap.xRangeSel && Array.isArray(snap.xRangeSel.buttons));
+      const isSubplotVertical = Boolean(snap.y2Domain);
 
       if (trace0.orientation === "h") {
         const origY = Array.isArray(trace0.y) ? trace0.y : [];
         if (origY.length > 0) {
           update["yaxis.tickmode"] = "array";
           update["yaxis.tickvals"] = origY;
-          update["yaxis.ticktext"] = origY.map(lbl => quebrarRotulo(lbl, isNar ? 14 : 18));
+          update["yaxis.ticktext"] = origY.map(lbl => quebrarRotulo(lbl, isNar ? 14 : 18, 3));
         }
         update["yaxis.automargin"] = true;
+        update["yaxis.ticklen"] = 6;
+        update["yaxis.tickcolor"] = "rgba(0,0,0,0)";
+        update["xaxis.automargin"] = true;
+        update["xaxis.title.font.size"] = 8.6;
+        if (snap.xTitleText && typeof snap.xTitleText.text === "string" && snap.xTitleText.text.length > 28) {
+          update["xaxis.title.text"] = quebrarRotulo(snap.xTitleText.text.replace(/<br>/gi, " "), 26, 2);
+        }
         update["margin.l"] = 8;
         update["margin.r"] = 18;
-        update["margin.t"] = 30;
-        update["margin.b"] = 18;
-        update["yaxis.tickfont.size"] = isNar ? 9.5 : 10.5;
-        update["height"] = Math.max(270, Math.min(390, origY.length * 36 + 70));
+        update["margin.t"] = 42;
+        update["margin.b"] = 72;
+        update["yaxis.tickfont.size"] = isNar ? 9.5 : 10.2;
+        update["height"] = Math.max(315, Math.min(445, origY.length * 40 + 110));
+
+        if (snap.annotations && snap.annotations.length > 0) {
+          const cleanAnns = clonarSeguro(snap.annotations).map(a => {
+            if (a.xref === "paper" && a.y >= 1) {
+              a.y = 1.04;
+              a.xanchor = "right";
+              a.x = 0.98;
+              a.xref = "paper";
+              a.font = Object.assign({}, a.font || {}, { size: 9 });
+            } else if (a.xref === "paper" && a.y <= 0) {
+              a.yshift = -26;
+              a.font = Object.assign({}, a.font || {}, { size: 8.2 });
+              a.text = quebrarRotulo(String(a.text || "").replace(/<\/?i>/g, ""), 44, 0);
+            }
+            return a;
+          });
+          update.annotations = cleanAnns;
+        }
       } else if (trace0.type === "pie") {
         update["margin.l"] = 10;
         update["margin.r"] = 10;
@@ -162,23 +216,107 @@
         update["margin.l"] = 8;
         update["margin.r"] = 8;
         update["height"] = 290;
-      } else {
-        update["margin.l"] = isNar ? 38 : 44;
+      } else if (isSubplotVertical) {
+        /* Subplot vertical de 2 gráficos (ex.: Divisão 01 vs Divisões 02/03) */
+        update["height"] = 470;
+        update["margin.l"] = 52;
         update["margin.r"] = 12;
-        update["margin.t"] = 38;
-        update["margin.b"] = 48;
-        update["height"] = 285;
-        update["xaxis.tickfont.size"] = isNar ? 8.8 : 9.5;
-        update["xaxis.nticks"] = isNar ? 5 : 7;
-        update["xaxis.tickangle"] = -30;
+        update["margin.t"] = 58;
+        update["margin.b"] = 66;
+        update["yaxis.domain"] = [0.58, 1.0];
+        update["yaxis2.domain"] = [0.0, 0.40];
+        update["yaxis.title"] = { text: "Div. 01", font: { size: 9.5, color: "#0f2537" }, standoff: 4 };
+        update["yaxis2.title"] = { text: "Div. 02/03", font: { size: 9.5, color: "#9a6c11" }, standoff: 4 };
+        update["xaxis.tickfont.size"] = 8.4;
+        update["xaxis.nticks"] = 5;
+        update["xaxis.tickangle"] = -25;
+        update["xaxis2.tickfont.size"] = 8.4;
+        update["xaxis2.nticks"] = 5;
+        update["xaxis2.tickangle"] = -25;
+        update["legend.font.size"] = 9.2;
+        update["legend.x"] = 0.5;
+        update["legend.xanchor"] = "center";
+        update["legend.y"] = 1.04;
+
+        /* Oculta rótulos numéricos sobre barras agrupadas densas no celular (mantém tooltip ao tocar) */
+        el.data.forEach((tr, idx) => {
+          if (tr.type === "bar" && Array.isArray(tr.x) && tr.x.length >= 6 && idx >= 1) {
+            try { global.Plotly.restyle(el, { textposition: "none" }, [idx]); } catch (_) {}
+          }
+        });
+
+        if (snap.annotations && snap.annotations.length > 0) {
+          update.annotations = clonarSeguro(snap.annotations).filter(a => a.xref === "paper").map(a => {
+            a.yshift = -38;
+            a.font = Object.assign({}, a.font || {}, { size: 8.2 });
+            a.text = quebrarRotulo(String(a.text || "").replace(/<\/?i>/g, ""), 46);
+            return a;
+          });
+        }
+      } else {
+        update["margin.l"] = isNar ? 42 : 48;
+        update["margin.r"] = 12;
+        update["margin.t"] = hasRangeSelector ? 78 : 48;
+        update["margin.b"] = 74;
+        update["height"] = hasRangeSelector ? 350 : 330;
+        update["xaxis.tickfont.size"] = isNar ? 8.6 : 9.4;
+        update["xaxis.nticks"] = isNar ? 5 : 6;
+        update["xaxis.tickangle"] = -25;
         update["yaxis.tickfont.size"] = 9.5;
         update["yaxis.automargin"] = true;
-        update["legend.font.size"] = isNar ? 9.2 : 10.2;
-        update["legend.y"] = 1.13;
+        update["yaxis.title.font.size"] = 9.5;
+        update["yaxis.title.standoff"] = 4;
+        update["legend.font.size"] = isNar ? 9.2 : 10;
+        update["legend.x"] = 0.5;
+        update["legend.xanchor"] = "center";
+        update["legend.y"] = hasRangeSelector ? 1.24 : 1.13;
 
-        if (snap.annotations && snap.annotations.length > 0 && isNar && snap.annotations.length > 4) {
-          const filtered = snap.annotations.filter((a, idx) => idx === 0 || idx >= snap.annotations.length - 2 || a.xref === "paper");
-          update.annotations = clonarSeguro(filtered);
+        if (hasRangeSelector) {
+          update["xaxis.rangeselector.x"] = 0.5;
+          update["xaxis.rangeselector.xanchor"] = "center";
+          update["xaxis.rangeselector.y"] = 1.03;
+          update["xaxis.rangeselector.activecolor"] = "#c8942b";
+          update["xaxis.rangeselector.font.size"] = 9.5;
+        }
+
+        /* Oculta rótulos verticais densos em barras agrupadas (ex.: Admissões/Desligamentos 12m) */
+        const barCount = el.data.filter(t => t.type === "bar").length;
+        const maxPts = el.data.reduce((mx, t) => Math.max(mx, Array.isArray(t.x) ? t.x.length : 0), 0);
+        if (barCount >= 2 && maxPts >= 6) {
+          el.data.forEach((tr, idx) => {
+            if (tr.type === "bar") {
+              try { global.Plotly.restyle(el, { textposition: "none" }, [idx]); } catch (_) {}
+            }
+          });
+        }
+
+        if (snap.annotations && snap.annotations.length > 0) {
+          const paperFooter = clonarSeguro(snap.annotations)
+            .filter(a => a.xref === "paper" && a.y <= 0)
+            .map(a => {
+              a.yshift = -32;
+              a.font = Object.assign({}, a.font || {}, { size: 8.2 });
+              a.text = quebrarRotulo(String(a.text || "").replace(/<\/?i>/g, ""), 44, 0);
+              return a;
+            });
+
+          /* Em séries com muitos pontos anotados (> 4 anotações), preserva só rodapé e último SA no topo */
+          if (snap.annotations.length > 4) {
+            const lastSa = snap.annotations.find(a => a.xref !== "paper" && String(a.text || "").indexOf("SA:") !== -1);
+            const extras = [];
+            if (lastSa) {
+              const saCopy = clonarSeguro(lastSa);
+              saCopy.xanchor = "right";
+              saCopy.yshift = 14;
+              saCopy.font = Object.assign({}, saCopy.font || {}, { size: 9 });
+              extras.push(saCopy);
+            }
+            update.annotations = paperFooter.concat(extras);
+          } else {
+            update.annotations = paperFooter.concat(
+              clonarSeguro(snap.annotations).filter(a => !(a.xref === "paper" && a.y <= 0))
+            );
+          }
         }
       }
 
@@ -353,13 +491,21 @@
       }
     });
 
+    let lastViewportW = global.innerWidth;
     let resizeT = null;
     global.addEventListener("resize", function () {
+      const curW = global.innerWidth;
+      /* Ignora resize exclusivo de altura (barra de endereço recolhendo ao rolar no celular) */
+      if (Math.abs(curW - lastViewportW) <= 2) return;
+      lastViewportW = curW;
       clearTimeout(resizeT);
       resizeT = setTimeout(executarAjustesMobile, 180);
     });
     global.addEventListener("orientationchange", function () {
-      setTimeout(executarAjustesMobile, 250);
+      setTimeout(function () {
+        lastViewportW = global.innerWidth;
+        executarAjustesMobile();
+      }, 260);
     });
   }
 
