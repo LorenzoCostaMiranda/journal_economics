@@ -22,6 +22,7 @@
   const AUTHORS_PRESETS = [
     { nome: "Lorenzo Costa", cargo: "Economista / Analista de Dados JET" },
     { nome: "Tarcisio Iago", cargo: "Economista JET" },
+    { nome: "Gustavo Guimarães", cargo: "Graduado em Direito / Análise Institucional JET" },
     { nome: "Lorenzo Costa & Tarcisio Iago", cargo: "Economistas JET" },
     { nome: "Equipe Econômica JET", cargo: "Jornal Econômico do Tocantins" }
   ];
