@@ -13,7 +13,9 @@ on:
       - 'index.qmd'
       - 'agro.qmd'
       - 'news.qmd'
+      - 'boletins.qmd'
       - 'scripts/**'
+      - '.github/workflows/atualizar_jornal.yml'
 
 permissions:
   contents: write
@@ -37,8 +39,9 @@ jobs:
 
       - name: 4. Instalar pacotes do LaTeX e do R necessários
         run: |
-          tlmgr install helvetic booktabs tabularx colortbl fancyhdr lastpage parskip babel-portuges
-          Rscript -e 'install.packages(c("jsonlite", "curl", "data.table", "openxlsx", "plotly", "DT", "rmarkdown", "knitr", "htmltools"))'
+          tlmgr update --self || true
+          tlmgr install helvetic booktabs tools colortbl fancyhdr lastpage parskip babel-portuges
+          Rscript -e 'install.packages(c("jsonlite", "curl", "data.table", "openxlsx", "plotly", "DT", "rmarkdown", "knitr", "htmltools", "dplyr", "ggplot2", "httr", "readxl", "sidrar", "websocket", "later"))'
 
       - name: 5. Atualizar séries, cotações, agropecuária e compilar relatórios PDF/Excel (R)
         run: |
