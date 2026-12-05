@@ -922,6 +922,17 @@ consolidar_painel_agro <- function() {
     fallback
   }
 
+  arr_res <- if (file.exists("dados/arrecadacao_to_resumo.rds")) {
+    tryCatch(readRDS("dados/arrecadacao_to_resumo.rds"), error = function(e) NULL)
+  } else NULL
+  dt_sefaz_auto <- if (!is.null(arr_res) && !is.null(arr_res$dt_emissao_sefaz) && nzchar(as.character(arr_res$dt_emissao_sefaz))) {
+    arr_res$dt_emissao_sefaz
+  } else if (!is.null(arr_res) && !is.null(arr_res$data_emissao_sefaz) && nzchar(as.character(arr_res$data_emissao_sefaz))) {
+    arr_res$data_emissao_sefaz
+  } else {
+    reg_ant$sefaz %||% "12/04/2026"
+  }
+
   registro_atualizacoes <- list(
     # Painel Agropecuário & Banco de Dados
     conab     = fmt_data_iso_br(conab$metadados$atualizado_em, hoje_br),
@@ -947,7 +958,7 @@ consolidar_painel_agro <- function() {
     pib_br    = reg_ant$pib_br    %||% "03/09/2026",
     pib_mun   = reg_ant$pib_mun   %||% "15/12/2025",
     pnad      = reg_ant$pnad      %||% "15/11/2026",
-    sefaz     = reg_ant$sefaz     %||% "12/04/2026",
+    sefaz     = fmt_data_iso_br(dt_sefaz_auto, reg_ant$sefaz %||% "12/04/2026"),
     finbra    = reg_ant$finbra    %||% "30/08/2026",
     ipca      = reg_ant$ipca      %||% "10/11/2026",
     pmc       = reg_ant$pmc       %||% "13/11/2026",

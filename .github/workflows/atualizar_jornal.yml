@@ -3,9 +3,9 @@ name: Atualizar Dados, Mercados, Banco Agropecuário e Publicar Jornal
 on:
   # Permite rodar manualmente com 1 clique na aba "Actions" do GitHub
   workflow_dispatch:
-  # Roda automaticamente todos os dias às 08:00 (horário de Brasília / 11:00 UTC)
+  # Roda automaticamente 3 vezes ao dia: 10h00, 14h00 e 18h00 (horário de Brasília / 13:00, 17:00 e 21:00 UTC)
   schedule:
-    - cron: '0 11 * * *'
+    - cron: '0 13,17,21 * * *'
   # Roda automaticamente quando houver alteração nos textos, templates ou scripts
   push:
     branches: [ main, master ]
@@ -39,9 +39,10 @@ jobs:
 
       - name: 4. Instalar pacotes do LaTeX e do R necessários
         run: |
+          sudo apt-get update && sudo apt-get install -y libpoppler-cpp-dev
           tlmgr update --self || true
           tlmgr install helvetic booktabs tools colortbl fancyhdr lastpage parskip babel-portuges
-          Rscript -e 'install.packages(c("jsonlite", "curl", "data.table", "openxlsx", "plotly", "DT", "rmarkdown", "knitr", "htmltools", "dplyr", "ggplot2", "httr", "readxl", "sidrar", "websocket", "later"))'
+          Rscript -e 'install.packages(c("jsonlite", "curl", "data.table", "openxlsx", "plotly", "DT", "rmarkdown", "knitr", "htmltools", "dplyr", "ggplot2", "httr", "readxl", "sidrar", "websocket", "later", "pdftools"))'
 
       - name: 5. Atualizar séries, cotações, agropecuária e compilar relatórios PDF/Excel (R)
         run: |
