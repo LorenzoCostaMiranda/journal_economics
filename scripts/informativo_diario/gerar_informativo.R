@@ -94,6 +94,7 @@ novo_estado <- list(
   ultima_chave_enviada = chave_ed,
   ultimo_turno = turno,
   ultima_atualizacao_brt = format(ts_agora, "%d/%m/%Y %H:%M:%S"),
+  macro_refs = dados_coletados$macro_refs,
   ultimas_cotacoes = dados_coletados$mapa_valores
 )
 jsonlite::write_json(novo_estado, path_estado, auto_unbox = TRUE, pretty = TRUE, digits = 6)

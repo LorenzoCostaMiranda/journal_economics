@@ -59,9 +59,11 @@ dados_mock <- list(
     com_brent = list(valor = 91.63, fallback_pct = 1.1)
   ),
   top5_b3 = list(list(ticker = "PETR4", preco = 38.50, giro = 1e9, fallback_pct = 1.2)),
-  macro = list(selic_meta = 14.25, cdi_anual = 13.65, ipca_mes = 0.14, ipca_12m = 4.63,
-               inpc_mes = 0.22, inpc_12m = 4.48, igpdi_mes = 1.15, igpdi_12m = 6.10,
-               igpm_mes = 1.24, igpm_12m = 6.33)
+  macro = list(selic_meta = 14.25, cdi_anual = 13.65,
+               ipca_mes = 0.14, ipca_12m = 4.63, ipca_ref = "out/26",
+               inpc_mes = 0.22, inpc_12m = 4.48, inpc_ref = "out/26",
+               igpdi_mes = 1.15, igpdi_12m = 6.10, igpdi_ref = "out/26",
+               igpm_mes = 1.24, igpm_12m = 6.33, igpm_ref = "nov/26")
 )
 
 msg_manha <- formatar_mensagem_informativo(dados_mock, estado_17h, 1L, seg, "manha")
@@ -80,5 +82,11 @@ assert_true(pos_agro > 0 && pos_juros > pos_agro, "Agronegocio aparece ANTES de 
 # 6. Normalização de IDs Green-API (@g.us automatico se usuario copiar só números da tela Chats)
 assert_eq(normalizar_chat_id_greenapi("120363431293349094"), "120363431293349094@g.us", "Grupo sem sufixo recebe @g.us")
 assert_eq(normalizar_chat_id_greenapi("120363431293349094@g.us"), "120363431293349094@g.us", "Grupo com sufixo mantido")
+
+# 7. Mês de referência BCB SGS nos índices de inflação (ex: out/26, nov/26)
+assert_eq(fmt_mes_ref_bcb("01/10/2026"), "out/26", "Data BCB convertida para out/26")
+assert_eq(fmt_mes_ref_bcb("01/11/2026"), "nov/26", "Data BCB convertida para nov/26")
+assert_true(grepl("IPCA (out/26):", msg_manha, fixed = TRUE), "IPCA exibe mes de referencia (out/26)")
+assert_true(grepl("IGP-M (nov/26):", msg_manha, fixed = TRUE), "IGP-M exibe mes de referencia (nov/26)")
 
 cat("ALL_UNIT_TESTS_PASSED\n")

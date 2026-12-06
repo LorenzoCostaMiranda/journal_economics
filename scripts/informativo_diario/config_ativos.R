@@ -27,6 +27,24 @@ fmt_taxa_br <- function(v, com_sinal = FALSE, casas = 2) {
   paste0(sinal, fmt_br_num(num, casas), "%")
 }
 
+fmt_mes_ref_bcb <- function(data_ddmmyyyy) {
+  if (is.null(data_ddmmyyyy) || length(data_ddmmyyyy) == 0 || is.na(data_ddmmyyyy)) return("")
+  s <- trimws(as.character(data_ddmmyyyy[[1]]))
+  m <- regexec("^[0-9]{2}/([0-9]{2})/([0-9]{4})$", s)
+  p <- regmatches(s, m)[[1]]
+  if (length(p) < 3L) return("")
+  mm <- suppressWarnings(as.integer(p[2L]))
+  yy <- substr(p[3L], 3L, 4L)
+  meses <- c("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")
+  if (is.na(mm) || mm < 1L || mm > 12L) return("")
+  paste0(meses[mm], "/", yy)
+}
+
+fmt_ref_parenteses <- function(ref) {
+  if (is.null(ref) || length(ref) == 0 || is.na(ref) || !nzchar(trimws(as.character(ref)))) return("")
+  paste0(" (", trimws(as.character(ref)), ")")
+}
+
 calcular_acumulado_12m <- function(valores_mensais) {
   v <- suppressWarnings(as.numeric(valores_mensais))
   v <- v[!is.na(v) & is.finite(v)]
@@ -236,10 +254,10 @@ formatar_mensagem_informativo <- function(dados, estado_anterior, numero_edicao,
     "",
     "\U0001f3db\ufe0f *JUROS & INFLA\u00c7\u00c3O (Brasil)*",
     sprintf("\U0001f3e6 Selic Meta: *%s a.a.* | CDI: *%s a.a.*", fmt_taxa_br(mc$selic_meta), fmt_taxa_br(mc$cdi_anual)),
-    sprintf("\U0001f4ca IPCA: *%s* (m\u00eas) | *%s* (12m)", fmt_taxa_br(mc$ipca_mes, TRUE), fmt_taxa_br(mc$ipca_12m, TRUE)),
-    sprintf("\U0001f6d2 INPC: *%s* (m\u00eas) | *%s* (12m)", fmt_taxa_br(mc$inpc_mes, TRUE), fmt_taxa_br(mc$inpc_12m, TRUE)),
-    sprintf("\U0001f3ed IGP-DI: *%s* (m\u00eas) | *%s* (12m)", fmt_taxa_br(mc$igpdi_mes, TRUE), fmt_taxa_br(mc$igpdi_12m, TRUE)),
-    sprintf("\U0001f3d7\ufe0f IGP-M: *%s* (m\u00eas) | *%s* (12m)", fmt_taxa_br(mc$igpm_mes, TRUE), fmt_taxa_br(mc$igpm_12m, TRUE)),
+    sprintf("\U0001f4ca IPCA%s: *%s* (m\u00eas) | *%s* (12m)", fmt_ref_parenteses(mc$ipca_ref), fmt_taxa_br(mc$ipca_mes, TRUE), fmt_taxa_br(mc$ipca_12m, TRUE)),
+    sprintf("\U0001f6d2 INPC%s: *%s* (m\u00eas) | *%s* (12m)", fmt_ref_parenteses(mc$inpc_ref), fmt_taxa_br(mc$inpc_mes, TRUE), fmt_taxa_br(mc$inpc_12m, TRUE)),
+    sprintf("\U0001f3ed IGP-DI%s: *%s* (m\u00eas) | *%s* (12m)", fmt_ref_parenteses(mc$igpdi_ref), fmt_taxa_br(mc$igpdi_mes, TRUE), fmt_taxa_br(mc$igpdi_12m, TRUE)),
+    sprintf("\U0001f3d7\ufe0f IGP-M%s: *%s* (m\u00eas) | *%s* (12m)", fmt_ref_parenteses(mc$igpm_ref), fmt_taxa_br(mc$igpm_mes, TRUE), fmt_taxa_br(mc$igpm_12m, TRUE)),
     "",
     "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
     sprintf("_Varia\u00e7\u00f5es (%%) vs. %s._", ref_txt),

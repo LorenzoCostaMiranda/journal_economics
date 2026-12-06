@@ -236,6 +236,21 @@ coletar_mercados_completos <- function(estado_anterior = NULL) {
     if (is.null(lst) || length(lst) == 0) return(numeric(0))
     vapply(lst, function(x) num_safe_scalar(x$valor), numeric(1))
   }
+  extrair_sgs_ref <- function(lst, key_ref) {
+    if (!is.null(lst) && length(lst) > 0) {
+      for (i in rev(seq_along(lst))) {
+        val_ok <- !is.na(num_safe_scalar(lst[[i]]$valor))
+        if (val_ok && !is.null(lst[[i]]$data)) {
+          ref_fmt <- fmt_mes_ref_bcb(lst[[i]]$data)
+          if (nzchar(ref_fmt)) return(ref_fmt)
+        }
+      }
+    }
+    if (!is.null(estado_anterior$macro_refs[[key_ref]])) {
+      return(as.character(estado_anterior$macro_refs[[key_ref]]))
+    }
+    ""
+  }
 
   s_selic  <- extrair_sgs_serie(raw_res[["bcb_selic"]])
   s_cdi    <- extrair_sgs_serie(raw_res[["bcb_cdi"]])
@@ -265,17 +280,34 @@ coletar_mercados_completos <- function(estado_anterior = NULL) {
   igpdi_mes  <- pegar_ult_ou_cache(s_igpdi, "macro_igpdi_m")
   igpdi_12m  <- if (length(s_igpdi[!is.na(s_igpdi)]) >= 12) calcular_acumulado_12m(s_igpdi) else pegar_ult_ou_cache(numeric(0), "macro_igpdi12")
 
+  ipca_ref  <- extrair_sgs_ref(raw_res[["bcb_ipca_m"]], "ipca_ref")
+  if (!nzchar(ipca_ref)) ipca_ref <- extrair_sgs_ref(raw_res[["bcb_ipca12"]], "ipca_ref")
+  inpc_ref  <- extrair_sgs_ref(raw_res[["bcb_inpc_m"]], "inpc_ref")
+  igpm_ref  <- extrair_sgs_ref(raw_res[["bcb_igpm_m"]], "igpm_ref")
+  igpdi_ref <- extrair_sgs_ref(raw_res[["bcb_igpd_m"]], "igpdi_ref")
+
+  macro_refs <- list(
+    ipca_ref  = ipca_ref,
+    inpc_ref  = inpc_ref,
+    igpm_ref  = igpm_ref,
+    igpdi_ref = igpdi_ref
+  )
+
   macro <- list(
     selic_meta = selic_meta,
     cdi_anual  = cdi_anual,
     ipca_mes   = ipca_mes,
     ipca_12m   = ipca_12m,
+    ipca_ref   = ipca_ref,
     inpc_mes   = inpc_mes,
     inpc_12m   = inpc_12m,
+    inpc_ref   = inpc_ref,
     igpm_mes   = igpm_mes,
     igpm_12m   = igpm_12m,
+    igpm_ref   = igpm_ref,
     igpdi_mes  = igpdi_mes,
-    igpdi_12m  = igpdi_12m
+    igpdi_12m  = igpdi_12m,
+    igpdi_ref  = igpdi_ref
   )
 
   # Mapa plano de valores para gravar em estado.json (base da próxima comparação)
@@ -297,6 +329,7 @@ coletar_mercados_completos <- function(estado_anterior = NULL) {
     ativos       = ativos,
     top5_b3      = top5_b3,
     macro        = macro,
+    macro_refs   = macro_refs,
     mapa_valores = mapa_valores
   )
 }
