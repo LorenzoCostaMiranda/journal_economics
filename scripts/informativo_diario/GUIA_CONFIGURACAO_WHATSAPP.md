@@ -17,23 +17,25 @@ Não precisa aprovar nada com a Meta/Facebook! Funciona **exatamente como conect
 1. Acesse [green-api.com](https://green-api.com/) e crie uma conta gratuita.
 2. No painel, clique em **Create instance** e escolha o plano **Developer (Free)**.
 3. Clique em **Scan QR** e conecte com o WhatsApp que **já é membro** do grupo da equipe JET.
-4. Na tela da instância, copie dois valores:
+4. Na tela da instância, copie:
+   - **`apiUrl`** *(se for diferente de `https://api.green-api.com`, ex.: `https://7105.api.greenapi.com`, salve também como Secret `GREEN_API_URL`)*
    - **`idInstance`** (ex.: `7103xxxxxx`)
    - **`apiTokenInstance`** (string longa de letras e números)
 5. Para descobrir o **ID do grupo da equipe (`WHATSAPP_GROUP_ID`)**:
-   - Envie uma mensagem qualquer no grupo da equipe (ex.: `"teste"`).
-   - No painel da Green-API, abra **API → Receiving → lastIncomingMessages** (ou **Journals / GetChats**) e copie o campo **`chatId`** do grupo (sempre termina em **`@g.us`**, ex.: `120363198765432100@g.us`).
+   - Na tela **Chats** da Green-API, abra o grupo (ex.: *Projeto de Dados*) e copie o campo **`id:`** (ex.: `120363431293349094`).
+   - O formato completo de grupo termina em **`@g.us`** (`120363431293349094@g.us`), mas nosso robô já completa `@g.us` automaticamente mesmo se você colar só os números!
 
 ---
 
-## Passo 2 — Cadastrar os 3 Secrets no GitHub (~1 min)
+## Passo 2 — Cadastrar os Secrets no GitHub (~1 min)
 
 No seu repositório do GitHub:
 1. Vá em **Settings → Secrets and variables → Actions → New repository secret**.
-2. Crie exatamente estes 3 secrets:
+2. Crie estes secrets:
    - `GREEN_API_ID` → cole seu `idInstance`
    - `GREEN_API_TOKEN` → cole seu `apiTokenInstance`
-   - `WHATSAPP_GROUP_ID` → cole o `chatId` terminado em `@g.us`
+   - `WHATSAPP_GROUP_ID` → cole `120363431293349094@g.us` (ou só os números)
+   - `GREEN_API_URL` *(opcional, só se sua instância mostrar um endereço próprio diferente de `https://api.green-api.com`)*
 
 *(Opcional: se quiser backup paralelo no Telegram, crie um bot no `@BotFather` e adicione `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID`.)*
 
@@ -41,11 +43,15 @@ No seu repositório do GitHub:
 
 ## Passo 3 — Testar envio imediato com 1 clique
 
+> **Nota:** É normal aparecer `"This workflow has no runs yet"` antes da primeira execução!
+
 1. No GitHub, abra a aba **Actions → Informativo Diario JET (10h e 17h BRT - WhatsApp)**.
-2. Clique em **Run workflow**:
-   - Marque `forcar_envio = true` (se estiver testando no fim de semana ou fora de hora)
-   - Deixe `dry_run = false` para realmente disparar no grupo
-3. Em ~20 segundos o **Informativo Diário Nº 001** aparece pronto no grupo do WhatsApp da equipe!
+2. No canto superior direito, clique no botão verde **`Run workflow`** (ao lado dos três pontinhos `...`).
+3. Na janelinha que abrir:
+   - Marque **`forcar_envio`** (caixinha marcada ✅ se estiver testando no fim de semana ou fora de hora)
+   - Deixe **`dry_run`** desmarcado ⬜ para enviar de verdade
+   - Clique no botão verde **`Run workflow`** abaixo
+4. Em ~25 segundos o **Informativo Diário Nº 001** aparece pronto no grupo do WhatsApp!
 
 ---
 

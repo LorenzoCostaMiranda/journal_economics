@@ -8,6 +8,7 @@ if (!file.exists("scripts/informativo_diario/config_ativos.R") && dir.exists("D:
 }
 
 source("scripts/informativo_diario/config_ativos.R", encoding = "UTF-8")
+source("scripts/informativo_diario/enviar_canais.R", encoding = "UTF-8")
 
 assert_eq <- function(actual, expected, msg) {
   if (!isTRUE(all.equal(actual, expected, tolerance = 1e-6))) {
@@ -75,5 +76,9 @@ assert_true(!grepl("http://|https://|\\.html", msg_manha), "Zero links do site n
 pos_agro  <- regexpr("AGRONEGÓCIO", msg_manha, fixed = TRUE)[1]
 pos_juros <- regexpr("JUROS & INFLAÇÃO", msg_manha, fixed = TRUE)[1]
 assert_true(pos_agro > 0 && pos_juros > pos_agro, "Agronegocio aparece ANTES de Juros e Inflacao")
+
+# 6. Normalização de IDs Green-API (@g.us automatico se usuario copiar só números da tela Chats)
+assert_eq(normalizar_chat_id_greenapi("120363431293349094"), "120363431293349094@g.us", "Grupo sem sufixo recebe @g.us")
+assert_eq(normalizar_chat_id_greenapi("120363431293349094@g.us"), "120363431293349094@g.us", "Grupo com sufixo mantido")
 
 cat("ALL_UNIT_TESTS_PASSED\n")

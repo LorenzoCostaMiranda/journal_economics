@@ -22,21 +22,35 @@ enviar_post_json <- function(url, payload_list, timeout_sec = 20) {
   })
 }
 
+normalizar_chat_id_greenapi <- function(raw_id) {
+  cid <- trimws(as.character(raw_id))
+  if (!nzchar(cid)) return("")
+  if (grepl("@", cid, fixed = TRUE)) return(cid)
+  # IDs de grupo na Green-API aparecem na UI sem sufixo (ex: 120363...) e exigem @g.us na API
+  if (grepl("^120363", cid) || nchar(cid) >= 15L) {
+    return(paste0(cid, "@g.us"))
+  }
+  paste0(cid, "@c.us")
+}
+
 enviar_whatsapp_greenapi <- function(mensagem) {
   id_inst  <- trimws(Sys.getenv("GREEN_API_ID", ""))
   tok_inst <- trimws(Sys.getenv("GREEN_API_TOKEN", ""))
-  chat_id  <- trimws(Sys.getenv("WHATSAPP_GROUP_ID", ""))
+  chat_id  <- normalizar_chat_id_greenapi(Sys.getenv("WHATSAPP_GROUP_ID", ""))
+  api_base <- trimws(Sys.getenv("GREEN_API_URL", "https://api.green-api.com"))
+  if (!nzchar(api_base)) api_base <- "https://api.green-api.com"
+  api_base <- sub("/+$", "", api_base)
 
   if (!nzchar(id_inst) || !nzchar(tok_inst) || !nzchar(chat_id)) {
     return(list(status = "nao_configurado", ok = FALSE, detalhe = "Secrets GREEN_API_ID / GREEN_API_TOKEN / WHATSAPP_GROUP_ID ausentes."))
   }
 
-  url <- sprintf("https://api.green-api.com/waInstance%s/sendMessage/%s", id_inst, tok_inst)
+  url <- sprintf("%s/waInstance%s/sendMessage/%s", api_base, id_inst, tok_inst)
   resp <- enviar_post_json(url, list(chatId = chat_id, message = enc2utf8(mensagem)))
   if (resp$ok) {
     list(status = "enviado", ok = TRUE, detalhe = resp$body)
   } else {
-    list(status = "erro", ok = FALSE, detalhe = sprintf("HTTP %d: %s", resp$status, resp$body))
+    list(status = "erro", ok = FALSE, detalhe = sprintf("HTTP %d (%s): %s", resp$status, url, resp$body))
   }
 }
 
