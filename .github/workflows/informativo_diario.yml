@@ -1,4 +1,4 @@
-name: Informativo Diario JET (10h e 17h BRT - WhatsApp)
+name: Informativo Diario JET (10h e 17h BRT - Telegram)
 
 on:
   # Disparo exato via cron-job.org ou execucao manual pela equipe
@@ -9,7 +9,7 @@ on:
         required: false
         default: ""
       dry_run:
-        description: "Simular sem alterar contador nem enviar WhatsApp"
+        description: "Simular sem alterar contador nem enviar no Telegram"
         type: boolean
         required: false
         default: false
@@ -40,14 +40,14 @@ jobs:
       - name: 3. Rodar testes unitarios de consistencia
         run: Rscript scripts/informativo_diario/test_informativo.R
 
-      - name: 4. Coletar mercados, gerar Informativo e enviar no grupo WhatsApp
+      - name: 4. Coletar mercados, gerar Informativo e enviar no grupo Telegram
         env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GREEN_API_URL: ${{ secrets.GREEN_API_URL }}
           GREEN_API_ID: ${{ secrets.GREEN_API_ID }}
           GREEN_API_TOKEN: ${{ secrets.GREEN_API_TOKEN }}
           WHATSAPP_GROUP_ID: ${{ secrets.WHATSAPP_GROUP_ID }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           JET_INF_TURNO: ${{ github.event.inputs.turno }}
           JET_INF_DRY_RUN: ${{ github.event.inputs.dry_run }}
           JET_INF_FORCAR: ${{ github.event.inputs.forcar_envio }}

@@ -112,7 +112,8 @@ reg_hist <- list(
   chave = chave_ed,
   data_brt = format(ts_agora, "%d/%m/%Y %H:%M:%S"),
   turno = turno,
-  whatsapp_status = if (!is.null(res_envio)) res_envio$whatsapp$status else "apenas_gerado",
+  telegram_status = if (!is.null(res_envio)) res_envio$telegram$status else "apenas_gerado",
+  whatsapp_status = if (!is.null(res_envio)) res_envio$whatsapp$status else "nao_utilizado",
   cotacoes = dados_coletados$mapa_valores
 )
 hist_novo <- c(list(reg_hist), hist_ant)

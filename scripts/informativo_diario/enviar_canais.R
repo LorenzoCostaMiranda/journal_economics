@@ -1,5 +1,7 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — MÓDULO DE ENVIO (WHATSAPP GREEN-API)
+# JORNAL ECONÔMICO DO TOCANTINS (JET) — MÓDULO DE ENVIO (TELEGRAM OFICIAL)
+# Canal principal 100% oficial e gratuito: Bot API do Telegram.
+# Suporte secundario opcional: WhatsApp via Green-API.
 # Lê exclusivamente variáveis de ambiente (GitHub Secrets) — zero segredos no código.
 # ==============================================================================
 
@@ -22,11 +24,30 @@ enviar_post_json <- function(url, payload_list, timeout_sec = 20) {
   })
 }
 
+enviar_telegram <- function(mensagem) {
+  bot_tok <- trimws(Sys.getenv("TELEGRAM_BOT_TOKEN", ""))
+  chat_id <- trimws(Sys.getenv("TELEGRAM_CHAT_ID", ""))
+  if (!nzchar(bot_tok) || !nzchar(chat_id)) {
+    return(list(status = "nao_configurado", ok = FALSE, detalhe = "Secrets TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID ausentes."))
+  }
+  # Envia texto UTF-8 mantendo *negrito* e _italico_ para que ao copiar do Telegram para o WhatsApp a formatacao funcione direto
+  url <- sprintf("https://api.telegram.org/bot%s/sendMessage", bot_tok)
+  resp <- enviar_post_json(url, list(
+    chat_id = chat_id,
+    text = enc2utf8(mensagem),
+    disable_web_page_preview = TRUE
+  ))
+  if (resp$ok) {
+    list(status = "enviado", ok = TRUE, detalhe = resp$body)
+  } else {
+    list(status = "erro", ok = FALSE, detalhe = sprintf("HTTP %d: %s", resp$status, resp$body))
+  }
+}
+
 normalizar_chat_id_greenapi <- function(raw_id) {
   cid <- trimws(as.character(raw_id))
   if (!nzchar(cid)) return("")
   if (grepl("@", cid, fixed = TRUE)) return(cid)
-  # IDs de grupo na Green-API aparecem na UI sem sufixo (ex: 120363...) e exigem @g.us na API
   if (grepl("^120363", cid) || nchar(cid) >= 15L) {
     return(paste0(cid, "@g.us"))
   }
@@ -42,7 +63,7 @@ enviar_whatsapp_greenapi <- function(mensagem) {
   api_base <- sub("/+$", "", api_base)
 
   if (!nzchar(id_inst) || !nzchar(tok_inst) || !nzchar(chat_id)) {
-    return(list(status = "nao_configurado", ok = FALSE, detalhe = "Secrets GREEN_API_ID / GREEN_API_TOKEN / WHATSAPP_GROUP_ID ausentes."))
+    return(list(status = "nao_configurado", ok = FALSE, detalhe = "Opcional Green-API nao configurado."))
   }
 
   url <- sprintf("%s/waInstance%s/sendMessage/%s", api_base, id_inst, tok_inst)
@@ -54,33 +75,23 @@ enviar_whatsapp_greenapi <- function(mensagem) {
   }
 }
 
-enviar_telegram_opcional <- function(mensagem) {
-  bot_tok <- trimws(Sys.getenv("TELEGRAM_BOT_TOKEN", ""))
-  chat_id <- trimws(Sys.getenv("TELEGRAM_CHAT_ID", ""))
-  if (!nzchar(bot_tok) || !nzchar(chat_id)) {
-    return(list(status = "nao_configurado", ok = FALSE, detalhe = "Opcional Telegram nao configurado."))
-  }
-  url <- sprintf("https://api.telegram.org/bot%s/sendMessage", bot_tok)
-  resp <- enviar_post_json(url, list(chat_id = chat_id, text = enc2utf8(mensagem)))
-  if (resp$ok) {
-    list(status = "enviado", ok = TRUE, detalhe = resp$body)
-  } else {
-    list(status = "erro", ok = FALSE, detalhe = sprintf("HTTP %d: %s", resp$status, resp$body))
-  }
-}
-
 despachar_canais <- function(mensagem) {
+  r_tg <- enviar_telegram(mensagem)
   r_wa <- enviar_whatsapp_greenapi(mensagem)
-  r_tg <- enviar_telegram_opcional(mensagem)
 
-  cat(sprintf("[WHATSAPP Green-API] status=%s | detalhe=%s\n", r_wa$status, r_wa$detalhe))
-  if (r_tg$status != "nao_configurado") {
-    cat(sprintf("[TELEGRAM Backup]    status=%s | detalhe=%s\n", r_tg$status, r_tg$detalhe))
+  cat(sprintf("[TELEGRAM Oficial]   status=%s | detalhe=%s\n", r_tg$status, r_tg$detalhe))
+  if (r_wa$status != "nao_configurado") {
+    cat(sprintf("[WHATSAPP Green-API] status=%s | detalhe=%s\n", r_wa$status, r_wa$detalhe))
   }
 
-  # Falha o job somente se o WhatsApp estava configurado e deu erro real de envio
-  if (r_wa$status == "erro" && r_tg$status != "enviado") {
+  if (r_tg$status == "erro") {
+    stop(sprintf("Falha no envio Telegram: %s", r_tg$detalhe))
+  }
+  if (r_tg$status == "nao_configurado" && r_wa$status == "erro") {
     stop(sprintf("Falha no envio WhatsApp Green-API: %s", r_wa$detalhe))
   }
-  list(whatsapp = r_wa, telegram = r_tg)
+  if (r_tg$status == "nao_configurado" && r_wa$status == "nao_configurado") {
+    cat("[AVISO] Nenhum canal de envio configurado nos Secrets ainda (apenas arquivo salvo).\n")
+  }
+  list(telegram = r_tg, whatsapp = r_wa)
 }
