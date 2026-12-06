@@ -1,0 +1,66 @@
+name: Informativo Diario JET (10h e 17h BRT - WhatsApp)
+
+on:
+  # Disparo exato via cron-job.org ou execucao manual pela equipe
+  workflow_dispatch:
+    inputs:
+      turno:
+        description: "Turno forcado (vazio = automatico 10h/17h BRT)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Simular sem alterar contador nem enviar WhatsApp"
+        type: boolean
+        required: false
+        default: false
+      forcar_envio:
+        description: "Ignorar trava anti-duplicacao / fim de semana"
+        type: boolean
+        required: false
+        default: false
+  # Plano B automatico em dias uteis (Seg-Sex): 10h00 e 17h00 BRT = 13:00 e 20:00 UTC
+  schedule:
+    - cron: '0 13,20 * * 1-5'
+
+permissions:
+  contents: write
+
+jobs:
+  gerar-e-enviar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Instalar R minimo (r-base-core, curl, jsonlite) em segundos
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends r-base-core r-cran-curl r-cran-jsonlite
+
+      - name: 3. Rodar testes unitarios de consistencia
+        run: Rscript scripts/informativo_diario/test_informativo.R
+
+      - name: 4. Coletar mercados, gerar Informativo e enviar no grupo WhatsApp
+        env:
+          GREEN_API_ID: ${{ secrets.GREEN_API_ID }}
+          GREEN_API_TOKEN: ${{ secrets.GREEN_API_TOKEN }}
+          WHATSAPP_GROUP_ID: ${{ secrets.WHATSAPP_GROUP_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          JET_INF_TURNO: ${{ github.event.inputs.turno }}
+          JET_INF_DRY_RUN: ${{ github.event.inputs.dry_run }}
+          JET_INF_FORCAR: ${{ github.event.inputs.forcar_envio }}
+          JET_INF_ENVIAR: "true"
+        run: Rscript scripts/informativo_diario/gerar_informativo.R --enviar
+
+      - name: 5. Salvar contador N XXX e snapshot de referencia no GitHub
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add dados/informativo_diario/ || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(informativo): atualiza estado e edicao do Informativo Diario JET"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi
