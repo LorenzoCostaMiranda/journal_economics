@@ -1,5 +1,5 @@
 {
-  "ultima_atualizacao": "05/12/2026",
+  "ultima_atualizacao": "06/12/2026",
   "datas": {
     "dt_pib_tri": "05/12/2026",
     "dt_pib_br": "10/10/2026",
@@ -2518,7 +2518,7 @@
     ]
   },
   "mercados_macro": {
-    "selic_meta": "13,75% a.a.",
-    "ipca_12m": "4,63%"
+    "selic_meta": "10,75% a.a.",
+    "ipca_12m": "4,42%"
   }
 }
