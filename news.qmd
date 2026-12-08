@@ -134,15 +134,26 @@ main#quarto-document-content.content {
   padding: 0 12px 54px 12px !important;
   box-sizing: border-box !important;
 }
+/* Em telas desktop (>= 1021px), a barra superior cede lugar ao cabeçalho unificado e a navegação vai para a coluna direita */
+@media (min-width: 1021px) {
+  .jet-eco-topbar {
+    display: none !important;
+  }
+}
 .jet-feed-head {
-  padding: 9px 0 8px 0;
-  margin-bottom: 12px;
+  padding: 12px 0 11px 0;
+  margin-bottom: 18px;
   border-bottom: 1.5px solid var(--jet-navy);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 14px;
+}
+.jet-feed-head-editorial {
+  text-align: right;
+  border-right: 3.5px solid var(--jet-gold);
+  padding-right: 12px;
 }
 .jet-feed-head small {
   display: block;
@@ -155,11 +166,11 @@ main#quarto-document-content.content {
 }
 .jet-feed-head h1 {
   font-family: var(--jet-serif);
-  font-size: clamp(1.30rem, 1.9vw, 1.65rem);
+  font-size: clamp(1.30rem, 1.85vw, 1.62rem);
   font-weight: 800;
   color: var(--jet-navy);
   margin: 0;
-  line-height: 1.1;
+  line-height: 1.08;
 }
 .jet-feed-pager-btn {
   border: 1px solid var(--jet-rule);
@@ -179,9 +190,9 @@ main#quarto-document-content.content {
 }
 .jet-feed-workspace {
   display: grid !important;
-  grid-template-columns: 260px minmax(0, 880px) 260px !important;
+  grid-template-columns: clamp(220px, 18vw, 260px) minmax(0, 880px) clamp(220px, 18vw, 260px) !important;
   justify-content: center;
-  gap: 28px;
+  gap: 24px;
   align-items: start;
   width: 100%;
 }
@@ -196,18 +207,42 @@ main#quarto-document-content.content {
 }
 .jet-feed-right-rail {
   min-width: 0;
-  background: #ffffff;
-  border: 1px solid var(--jet-rule);
-  border-top: 3.5px solid var(--jet-gold);
-  border-radius: 6px;
-  padding: 14px;
   position: sticky;
-  top: 70px;
+  top: 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
+  box-sizing: border-box;
+}
+.jet-right-card {
+  background: #ffffff;
+  border: 1px solid var(--jet-rule);
+  border-top: 3.5px solid var(--jet-navy);
+  border-radius: 6px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
   box-shadow: 0 6px 18px rgba(15, 37, 55, 0.04);
   box-sizing: border-box;
+}
+.jet-right-card.gold-top {
+  border-top-color: var(--jet-gold);
+}
+.jet-right-portal-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.jet-right-portal-nav .jet-eco-tab {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 7px 11px;
+  font-size: 0.79rem;
+  box-sizing: border-box;
+}
+.jet-right-portal-nav .jet-eco-tab.active {
+  box-shadow: inset 3.5px 0 0 var(--jet-gold);
 }
 .jet-right-pager-row {
   display: grid;
@@ -239,8 +274,8 @@ main#quarto-document-content.content {
   border-radius: 6px;
   padding: 14px;
   position: sticky;
-  top: 70px;
-  max-height: calc(100vh - 92px);
+  top: 18px;
+  max-height: calc(100vh - 36px);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -942,20 +977,19 @@ main#quarto-document-content.content {
   }
 }
 
-@media (max-width: 1320px) {
-  .jet-feed-workspace {
-    grid-template-columns: 250px minmax(0, 1fr) !important;
-    gap: 22px;
-  }
-  .jet-feed-spacer {
-    display: none !important;
-  }
-}
-
 @media (max-width: 1020px) {
   .jet-feed-workspace { grid-template-columns: 1fr !important; }
   .jet-news-rail { position: static; max-height: none; }
   .jet-news-nav-list { max-height: 290px; }
+  .jet-feed-head .jet-eco-brand { display: none !important; }
+  .jet-feed-head-editorial {
+    text-align: left !important;
+    border-right: none !important;
+    border-left: 3.5px solid var(--jet-gold) !important;
+    padding-right: 0 !important;
+    padding-left: 10px !important;
+  }
+  .jet-right-portal-card { display: none !important; }
 }
 
 /* Seção Permanente: Top 5 Mais Lidas na Semana (Abaixo do Feed) */
@@ -1203,9 +1237,16 @@ body.jet-flat-test .jet-mag-footer {
 </header>
 
 <section class="jet-feed-head">
-  <div>
+  <a href="index.html" class="jet-eco-brand">
+    <span class="jet-monogram-badge" aria-hidden="true">JET</span>
+    <div class="jet-eco-brand-txt">
+      <strong>Jornal Econômico do Tocantins</strong>
+      <span>Inteligência Agropecuária &amp; Econômica</span>
+    </div>
+  </a>
+  <div class="jet-feed-head-editorial">
     <small>Caderno Editorial &nbsp;·&nbsp; Revista Digital</small>
-    <h1>Feed Analítico JET</h1>
+    <h1>Feed Analítico</h1>
   </div>
 </section>
 
@@ -1228,16 +1269,48 @@ body.jet-flat-test .jet-mag-footer {
     <section class="jet-most-read-wrap" id="feed-most-read" aria-label="Mais lidas na semana"></section>
   </div>
 
-  <div class="jet-feed-right-rail" role="complementary" aria-label="Navegação entre matérias e Boletins">
-    <div>
-      <h2 class="jet-rail-title" style="font-size:0.98rem;">Navegação</h2>
-      <span style="font-size:0.73rem;color:#64748b;">Alterne entre edições ou acesse os boletins em PDF</span>
+  <div class="jet-feed-right-rail" role="complementary" aria-label="Menu do Portal e Navegação">
+    <div class="jet-right-card jet-right-portal-card">
+      <div>
+        <h2 class="jet-rail-title" style="font-size:0.96rem;">Explorar Portal</h2>
+        <span style="font-size:0.72rem;color:#64748b;">Acesse os painéis e módulos</span>
+      </div>
+      <nav class="jet-right-portal-nav" aria-label="Menu Lateral do Portal">
+        <a href="index.html" class="jet-eco-tab">Início</a>
+        <a href="news.html" class="jet-eco-tab active">Feed</a>
+        <a href="boletins.html" class="jet-eco-tab">Boletins</a>
+        <a href="index.html#banco-de-dados" class="jet-eco-tab">Banco de Dados</a>
+        <a href="agro.html" class="jet-eco-tab">
+          <svg class="jet-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22V10"></path>
+            <path d="M12 14c-4 0-7-3-7-7 4 0 7 3 7 7z"></path>
+            <path d="M12 11c4 0 7-3 7-7-4 0-7 3 7 7z"></path>
+          </svg>
+          <span>Painel Agropecuário</span>
+        </a>
+        <a href="index.html#painel" class="jet-eco-tab">
+          <svg class="jet-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <line x1="8" y1="16" x2="8" y2="11"></line>
+            <line x1="12" y1="16" x2="12" y2="7"></line>
+            <line x1="16" y1="16" x2="16" y2="13"></line>
+          </svg>
+          <span>Painel Tocantins</span>
+        </a>
+      </nav>
     </div>
-    <div class="jet-right-pager-row">
-      <button type="button" class="jet-feed-pager-btn" id="btn-feed-prev">← Anterior</button>
-      <button type="button" class="jet-feed-pager-btn" id="btn-feed-next">Próxima →</button>
+
+    <div class="jet-right-card gold-top jet-right-nav-card">
+      <div>
+        <h2 class="jet-rail-title" style="font-size:0.96rem;">Edições &amp; Boletins</h2>
+        <span style="font-size:0.72rem;color:#64748b;">Alterne entre matérias do Feed</span>
+      </div>
+      <div class="jet-right-pager-row">
+        <button type="button" class="jet-feed-pager-btn" id="btn-feed-prev">← Anterior</button>
+        <button type="button" class="jet-feed-pager-btn" id="btn-feed-next">Próxima →</button>
+      </div>
+      <a href="boletins.html" class="jet-right-boletins-cta">Ver Boletins PDF 16:9 →</a>
     </div>
-    <a href="boletins.html" class="jet-right-boletins-cta">Ver Boletins PDF 16:9 →</a>
   </div>
 </div>
 
