@@ -670,10 +670,6 @@
     const rawBlocks = Array.isArray(post.blocos) ? post.blocos : [];
     const blocks = options.editable ? rawBlocks : rawBlocks.filter(b => !isBlockEmpty(b));
 
-    const ribbonHtml = layoutId === "01"
-      ? `<div class="jet-mag-layout-ribbon"><div class="jet-mag-ribbon-tag">${escHtml(tema)}</div><div class="jet-mag-ribbon-bar"></div></div>`
-      : "";
-
     const tagsHtml = tags.length > 0
       ? `<div class="jet-mag-tags-band">
            <h5>Assuntos Relacionados</h5>
@@ -702,9 +698,7 @@
             <span>${escHtml(dataExt)}</span>
           </div>
         </div>
-        ${ribbonHtml}
         <header class="jet-mag-core-header">
-          <span class="jet-mag-core-kicker">${escHtml(tema)}</span>
           <h1 class="jet-mag-core-title">${escHtml(titulo)}</h1>
           ${subtitulo ? `<p class="jet-mag-core-sub">${escHtml(subtitulo)}</p>` : ""}
           <div class="jet-mag-core-byline">

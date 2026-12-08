@@ -461,29 +461,7 @@ main#quarto-document-content.content {
   letter-spacing: 0.05em;
 }
 
-/* Acento de Topo por Layout */
-.jet-mag-sheet[data-layout="01"] .jet-mag-layout-ribbon {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 28px 0 28px;
-}
-.jet-mag-layout-ribbon { display: none; }
-.jet-mag-ribbon-tag {
-  border-left: 5px solid #e0a629;
-  padding-left: 10px;
-  font-size: 0.76rem;
-  font-weight: 800;
-  color: #0f2537;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.jet-mag-ribbon-bar {
-  height: 12px;
-  background: linear-gradient(90deg, #e0a629 0%, #f3be4c 100%);
-  border-radius: 2px;
-}
+/* Cabeçalho CORE Travado (Fixo em Todos os 11+ Layouts) */
 .jet-mag-sheet[data-layout="04"] .jet-mag-core-header {
   text-align: center;
   border-bottom: 2px double #0f2537;
@@ -491,10 +469,8 @@ main#quarto-document-content.content {
 .jet-mag-sheet[data-layout="04"] .jet-mag-core-byline {
   justify-content: center;
 }
-
-/* Cabeçalho CORE Travado (Fixo em Todos os 11+ Layouts) */
 .jet-mag-core-header {
-  padding: 22px 30px 18px 30px;
+  padding: 16px 30px 16px 30px;
   border-bottom: 1px solid #e2e8f0;
   background: #ffffff;
 }
@@ -2431,10 +2407,6 @@ body.jet-flat-test .jet-mag-footer {
     const rawBlocks = Array.isArray(post.blocos) ? post.blocos : [];
     const blocks = options.editable ? rawBlocks : rawBlocks.filter(b => !isBlockEmpty(b));
 
-    const ribbonHtml = layoutId === "01"
-      ? `<div class="jet-mag-layout-ribbon"><div class="jet-mag-ribbon-tag">${escHtml(tema)}</div><div class="jet-mag-ribbon-bar"></div></div>`
-      : "";
-
     const tagsHtml = tags.length > 0
       ? `<div class="jet-mag-tags-band">
            <h5>Assuntos Relacionados</h5>
@@ -2463,9 +2435,7 @@ body.jet-flat-test .jet-mag-footer {
             <span>${escHtml(dataExt)}</span>
           </div>
         </div>
-        ${ribbonHtml}
         <header class="jet-mag-core-header">
-          <span class="jet-mag-core-kicker">${escHtml(tema)}</span>
           <h1 class="jet-mag-core-title">${escHtml(titulo)}</h1>
           ${subtitulo ? `<p class="jet-mag-core-sub">${escHtml(subtitulo)}</p>` : ""}
           <div class="jet-mag-core-byline">
