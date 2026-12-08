@@ -976,5 +976,12 @@ consolidar_painel_agro <- function() {
 }
 
 if (sys.nframe() == 0L) {
-  consolidar_painel_agro()
+  args_cli <- commandArgs(trailingOnly = TRUE)
+  if ("--only-mercados" %in% args_cli) {
+    cat("[PAINEL AGRO] Modo rapido (--only-mercados): atualizando dados/mercados_agro.json...\n")
+    extrair_mercados_agro_json()
+    cat("[OK] dados/mercados_agro.json atualizado em tempo real!\n")
+  } else {
+    consolidar_painel_agro()
+  }
 }

@@ -1,0 +1,41 @@
+name: Atualizar Cotacoes Ao Vivo (Site - 15s)
+
+on:
+  workflow_dispatch:
+  # Roda automaticamente de Segunda a Sexta: 10h15, 13h00, 16h30 e 18h15 BRT
+  schedule:
+    - cron: '15 13 * * 1-5'
+    - cron: '0 16 * * 1-5'
+    - cron: '30 19 * * 1-5'
+    - cron: '15 21 * * 1-5'
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar-cotacoes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Instalar R enxuto (curl e jsonlite)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends r-base-core r-cran-curl r-cran-jsonlite
+
+      - name: 3. Coletar cotacoes ao vivo (Financas Nacionais + Agro ao Vivo)
+        run: |
+          Rscript scripts/atualizar_mercados_json.R
+          Rscript scripts/extrair_painel_agro_dados.R --only-mercados
+
+      - name: 4. Salvar JSONs atualizados no repositorio
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add dados/mercados_tempo_real.json dados/mercados_agro.json || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(cotacoes): atualiza cotacoes ao vivo do site"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi

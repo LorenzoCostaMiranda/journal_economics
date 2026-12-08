@@ -1171,6 +1171,18 @@ body, .bslib-page-dashboard {
 .tab-content > .tab-pane:not(.active) {
   display: none !important;
 }
+/* Impede cartão vazio pré-aba do Quarto de comprimir #visão-geral na primeira abertura */
+.tab-content > .bslib-card:not(.tab-pane),
+.tab-content > .card:not(.tab-pane) {
+  display: none !important;
+}
+.tab-content.bslib-grid {
+  grid-template-rows: minmax(0, 1fr) !important;
+}
+/* Remove eventuais linhas guia residuais no gráfico de rosca */
+.js-plotly-plot .pielayer path.textline {
+  display: none !important;
+}
 body[data-jet-view="painel"] {
   width: 100% !important;
   max-width: none !important;
@@ -3365,7 +3377,9 @@ plot_ly(
     colors = c("#c8942b", "#0f2537", "#858c94", "#e9ecef"),
     line = list(color = '#FFFFFF', width = 2)
   ),
-  textinfo = 'percent', 
+  textinfo = 'percent',
+  textposition = 'inside',
+  insidetextorientation = 'horizontal',
   hoverinfo = 'text',
   text = ~paste("<b>", Porte, "</b><br>", Total, " empresas")
 ) |>
@@ -4241,12 +4255,22 @@ cat(sprintf(
   // 8. Sincronização Multi-API em Tempo Real (30s) para Finanças Nacionais
   async function atualizarTudoTempoReal() {
     try {
-      const [cambio, gfMap, yIbov] = await Promise.all([
+      const [cambio, gfMap, yIbov, rMktLive] = await Promise.all([
         buscarCambioTempoReal(),
         buscarGoogleFinanceCSV(),
         buscarYahooCORS("^BVSP", "5d"),
+        fetch("dados/mercados_tempo_real.json?v=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
         buscarMacroBCB()
       ]);
+      if (rMktLive && rMktLive.cotacoes) {
+        Object.assign(MKT_INIT, rMktLive);
+        if (rMktLive.series_90d) {
+          if (rMktLive.series_90d.usd) ESTADO_MERCADOS.series.usd = rMktLive.series_90d.usd;
+          if (rMktLive.series_90d.eur) ESTADO_MERCADOS.series.eur = rMktLive.series_90d.eur;
+          if (rMktLive.series_90d.cny) ESTADO_MERCADOS.series.cny = rMktLive.series_90d.cny;
+          if (rMktLive.series_90d.ibov) ESTADO_MERCADOS.series.ibov = rMktLive.series_90d.ibov;
+        }
+      }
 
       if (!cambio || !cambio.usd) return;
 
@@ -5098,6 +5122,8 @@ cat(sprintf(
       iniciarScrollReveal(view === "landing" ? "#jet-landing-gateway" : "#jet-database-view");
     } else if (view === "painel") {
       window.scrollTo({ top: 0, behavior: "auto" });
+      const tcGrid = document.querySelector(".tab-content.bslib-grid");
+      if (tcGrid) tcGrid.style.setProperty("grid-template-rows", "minmax(0, 1fr)", "important");
       const hAtual = decodeURIComponent(window.location.hash || "").toLowerCase();
       const paneHash = (updateHash === false && hAtual && hAtual !== "#painel") ? ativarAbaPorAlvo(hAtual) : null;
       const activePane = paneHash || ((updateHash !== false) ? ativarAbaVisaoGeral() : (document.querySelector(".dashboard-page.tab-pane.active.show") || ativarAbaVisaoGeral()));

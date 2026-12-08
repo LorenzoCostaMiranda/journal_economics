@@ -30,6 +30,11 @@
   .jet-feed-spacer {
     display: none !important;
   }
+  .jet-feed-right-rail {
+    order: 2 !important;
+    position: static !important;
+    width: 100% !important;
+  }
 
   /* Botão compacto no topo para abrir/recolher Outras Notícias & Filtros */
   .jet-mobile-rail-toggle {
@@ -556,12 +561,12 @@
 
   /* Cabeçalho do Feed mais enxuto */
   .jet-feed-head {
-    padding: 12px 0 !important;
-    margin-bottom: 12px !important;
-    gap: 10px !important;
+    padding: 8px 0 !important;
+    margin-bottom: 10px !important;
+    gap: 8px !important;
   }
   .jet-feed-head h1 {
-    font-size: 1.5rem !important;
+    font-size: 1.32rem !important;
   }
   .jet-feed-head-right {
     width: 100% !important;
