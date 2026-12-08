@@ -1,0 +1,64 @@
+name: Newsletter Automatica JET (Feed + Boletins FLASH e ZOOM via Brevo)
+
+on:
+  # 1. Envia automaticamente quando uma nova materia for publicada no Studio (feed/publicacoes.json)
+  #    ou quando novos boletins gratuitos FLASH / ZOOM forem gerados (ignora FORECAST pago).
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'feed/publicacoes.json'
+      - 'boletins/publicados/FLASH_*.pdf'
+      - 'boletins/publicados/ZOOM_*.pdf'
+
+  # 2. Envia e-mails de boas-vindas a novos leitores e mantem o plano gratuito da Supabase sempre ativo
+  schedule:
+    - cron: '0 11,16,21 * * *'
+
+  # 3. Disparo manual ou teste controlado pela equipe
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "Modo: auto, feed, boletins, welcome ou baseline"
+        required: false
+        default: "auto"
+      dry_run:
+        description: "Simular sem enviar e-mails reais"
+        type: boolean
+        required: false
+        default: false
+      email_teste:
+        description: "Se preenchido, envia apenas para este e-mail de teste"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  disparar-newsletter:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Instalar R minimo (r-base-core, curl, jsonlite)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends r-base-core r-cran-curl r-cran-jsonlite
+
+      - name: 3. Rodar testes unitarios do motor de newsletter
+        run: Rscript scripts/newsletter/test_newsletter.R
+
+      - name: 4. Processar disparos e boas-vindas (Supabase + Brevo)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_SENDER_EMAIL: ${{ secrets.BREVO_SENDER_EMAIL }}
+          BREVO_SENDER_NAME: ${{ secrets.BREVO_SENDER_NAME }}
+          JET_SITE_URL: "https://lorenzocostamiranda.github.io/journal_economics"
+          JET_NL_MODO: ${{ github.event.inputs.modo }}
+          JET_NL_DRY_RUN: ${{ github.event.inputs.dry_run }}
+          JET_NL_EMAIL_TESTE: ${{ github.event.inputs.email_teste }}
+          JET_NL_EVENT_NAME: ${{ github.event_name }}
+        run: Rscript scripts/newsletter/disparar_newsletter.R

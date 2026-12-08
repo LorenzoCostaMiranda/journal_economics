@@ -1013,6 +1013,7 @@ body.quarto-dashboard:has(#mapas.active) {
 }
 </style>
 <link rel="stylesheet" href="assets/jet_mobile.css" />
+<link rel="stylesheet" href="assets/jet_platform.css" />
 ```
 
 ```{r}
@@ -3721,4 +3722,6 @@ window.JET_AGRO_DATA = %s;
 })();
 </script>
 <script src="assets/jet_mobile.js" defer></script>
+<script src="assets/jet_platform_config.js" defer></script>
+<script src="assets/jet_platform.js" defer></script>
 ```

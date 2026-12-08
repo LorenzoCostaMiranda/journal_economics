@@ -1,0 +1,16 @@
+/* ==============================================================================
+   JORNAL ECONÔMICO DO TOCANTINS (JET) — CONFIGURAÇÃO PÚBLICA DA PLATAFORMA
+   ==============================================================================
+   Estes valores são públicos (usados pelo navegador apenas para gravar eventos
+   de leitura/download anônimos e cadastrar leitores via RPC segura).
+   Todas as leituras da base e do painel Analytics exigem Token Privado (SHA-256).
+   Substitua supabaseUrl e supabaseAnonKey após criar seu projeto gratuito na Supabase.
+   ============================================================================== */
+
+window.JET_PLATFORM_CONFIG = {
+  supabaseUrl: "",
+  supabaseAnonKey: "",
+  siteBaseUrl: "https://lorenzocostamiranda.github.io/journal_economics",
+  portalTitle: "Jornal Econômico do Tocantins",
+  enableTelemetryInLocalhost: false
+};

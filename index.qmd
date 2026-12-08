@@ -2509,6 +2509,7 @@ body[data-jet-view="database"] #jet-database-view {
 }
 </style>
 <link rel="stylesheet" href="assets/jet_mobile.css" />
+<link rel="stylesheet" href="assets/jet_platform.css" />
 <script>
 (function(){
   try {
@@ -5339,6 +5340,7 @@ cat(sprintf(
             </div>
           </article>
         </div>
+        <div id="jet-inline-sub-home"></div>
       </div>
     `;
 
@@ -5558,4 +5560,6 @@ cat(sprintf(
 
 </script>
 <script src="assets/jet_mobile.js" defer></script>
+<script src="assets/jet_platform_config.js" defer></script>
+<script src="assets/jet_platform.js" defer></script>
 ```

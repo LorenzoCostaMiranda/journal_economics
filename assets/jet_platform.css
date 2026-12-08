@@ -1,0 +1,418 @@
+/* ==============================================================================
+   JORNAL ECONÔMICO DO TOCANTINS (JET) — UI DISCRETA DO LEITOR & NEWSLETTER
+   Design editorial limpo, opcional e sem atrito (Newsreader + Plus Jakarta Sans)
+   ============================================================================== */
+
+:root {
+  --jet-plat-navy: #0f2537;
+  --jet-plat-navy-2: #17364f;
+  --jet-plat-gold: #c89b3c;
+  --jet-plat-gold-deep: #9a6c11;
+  --jet-plat-border: #cbd5e1;
+  --jet-plat-muted: #64748b;
+}
+
+/* 1. Botão discreto no cabeçalho (Navbar superior ou menu lateral do Feed) */
+.jet-account-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  border: 1px solid #d4b26a;
+  background: #fffdf7;
+  color: var(--jet-plat-navy);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 0.77rem;
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.16s ease;
+}
+.jet-account-btn:hover {
+  background: #fef8e7;
+  border-color: var(--jet-plat-gold);
+  color: var(--jet-plat-navy);
+}
+.jet-account-btn svg {
+  width: 14px;
+  height: 14px;
+  color: var(--jet-plat-gold-deep);
+  flex-shrink: 0;
+}
+.jet-account-btn.is-subscribed {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+.jet-account-btn.is-subscribed:hover {
+  background: #dcfce7;
+  border-color: #86efac;
+}
+.jet-account-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a34a;
+  flex-shrink: 0;
+}
+
+/* Botão adaptado dentro da coluna direita do Feed desktop */
+.jet-right-portal-nav .jet-account-btn {
+  width: 100%;
+  justify-content: flex-start;
+  margin-top: 4px;
+  padding: 8px 11px;
+  font-size: 0.78rem;
+}
+
+/* Oculta automaticamente todos os convites inline após o leitor informar o e-mail */
+body.jet-is-subscriber .jet-inline-sub-card,
+body.jet-sub-dismissed .jet-inline-sub-card {
+  display: none !important;
+}
+
+/* 2. Cartão editorial inline discreto (Feed, Boletins e Home) */
+.jet-inline-sub-card {
+  margin: 22px 0;
+  padding: 20px 24px;
+  border-radius: 10px;
+  border: 1px solid var(--jet-plat-border);
+  border-left: 4px solid var(--jet-plat-gold);
+  background: linear-gradient(135deg, #ffffff 0%, #fcfbf7 100%);
+  box-shadow: 0 4px 14px rgba(15, 37, 55, 0.04);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  position: relative;
+}
+.jet-inline-sub-card.compact {
+  margin: 26px auto 0 auto;
+  max-width: 1120px;
+}
+.jet-inline-sub-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.jet-inline-sub-copy {
+  flex: 1 1 320px;
+}
+.jet-inline-sub-kicker {
+  display: inline-block;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--jet-plat-gold-deep);
+  margin-bottom: 4px;
+}
+.jet-inline-sub-copy h3 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--jet-plat-navy);
+  margin: 0 0 4px 0;
+  line-height: 1.22;
+}
+.jet-inline-sub-copy p {
+  font-size: 0.84rem;
+  color: #475569;
+  margin: 0;
+  line-height: 1.48;
+}
+.jet-inline-sub-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 340px;
+  max-width: 440px;
+}
+.jet-inline-input-group {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.jet-inline-input-group input[type="email"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 0.84rem;
+  color: #0f172a;
+}
+.jet-inline-input-group input[type="email"]:focus {
+  outline: none;
+  border-color: var(--jet-plat-navy);
+  box-shadow: 0 0 0 3px rgba(15, 37, 55, 0.08);
+}
+.jet-inline-submit {
+  padding: 9px 16px;
+  border-radius: 7px;
+  border: none;
+  background: var(--jet-plat-navy);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease;
+}
+.jet-inline-submit:hover {
+  background: var(--jet-plat-navy-2);
+}
+.jet-inline-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.jet-inline-prefs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  font-size: 0.74rem;
+  color: #475569;
+}
+.jet-inline-prefs label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  margin: 0;
+  font-weight: 600;
+}
+.jet-inline-prefs input[type="checkbox"] {
+  accent-color: var(--jet-plat-navy);
+}
+.jet-inline-note {
+  font-size: 0.71rem;
+  color: var(--jet-plat-muted);
+}
+.jet-inline-feedback {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #15803d;
+  display: none;
+}
+.jet-inline-feedback.error {
+  color: #b91c1c;
+}
+
+/* 3. Modal leve de cadastro / preferências do leitor */
+.jet-auth-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 37, 55, 0.48);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 99995;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+.jet-auth-backdrop.open {
+  display: flex;
+}
+.jet-auth-modal {
+  width: 100%;
+  max-width: 450px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  border-top: 4px solid var(--jet-plat-gold);
+  box-shadow: 0 24px 60px rgba(15, 37, 55, 0.28);
+  padding: 24px 26px 22px 26px;
+  position: relative;
+  color: #1e293b;
+}
+.jet-auth-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.jet-auth-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+.jet-auth-kicker {
+  display: block;
+  padding-right: 34px;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--jet-plat-gold-deep);
+  margin-bottom: 5px;
+}
+.jet-auth-modal h2 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.46rem;
+  font-weight: 800;
+  color: var(--jet-plat-navy);
+  margin: 0 0 6px 0;
+  padding-right: 30px;
+  line-height: 1.18;
+}
+.jet-auth-lead {
+  font-size: 0.83rem;
+  color: #475569;
+  line-height: 1.5;
+  margin: 0 0 16px 0;
+}
+.jet-auth-field {
+  margin-bottom: 12px;
+}
+.jet-auth-field label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 4px;
+}
+.jet-auth-field input[type="email"],
+.jet-auth-field input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.86rem;
+  color: #0f172a;
+}
+.jet-auth-field input:focus {
+  outline: none;
+  border-color: var(--jet-plat-navy);
+  box-shadow: 0 0 0 3px rgba(15, 37, 55, 0.08);
+}
+.jet-auth-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 11px 12px;
+  margin-bottom: 14px;
+}
+.jet-auth-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.80rem;
+  color: #1e293b;
+  cursor: pointer;
+  margin: 0;
+}
+.jet-auth-check-item input {
+  margin-top: 2px;
+  accent-color: var(--jet-plat-navy);
+}
+.jet-auth-check-item small {
+  display: block;
+  font-size: 0.71rem;
+  color: #64748b;
+  margin-top: 1px;
+}
+.jet-auth-submit {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  background: var(--jet-plat-navy);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+.jet-auth-submit:hover {
+  background: var(--jet-plat-navy-2);
+}
+.jet-auth-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.jet-auth-status {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 7px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  display: none;
+}
+.jet-auth-status.ok {
+  display: block;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+.jet-auth-status.err {
+  display: block;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+.jet-auth-foot {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.71rem;
+  color: #64748b;
+}
+.jet-auth-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--jet-plat-navy);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 991.98px) {
+  .jet-eco-nav .jet-account-btn {
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .jet-inline-sub-card {
+    padding: 16px;
+    margin: 18px 0;
+  }
+  .jet-inline-input-group {
+    flex-direction: column;
+  }
+  .jet-inline-submit {
+    width: 100%;
+  }
+  .jet-account-btn {
+    padding: 5px 10px;
+    font-size: 0.74rem;
+  }
+  .jet-auth-modal {
+    padding: 20px 18px;
+  }
+}

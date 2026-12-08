@@ -1199,6 +1199,7 @@ body.jet-flat-test .jet-mag-footer {
 }
 </style>
 <link rel="stylesheet" href="assets/jet_mobile.css" />
+<link rel="stylesheet" href="assets/jet_platform.css" />
 
 
 <header class="jet-eco-topbar">
@@ -1266,6 +1267,7 @@ body.jet-flat-test .jet-mag-footer {
 
   <div class="jet-feed-center-col">
     <div class="jet-feed-stage" id="feed-stage"></div>
+    <div id="jet-inline-sub-feed"></div>
     <section class="jet-most-read-wrap" id="feed-most-read" aria-label="Mais lidas na semana"></section>
   </div>
 
@@ -2678,6 +2680,11 @@ body.jet-flat-test .jet-mag-footer {
       btn.classList.toggle("active", btn.getAttribute("data-post-id") === post.id);
     });
     R.renderPost(stageEl, post, { imgPrefix: "" });
+    try {
+      window.dispatchEvent(new CustomEvent("jet:post-change", {
+        detail: { id: post.id || "", titulo: post.titulo || "", tema: post.tema || "feed" }
+      }));
+    } catch (_) {}
     renderMostReadBottom();
     if (updateHash) {
       try { history.replaceState(null, "", "#artigo-" + post.id); } catch (_) {}
@@ -2795,5 +2802,7 @@ body.jet-flat-test .jet-mag-footer {
 })();
 </script>
 <script src="assets/jet_mobile.js" defer></script>
+<script src="assets/jet_platform_config.js" defer></script>
+<script src="assets/jet_platform.js" defer></script>
 ```
 

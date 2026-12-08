@@ -265,6 +265,7 @@ main#quarto-document-content.content {
 @media (max-width: 1024px) { .jet-boletins-grid, .jet-bol-info-grid, .jet-author-grid { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="assets/jet_mobile.css" />
+<link rel="stylesheet" href="assets/jet_platform.css" />
 
 
 <header class="jet-eco-topbar">
@@ -397,6 +398,8 @@ main#quarto-document-content.content {
     </article></div>
 </section>
 
+<div id="jet-inline-sub-boletins"></div>
+
 <div class="jet-bol-info-grid">
   <section class="jet-side-box">
     <h4>Arquitetura das Três Séries de Boletins</h4>
@@ -446,5 +449,7 @@ main#quarto-document-content.content {
 })();
 </script>
 <script src="assets/jet_mobile.js" defer></script>
+<script src="assets/jet_platform_config.js" defer></script>
+<script src="assets/jet_platform.js" defer></script>
 ```
 

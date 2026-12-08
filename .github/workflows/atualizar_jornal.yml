@@ -15,6 +15,7 @@ on:
       - 'news.qmd'
       - 'boletins.qmd'
       - 'assets/jet_mobile.*'
+      - 'assets/jet_platform*'
       - 'feed/jet_feed_styles.css'
       - 'scripts/**'
       - '.github/workflows/atualizar_jornal.yml'

@@ -1031,6 +1031,7 @@ qmd_lines <- c(
 '}',
 '</style>',
 '<link rel="stylesheet" href="assets/jet_mobile.css" />',
+'<link rel="stylesheet" href="assets/jet_platform.css" />',
 '```',
 '',
 '```{r}',
@@ -3735,6 +3736,8 @@ bloco_abas <- c(
 '})();',
 '</script>',
 '<script src="assets/jet_mobile.js" defer></script>',
+'<script src="assets/jet_platform_config.js" defer></script>',
+'<script src="assets/jet_platform.js" defer></script>',
 '```'
 )
 

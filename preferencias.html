@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Preferências de E-mail | Jornal Econômico do Tocantins (JET)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,800;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f2537;
+      --gold: #c89b3c;
+      --gold-deep: #9a6c11;
+      --border: #cbd5e1;
+      --muted: #64748b;
+      --bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: #1e293b;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px;
+    }
+    .pref-card {
+      width: 100%;
+      max-width: 540px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: 12px;
+      box-shadow: 0 12px 34px rgba(15, 37, 55, 0.08);
+      padding: 28px 30px;
+    }
+    .pref-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      text-decoration: none;
+    }
+    .pref-mono {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: var(--navy);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .pref-brand strong {
+      color: var(--navy);
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.05rem;
+      display: block;
+    }
+    .pref-brand span {
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 6px 0;
+    }
+    .pref-sub {
+      font-size: 0.86rem;
+      color: #475569;
+      margin: 0 0 18px 0;
+      line-height: 1.5;
+    }
+    .pref-email-pill {
+      display: inline-block;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+    .pref-opt {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      background: #fafbfd;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .pref-opt input {
+      margin-top: 3px;
+      accent-color: var(--navy);
+    }
+    .pref-opt strong {
+      display: block;
+      font-size: 0.87rem;
+      color: var(--navy);
+    }
+    .pref-opt small {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .pref-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 8px;
+      border: none;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 0.87rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-danger-outline {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pref-msg {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      display: none;
+    }
+    .pref-msg.ok { display: block; background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+    .pref-msg.err { display: block; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+    .pref-back {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+    .pref-back a {
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .pref-back a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="pref-card">
+    <a href="index.html" class="pref-brand">
+      <span class="pref-mono">JET</span>
+      <div>
+        <strong>Jornal Econômico do Tocantins</strong>
+        <span>Gestão de Assinatura por E-mail</span>
+      </div>
+    </a>
+
+    <h1>Preferências de Recebimento</h1>
+    <p class="pref-sub">Escolha quais publicações deseja receber gratuitamente na sua caixa de entrada ou cancele os envios com um clique.</p>
+
+    <div id="pref-loading" class="pref-sub">Carregando informações da assinatura...</div>
+
+    <div id="pref-body" style="display:none;">
+      <div class="pref-email-pill" id="pref-email-mask"></div>
+
+      <label class="pref-opt">
+        <input type="checkbox" id="chk-feed" />
+        <span>
+          <strong>Matérias do Feed Analítico</strong>
+          <small>Receber automaticamente novas análises econômicas e setoriais publicadas no Feed.</small>
+        </span>
+      </label>
+
+      <label class="pref-opt">
+        <input type="checkbox" id="chk-bol" />
+        <span>
+          <strong>Boletins Executivos Gratuitos (FLASH e ZOOM)</strong>
+          <small>Avisos diretos quando novas edições em PDF forem disponibilizadas na estante.</small>
+        </span>
+      </label>
+
+      <div class="pref-actions">
+        <button type="button" class="btn-primary" id="btn-save">Salvar preferências</button>
+        <button type="button" class="btn-danger-outline" id="btn-unsub">Cancelar recebimento de todos os e-mails</button>
+      </div>
+    </div>
+
+    <div id="pref-msg" class="pref-msg"></div>
+
+    <div class="pref-back">
+      <a href="news.html">← Voltar ao Feed Analítico do JET</a> &nbsp;·&nbsp; <a href="index.html">Página Inicial</a>
+    </div>
+  </main>
+
+  <script src="assets/jet_platform_config.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    const cfg = window.JET_PLATFORM_CONFIG || {};
+    const params = new URLSearchParams(window.location.search || "");
+    const token = (params.get("token") || "").trim();
+
+    const loadingEl = document.getElementById("pref-loading");
+    const bodyEl = document.getElementById("pref-body");
+    const msgEl = document.getElementById("pref-msg");
+    const emailMaskEl = document.getElementById("pref-email-mask");
+    const chkFeed = document.getElementById("chk-feed");
+    const chkBol = document.getElementById("chk-bol");
+    const btnSave = document.getElementById("btn-save");
+    const btnUnsub = document.getElementById("btn-unsub");
+
+    function showMsg(text, isErr) {
+      msgEl.className = "pref-msg " + (isErr ? "err" : "ok");
+      msgEl.textContent = text;
+    }
+
+    async function rpc(fn, payload) {
+      const base = String(cfg.supabaseUrl || "").replace(/\/+$/, "");
+      const res = await fetch(base + "/rest/v1/rpc/" + fn, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": cfg.supabaseAnonKey,
+          "Authorization": "Bearer " + cfg.supabaseAnonKey
+        },
+        body: JSON.stringify(payload || {})
+      });
+      return res.json();
+    }
+
+    async function load() {
+      if (!token) {
+        loadingEl.style.display = "none";
+        showMsg("Link sem identificador de assinatura. Utilize o link enviado no rodapé de qualquer e-mail do JET ou cadastre-se novamente no portal.", true);
+        return;
+      }
+      if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+        loadingEl.style.display = "none";
+        showMsg("Conexão com a base Supabase ainda não configurada neste ambiente.", true);
+        return;
+      }
+      try {
+        const res = await rpc("rpc_get_subscription", { p_manage_token: token });
+        loadingEl.style.display = "none";
+        if (!res || !res.ok) {
+          showMsg((res && res.error) || "Assinatura não encontrada.", true);
+          return;
+        }
+        emailMaskEl.textContent = (res.name ? res.name + " · " : "") + res.email_masked + (res.status === "unsubscribed" ? " (Envios pausados)" : " (Ativo)");
+        chkFeed.checked = Boolean(res.pref_feed);
+        chkBol.checked = Boolean(res.pref_boletins_free);
+        bodyEl.style.display = "block";
+        if (res.status === "unsubscribed") {
+          btnSave.textContent = "Reativar recebimento por e-mail";
+        }
+      } catch (_) {
+        loadingEl.style.display = "none";
+        showMsg("Erro de rede ao consultar preferências.", true);
+      }
+    }
+
+    btnSave.addEventListener("click", async function () {
+      btnSave.disabled = true;
+      try {
+        const res = await rpc("rpc_update_subscription", {
+          p_manage_token: token,
+          p_pref_feed: chkFeed.checked,
+          p_pref_boletins_free: chkBol.checked,
+          p_status: (chkFeed.checked || chkBol.checked) ? "active" : "unsubscribed"
+        });
+        if (!res || !res.ok) {
+          showMsg((res && res.error) || "Erro ao salvar preferências.", true);
+        } else {
+          showMsg(res.status === "active"
+            ? "Preferências salvas com sucesso! Você está ativo na lista."
+            : "Nenhuma categoria marcada — os envios foram pausados.");
+          btnSave.textContent = res.status === "active" ? "Salvar preferências" : "Reativar recebimento por e-mail";
+        }
+      } catch (_) {
+        showMsg("Erro de rede ao salvar.", true);
+      } finally {
+        btnSave.disabled = false;
+      }
+    });
+
+    btnUnsub.addEventListener("click", async function () {
+      btnUnsub.disabled = true;
+      try {
+        const res = await rpc("rpc_update_subscription", {
+          p_manage_token: token,
+          p_pref_feed: false,
+          p_pref_boletins_free: false,
+          p_status: "unsubscribed"
+        });
+        if (res && res.ok) {
+          chkFeed.checked = false;
+          chkBol.checked = false;
+          btnSave.textContent = "Reativar recebimento por e-mail";
+          showMsg("Cancelamento concluído. Você não receberá mais e-mails automáticos do JET (pode reativar acima se mudar de ideia).");
+        } else {
+          showMsg("Não foi possível processar o cancelamento agora.", true);
+        }
+      } catch (_) {
+        showMsg("Erro de rede ao cancelar.", true);
+      } finally {
+        btnUnsub.disabled = false;
+      }
+    });
+
+    load();
+  })();
+  </script>
+</body>
+</html>
