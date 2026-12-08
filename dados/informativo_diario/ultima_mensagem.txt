@@ -1,51 +1,51 @@
-📅 *07/12/2026 — Segunda-feira*
-🌆 *Boa tarde!*
+📅 *08/12/2026 — Terça-feira*
+☀️ *Bom dia!*
 
-🗞️ *INFORMATIVO DIÁRIO Nº 003*
+🗞️ *INFORMATIVO DIÁRIO Nº 004*
 *INVESTIMENTOS • ECONOMIA e AGRONEGÓCIO*
 ━━━━━━━━━━━━━━━━━━━━
 
 🌾 *AGRONEGÓCIO (Mercado Futuro)*
-🌱 Soja (sc 60kg): *R$ 157,36* (🟢 +0,19%)
-🌽 Milho (sc 60kg): *R$ 61,54* (🔴 -0,38%)
-🍚 Arroz Casca (sc 50kg): *R$ 117,16* (🔴 -0,92%)
-🥜 Farelo de Soja (t): *R$ 2.213,45* (🟢 +1,17%)
-🧴 Óleo de Soja (t): *R$ 7.190,89* (🔴 -1,42%)
-🐂 Boi Gordo (@): *R$ 417,66* (🟢 +1,70%)
-🐄 Boi Magro/Repos. (@): *R$ 613,53* (🟢 +0,81%)
-🐖 Suíno (@): *R$ 111,36* (🟢 +9,45%)
-☕ Café (sc 60kg): *R$ 2.015,05* (🟢 +0,62%)
-☁️ Algodão (@): *R$ 168,64* (🟢 +0,10%)
-🍬 Açúcar (sc 50kg): *R$ 110,36* (🔴 -2,22%)
-🌾 Trigo (sc 60kg): *R$ 72,67* (🔴 -0,45%)
+🌱 Soja (sc 60kg): *R$ 159,54* (🟢 +1,39%)
+🌽 Milho (sc 60kg): *R$ 62,37* (🟢 +1,35%)
+🍚 Arroz Casca (sc 50kg): *R$ 119,02* (🟢 +1,59%)
+🥜 Farelo de Soja (t): *R$ 2.243,28* (🟢 +1,35%)
+🧴 Óleo de Soja (t): *R$ 7.291,30* (🟢 +1,40%)
+🐂 Boi Gordo (@): *R$ 417,80* (🟢 +0,04%)
+🐄 Boi Magro/Repos. (@): *R$ 621,44* (🟢 +1,29%)
+🐖 Suíno (@): *R$ 103,56* (🔴 -7,01%)
+☕ Café (sc 60kg): *R$ 2.027,34* (🟢 +0,61%)
+☁️ Algodão (@): *R$ 169,71* (🟢 +0,64%)
+🍬 Açúcar (sc 50kg): *R$ 112,29* (🟢 +1,75%)
+🌾 Trigo (sc 60kg): *R$ 73,26* (🟢 +0,81%)
 
 💱 *CÂMBIO — PRINCIPAIS*
-🇺🇸 Dólar Comercial: *R$ 5,69* (🟢 +0,11%)
-🇪🇺 Euro: *R$ 6,19* (🟢 +0,27%)
-🇬🇧 Libra Esterlina: *R$ 7,40* (🟢 +0,29%)
-🇨🇳 Yuan Chinês: *R$ 0,85* (🟢 +0,22%)
-🇯🇵 Iene (¥100): *R$ 3,54* (🟢 +0,28%)
+🇺🇸 Dólar Comercial: *R$ 5,76* (🟢 +1,29%)
+🇪🇺 Euro: *R$ 6,24* (🟢 +0,80%)
+🇬🇧 Libra Esterlina: *R$ 7,48* (🟢 +1,00%)
+🇨🇳 Yuan Chinês: *R$ 0,86* (🟢 +0,90%)
+🇯🇵 Iene (¥100): *R$ 3,57* (🟢 +0,85%)
 
 🌎 *CÂMBIO — AMÉRICA DO SUL*
 
 📈 *BOLSAS & TOP 5 B3*
-🇧🇷 Ibovespa: *168.540 pts* (🔴 -1,02%)
-🇺🇸 S&P 500: *7.206 pts* (🔴 -1,24%)
-💻 Nasdaq: *23.756 pts* (🔴 -1,78%)
+🇧🇷 Ibovespa: *168.867 pts* (🟢 +0,19%)
+🇺🇸 S&P 500: *7.223 pts* (🟢 +0,23%)
+💻 Nasdaq: *23.826 pts* (🟢 +0,29%)
 🔥 *Mais negociadas na B3:*
-• PETR4: *R$ 42,26* (🟢 +1,15%)
-• ITUB4: *R$ 39,95* (🔴 -2,11%)
-• VALE3: *R$ 58,09* (🔴 -0,53%)
-• BBDC4: *R$ 13,93* (🔴 -2,86%)
-• B3SA3: *R$ 15,42* (🔴 -0,90%)
+• PETR4: *R$ 42,18* (🔴 -0,19%)
+• ITUB4: *R$ 39,79* (🔴 -0,40%)
+• VALE3: *R$ 58,31* (🟢 +0,38%)
+• BBDC4: *R$ 14,05* (🟢 +0,86%)
+• ABEV3: *R$ 16,24* (⚪ 0,00%)
 
 🛢️ *ENERGIA, METAIS & CRIPTO*
-🛢️ Petróleo Brent: *US$ 89,68* (🔴 -2,41%)
-⛽ Petróleo WTI: *US$ 81,47* (🔴 -1,95%)
-🥇 Ouro (oz): *US$ 3.794* (🟢 +0,30%)
-₿ Bitcoin: *US$ 47.676* (🟢 +1,77%)
-💎 Ethereum: *US$ 1.454* (🔴 -0,68%)
-⚡ Solana: *US$ 59,53* (🔴 -3,17%)
+🛢️ Petróleo Brent: *US$ 90,73* (🟢 +1,17%)
+⛽ Petróleo WTI: *US$ 82,45* (🟢 +1,20%)
+🥇 Ouro (oz): *US$ 3.792* (🔴 -0,06%)
+₿ Bitcoin: *US$ 47.534* (🔴 -0,30%)
+💎 Ethereum: *US$ 1.448* (🔴 -0,44%)
+⚡ Solana: *US$ 59,84* (🟢 +0,52%)
 
 🏛️ *JUROS & INFLAÇÃO (Brasil)*
 🏦 Selic Meta: *13,75% a.a.* | CDI: *13,65% a.a.*
@@ -55,5 +55,5 @@
 🏗️ IGP-M (nov/26): *+1,24%* (mês) | *+6,26%* (12m)
 
 ━━━━━━━━━━━━━━━━━━━━
-_Variações (%) vs. edição das 10h de hoje._
-_Edição das 17h00 • Jornal Econômico do Tocantins (JET)_
+_Variações (%) vs. edição das 17h anteriores._
+_Edição das 10h00 • Jornal Econômico do Tocantins (JET)_
