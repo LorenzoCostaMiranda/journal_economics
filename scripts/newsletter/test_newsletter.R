@@ -23,12 +23,18 @@ assert_true(length(filtrados) == 2L, "Deve selecionar exatamente FLASH e ZOOM (2
 assert_true(!any(grepl("FORECAST", filtrados, ignore.case = TRUE)), "FORECAST jamais pode entrar na fila gratuita.")
 cat("[OK] Filtro de boletins gratuitos (FLASH + ZOOM sim, FORECAST bloqueado)\n")
 
-# 2. Extração de resumo de publicacoes.json real
+# 2. Extração de resumo de publicacoes.json real + fixture longa
+post_fixture <- list(
+  subtitulo = "Subtítulo curto",
+  blocos = list(list(tipo = "texto", dados = list(html = "<p><strong>Análise Regional</strong> Os dados indicam forte crescimento da produção no Tocantins ao longo do ano-safra.</p>")))
+)
+res_fix <- extrair_resumo_post(post_fixture)
+assert_true(nchar(res_fix) >= 40L && !grepl("<p>", res_fix, fixed = TRUE), "Fixture deve extrair texto limpo sem tags HTML.")
 if (file.exists("feed/publicacoes.json")) {
   posts <- jsonlite::fromJSON("feed/publicacoes.json", simplifyVector = FALSE)
   assert_true(length(posts) >= 1L, "publicacoes.json deve conter ao menos 1 matéria.")
   res <- extrair_resumo_post(posts[[1]])
-  assert_true(nchar(res) >= 40L && !grepl("<p>", res, fixed = TRUE), "Resumo extraído deve ser texto limpo sem tags HTML.")
+  assert_true(nzchar(res) && !grepl("<p>", res, fixed = TRUE), "Resumo extraído de publicacoes.json deve ser texto não-vazio sem tags HTML.")
   cat("[OK] Extração e sanitização de lead de publicacoes.json\n")
 }
 

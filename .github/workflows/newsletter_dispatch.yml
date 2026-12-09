@@ -9,6 +9,7 @@ on:
       - 'feed/publicacoes.json'
       - 'boletins/publicados/FLASH_*.pdf'
       - 'boletins/publicados/ZOOM_*.pdf'
+      - 'scripts/newsletter/*.R'
 
   # 2. Envia e-mails de boas-vindas a novos leitores e mantem o plano gratuito da Supabase sempre ativo
   schedule:
