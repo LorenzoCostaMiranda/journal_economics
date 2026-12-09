@@ -103,12 +103,13 @@ executar_git_sync <- function(msg) {
   commit_ok <- TRUE
   c_out <- character(0)
   if (!identical(as.integer(diff_st), 0L)) {
-    c_out <- system2("git", c("commit", "-F", shQuote(tmp_msg)), stdout = TRUE, stderr = TRUE)
+    # R no Windows define HOME=Documents e o git perde ~/.gitconfig; injeta identidade local segura no commit
+    c_out <- system2("git", c("-c", shQuote("user.name=JET Feed Studio"), "-c", shQuote("user.email=redacao@jet.local"), "commit", "-F", shQuote(tmp_msg)), stdout = TRUE, stderr = TRUE)
     c_st <- attr(c_out, "status") %||% 0L
     commit_ok <- identical(as.integer(c_st), 0L)
   }
 
-  rb_out <- system2("git", c("pull", "--rebase", "--autostash", "origin", "main"), stdout = TRUE, stderr = TRUE)
+  rb_out <- system2("git", c("-c", shQuote("user.name=JET Feed Studio"), "-c", shQuote("user.email=redacao@jet.local"), "pull", "--rebase", "--autostash", "origin", "main"), stdout = TRUE, stderr = TRUE)
   rb_st  <- attr(rb_out, "status") %||% 0L
 
   p_out <- system2("git", c("push", "origin", "main"), stdout = TRUE, stderr = TRUE)

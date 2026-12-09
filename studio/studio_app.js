@@ -1177,7 +1177,8 @@
       updateEditorStatusChip();
       const localGit = resPub && resPub.raw && resPub.raw.git;
       if (localGit && localGit.push_ok === false) {
-        toast("Salvo no PC, mas falhou o envio ao GitHub: " + (localGit.push || localGit.commit || "erro git"), "err");
+        const reason = !localGit.commit_ok ? localGit.commit : (localGit.push || localGit.rebase || "erro git");
+        toast("Salvo no PC, mas falhou o envio ao GitHub: " + reason, "err");
       } else {
         toast("Publicado e enviado ao GitHub com sucesso! (Aguarde ~1 min no site oficial)", "ok");
       }
@@ -1411,7 +1412,8 @@
       state.pendingDelete = null;
       renderManagerList();
       if (localGit && localGit.push_ok === false) {
-        toast("Excluído localmente, mas falhou o envio ao GitHub: " + (localGit.push || localGit.commit || "erro git"), "err");
+        const reason = !localGit.commit_ok ? localGit.commit : (localGit.push || localGit.rebase || "erro git");
+        toast("Excluído localmente, mas falhou o envio ao GitHub: " + reason, "err");
       } else {
         toast("Excluído permanentemente!", "ok");
       }
