@@ -8,13 +8,14 @@ Todo o código do portal já está pronto. Para ativar o banco privado de assina
 
 1. Acesse [supabase.com](https://supabase.com), crie uma conta gratuita e clique em **New Project** (ex.: nome `jet-platform`, região `South America (São Paulo)` se disponível ou `US East`).
 2. No menu lateral esquerdo, abra **SQL Editor → New query**, cole **todo o conteúdo** de `supabase/schema_jet_platform.sql` e clique em **Run**.
-3. Ainda no **SQL Editor**, defina o **Token Privado da Equipe** que dará acesso ao Painel `analytics/` (substitua `MEU_TOKEN_SUPER_SECRETO` por uma senha/chave forte sua — guarde-a em local seguro):
+3. Ainda no **SQL Editor**, defina o **Token Privado da Equipe** que liberará a aba **`3. Audiência & Analytics`** dentro do Studio.
+   - **Dica — 1 Token Único para Tudo:** você pode colar exatamente o **mesmo Token do GitHub (`github_pat_...`)** usado pela redação no Studio! Assim, cada membro da equipe informa apenas **um único token** ao entrar no Studio e já acessa tanto a publicação de matérias quanto as métricas de audiência/e-mails:
 
    ```sql
    INSERT INTO public.admin_settings (key, value_text)
    VALUES (
      'analytics_token_sha256',
-     encode(extensions.digest(convert_to('MEU_TOKEN_SUPER_SECRETO', 'UTF8'), 'sha256'), 'hex')
+     encode(extensions.digest(convert_to('COLE_SEU_TOKEN_AQUI', 'UTF8'), 'sha256'), 'hex')
    )
    ON CONFLICT (key) DO UPDATE SET value_text = EXCLUDED.value_text, updated_at = now();
    ```
@@ -74,4 +75,4 @@ No repositório no GitHub (`Settings → Secrets and variables → Actions → N
 2. No GitHub, abra **Actions → Newsletter Automatica JET → Run workflow**:
    - Na primeira vez, rode uma vez com `modo = baseline` para marcar as matérias e PDFs antigos como histórico (evitando enviar edições passadas).
    - Em seguida, rode com `modo = feed` e `email_teste = seu@email.com` para validar o visual editorial do e-mail e o link `preferencias.html?token=...`.
-3. Acesse **`https://lorenzocostamiranda.github.io/journal_economics/analytics/`**, cole o **Token Privado** da Etapa 1.3 e acompanhe tráfego, tempo médio, base de e-mails e downloads em tempo real.
+3. Acesse **`https://lorenzocostamiranda.github.io/journal_economics/studio/`**, clique na aba **`3. Audiência & Analytics`** (ou acesse `studio/#analytics`) e acompanhe tráfego, tempo médio, base de e-mails e downloads em tempo real.

@@ -1,5 +1,7 @@
 /* ==============================================================================
-   JET ANALYTICS & AUDIÊNCIA — APLICAÇÃO DO PAINEL PRIVADO (VIA TOKEN)
+   JET ANALYTICS & AUDIÊNCIA — MÓDULO INTEGRADO AO JET FEED STUDIO
+   Compartilha automaticamente o token único salvo no Studio quando configurado,
+   ou aceita token próprio / Modo Demonstração dentro da aba 3.
    ============================================================================== */
 (function (global) {
   "use strict";
@@ -11,7 +13,9 @@
     daysBack: 30,
     demoMode: false,
     data: null,
-    charts: {}
+    charts: {},
+    mounted: false,
+    loadedOnce: false
   };
 
   function getStoredAuth() {
@@ -30,13 +34,26 @@
     } catch (_) {}
   }
 
+  // Reaproveita automaticamente o token já informado no Studio (acesso com 1 token único)
+  function getStudioToken() {
+    try {
+      if (global.JETStudioStorage && typeof global.JETStudioStorage.getConfig === "function") {
+        return (global.JETStudioStorage.getConfig().token || "").trim();
+      }
+      const raw = localStorage.getItem("jet_feed_studio_config_v1");
+      if (raw) return (JSON.parse(raw).token || "").trim();
+    } catch (_) {}
+    return "";
+  }
+
   function resolveBackendConfig() {
     const stored = getStoredAuth();
     const pub = global.JET_PLATFORM_CONFIG || {};
+    const studioTok = getStudioToken();
     return {
       supabaseUrl: (stored.supabaseUrl || pub.supabaseUrl || "").trim().replace(/\/+$/, ""),
       supabaseAnonKey: (stored.supabaseAnonKey || pub.supabaseAnonKey || "").trim(),
-      token: (stored.token || "").trim()
+      token: (stored.token || studioTok || "").trim()
     };
   }
 
@@ -222,6 +239,12 @@
     }
   }
 
+  function resizeAllCharts() {
+    Object.keys(state.charts).forEach(k => {
+      try { state.charts[k].resize(); } catch (_) {}
+    });
+  }
+
   function renderDashboard(data) {
     state.data = data;
     const k = data.kpis || {};
@@ -252,7 +275,6 @@
     const granNames = { day: "Diário (últimos 30 dias)", month: "Mensal (12 meses)", semester: "Semestral", year: "Anual" };
     document.getElementById("traffic-subtitle").textContent = `Recorte ${granNames[state.granularity] || ""} — Pageviews e Visitantes Únicos`;
 
-    // Gráfico 1: Tráfego
     const ts = Array.isArray(data.traffic_series) ? data.traffic_series : [];
     destroyChart("traffic");
     state.charts.traffic = new Chart(document.getElementById("chart-traffic"), {
@@ -288,7 +310,6 @@
       }
     });
 
-    // Gráfico 2: Dispositivos
     destroyChart("devices");
     const devLabels = devs.map(d => d.device_type === "mobile" ? "Celular" : d.device_type === "tablet" ? "Tablet" : "Desktop");
     state.charts.devices = new Chart(document.getElementById("chart-devices"), {
@@ -310,13 +331,11 @@
       }
     });
 
-    // Tabela Origens
     const refs = Array.isArray(data.referrers) ? data.referrers : [];
     document.getElementById("tbody-referrers").innerHTML = refs.length
       ? refs.map(r => `<tr><td><strong>${esc(r.source_label)}</strong></td><td>${fmtInt(r.views)}</td><td>${fmtInt(r.visitors)}</td></tr>`).join("")
       : '<tr><td colspan="3">Sem acessos registrados no período.</td></tr>';
 
-    // Gráfico 3: Top Downloads
     const dls = Array.isArray(data.downloads_ranking) ? data.downloads_ranking : [];
     const top8Dl = dls.slice(0, 8);
     destroyChart("downloads");
@@ -342,7 +361,6 @@
 
     renderDownloadsTable();
 
-    // Seções & Páginas
     const pages = Array.isArray(data.pages_ranking) ? data.pages_ranking : [];
     const pageMap = { index: "Início / Painel TO", agro: "Painel Agropecuário", news: "Feed Analítico", boletins: "Boletins PDF" };
     document.getElementById("tbody-pages").innerHTML = pages.length
@@ -356,7 +374,6 @@
         </tr>`).join("")
       : '<tr><td colspan="5">Sem medições de páginas no período.</td></tr>';
 
-    // Matérias Mais Lidas
     const posts = Array.isArray(data.posts_ranking) ? data.posts_ranking : [];
     document.getElementById("tbody-posts").innerHTML = posts.length
       ? posts.map(p => `
@@ -368,7 +385,6 @@
         </tr>`).join("")
       : '<tr><td colspan="4">Nenhuma leitura de matéria registrada ainda.</td></tr>';
 
-    // Assinantes Breakdown + Gráfico
     document.getElementById("an-sub-breakdown").innerHTML = `
       <span class="an-pref-pill">Feed Analítico: <strong>${fmtInt(k.subscribers_feed)}</strong></span>
       <span class="an-pref-pill">Boletins FLASH &amp; ZOOM: <strong>${fmtInt(k.subscribers_boletins)}</strong></span>
@@ -396,7 +412,6 @@
       }
     });
 
-    // Disparos Brevo
     const disps = Array.isArray(data.dispatches) ? data.dispatches : [];
     const dispLabel = { feed: "Feed", boletim_flash: "FLASH", boletim_zoom: "ZOOM", welcome: "Boas-vindas" };
     document.getElementById("tbody-dispatches").innerHTML = disps.length
@@ -437,35 +452,45 @@
 
   function setUiMode(mode) {
     const pill = document.getElementById("an-conn-pill");
-    const modal = document.getElementById("an-auth-modal");
+    const lockWrap = document.getElementById("an-lock-wrap");
     const dash = document.getElementById("an-dashboard");
     const demoBanner = document.getElementById("an-demo-banner");
+    if (!pill || !lockWrap || !dash) return;
 
     if (mode === "online") {
       pill.className = "an-status-pill online";
       pill.textContent = "Conectado (Token válido)";
-      modal.classList.add("an-hidden");
+      lockWrap.classList.add("an-hidden");
       dash.classList.remove("an-hidden");
       demoBanner.classList.add("an-hidden");
     } else if (mode === "demo") {
       pill.className = "an-status-pill demo";
       pill.textContent = "Modo Demonstração";
-      modal.classList.add("an-hidden");
+      lockWrap.classList.add("an-hidden");
       dash.classList.remove("an-hidden");
       demoBanner.classList.remove("an-hidden");
     } else {
       pill.className = "an-status-pill locked";
-      pill.textContent = "Bloqueado";
-      modal.classList.remove("an-hidden");
+      pill.textContent = "Aguardando Token";
+      lockWrap.classList.remove("an-hidden");
       dash.classList.add("an-hidden");
       demoBanner.classList.add("an-hidden");
     }
+  }
+
+  function showAuthError(msg) {
+    const box = document.getElementById("an-auth-err");
+    if (!box) return;
+    box.textContent = msg;
+    box.classList.remove("an-hidden");
   }
 
   async function loadLiveDashboard() {
     if (state.demoMode) {
       renderDashboard(buildDemoData(state.granularity));
       setUiMode("demo");
+      state.loadedOnce = true;
+      setTimeout(resizeAllCharts, 40);
       return;
     }
 
@@ -488,21 +513,17 @@
       );
       if (!data || !data.ok) {
         setUiMode("locked");
-        showAuthError((data && data.error) || "Token inválido ou expirado.");
+        showAuthError((data && data.error) || "Token inválido ou não corresponde ao hash salvo em admin_settings.");
         return;
       }
       renderDashboard(data);
       setUiMode("online");
+      state.loadedOnce = true;
+      setTimeout(resizeAllCharts, 40);
     } catch (err) {
       setUiMode("locked");
       showAuthError(err && err.message ? err.message : "Erro ao consultar Supabase.");
     }
-  }
-
-  function showAuthError(msg) {
-    const box = document.getElementById("an-auth-err");
-    box.textContent = msg;
-    box.classList.remove("an-hidden");
   }
 
   async function exportSubscribersCsv() {
@@ -537,11 +558,17 @@
     }
   }
 
-  function init() {
+  function initPanel() {
+    if (state.mounted || !document.getElementById("env-analytics")) return;
+    state.mounted = true;
+
     const cfg = resolveBackendConfig();
-    document.getElementById("in-supa-url").value = cfg.supabaseUrl;
-    document.getElementById("in-supa-anon").value = cfg.supabaseAnonKey;
-    if (cfg.token) document.getElementById("in-an-token").value = cfg.token;
+    const urlInput = document.getElementById("in-supa-url");
+    const anonInput = document.getElementById("in-supa-anon");
+    const tokInput = document.getElementById("in-an-token");
+    if (urlInput) urlInput.value = cfg.supabaseUrl;
+    if (anonInput) anonInput.value = cfg.supabaseAnonKey;
+    if (tokInput && cfg.token) tokInput.value = cfg.token;
 
     document.querySelectorAll(".an-gran-btn").forEach(btn => {
       btn.addEventListener("click", function () {
@@ -558,15 +585,19 @@
     document.getElementById("btn-an-refresh").addEventListener("click", loadLiveDashboard);
     document.getElementById("btn-export-subs").addEventListener("click", exportSubscribersCsv);
 
-    document.getElementById("btn-an-auth").addEventListener("click", function () {
-      document.getElementById("an-auth-err").classList.add("an-hidden");
-      document.getElementById("an-auth-modal").classList.remove("an-hidden");
-    });
-    document.getElementById("btn-demo-connect").addEventListener("click", function () {
+    const openLockFn = function () {
       state.demoMode = false;
-      document.getElementById("an-auth-err").classList.add("an-hidden");
-      document.getElementById("an-auth-modal").classList.remove("an-hidden");
-    });
+      const errBox = document.getElementById("an-auth-err");
+      if (errBox) errBox.classList.add("an-hidden");
+      const curCfg = resolveBackendConfig();
+      if (tokInput && curCfg.token) tokInput.value = curCfg.token;
+      if (urlInput && curCfg.supabaseUrl) urlInput.value = curCfg.supabaseUrl;
+      if (anonInput && curCfg.supabaseAnonKey) anonInput.value = curCfg.supabaseAnonKey;
+      setUiMode("locked");
+    };
+
+    document.getElementById("btn-an-auth").addEventListener("click", openLockFn);
+    document.getElementById("btn-demo-connect").addEventListener("click", openLockFn);
 
     document.getElementById("btn-enter-demo").addEventListener("click", function () {
       state.demoMode = true;
@@ -577,16 +608,16 @@
       ev.preventDefault();
       document.getElementById("an-auth-err").classList.add("an-hidden");
 
-      const token = document.getElementById("in-an-token").value.trim();
-      const supaUrl = (document.getElementById("in-supa-url").value || "").trim().replace(/\/+$/, "");
-      const anonKey = (document.getElementById("in-supa-anon").value || "").trim();
+      const token = (tokInput.value || "").trim() || getStudioToken();
+      const supaUrl = (urlInput.value || "").trim().replace(/\/+$/, "");
+      const anonKey = (anonInput.value || "").trim();
 
       if (!token) {
-        showAuthError("Informe o Token Privado da equipe.");
+        showAuthError("Informe o Token de acesso (pode ser o mesmo Token configurado para o Studio).");
         return;
       }
       if (!supaUrl || !anonKey) {
-        showAuthError("Preencha a URL e a Anon Key da Supabase (abaixo em Configuração da Supabase) ou use o Modo Demonstração por enquanto.");
+        showAuthError("Preencha a URL e a Anon Key da Supabase (abaixo em Configuração da Supabase) ou clique em Modo Demonstração.");
         return;
       }
 
@@ -610,17 +641,34 @@
         btn.textContent = "Validar Token e Entrar";
       }
     });
+  }
 
-    if (cfg.supabaseUrl && cfg.supabaseAnonKey && cfg.token) {
-      loadLiveDashboard();
+  function onTabActivated() {
+    initPanel();
+    const cfg = resolveBackendConfig();
+    const tokInput = document.getElementById("in-an-token");
+    if (tokInput && !tokInput.value && cfg.token) tokInput.value = cfg.token;
+
+    if (!state.loadedOnce) {
+      if (state.demoMode || (cfg.supabaseUrl && cfg.supabaseAnonKey && cfg.token)) {
+        loadLiveDashboard();
+      } else {
+        setUiMode("locked");
+      }
     } else {
-      setUiMode("locked");
+      setTimeout(resizeAllCharts, 40);
     }
   }
 
+  global.JETAnalyticsPanel = {
+    init: initPanel,
+    onTabActivated: onTabActivated,
+    refresh: loadLiveDashboard
+  };
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
+    document.addEventListener("DOMContentLoaded", initPanel);
   } else {
-    init();
+    initPanel();
   }
 })(window);

@@ -124,7 +124,10 @@
     document.getElementById("auth-editor-name").value = cfg.editorName || "";
     document.getElementById("auth-auto-push").checked = cfg.autoGitPush !== false;
 
-    if (mode === "local") {
+      if (state.env === "analytics") {
+        document.getElementById("modal-auth").classList.add("st-hidden");
+      }
+      if (mode === "local") {
       document.getElementById("auth-local-banner").classList.remove("st-hidden");
       document.getElementById("auth-github-fields").classList.add("st-hidden");
       document.getElementById("auth-local-push-opt").classList.remove("st-hidden");
@@ -145,6 +148,7 @@
         document.getElementById("modal-auth").classList.add("st-hidden");
         updateConnectionUI(true);
         await loadStudioData();
+        if (state.env === "analytics" && window.JETAnalyticsPanel) window.JETAnalyticsPanel.onTabActivated();
         return;
       } catch (_) {
         updateConnectionUI(false);
@@ -175,6 +179,7 @@
       updateConnectionUI(true);
       await loadStudioData();
       document.getElementById("modal-auth").classList.add("st-hidden");
+      if (state.env === "analytics" && window.JETAnalyticsPanel) window.JETAnalyticsPanel.onTabActivated();
       toast("Conexão estabelecida e bases carregadas!", "ok");
     } catch (e) {
       errEl.textContent = e.message;
@@ -1112,12 +1117,9 @@
       state.post.atualizado_em = nowIso;
       if (!state.post.criado_em) state.post.criado_em = nowIso;
 
-      const idx = state.rascunhos.findIndex(d => d.id === state.post.id);
       const clone = JSON.parse(JSON.stringify(state.post));
-      if (idx >= 0) state.rascunhos[idx] = clone;
-      else state.rascunhos.unshift(clone);
-
-      await S.saveDrafts(state.rascunhos, `chore(feed): salva rascunho ${clone.titulo || clone.id}`);
+      const resDraft = await S.upsertDraft(clone, `chore(feed): salva rascunho ${clone.titulo || clone.id}`);
+      if (resDraft && Array.isArray(resDraft.items)) state.rascunhos = resDraft.items;
       updateEditorStatusChip();
       toast("Rascunho salvo com segurança!", "ok");
     } catch (e) {
@@ -1143,20 +1145,16 @@
       }
 
       const clone = JSON.parse(JSON.stringify(state.post));
-      const idxPub = state.publicacoes.findIndex(p => p.id === clone.id);
-      if (idxPub >= 0) state.publicacoes[idxPub] = clone;
-      else state.publicacoes.unshift(clone);
 
-      state.publicacoes.sort((a, b) => String(b.data_iso || "").localeCompare(String(a.data_iso || "")));
-
-      // Remove dos rascunhos se havia sido iniciado lá
+      // Remove dos rascunhos se havia sido iniciado lá (com merge remoto seguro)
       const hadDraft = state.rascunhos.some(d => d.id === clone.id);
       if (hadDraft) {
-        state.rascunhos = state.rascunhos.filter(d => d.id !== clone.id);
-        await S.saveDrafts(state.rascunhos, `chore(feed): promove rascunho ${clone.id} para publicado`);
+        const resDelDrf = await S.deleteDraft(clone.id, `chore(feed): promove rascunho ${clone.id} para publicado`);
+        if (resDelDrf && Array.isArray(resDelDrf.items)) state.rascunhos = resDelDrf.items;
       }
 
-      await S.savePublished(state.publicacoes, `feat(feed): publica "${clone.titulo}"`);
+      const resPub = await S.upsertPublished(clone, `feat(feed): publica "${clone.titulo}"`);
+      if (resPub && Array.isArray(resPub.items)) state.publicacoes = resPub.items;
       updateEditorStatusChip();
       toast("Publicado no site oficial com sucesso!", "ok");
     } catch (e) {
@@ -1173,15 +1171,32 @@
     state.env = env;
     document.getElementById("tab-env-editor").classList.toggle("active", env === "editor");
     document.getElementById("tab-env-manager").classList.toggle("active", env === "manager");
+    const anTab = document.getElementById("tab-env-analytics");
+    if (anTab) anTab.classList.toggle("active", env === "analytics");
+
     document.getElementById("env-editor").classList.toggle("st-hidden", env !== "editor");
     document.getElementById("env-manager").classList.toggle("st-hidden", env !== "manager");
+    const anEnv = document.getElementById("env-analytics");
+    if (anEnv) anEnv.classList.toggle("st-hidden", env !== "analytics");
+
+    // Oculta botões exclusivos do editor quando está na aba Analytics
+    const hideEditorBtns = (env === "analytics");
+    ["btn-novo-feed", "btn-salvar-rascunho", "btn-preview-leitor", "btn-publicar-site"].forEach(bid => {
+      const el = document.getElementById(bid);
+      if (el) el.classList.toggle("st-hidden", hideEditorBtns);
+    });
+
     if (env === "manager") {
       renderManagerFiltersOptions();
       renderManagerList();
+    } else if (env === "analytics" && window.JETAnalyticsPanel) {
+      window.JETAnalyticsPanel.onTabActivated();
     }
   }
   document.getElementById("tab-env-editor").addEventListener("click", () => switchEnvironment("editor"));
   document.getElementById("tab-env-manager").addEventListener("click", () => switchEnvironment("manager"));
+  const anTabBtn = document.getElementById("tab-env-analytics");
+  if (anTabBtn) anTabBtn.addEventListener("click", () => switchEnvironment("analytics"));
   document.getElementById("btn-mgr-new").addEventListener("click", () => document.getElementById("btn-novo-feed").click());
   document.getElementById("btn-mgr-refresh").addEventListener("click", async () => {
     try {
@@ -1325,7 +1340,8 @@
         copy.titulo = (copy.titulo || "Matéria") + " (Cópia)";
         state.rascunhos.unshift(copy);
         try {
-          await S.saveDrafts(state.rascunhos, `chore(feed): duplica ${id} em rascunho`);
+          const resDup = await S.upsertDraft(copy, `chore(feed): duplica ${id} em rascunho`);
+          if (resDup && Array.isArray(resDup.items)) state.rascunhos = resDup.items;
           renderManagerList();
           toast("Cópia salva nos Rascunhos!", "ok");
         } catch (e) {
@@ -1358,11 +1374,11 @@
     if (!pd) return;
     try {
       if (pd.src === "published") {
-        state.publicacoes = state.publicacoes.filter(p => p.id !== pd.id);
-        await S.savePublished(state.publicacoes, `chore(feed): exclui publicacao ${pd.id}`);
+        const resDel = await S.deletePublished(pd.id, `chore(feed): exclui publicacao ${pd.id}`);
+        if (resDel && Array.isArray(resDel.items)) state.publicacoes = resDel.items;
       } else {
-        state.rascunhos = state.rascunhos.filter(d => d.id !== pd.id);
-        await S.saveDrafts(state.rascunhos, `chore(feed): exclui rascunho ${pd.id}`);
+        const resDel = await S.deleteDraft(pd.id, `chore(feed): exclui rascunho ${pd.id}`);
+        if (resDel && Array.isArray(resDel.items)) state.rascunhos = resDel.items;
       }
       document.getElementById("modal-confirm-del").classList.add("st-hidden");
       state.pendingDelete = null;
@@ -1398,10 +1414,13 @@
     });
   });
 
-  // Inicialização imediata (Editor sempre abre em branco no Layout 01!)
+  // Inicialização imediata (Editor abre em branco no Layout 01, ou na aba #analytics se informada)
   initStaticCoreSelects();
   bindCoreInputEvents();
   syncCoreInputsFromPost();
   renderCanvas();
+  if ((window.location.hash || "").toLowerCase().indexOf("#analytics") === 0) {
+    switchEnvironment("analytics");
+  }
   initAuthAndBoot();
 })();

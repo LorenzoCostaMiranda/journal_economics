@@ -10,6 +10,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="../feed/jet_feed_styles.css" />
   <link rel="stylesheet" href="studio.css" />
+  <link rel="stylesheet" href="../analytics/analytics.css" />
 </head>
 <body>
   <!-- BARRA SUPERIOR DO STUDIO -->
@@ -25,10 +26,10 @@
     <div class="st-env-tabs" role="tablist" aria-label="Alternar ambiente do Studio">
       <button type="button" class="st-env-tab active" data-env="editor" id="tab-env-editor">1. Studio Editor (Word)</button>
       <button type="button" class="st-env-tab" data-env="manager" id="tab-env-manager">2. Gerenciador de Feeds</button>
+      <button type="button" class="st-env-tab" data-env="analytics" id="tab-env-analytics">3. Audiência &amp; Analytics</button>
     </div>
 
     <div class="st-topbar-actions">
-      <a href="../analytics/" class="st-btn st-btn-ghost" title="Abrir Painel Privado de Audiência e Downloads">Audiência &amp; Analytics ↗</a>
       <button type="button" class="st-conn-pill offline" id="btn-conn-status" title="Configurar acesso/conexão">Verificando conexão...</button>
       <button type="button" class="st-btn st-btn-ghost" id="btn-novo-feed">+ Novo em Branco</button>
       <button type="button" class="st-btn st-btn-draft" id="btn-salvar-rascunho">Salvar Rascunho</button>
@@ -268,6 +269,247 @@
     <div class="st-mgr-list" id="mgr-list"></div>
   </section>
 
+  <!-- AMBIENTE 3: AUDIÊNCIA & ANALYTICS (INTEGRADO) -->
+  <section id="env-analytics" class="st-hidden">
+    <div class="an-subbar">
+      <div class="an-subbar-left">
+        <h2 class="an-subbar-title">Audiência, Assinantes &amp; Downloads</h2>
+        <div class="an-gran-tabs" role="tablist" aria-label="Recorte temporal">
+          <button type="button" class="an-gran-btn active" data-gran="day" data-days="30">Diário (30d)</button>
+          <button type="button" class="an-gran-btn" data-gran="month" data-days="365">Mensal (12m)</button>
+          <button type="button" class="an-gran-btn" data-gran="semester" data-days="1095">Semestral</button>
+          <button type="button" class="an-gran-btn" data-gran="year" data-days="1825">Anual</button>
+        </div>
+      </div>
+
+      <div class="an-actions">
+        <span class="an-status-pill locked" id="an-conn-pill">Aguardando Token</span>
+        <button type="button" class="an-btn" id="btn-an-refresh">↻ Atualizar</button>
+        <button type="button" class="an-btn an-btn-gold" id="btn-an-auth">Token / Configurar</button>
+      </div>
+    </div>
+
+    <div class="an-demo-banner an-hidden" id="an-demo-banner">
+      <span><strong>Modo Demonstração ativo:</strong> exibindo dados simulados realistas para pré-visualização visual. Conecte sua base Supabase e informe o Token Privado para visualizar métricas reais do site.</span>
+      <button type="button" class="an-btn-inline" id="btn-demo-connect">Conectar Token Real</button>
+    </div>
+
+    <div class="an-lock-wrap" id="an-lock-wrap">
+      <div class="an-lock-card">
+        <span class="an-kicker">Acesso Protegido da Equipe JET</span>
+        <h3>Desbloquear Métricas &amp; Base de E-mails</h3>
+        <p class="an-modal-desc">Informe o <strong>Token da Equipe</strong> (se já informou no acesso do Studio online e configurou o mesmo hash na Supabase, ele será aproveitado automaticamente). Enquanto ainda não conecta a Supabase, use o Modo Demonstração abaixo.</p>
+
+        <form id="an-auth-form">
+          <label class="an-field">
+            <span>Token de Acesso *</span>
+            <input type="password" id="in-an-token" required placeholder="Cole o Token da Equipe (ou github_pat_...)..." autocomplete="off" />
+          </label>
+
+          <details class="an-adv-details">
+            <summary>Configuração da Supabase (preenchido automaticamente se definido em jet_platform_config.js)</summary>
+            <label class="an-field" style="margin-top:10px;">
+              <span>Supabase Project URL</span>
+              <input type="url" id="in-supa-url" placeholder="https://xxxxx.supabase.co" />
+            </label>
+            <label class="an-field">
+              <span>Supabase Anon Key (pública)</span>
+              <input type="text" id="in-supa-anon" placeholder="eyJhbGciOi..." />
+            </label>
+          </details>
+
+          <div class="an-modal-err an-hidden" id="an-auth-err"></div>
+
+          <div class="an-modal-actions">
+            <button type="submit" class="an-btn an-btn-navy" id="btn-verify-token">Validar Token e Carregar Métricas</button>
+            <button type="button" class="an-btn an-btn-outline" id="btn-enter-demo">Visualizar em Modo Demonstração</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <main class="an-main an-hidden" id="an-dashboard">
+      <section class="an-kpi-grid" aria-label="Indicadores principais">
+        <article class="an-kpi-card">
+          <span class="an-kpi-label">Acessos Totais (Pageviews)</span>
+          <strong class="an-kpi-val" id="kpi-pv">--</strong>
+          <span class="an-kpi-sub" id="kpi-pv-sub">--</span>
+        </article>
+        <article class="an-kpi-card">
+          <span class="an-kpi-label">Visitantes Únicos</span>
+          <strong class="an-kpi-val" id="kpi-uv">--</strong>
+          <span class="an-kpi-sub" id="kpi-uv-sub">--</span>
+        </article>
+        <article class="an-kpi-card">
+          <span class="an-kpi-label">Tempo Médio no Site (Usuário)</span>
+          <strong class="an-kpi-val" id="kpi-time">--</strong>
+          <span class="an-kpi-sub" id="kpi-time-sub">--</span>
+        </article>
+        <article class="an-kpi-card">
+          <span class="an-kpi-label">E-mails Cadastrados Ativos</span>
+          <strong class="an-kpi-val" id="kpi-subs">--</strong>
+          <span class="an-kpi-sub" id="kpi-subs-sub">--</span>
+        </article>
+        <article class="an-kpi-card">
+          <span class="an-kpi-label">Downloads &amp; Leituras PDF</span>
+          <strong class="an-kpi-val" id="kpi-dl">--</strong>
+          <span class="an-kpi-sub" id="kpi-dl-sub">--</span>
+        </article>
+        <article class="an-kpi-card">
+          <span class="an-kpi-label">Acesso Mobile</span>
+          <strong class="an-kpi-val" id="kpi-mob">--</strong>
+          <span class="an-kpi-sub" id="kpi-mob-sub">--</span>
+        </article>
+      </section>
+
+      <section class="an-grid-2-1">
+        <div class="an-card">
+          <div class="an-card-head">
+            <div>
+              <h2>Evolução de Tráfego e Leitores Únicos</h2>
+              <p id="traffic-subtitle">Visualizações e visitantes únicos no período selecionado</p>
+            </div>
+          </div>
+          <div class="an-chart-wrap" style="height: 290px;">
+            <canvas id="chart-traffic"></canvas>
+          </div>
+        </div>
+
+        <div class="an-card">
+          <div class="an-card-head">
+            <div>
+              <h2>Dispositivos &amp; Canais de Origem</h2>
+              <p>Como os usuários chegam e leem o portal</p>
+            </div>
+          </div>
+          <div class="an-chart-wrap" style="height: 165px;">
+            <canvas id="chart-devices"></canvas>
+          </div>
+          <div class="an-table-scroll" style="max-height: 135px; margin-top: 10px;">
+            <table class="an-table compact">
+              <thead>
+                <tr><th>Origem</th><th>Acessos</th><th>Únicos</th></tr>
+              </thead>
+              <tbody id="tbody-referrers"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="an-grid-1-1">
+        <div class="an-card">
+          <div class="an-card-head">
+            <div>
+              <h2>Ranking de Downloads de Arquivos</h2>
+              <p>Boletins PDF (FLASH, ZOOM, FORECAST) e Pesquisas (Excel, PDF, RDS)</p>
+            </div>
+          </div>
+          <div class="an-chart-wrap" style="height: 270px;">
+            <canvas id="chart-downloads"></canvas>
+          </div>
+        </div>
+
+        <div class="an-card">
+          <div class="an-card-head an-head-controls">
+            <div>
+              <h2>Detalhamento por Arquivo Baixado</h2>
+              <p>Contagem de downloads diretos e leituras PDF</p>
+            </div>
+            <div class="an-filter-row">
+              <select id="dl-cat-filter" class="an-input-sm" aria-label="Filtrar categoria">
+                <option value="ALL">Todas categorias</option>
+                <option value="Boletim FLASH">Boletim FLASH</option>
+                <option value="Boletim ZOOM">Boletim ZOOM</option>
+                <option value="Boletim FORECAST">Boletim FORECAST</option>
+                <option value="Banco de Dados Excel">Banco de Dados Excel</option>
+                <option value="Banco de Dados PDF">Banco de Dados PDF</option>
+                <option value="Banco de Dados R">Banco de Dados R</option>
+              </select>
+              <input type="search" id="dl-search" class="an-input-sm" placeholder="Buscar arquivo..." aria-label="Buscar arquivo" />
+            </div>
+          </div>
+          <div class="an-table-scroll" style="max-height: 270px;">
+            <table class="an-table">
+              <thead>
+                <tr><th>Arquivo</th><th>Categoria</th><th>Downloads</th><th>Ler PDF</th><th>Total</th></tr>
+              </thead>
+              <tbody id="tbody-downloads"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="an-grid-1-1">
+        <div class="an-card">
+          <div class="an-card-head">
+            <div>
+              <h2>Seções do Portal &amp; Tempo Médio de Permanência</h2>
+              <p>Avalia quais painéis e abas retêm mais atenção dos leitores</p>
+            </div>
+          </div>
+          <div class="an-table-scroll" style="max-height: 280px;">
+            <table class="an-table">
+              <thead>
+                <tr><th>Página</th><th>Seção / Aba</th><th>Acessos</th><th>Únicos</th><th>Tempo Médio</th></tr>
+              </thead>
+              <tbody id="tbody-pages"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="an-card">
+          <div class="an-card-head">
+            <div>
+              <h2>Matérias Mais Lidas do Feed Analítico</h2>
+              <p>Engajamento e tempo médio real de leitura por artigo</p>
+            </div>
+          </div>
+          <div class="an-table-scroll" style="max-height: 280px;">
+            <table class="an-table">
+              <thead>
+                <tr><th>Matéria</th><th>Leituras</th><th>Únicos</th><th>Tempo Médio</th></tr>
+              </thead>
+              <tbody id="tbody-posts"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="an-grid-1-1">
+        <div class="an-card">
+          <div class="an-card-head an-head-controls">
+            <div>
+              <h2>Crescimento da Base de E-mails</h2>
+              <p>Novas assinaturas opcionais por período e interesses ativos</p>
+            </div>
+            <button type="button" class="an-btn an-btn-navy-sm" id="btn-export-subs">↓ Exportar Assinantes (.CSV)</button>
+          </div>
+          <div class="an-pref-pills" id="an-sub-breakdown"></div>
+          <div class="an-chart-wrap" style="height: 230px;">
+            <canvas id="chart-subscribers"></canvas>
+          </div>
+        </div>
+
+        <div class="an-card">
+          <div class="an-card-head">
+            <div>
+              <h2>Histórico de Envios Automáticos (Brevo)</h2>
+              <p>Feed, Boletins FLASH/ZOOM e boas-vindas</p>
+            </div>
+          </div>
+          <div class="an-table-scroll" style="max-height: 270px;">
+            <table class="an-table">
+              <thead>
+                <tr><th>Tipo</th><th>Assunto</th><th>Enviados</th><th>Falhas</th><th>Data</th></tr>
+              </thead>
+              <tbody id="tbody-dispatches"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </section>
+
   <!-- MODAL DE ACESSO / CONFIGURAÇÃO HÍBRIDA -->
   <div class="st-modal-backdrop" id="modal-auth">
     <div class="st-modal" style="max-width:540px;">
@@ -445,7 +687,9 @@
   <div id="st-toast-box"></div>
 
   <script src="../feed/jet_feed_renderer.js"></script>
+  <script src="../assets/jet_platform_config.js"></script>
   <script src="studio_storage.js"></script>
+  <script src="../analytics/analytics_app.js"></script>
   <script src="studio_app.js"></script>
 </body>
 </html>

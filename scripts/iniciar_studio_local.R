@@ -91,6 +91,7 @@ executar_git_sync <- function(msg) {
   system2("git", c("add", "feed/publicacoes.json", "feed/rascunhos.json", "feed/imagens"), stdout = TRUE, stderr = TRUE)
   msg_clean <- gsub('"', "'", msg %||% "feat(feed): atualizacao via JET Feed Studio")
   c_out <- system2("git", c("commit", "-m", msg_clean), stdout = TRUE, stderr = TRUE)
+  system2("git", c("pull", "--rebase", "--autostash", "origin", "main"), stdout = TRUE, stderr = TRUE)
   p_out <- system2("git", c("push", "origin", "main"), stdout = TRUE, stderr = TRUE)
   list(commit = paste(c_out, collapse = "\n"), push = paste(p_out, collapse = "\n"))
 }

@@ -171,9 +171,35 @@
     });
     if (!res.ok) {
       const errTxt = await res.text();
-      throw new Error(`Falha ao gravar ${path} no GitHub (${res.status}): ${errTxt.slice(0, 180)}`);
+      const err = new Error(`Falha ao gravar ${path} no GitHub (${res.status}): ${errTxt.slice(0, 180)}`);
+      err.status = res.status;
+      throw err;
     }
     return res.json();
+  }
+
+  // Merge seguro contra edição simultânea da equipe (re-lê a base oficial no GitHub e re-tenta em caso de 409)
+  async function ghMutateJsonList(path, mutatorFn, commitMsg) {
+    const maxTries = 3;
+    let lastErr = null;
+    for (let attempt = 0; attempt < maxTries; attempt++) {
+      try {
+        const cur = await ghGetJson(path);
+        const list = Array.isArray(cur.data) ? cur.data : [];
+        const nextList = mutatorFn(list.slice());
+        const payload = JSON.stringify(nextList, null, 2);
+        await ghPutContent(path, utf8ToBase64(payload), commitMsg, cur.sha);
+        return nextList;
+      } catch (e) {
+        lastErr = e;
+        if (e && (e.status === 409 || e.status === 422) && attempt < maxTries - 1) {
+          await new Promise(r => setTimeout(r, 250 * (attempt + 1)));
+          continue;
+        }
+        throw e;
+      }
+    }
+    throw lastErr || new Error("Falha de concorrência ao salvar no GitHub.");
   }
 
   const StudioStorage = {
@@ -299,6 +325,37 @@
       return { ok: true };
     },
 
+    async upsertDraft(draftObj, commitMsg) {
+      const mutator = (arr) => {
+        const idx = arr.findIndex(d => d.id === draftObj.id);
+        if (idx >= 0) arr[idx] = draftObj;
+        else arr.unshift(draftObj);
+        return arr;
+      };
+      if (activeMode === "local") {
+        const curRes = await fetch("/api/data?t=" + Date.now(), { cache: "no-store" });
+        const curJson = curRes.ok ? await curRes.json() : {};
+        const nextList = mutator(Array.isArray(curJson.rascunhos) ? curJson.rascunhos : []);
+        const r = await this.saveDrafts(nextList, commitMsg);
+        return { ok: true, items: nextList, raw: r };
+      }
+      const nextList = await ghMutateJsonList("feed/rascunhos.json", mutator, commitMsg || `chore(feed): salva rascunho ${draftObj.id}`);
+      return { ok: true, items: nextList };
+    },
+
+    async deleteDraft(draftId, commitMsg) {
+      const mutator = (arr) => arr.filter(d => d.id !== draftId);
+      if (activeMode === "local") {
+        const curRes = await fetch("/api/data?t=" + Date.now(), { cache: "no-store" });
+        const curJson = curRes.ok ? await curRes.json() : {};
+        const nextList = mutator(Array.isArray(curJson.rascunhos) ? curJson.rascunhos : []);
+        const r = await this.saveDrafts(nextList, commitMsg);
+        return { ok: true, items: nextList, raw: r };
+      }
+      const nextList = await ghMutateJsonList("feed/rascunhos.json", mutator, commitMsg || `chore(feed): exclui rascunho ${draftId}`);
+      return { ok: true, items: nextList };
+    },
+
     async savePublished(publicacoesList, commitMsg, pushNow) {
       const payload = JSON.stringify(publicacoesList, null, 2);
       if (activeMode === "local") {
@@ -317,6 +374,37 @@
       }
       await ghPutContent("feed/publicacoes.json", utf8ToBase64(payload), commitMsg || "feat(feed): publica/atualiza materia via JET Feed Studio");
       return { ok: true, pushed: true };
+    },
+
+    async upsertPublished(postObj, commitMsg, pushNow) {
+      const mutator = (arr) => {
+        const idx = arr.findIndex(p => p.id === postObj.id);
+        if (idx >= 0) arr[idx] = postObj;
+        else arr.unshift(postObj);
+        return arr.sort((a, b) => String(b.data_iso || "").localeCompare(String(a.data_iso || "")));
+      };
+      if (activeMode === "local") {
+        const curRes = await fetch("/api/data?t=" + Date.now(), { cache: "no-store" });
+        const curJson = curRes.ok ? await curRes.json() : {};
+        const nextList = mutator(Array.isArray(curJson.publicacoes) ? curJson.publicacoes : []);
+        const r = await this.savePublished(nextList, commitMsg, pushNow);
+        return { ok: true, items: nextList, raw: r };
+      }
+      const nextList = await ghMutateJsonList("feed/publicacoes.json", mutator, commitMsg || `feat(feed): publica "${postObj.titulo}"`);
+      return { ok: true, pushed: true, items: nextList };
+    },
+
+    async deletePublished(postId, commitMsg, pushNow) {
+      const mutator = (arr) => arr.filter(p => p.id !== postId);
+      if (activeMode === "local") {
+        const curRes = await fetch("/api/data?t=" + Date.now(), { cache: "no-store" });
+        const curJson = curRes.ok ? await curRes.json() : {};
+        const nextList = mutator(Array.isArray(curJson.publicacoes) ? curJson.publicacoes : []);
+        const r = await this.savePublished(nextList, commitMsg, pushNow);
+        return { ok: true, items: nextList, raw: r };
+      }
+      const nextList = await ghMutateJsonList("feed/publicacoes.json", mutator, commitMsg || `chore(feed): exclui publicacao ${postId}`);
+      return { ok: true, pushed: true, items: nextList };
     }
   };
 

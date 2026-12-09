@@ -50,3 +50,10 @@ Tudo fica centralizado na pasta única `D:\Journal\` (o Studio fica em `D:\Journ
 Clique em **`2. Gerenciador de Feeds`** no topo do Studio para acessar todas as matérias já publicadas em qualquer data e os rascunhos salvos:
 - Filtre por **busca livre**, **Tema**, **Período (De / Até ou Hoje / 7 dias / 30 dias / Este ano)**, **Status**, **Autor** e **Layout**.
 - Clique em **`Editar no Studio`** para corrigir textos, trocar fotos ou mudar o layout de qualquer postagem antiga; **`Duplicar`** para reaproveitar um layout inédito; ou **`Excluir`** para removê-la do site.
+
+---
+
+## 4. Audiência & Analytics Integrados + Trabalho Simultâneo em Equipe
+
+- **Aba `3. Audiência & Analytics`:** no mesmo topo do Studio, acompanhe tráfego diário/mensal/semestral/anual, tempo médio no site e por matéria, ranking de downloads (Boletins PDF + Banco de Dados) e crescimento/exportação da base de e-mails. Se você cadastrar o mesmo Token do Studio na Supabase (`scripts/newsletter/GUIA_CONFIGURACAO_SUPABASE_BREVO.md`), um **único token** libera criação de matérias e métricas.
+- **Publicação em equipe sem conflitos:** vários redatores podem escrever matérias diferentes **ao mesmo tempo** no Modo Online. Ao clicar em **Publicar no Site Oficial** (ou **Salvar Rascunho**), o Studio baixa a versão mais recente da base no GitHub naquele instante e mescla apenas a sua matéria, sem apagar o que outro colega acabou de publicar.
