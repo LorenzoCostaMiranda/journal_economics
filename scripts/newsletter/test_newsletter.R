@@ -57,4 +57,11 @@ assert_true(grepl("https://lorenzocostamiranda.github.io/journal_economics/feed/
 assert_true(grepl("Olá, Maria &lt;Teste&gt;,", html, fixed = TRUE), "Nome do leitor deve ser escapado.")
 cat("[OK] Geração e segurança do template HTML editorial\n")
 
+# 4. Fallback de variáveis vazias (ex.: GitHub Actions push/schedule onde inputs.modo vem "")
+modo_vazio <- tolower(trimws("")) %||% "auto"
+sender_vazio <- trimws("") %||% "Jornal Econômico do Tocantins (JET)"
+assert_true(identical(modo_vazio, "auto"), "JET_NL_MODO vazio deve assumir 'auto'.")
+assert_true(nzchar(sender_vazio), "BREVO_SENDER_NAME vazio deve assumir nome padrão.")
+cat("[OK] Fallback de variáveis de ambiente vazias no GitHub Actions\n")
+
 cat("=== TODOS OS TESTES DE NEWSLETTER PASSARAM COM SUCESSO ===\n")

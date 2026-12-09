@@ -438,12 +438,14 @@ main_newsletter <- function() {
   supa_key    <- trimws(Sys.getenv("SUPABASE_SERVICE_ROLE_KEY", ""))
   brevo_key   <- trimws(Sys.getenv("BREVO_API_KEY", ""))
   sender_mail <- trimws(Sys.getenv("BREVO_SENDER_EMAIL", ""))
-  sender_name <- trimws(Sys.getenv("BREVO_SENDER_NAME", "Jornal Econômico do Tocantins (JET)"))
-  site_url    <- sub("/+$", "", trimws(Sys.getenv("JET_SITE_URL", "https://lorenzocostamiranda.github.io/journal_economics")))
-  modo        <- tolower(trimws(Sys.getenv("JET_NL_MODO", "auto")))
-  dry_run     <- identical(tolower(trimws(Sys.getenv("JET_NL_DRY_RUN", "false"))), "true")
+  sender_name <- trimws(Sys.getenv("BREVO_SENDER_NAME", "")) %||% "Jornal Econômico do Tocantins (JET)"
+  site_url    <- sub("/+$", "", trimws(Sys.getenv("JET_SITE_URL", "")) %||% "https://lorenzocostamiranda.github.io/journal_economics")
+  modo        <- tolower(trimws(Sys.getenv("JET_NL_MODO", "")) %||% "auto")
+  dry_run     <- identical(tolower(trimws(Sys.getenv("JET_NL_DRY_RUN", "")) %||% "false"), "true")
   email_teste <- trimws(Sys.getenv("JET_NL_EMAIL_TESTE", ""))
   evt_name    <- tolower(trimws(Sys.getenv("JET_NL_EVENT_NAME", "")))
+
+  cat(sprintf("[NL] Iniciando motor: modo='%s', evento='%s', dry_run=%s\n", modo, evt_name, dry_run))
 
   if (!nzchar(supa_url) || !nzchar(supa_key)) {
     cat("[AVISO] Secrets SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY ainda não configuradas. Encerrando sem erros.\n")
