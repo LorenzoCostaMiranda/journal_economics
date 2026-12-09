@@ -78,7 +78,7 @@ ler_json_seguro <- function(path) {
 }
 
 gravar_json_seguro <- function(path, obj) {
-  json_txt <- toJSON(obj, auto_unbox = TRUE, pretty = TRUE)
+  json_txt <- toJSON(obj, auto_unbox = TRUE, pretty = TRUE, null = "null")
   con <- file(path, open = "wb")
   on.exit(close(con), add = TRUE)
   writeBin(charToRaw(enc2utf8(json_txt)), con)
@@ -88,12 +88,40 @@ executar_git_sync <- function(msg) {
   old_wd <- getwd()
   on.exit(setwd(old_wd), add = TRUE)
   setwd(JOURNAL_DIR)
-  system2("git", c("add", "feed/publicacoes.json", "feed/rascunhos.json", "feed/imagens"), stdout = TRUE, stderr = TRUE)
-  msg_clean <- gsub('"', "'", msg %||% "feat(feed): atualizacao via JET Feed Studio")
-  c_out <- system2("git", c("commit", "-m", msg_clean), stdout = TRUE, stderr = TRUE)
-  system2("git", c("pull", "--rebase", "--autostash", "origin", "main"), stdout = TRUE, stderr = TRUE)
+
+  add_out <- system2("git", c("add", "feed/publicacoes.json", "feed/rascunhos.json", "feed/imagens"), stdout = TRUE, stderr = TRUE)
+  add_st  <- attr(add_out, "status") %||% 0L
+
+  # Usa arquivo temporário UTF-8 (-F) porque system2 no Windows não escapa aspas/espaços em -m
+  msg_clean <- trimws(as.character(msg %||% "feat(feed): atualizacao via JET Feed Studio"))
+  if (!nzchar(msg_clean)) msg_clean <- "feat(feed): atualizacao via JET Feed Studio"
+  tmp_msg <- tempfile(fileext = ".txt")
+  on.exit(unlink(tmp_msg), add = TRUE)
+  writeBin(charToRaw(enc2utf8(msg_clean)), tmp_msg)
+
+  diff_st <- suppressWarnings(system2("git", c("diff", "--cached", "--quiet"), stdout = FALSE, stderr = FALSE))
+  commit_ok <- TRUE
+  c_out <- character(0)
+  if (!identical(as.integer(diff_st), 0L)) {
+    c_out <- system2("git", c("commit", "-F", shQuote(tmp_msg)), stdout = TRUE, stderr = TRUE)
+    c_st <- attr(c_out, "status") %||% 0L
+    commit_ok <- identical(as.integer(c_st), 0L)
+  }
+
+  rb_out <- system2("git", c("pull", "--rebase", "--autostash", "origin", "main"), stdout = TRUE, stderr = TRUE)
+  rb_st  <- attr(rb_out, "status") %||% 0L
+
   p_out <- system2("git", c("push", "origin", "main"), stdout = TRUE, stderr = TRUE)
-  list(commit = paste(c_out, collapse = "\n"), push = paste(p_out, collapse = "\n"))
+  p_st  <- attr(p_out, "status") %||% 0L
+  push_ok <- identical(as.integer(add_st), 0L) && commit_ok && identical(as.integer(rb_st), 0L) && identical(as.integer(p_st), 0L)
+
+  list(
+    commit_ok = commit_ok,
+    push_ok = push_ok,
+    commit = paste(c_out, collapse = "\n"),
+    rebase = paste(rb_out, collapse = "\n"),
+    push = paste(p_out, collapse = "\n")
+  )
 }
 
 serve_file_under_root <- function(rel_path, root_dir) {

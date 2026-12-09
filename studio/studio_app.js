@@ -1175,7 +1175,12 @@
       const resPub = await S.upsertPublished(clone, `feat(feed): publica "${clone.titulo}"`);
       if (resPub && Array.isArray(resPub.items)) state.publicacoes = resPub.items;
       updateEditorStatusChip();
-      toast("Publicado no site oficial com sucesso!", "ok");
+      const localGit = resPub && resPub.raw && resPub.raw.git;
+      if (localGit && localGit.push_ok === false) {
+        toast("Salvo no PC, mas falhou o envio ao GitHub: " + (localGit.push || localGit.commit || "erro git"), "err");
+      } else {
+        toast("Publicado e enviado ao GitHub com sucesso! (Aguarde ~1 min no site oficial)", "ok");
+      }
     } catch (e) {
       toast("Erro ao publicar: " + e.message, "err");
     } finally {
@@ -1393,9 +1398,11 @@
     const pd = state.pendingDelete;
     if (!pd) return;
     try {
+      let localGit = null;
       if (pd.src === "published") {
         const resDel = await S.deletePublished(pd.id, `chore(feed): exclui publicacao ${pd.id}`);
         if (resDel && Array.isArray(resDel.items)) state.publicacoes = resDel.items;
+        localGit = resDel && resDel.raw && resDel.raw.git;
       } else {
         const resDel = await S.deleteDraft(pd.id, `chore(feed): exclui rascunho ${pd.id}`);
         if (resDel && Array.isArray(resDel.items)) state.rascunhos = resDel.items;
@@ -1403,7 +1410,11 @@
       document.getElementById("modal-confirm-del").classList.add("st-hidden");
       state.pendingDelete = null;
       renderManagerList();
-      toast("Excluído permanentemente!", "ok");
+      if (localGit && localGit.push_ok === false) {
+        toast("Excluído localmente, mas falhou o envio ao GitHub: " + (localGit.push || localGit.commit || "erro git"), "err");
+      } else {
+        toast("Excluído permanentemente!", "ok");
+      }
     } catch (e) {
       toast("Erro ao excluir: " + e.message, "err");
     }
