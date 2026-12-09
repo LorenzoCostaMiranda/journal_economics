@@ -1836,6 +1836,8 @@ body.jet-flat-test .jet-mag-footer {
     { nome: "Tarcisio Iago", cargo: "Economista JET" },
     { nome: "Gustavo Guimarães", cargo: "Graduado em Direito / Análise Institucional JET" },
     { nome: "Lorenzo Costa & Tarcisio Iago", cargo: "Economistas JET" },
+    { nome: "Lorenzo Costa & Gustavo Guimarães", cargo: "Economia & Análise Institucional JET" },
+    { nome: "Gustavo Guimarães & Tarcisio Iago", cargo: "Análise Institucional & Economia JET" },
     { nome: "Equipe Econômica JET", cargo: "Jornal Econômico do Tocantins" }
   ];
 
