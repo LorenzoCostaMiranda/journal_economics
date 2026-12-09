@@ -171,6 +171,11 @@
     });
     if (!res.ok) {
       const errTxt = await res.text();
+      if (res.status === 403) {
+        const err = new Error("Permissão negada pelo GitHub (403): confira se seu Token tem permissão 'Contents: Read and write' (não apenas Read-only).");
+        err.status = 403;
+        throw err;
+      }
       const err = new Error(`Falha ao gravar ${path} no GitHub (${res.status}): ${errTxt.slice(0, 180)}`);
       err.status = res.status;
       throw err;
@@ -201,6 +206,8 @@
     }
     throw lastErr || new Error("Falha de concorrência ao salvar no GitHub.");
   }
+
+  const sessionPreviewCache = Object.create(null);
 
   const StudioStorage = {
     async initMode() {
@@ -267,16 +274,21 @@
         return j.imagens || [];
       }
       try {
+        const cfg = loadConfig();
         const res = await ghRequest("feed/imagens", { method: "GET" });
         if (!res.ok) return [];
         const arr = await res.json();
         return (Array.isArray(arr) ? arr : [])
           .filter(it => /\.(jpg|jpeg|png|webp)$/i.test(it.name || ""))
-          .map(it => ({
-            name: it.name,
-            relPath: "feed/imagens/" + it.name,
-            previewUrl: it.download_url || ("../feed/imagens/" + it.name)
-          }));
+          .map(it => {
+            const rel = "feed/imagens/" + it.name;
+            return {
+              name: it.name,
+              relPath: rel,
+              previewUrl: sessionPreviewCache[rel] || ("../" + rel),
+              fallbackUrl: it.download_url || `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${rel}`
+            };
+          });
       } catch (_) {
         return [];
       }
@@ -287,14 +299,26 @@
       if (!s) return "";
       if (/^(https?:|data:|blob:)/i.test(s)) return s;
       const clean = s.replace(/\\/g, "/").replace(/^\.\//, "");
-      if (activeMode === "local") {
+      if (sessionPreviewCache[clean]) return sessionPreviewCache[clean];
+      if (activeMode === "local" || window.location.protocol !== "file:") {
         return "../" + clean;
       }
       const cfg = loadConfig();
       return `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${clean}`;
     },
 
+    resolveImageFallback(src) {
+      const s = String(src || "").trim();
+      if (!s || /^(https?:|data:|blob:)/i.test(s)) return "";
+      const clean = s.replace(/\\/g, "/").replace(/^\.\//, "");
+      const cfg = loadConfig();
+      return `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${clean}`;
+    },
+
     async uploadImage(fileObj) {
+      if (fileObj && fileObj.relPath && fileObj.dataUrl) {
+        sessionPreviewCache[fileObj.relPath] = fileObj.dataUrl;
+      }
       if (activeMode === "local") {
         const res = await fetch("/api/upload-image", {
           method: "POST",
@@ -303,6 +327,7 @@
         });
         const j = await res.json();
         if (!res.ok || !j.ok) throw new Error(j.error || "Erro ao salvar imagem localmente.");
+        if (j.relPath && fileObj.dataUrl) sessionPreviewCache[j.relPath] = fileObj.dataUrl;
         return j.relPath;
       }
       await ghPutContent(fileObj.relPath, fileObj.base64, `chore(feed): upload imagem ${fileObj.fileName}`);

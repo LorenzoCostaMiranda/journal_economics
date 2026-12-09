@@ -44,7 +44,7 @@
     el.className = "st-toast " + (kind || "");
     el.textContent = msg;
     box.appendChild(el);
-    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 4200);
+    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, kind === "err" ? 9000 : 4200);
   }
 
   function pushUndo() {
@@ -79,12 +79,22 @@
     return S.resolveImageForStudio(src);
   }
 
+  function resolveStudioImgFallback(src) {
+    return typeof S.resolveImageFallback === "function" ? S.resolveImageFallback(src) : "";
+  }
+
   // Garante que as imagens no canvas usem URL legível pelo Studio (sem alterar o valor salvo no JSON)
   function hydrateImageUrlsInDom(rootEl) {
     if (!rootEl) return;
     Array.from(rootEl.querySelectorAll(".jet-blk-imagem-frame img")).forEach(img => {
       const rawSrc = img.getAttribute("src") || "";
       if (rawSrc && !/^(https?:|data:|blob:)/i.test(rawSrc)) {
+        const fb = resolveStudioImgFallback(rawSrc);
+        if (fb) {
+          img.onerror = function () {
+            if (!this.dataset.fbTried) { this.dataset.fbTried = "1"; this.src = fb; }
+          };
+        }
         img.src = resolveStudioImg(rawSrc);
       }
     });
@@ -277,9 +287,15 @@
 
     const capaEl = document.getElementById("core-capa-preview");
     if (p.capa_url) {
+      const fb = resolveStudioImgFallback(p.capa_url);
+      capaEl.dataset.fbTried = "";
+      capaEl.onerror = fb ? function () {
+        if (!this.dataset.fbTried) { this.dataset.fbTried = "1"; this.src = fb; }
+      } : null;
       capaEl.src = resolveStudioImg(p.capa_url);
       capaEl.style.visibility = "visible";
     } else {
+      capaEl.onerror = null;
       capaEl.removeAttribute("src");
       capaEl.style.visibility = "hidden";
     }
@@ -863,11 +879,14 @@
     const grid = document.getElementById("gallery-grid");
     grid.innerHTML = "<span style='font-size:0.8rem;color:#64748b;'>Carregando acervo...</span>";
     if (!state.imagens.length) state.imagens = await S.listImages();
-    grid.innerHTML = state.imagens.map(im => `
+    grid.innerHTML = state.imagens.map(im => {
+      const fb = im.fallbackUrl || resolveStudioImgFallback(im.relPath);
+      return `
       <button type="button" class="st-gallery-item" data-gal-path="${R.escHtml(im.relPath)}">
-        <img src="${R.escHtml(im.previewUrl || resolveStudioImg(im.relPath))}" alt="${R.escHtml(im.name)}" />
+        <img src="${R.escHtml(im.previewUrl || resolveStudioImg(im.relPath))}" alt="${R.escHtml(im.name)}" ${fb ? `onerror="if(!this.dataset.fbTried){this.dataset.fbTried='1';this.src='${R.escHtml(fb)}';}"` : ""} />
         <span>${R.escHtml(im.name)}</span>
-      </button>`).join("") || "<span style='font-size:0.8rem;color:#64748b;'>Nenhuma imagem encontrada.</span>";
+      </button>`;
+    }).join("") || "<span style='font-size:0.8rem;color:#64748b;'>Nenhuma imagem encontrada.</span>";
     Array.from(grid.querySelectorAll(".st-gallery-item")).forEach(btn => {
       btn.addEventListener("click", () => {
         applyChosenImageToTarget(btn.getAttribute("data-gal-path"), state.galleryTarget);
@@ -1280,7 +1299,8 @@
     listEl.innerHTML = filtered.map(item => {
       const isPub = item._source === "published";
       const thumb = item.capa_url ? resolveStudioImg(item.capa_url) : "";
-      const thumbTag = thumb ? `<img src="${R.escHtml(thumb)}" alt="" class="st-mgr-thumb" />` : '<div class="st-mgr-thumb" style="display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:#64748b;">Sem capa</div>';
+      const thumbFb = item.capa_url ? resolveStudioImgFallback(item.capa_url) : "";
+      const thumbTag = thumb ? `<img src="${R.escHtml(thumb)}" alt="" class="st-mgr-thumb" ${thumbFb ? `onerror="if(!this.dataset.fbTried){this.dataset.fbTried='1';this.src='${R.escHtml(thumbFb)}';}"` : ""} />` : '<div class="st-mgr-thumb" style="display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:#64748b;">Sem capa</div>';
       const siteUrl = S.getMode() === "local"
         ? `../news.html#artigo-${encodeURIComponent(item.id)}`
         : `https://${S.getConfig().owner.toLowerCase()}.github.io/${S.getConfig().repo}/news.html#artigo-${encodeURIComponent(item.id)}`;
