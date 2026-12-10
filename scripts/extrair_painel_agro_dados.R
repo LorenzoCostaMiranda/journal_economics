@@ -22,7 +22,9 @@ if (!file.exists("index.qmd") && dir.exists("D:/Journal")) {
 }
 
 suppressPackageStartupMessages({
-  library(data.table)
+  if (!("--only-mercados" %in% commandArgs(trailingOnly = TRUE))) {
+    library(data.table)
+  }
   library(jsonlite)
   library(curl)
 })
@@ -744,7 +746,7 @@ extrair_mercados_agro_json <- function() {
   }
 
   out_mkt <- list(
-    atualizado_brt = format(Sys.time(), "%d/%m/%Y %H:%M:%S"),
+    atualizado_brt = format(Sys.time(), "%d/%m/%Y %H:%M:%S", tz = "America/Sao_Paulo"),
     cambio = list(
       usd = list(bid = usd_bid, pct = usd_pct),
       cny = list(bid = cny_bid, pct = cny_pct)
