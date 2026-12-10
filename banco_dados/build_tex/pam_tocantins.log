@@ -1,11 +1,11 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.8)  9 DEC 2026 02:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.9)  10 DEC 2026 00:22
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
 **banco_dados/build_tex/pam_tocantins.tex
 (./banco_dados/build_tex/pam_tocantins.tex
 LaTeX2e <2026-11-01>
-L3 programming layer <2026-11-26>
+L3 programming layer <2026-12-02>
 (/home/runner/.TinyTeX/texmf-dist/tex/latex/base/article.cls
 Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
 (/home/runner/.TinyTeX/texmf-dist/tex/latex/base/size10.clo
@@ -213,7 +213,7 @@ LaTeX Font Info:    Trying to load font information for T1+phv on input line 58.
  (/home/runner/.TinyTeX/texmf-dist/tex/latex/psnfss/t1phv.fd
 File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
 ) (/home/runner/.TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def
-File: l3backend-pdftex.def 2026-11-26 L3 backend support: PDF output (pdfTeX)
+File: l3backend-pdftex.def 2026-12-02 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count298
 ) (banco_dados/build_tex/pam_tocantins.aux
 Package babel Info: 'brazil' activates 'portuges' shorthands.
@@ -328,14 +328,14 @@ enddocument/afterlastpage (AED): lastpage setting LastPage.
 (banco_dados/build_tex/pam_tocantins.aux)
  ***********
 LaTeX2e <2026-11-01>
-L3 programming layer <2026-11-26>
+L3 programming layer <2026-12-02>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 5362 strings out of 468879
- 91512 string characters out of 5452298
- 550031 words of memory out of 5000000
- 34577 multiletter control sequences out of 15000+600000
+ 5362 strings out of 468869
+ 91512 string characters out of 5452076
+ 550282 words of memory out of 5000000
+ 34587 multiletter control sequences out of 15000+600000
  660070 words of font info for 68 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  57i,12n,65p,596b,375s stack positions out of 10000i,1000n,20000p,200000b,200000s
