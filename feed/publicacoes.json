@@ -1,5 +1,86 @@
 [
   {
+    "id": "2026-12-11-lula-da-bongada-massiva-sem-tossir-e-e-convidado",
+    "status": "published",
+    "tema": "Comércio Exterior",
+    "data_iso": "2026-12-11",
+    "data_extenso": "11 de Dezembro de 2026",
+    "autor": "Tarcisio Iago",
+    "cargo_autor": "Economista JET",
+    "titulo": "Lula da Bongada Massiva sem Tossir e é convidado a assumir a presidência do Brics",
+    "subtitulo": "",
+    "capa_url": "feed/imagens/20261211_absolute-cinema-v0-agyo2dgst5cf1_rlkl.jpg",
+    "tags": [],
+    "layout_base": "01",
+    "layout_customizado": true,
+    "blocos": [
+      {
+        "id": "blk_mxiypa4w_7",
+        "tipo": "imagem",
+        "colSpan": 3,
+        "minHeight": 290,
+        "slot": null,
+        "dados": {
+          "src": "feed/imagens/20261211_absolute-cinema-v0-agyo2dgst5cf1_rlkl.jpg",
+          "overlayTitulo": "",
+          "usarOverlay": true,
+          "legenda": "",
+          "fonte": ""
+        }
+      },
+      {
+        "id": "blk_mxiypa4w_8",
+        "tipo": "texto",
+        "colSpan": 5,
+        "minHeight": null,
+        "slot": null,
+        "dados": {
+          "html": "Nesta sexta feira..."
+        },
+        "isLead": false
+      },
+      {
+        "id": "blk_mxiypa4x_9",
+        "tipo": "texto",
+        "colSpan": 4,
+        "minHeight": null,
+        "slot": null,
+        "dados": {
+          "html": ""
+        },
+        "isLead": false
+      },
+      {
+        "id": "blk_mxiypa4x_10",
+        "tipo": "imagem",
+        "colSpan": 4,
+        "minHeight": 210,
+        "slot": null,
+        "dados": {
+          "src": "",
+          "overlayTitulo": "",
+          "usarOverlay": false,
+          "legenda": "",
+          "fonte": ""
+        }
+      },
+      {
+        "id": "blk_mxiypa4x_11",
+        "tipo": "caixa",
+        "colSpan": 4,
+        "minHeight": null,
+        "slot": null,
+        "dados": {
+          "titulo": "",
+          "html": "",
+          "estilo": "dourado"
+        }
+      }
+    ],
+    "atualizado_em": "2026-12-11T12:30:40.377Z",
+    "criado_em": "2026-12-11T12:30:38.864Z"
+  },
+  {
     "id": "2026-12-11-economia-aquecida-com-as-compras-de-fim-de-ano",
     "status": "published",
     "tema": "Dinâmica Empresarial",
