@@ -1,5 +1,123 @@
 [
   {
+    "id": "2026-12-11-economia-aquecida-com-as-compras-de-fim-de-ano",
+    "status": "published",
+    "tema": "Dinâmica Empresarial",
+    "data_iso": "2026-12-11",
+    "data_extenso": "11 de Dezembro de 2026",
+    "autor": "Gustavo Guimarães",
+    "cargo_autor": "Graduado em Direito / Análise Institucional JET",
+    "titulo": "Economia aquecida com as compras de fim de ano",
+    "subtitulo": "O Natal volta a movimentar a economia de final de ano",
+    "capa_url": "feed/imagens/20261211_captura_de_tela_2026-11-09_161220_lgzu.jpg",
+    "tags": [
+      "Geração de emprego"
+    ],
+    "layout_base": "11",
+    "layout_customizado": false,
+    "blocos": [
+      {
+        "id": "blk_mxiyheg9_2",
+        "tipo": "imagem",
+        "colSpan": 12,
+        "minHeight": 370,
+        "slot": null,
+        "dados": {
+          "src": "feed/imagens/20261211_captura_de_tela_2026-11-09_161220_lgzu.jpg",
+          "overlayTitulo": "",
+          "usarOverlay": false,
+          "legenda": "",
+          "fonte": ""
+        }
+      },
+      {
+        "id": "blk_mxiyheg9_3",
+        "tipo": "texto",
+        "colSpan": 12,
+        "minHeight": null,
+        "slot": null,
+        "dados": {
+          "html": "vamos curtir o final de ano com presentes, dormindo e almoçando em família."
+        },
+        "isLead": false
+      },
+      {
+        "id": "blk_mxiymy2u_7",
+        "tipo": "intertitulo",
+        "colSpan": 12,
+        "minHeight": null,
+        "slot": null,
+        "dados": {
+          "titulo": "",
+          "subtitulo": ""
+        }
+      },
+      {
+        "id": "blk_mxiyheg9_4",
+        "tipo": "texto",
+        "colSpan": 12,
+        "minHeight": null,
+        "slot": null,
+        "dados": {
+          "html": ""
+        },
+        "isLead": false
+      },
+      {
+        "id": "blk_mxiyn15y_9",
+        "tipo": "citacao",
+        "colSpan": 12,
+        "minHeight": null,
+        "slot": null,
+        "dados": {
+          "texto": "",
+          "autor": ""
+        }
+      },
+      {
+        "id": "blk_mxiyheg9_5",
+        "tipo": "imagem",
+        "colSpan": 4,
+        "minHeight": 210,
+        "slot": null,
+        "dados": {
+          "src": "",
+          "overlayTitulo": "",
+          "usarOverlay": false,
+          "legenda": "",
+          "fonte": ""
+        }
+      },
+      {
+        "id": "blk_mxiyheg9_6",
+        "tipo": "caixa",
+        "colSpan": 12,
+        "minHeight": null,
+        "slot": null,
+        "dados": {
+          "titulo": "",
+          "html": "",
+          "estilo": "dourado"
+        }
+      },
+      {
+        "id": "blk_mxiymz1y_8",
+        "tipo": "kpi",
+        "colSpan": 3,
+        "minHeight": null,
+        "slot": null,
+        "dados": {
+          "valor": "",
+          "rotulo": "",
+          "detalhe": "",
+          "tema": "dourado"
+        }
+      }
+    ],
+    "atualizado_em": "2026-12-11T12:27:06.847Z",
+    "criado_em": "2026-12-11T12:27:06.847Z"
+  },
+  {
     "id": "2026-12-09-teste-do-titulo2",
     "status": "published",
     "tema": "Lavouras",
@@ -121,7 +239,7 @@
         "tipo": "texto",
         "colSpan": 5,
         "dados": {
-          "html": "<p><strong>Ganho de Produtividade e Dupla Safra no Cerrado<\/strong><\/p><p>Os números consolidados da CONAB e do LSPA/IBGE confirmam uma mudança estrutural no padrão produtivo do campo tocantinense: enquanto a área plantada avançou de 1,30 milhão para 2,40 milhões de hectares em dez anos, o volume físico de grãos saltou de 4,34 milhões para 9,23 milhões de toneladas.<\/p><p>Esse descolamento entre volume e área traduz a consolidação do sistema soja precoce + milho segunda safra (safrinha) nos mesmos talhões agrícolas, elevando a produtividade média e diluindo custos fixos com maquinário, assistência técnica e infraestrutura de pós-colheita.<\/p>"
+          "html": "<p><strong>Ganho de Produtividade e Dupla Safra no Cerrado</strong></p><p>Os números consolidados da CONAB e do LSPA/IBGE confirmam uma mudança estrutural no padrão produtivo do campo tocantinense: enquanto a área plantada avançou de 1,30 milhão para 2,40 milhões de hectares em dez anos, o volume físico de grãos saltou de 4,34 milhões para 9,23 milhões de toneladas.</p><p>Esse descolamento entre volume e área traduz a consolidação do sistema soja precoce + milho segunda safra (safrinha) nos mesmos talhões agrícolas, elevando a produtividade média e diluindo custos fixos com maquinário, assistência técnica e infraestrutura de pós-colheita.</p>"
         },
         "isLead": true
       },
@@ -130,7 +248,7 @@
         "tipo": "texto",
         "colSpan": 4,
         "dados": {
-          "html": "<p><strong>Concentração em Polos e Escoamento pelo Arco Norte<\/strong><\/p><p>Municípios como Campos Lindos, Pedro Afonso, Porto Nacional e Silvanópolis respondem pela maior parcela do valor bruto agrícola estadual, sustentado também pela estabilidade produtiva do arroz irrigado nas várzeas do Formoso e de Lagoa da Confusão.<\/p><p>Com a integração entre pátios ferroviários da Norte-Sul e os portos do Arco Norte, a cadeia de grãos ganha previsibilidade logística e maior margem líquida para reinvestimento na safra 2026/27.<\/p>"
+          "html": "<p><strong>Concentração em Polos e Escoamento pelo Arco Norte</strong></p><p>Municípios como Campos Lindos, Pedro Afonso, Porto Nacional e Silvanópolis respondem pela maior parcela do valor bruto agrícola estadual, sustentado também pela estabilidade produtiva do arroz irrigado nas várzeas do Formoso e de Lagoa da Confusão.</p><p>Com a integração entre pátios ferroviários da Norte-Sul e os portos do Arco Norte, a cadeia de grãos ganha previsibilidade logística e maior margem líquida para reinvestimento na safra 2026/27.</p>"
         }
       },
       {
@@ -152,7 +270,7 @@
         "colSpan": 4,
         "dados": {
           "titulo": "Destaques da Safra",
-          "html": "<ul><li>Soja em grão supera 5,08 milhões de toneladas na estimativa LSPA/IBGE.<\/li><li>Milho 2ª safra consolida o segundo maior volume físico da pauta estadual.<\/li><li>Valor Bruto da PAM supera R$ 15,07 bilhões em toda a rede municipal.<\/li><\/ul>",
+          "html": "<ul><li>Soja em grão supera 5,08 milhões de toneladas na estimativa LSPA/IBGE.</li><li>Milho 2ª safra consolida o segundo maior volume físico da pauta estadual.</li><li>Valor Bruto da PAM supera R$ 15,07 bilhões em toda a rede municipal.</li></ul>",
           "estilo": "dourado"
         }
       },
@@ -237,7 +355,7 @@
         "tipo": "texto",
         "colSpan": 6,
         "dados": {
-          "html": "<p><strong>Dinâmica de Preço, Quantum e Receita no ICEX-Agro<\/strong><\/p><p>Segundo o indicador proprietário ICEX-Agro JET (base fixa 2019 = 100), o índice de receita externa atingiu 233,1 pontos em 2026, apoiado fortemente pela expansão física do volume embarcado (Índice de Quantum em 171,4 pontos) frente a um índice de preços médios de 136,1 pontos.<\/p><p>Na ponta importadora, as compras externas do agronegócio permanecem concentradas em fertilizantes NPK, defensivos agrícolas e componentes mecânicos, preservando elevado saldo comercial líquido ao Estado em todos os doze meses analisados.<\/p>"
+          "html": "<p><strong>Dinâmica de Preço, Quantum e Receita no ICEX-Agro</strong></p><p>Segundo o indicador proprietário ICEX-Agro JET (base fixa 2019 = 100), o índice de receita externa atingiu 233,1 pontos em 2026, apoiado fortemente pela expansão física do volume embarcado (Índice de Quantum em 171,4 pontos) frente a um índice de preços médios de 136,1 pontos.</p><p>Na ponta importadora, as compras externas do agronegócio permanecem concentradas em fertilizantes NPK, defensivos agrícolas e componentes mecânicos, preservando elevado saldo comercial líquido ao Estado em todos os doze meses analisados.</p>"
         },
         "isLead": true
       },
@@ -247,7 +365,7 @@
         "colSpan": 6,
         "dados": {
           "titulo": "Indicadores-Chave Comex",
-          "html": "<ul><li>Receita ICEX-Agro em 233,1 pts e Quantum físico em 171,4 pts (base 2019 = 100).<\/li><li>Cenário Base 2030 estima US$ 3,69 Bi em exportações agropecuárias.<\/li><li>Cenário Otimista alcança US$ 4,26 Bi com expansão do complexo soja e carnes.<\/li><\/ul>",
+          "html": "<ul><li>Receita ICEX-Agro em 233,1 pts e Quantum físico em 171,4 pts (base 2019 = 100).</li><li>Cenário Base 2030 estima US$ 3,69 Bi em exportações agropecuárias.</li><li>Cenário Otimista alcança US$ 4,26 Bi com expansão do complexo soja e carnes.</li></ul>",
           "estilo": "azul"
         }
       },
@@ -269,7 +387,7 @@
         "tipo": "texto",
         "colSpan": 7,
         "dados": {
-          "html": "<p><strong>Trajetórias Econométricas do Boletim FORECAST (2027–2030)<\/strong><\/p><p>A modelagem de cenários do Boletim FORECAST projeta que as vendas externas agropecuárias devem avançar dos atuais patamares para US$ 3,69 bilhões em 2030 no cenário de referência, podendo alcançar US$ 4,26 bilhões sob condições favoráveis de câmbio e demanda asiática.<\/p><p>Esse desempenho ancora a entrada de divisas na economia estadual e reforça a necessidade de agregação de valor industrial em carnes, farelo, óleo vegetal e bioenergia.<\/p>"
+          "html": "<p><strong>Trajetórias Econométricas do Boletim FORECAST (2027–2030)</strong></p><p>A modelagem de cenários do Boletim FORECAST projeta que as vendas externas agropecuárias devem avançar dos atuais patamares para US$ 3,69 bilhões em 2030 no cenário de referência, podendo alcançar US$ 4,26 bilhões sob condições favoráveis de câmbio e demanda asiática.</p><p>Esse desempenho ancora a entrada de divisas na economia estadual e reforça a necessidade de agregação de valor industrial em carnes, farelo, óleo vegetal e bioenergia.</p>"
         }
       },
       {
@@ -333,7 +451,7 @@
         "tipo": "texto",
         "colSpan": 4,
         "dados": {
-          "html": "<p><strong>Bovinocultura de Corte e Abates Inspecionados<\/strong><\/p><p>O efetivo bovino registrado pela Pesquisa da Pecuária Municipal (PPM) alcançou 11,53 milhões de cabeças, acompanhado por 362.539 animais abatidos sob inspeção no trimestre mais recente da pesquisa ABATE, equivalente a 91,1 mil toneladas de carcaças produzidas.<\/p><p>O ritmo trimestral reflete o encurtamento do ciclo de recria e engorda via suplementação proteica e confinamento estratégico próximo às áreas produtoras de milho segunda safra.<\/p>"
+          "html": "<p><strong>Bovinocultura de Corte e Abates Inspecionados</strong></p><p>O efetivo bovino registrado pela Pesquisa da Pecuária Municipal (PPM) alcançou 11,53 milhões de cabeças, acompanhado por 362.539 animais abatidos sob inspeção no trimestre mais recente da pesquisa ABATE, equivalente a 91,1 mil toneladas de carcaças produzidas.</p><p>O ritmo trimestral reflete o encurtamento do ciclo de recria e engorda via suplementação proteica e confinamento estratégico próximo às áreas produtoras de milho segunda safra.</p>"
         },
         "isLead": true
       },
@@ -342,7 +460,7 @@
         "tipo": "texto",
         "colSpan": 4,
         "dados": {
-          "html": "<p><strong>Bacias Leiteiras (PTL) e Avicultura de Postura (POG)<\/strong><\/p><p>Na pecuária leiteira, os estabelecimentos inspecionados captaram 23,2 milhões de litros de leite cru no trimestre apurado pela PTL/IBGE, mantendo suprimento contínuo às indústrias de laticínios do norte e centro do Estado.<\/p><p>Complementarmente, a Pesquisa de Produção de Ovos de Galinha (POG — Tabela 915) evidencia um parque de postura próximo de 1,97 milhão de aves poedeiras e produção superior a 12,17 milhões de dúzias por trimestre, consolidando o elo entre lavoura de grãos e proteína animal.<\/p>"
+          "html": "<p><strong>Bacias Leiteiras (PTL) e Avicultura de Postura (POG)</strong></p><p>Na pecuária leiteira, os estabelecimentos inspecionados captaram 23,2 milhões de litros de leite cru no trimestre apurado pela PTL/IBGE, mantendo suprimento contínuo às indústrias de laticínios do norte e centro do Estado.</p><p>Complementarmente, a Pesquisa de Produção de Ovos de Galinha (POG — Tabela 915) evidencia um parque de postura próximo de 1,97 milhão de aves poedeiras e produção superior a 12,17 milhões de dúzias por trimestre, consolidando o elo entre lavoura de grãos e proteína animal.</p>"
         }
       },
       {
@@ -351,7 +469,7 @@
         "colSpan": 4,
         "dados": {
           "titulo": "Destaques da Proteína Animal",
-          "html": "<ul><li>1. Rebanho Bovino (PPM): 11,53 milhões de cabeças em todo o Tocantins.<\/li><li>2. Abate Trimestral (ABATE): 362.539 cabeças e 91,1 mil toneladas de carcaça.<\/li><li>3. Leite & Ovos (PTL/POG): 23,2 Mi litros de leite e 12,17 Mi dúzias de ovos/trim.<\/li><\/ul>",
+          "html": "<ul><li>1. Rebanho Bovino (PPM): 11,53 milhões de cabeças em todo o Tocantins.</li><li>2. Abate Trimestral (ABATE): 362.539 cabeças e 91,1 mil toneladas de carcaça.</li><li>3. Leite & Ovos (PTL/POG): 23,2 Mi litros de leite e 12,17 Mi dúzias de ovos/trim.</li></ul>",
           "estilo": "azul"
         }
       },
@@ -406,7 +524,7 @@
         "colSpan": 4,
         "dados": {
           "titulo": "Síntese Florestal (PEVS)",
-          "html": "<ul><li>Produção anual total apurada atinge R$ 183,4 milhões no Estado.<\/li><li>Área de florestas plantadas alcança 132,8 mil hectares consolidados.<\/li><li>Extrativismo vegetal preserva cadeias socioprodutivas no Cerrado e Bico do Papagaio.<\/li><\/ul>",
+          "html": "<ul><li>Produção anual total apurada atinge R$ 183,4 milhões no Estado.</li><li>Área de florestas plantadas alcança 132,8 mil hectares consolidados.</li><li>Extrativismo vegetal preserva cadeias socioprodutivas no Cerrado e Bico do Papagaio.</li></ul>",
           "estilo": "azul"
         }
       },
@@ -439,7 +557,7 @@
         "tipo": "texto",
         "colSpan": 8,
         "dados": {
-          "html": "<p><strong>Silvicultura Comercial e Demanda Industrial<\/strong><\/p><p>Segundo a Pesquisa da Extração Vegetal e da Silvicultura (PEVS/IBGE), o Tocantins soma R$ 183,4 milhões em valor bruto de produção florestal, impulsionado principalmente pela madeira em tora, lenha energética e carvão vegetal oriundos de áreas manejadas.<\/p><p>A área ocupada por florestas plantadas alcança 132,8 mil hectares, com forte presença de maciços de eucalipto destinados ao suprimento industrial, siderurgia verde e secagem de grãos em armazéns agrícolas.<\/p>"
+          "html": "<p><strong>Silvicultura Comercial e Demanda Industrial</strong></p><p>Segundo a Pesquisa da Extração Vegetal e da Silvicultura (PEVS/IBGE), o Tocantins soma R$ 183,4 milhões em valor bruto de produção florestal, impulsionado principalmente pela madeira em tora, lenha energética e carvão vegetal oriundos de áreas manejadas.</p><p>A área ocupada por florestas plantadas alcança 132,8 mil hectares, com forte presença de maciços de eucalipto destinados ao suprimento industrial, siderurgia verde e secagem de grãos em armazéns agrícolas.</p>"
         },
         "isLead": true
       },
@@ -461,7 +579,7 @@
         "tipo": "texto",
         "colSpan": 7,
         "dados": {
-          "html": "<p><strong>Extrativismo do Cerrado e Transição Amazônica<\/strong><\/p><p>Na vertente do extrativismo vegetal não madeireiro, o aproveitamento integral do babaçu, do buriti e do pequi mantém papel relevante na composição de renda da agricultura familiar em municípios do norte e sudeste tocantinense.<\/p><p>O acompanhamento conjunto das séries municipais da PEVS permite mapear oportunidades para créditos ambientais, certificação florestal e agroindústrias regionais de biocosméticos.<\/p>"
+          "html": "<p><strong>Extrativismo do Cerrado e Transição Amazônica</strong></p><p>Na vertente do extrativismo vegetal não madeireiro, o aproveitamento integral do babaçu, do buriti e do pequi mantém papel relevante na composição de renda da agricultura familiar em municípios do norte e sudeste tocantinense.</p><p>O acompanhamento conjunto das séries municipais da PEVS permite mapear oportunidades para créditos ambientais, certificação florestal e agroindústrias regionais de biocosméticos.</p>"
         }
       },
       {
@@ -501,7 +619,7 @@
         "tipo": "texto",
         "colSpan": 7,
         "dados": {
-          "html": "<p><strong>Dinâmica Salarial e Sazonalidade do Emprego (CNAE Seção A)<\/strong><\/p><p>Os microdados consolidados do Novo CAGED e da RAIS apontam um estoque formal de 31.880 postos de trabalho distribuídos em 7.532 estabelecimentos empregadores rurais, com salário médio de admissão de R$ 2.438,64 nos registros mais recentes.<\/p><p>Embora o acumulado de 12 meses apresente saldo sazonal de -1.329 vagas devido à desmobilização após janelas de colheita e plantio em grandes municípios graneleiros, a qualificação técnica exigida para operadores e agrônomos sustenta patamares salariais crescentes.<\/p>"
+          "html": "<p><strong>Dinâmica Salarial e Sazonalidade do Emprego (CNAE Seção A)</strong></p><p>Os microdados consolidados do Novo CAGED e da RAIS apontam um estoque formal de 31.880 postos de trabalho distribuídos em 7.532 estabelecimentos empregadores rurais, com salário médio de admissão de R$ 2.438,64 nos registros mais recentes.</p><p>Embora o acumulado de 12 meses apresente saldo sazonal de -1.329 vagas devido à desmobilização após janelas de colheita e plantio em grandes municípios graneleiros, a qualificação técnica exigida para operadores e agrônomos sustenta patamares salariais crescentes.</p>"
         },
         "isLead": true
       },
@@ -535,7 +653,7 @@
         "colSpan": 6,
         "dados": {
           "titulo": "Trabalho & Empresas (CNAE A)",
-          "html": "<ul><li>31.880 postos formais e salário médio de admissão de R$ 2.438,64.<\/li><li>3.789 empresas ativas na Seção A (saldo positivo nos últimos 12 meses).<\/li><li>Divisão 01 reúne 3.475 CNPJs ativos, seguida de Florestal (253) e Pesca (61).<\/li><\/ul>",
+          "html": "<ul><li>31.880 postos formais e salário médio de admissão de R$ 2.438,64.</li><li>3.789 empresas ativas na Seção A (saldo positivo nos últimos 12 meses).</li><li>Divisão 01 reúne 3.475 CNPJs ativos, seguida de Florestal (253) e Pesca (61).</li></ul>",
           "estilo": "dourado"
         }
       },
@@ -557,7 +675,7 @@
         "tipo": "texto",
         "colSpan": 7,
         "dados": {
-          "html": "<p><strong>Demografia Empresarial e Expansão de CNPJs Agropecuários<\/strong><\/p><p>Pelo lado societário, os registros da Receita Federal e do Mapa de Empresas contabilizam 3.789 empresas ativas na Seção A, concentradas em Agricultura e Pecuária (3.475 CNPJs), Produção Florestal (253) e Pesca e Aquicultura (61).<\/p><p>Entre os portes empresariais, destacam-se 1.366 Microempresas (ME), 973 empreendimentos de Médio e Grande porte e 959 MEIs rurais, evidenciando o amadurecimento gerencial do agronegócio tocantinense.<\/p>"
+          "html": "<p><strong>Demografia Empresarial e Expansão de CNPJs Agropecuários</strong></p><p>Pelo lado societário, os registros da Receita Federal e do Mapa de Empresas contabilizam 3.789 empresas ativas na Seção A, concentradas em Agricultura e Pecuária (3.475 CNPJs), Produção Florestal (253) e Pesca e Aquicultura (61).</p><p>Entre os portes empresariais, destacam-se 1.366 Microempresas (ME), 973 empreendimentos de Médio e Grande porte e 959 MEIs rurais, evidenciando o amadurecimento gerencial do agronegócio tocantinense.</p>"
         }
       },
       {
