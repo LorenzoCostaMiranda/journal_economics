@@ -40,29 +40,49 @@ filtrar_boletins_gratuitos <- function(paths) {
 extrair_resumo_post <- function(post, max_chars = 340L) {
   blocos <- post$blocos
   txt <- ""
+  pegar_html_bloco <- function(dados) {
+    if (is.null(dados)) return("")
+    if (is.list(dados) && !is.null(dados$html)) return(dados$html)
+    ""
+  }
   if (is.data.frame(blocos) && nrow(blocos) > 0 && "tipo" %in% names(blocos)) {
     for (i in seq_len(nrow(blocos))) {
       if (identical(blocos$tipo[i], "texto") && "dados" %in% names(blocos)) {
         html_i <- if (is.data.frame(blocos$dados)) blocos$dados$html[i] else blocos$dados[[i]]$html
         cand <- nl_strip_html(html_i)
-        if (nzchar(cand) && nchar(cand) > 35L) {
-          txt <- cand
-          break
+        if (nzchar(cand) && nchar(cand) > 35L) { txt <- cand; break }
+      }
+    }
+    if (!nzchar(txt)) {
+      for (i in seq_len(nrow(blocos))) {
+        if (identical(blocos$tipo[i], "texto") && "dados" %in% names(blocos)) {
+          html_i <- if (is.data.frame(blocos$dados)) blocos$dados$html[i] else blocos$dados[[i]]$html
+          cand <- nl_strip_html(html_i)
+          if (nzchar(cand)) { txt <- cand; break }
         }
       }
     }
   } else if (is.list(blocos) && length(blocos) > 0) {
     for (b in blocos) {
-      if (identical(b$tipo, "texto") && !is.null(b$dados$html)) {
-        cand <- nl_strip_html(b$dados$html)
-        if (nzchar(cand) && nchar(cand) > 35L) {
-          txt <- cand
-          break
+      if (identical(b$tipo, "texto")) {
+        cand <- nl_strip_html(pegar_html_bloco(b$dados))
+        if (nzchar(cand) && nchar(cand) > 35L) { txt <- cand; break }
+      }
+    }
+    if (!nzchar(txt)) {
+      for (b in blocos) {
+        if (identical(b$tipo, "texto")) {
+          cand <- nl_strip_html(pegar_html_bloco(b$dados))
+          if (nzchar(cand)) { txt <- cand; break }
         }
       }
     }
   }
   if (!nzchar(txt)) txt <- nl_strip_html(post$subtitulo)
+  if (!nzchar(txt)) {
+    tit <- nl_strip_html(post$titulo)
+    txt <- if (nzchar(tit)) paste0("Confira na íntegra a nova publicação no Jornal Econômico do Tocantins: ", tit, ".") else "Confira a nova publicação no Feed Analítico do JET."
+  }
   if (nchar(txt) > max_chars) {
     corte <- substr(txt, 1L, max_chars)
     esp <- regexpr("\\s+[^\\s]*$", corte)

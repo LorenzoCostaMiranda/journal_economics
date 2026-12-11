@@ -9,7 +9,7 @@ on:
       - 'feed/publicacoes.json'
       - 'boletins/publicados/FLASH_*.pdf'
       - 'boletins/publicados/ZOOM_*.pdf'
-      - 'scripts/newsletter/*.R'
+      - 'scripts/newsletter/*.py'
 
   # 2. Envia e-mails de boas-vindas a novos leitores e mantem o plano gratuito da Supabase sempre ativo
   schedule:
@@ -32,6 +32,11 @@ on:
         required: false
         default: ""
 
+# Fila sequencial: garante que publicacoes simultaneas nao compitam entre si nem cancelem envios
+concurrency:
+  group: jet-newsletter-dispatch
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
@@ -42,15 +47,10 @@ jobs:
       - name: 1. Baixar repositorio
         uses: actions/checkout@v4
 
-      - name: 2. Instalar R minimo (r-base-core, curl, jsonlite)
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends r-base-core r-cran-curl r-cran-jsonlite
+      - name: 2. Rodar testes unitarios do motor de newsletter (Python)
+        run: python3 scripts/newsletter/test_newsletter.py
 
-      - name: 3. Rodar testes unitarios do motor de newsletter
-        run: Rscript scripts/newsletter/test_newsletter.R
-
-      - name: 4. Processar disparos e boas-vindas (Supabase + Brevo)
+      - name: 3. Processar disparos e boas-vindas (Supabase + Brevo)
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -62,4 +62,4 @@ jobs:
           JET_NL_DRY_RUN: ${{ github.event.inputs.dry_run }}
           JET_NL_EMAIL_TESTE: ${{ github.event.inputs.email_teste }}
           JET_NL_EVENT_NAME: ${{ github.event_name }}
-        run: Rscript scripts/newsletter/disparar_newsletter.R
+        run: python3 scripts/newsletter/disparar_newsletter.py

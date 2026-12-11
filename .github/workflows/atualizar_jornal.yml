@@ -16,8 +16,10 @@ on:
       - 'boletins.qmd'
       - 'assets/jet_mobile.*'
       - 'assets/jet_platform*'
+      - 'assets/jet_perf.js'
       - 'feed/jet_feed_styles.css'
       - 'scripts/**'
+      - '!scripts/newsletter/**'
       - '.github/workflows/atualizar_jornal.yml'
 
 permissions:
@@ -65,11 +67,12 @@ jobs:
           quarto render agro.qmd
           quarto render news.qmd --to html
           quarto render boletins.qmd --to html
+          Rscript scripts/otimizar_build_portal.R
 
       - name: 8. Salvar bancos de dados, relatórios, dados e HTMLs atualizados no repositório
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add dados/ banco_dados/ index.html agro.html news.html boletins.html index_files/ agro_files/ news_files/ boletins_files/ || true
+          git add dados/ banco_dados/ index.html agro.html news.html boletins.html index_files/ agro_files/ news_files/ boletins_files/ assets/shared_libs/ || true
           git diff --staged --quiet || git commit -m "chore(auto): atualizacao diaria do ecossistema JET e painel agropecuario"
           git push

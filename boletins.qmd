@@ -448,6 +448,7 @@ main#quarto-document-content.content {
   });
 })();
 </script>
+<script src="assets/jet_perf.js" defer></script>
 <script src="assets/jet_mobile.js" defer></script>
 <script src="assets/jet_platform_config.js" defer></script>
 <script src="assets/jet_platform.js" defer></script>

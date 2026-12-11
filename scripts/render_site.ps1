@@ -26,4 +26,9 @@ Write-Host "====================================================================
 & $Quarto render "boletins.qmd"
 & $Quarto render "index.qmd"
 
+Write-Host "`n======================================================================" -ForegroundColor Cyan
+Write-Host " 3/3. OTIMIZANDO CACHE DE BIBLIOTECAS COMPARTILHADAS (SHARED LIBS)" -ForegroundColor Cyan
+Write-Host "======================================================================" -ForegroundColor Cyan
+& $Rscript "scripts/otimizar_build_portal.R"
+
 Write-Host "`n[SUCESSO] Portal JET atualizado e renderizado na íntegra!" -ForegroundColor Green

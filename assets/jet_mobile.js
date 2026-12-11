@@ -469,25 +469,30 @@
     setTimeout(executarAjustesMobile, 160);
     setTimeout(executarAjustesMobile, 550);
 
-    document.addEventListener("shown.bs.tab", function (ev) {
-      const targetHref = (ev.target && (ev.target.getAttribute("data-bs-target") || ev.target.getAttribute("href"))) || "";
-      const paneEl = targetHref.startsWith("#") ? document.querySelector(targetHref) : document.querySelector(".dashboard-page.tab-pane.active");
-      setTimeout(function () {
+    let mobTabFrame = null;
+    function agendarAjusteAbaMobile(paneEl) {
+      if (!isMobileViewport()) return;
+      if (mobTabFrame) cancelAnimationFrame(mobTabFrame);
+      mobTabFrame = requestAnimationFrame(function () {
+        mobTabFrame = null;
         centralizarAbasAtivas();
         ajustarPlotly(paneEl || document);
         atualizarDicasScrollTabelas();
-      }, 90);
+      });
+    }
+
+    document.addEventListener("shown.bs.tab", function (ev) {
+      const targetHref = (ev.target && (ev.target.getAttribute("data-bs-target") || ev.target.getAttribute("href"))) || "";
+      const paneEl = targetHref.startsWith("#") ? document.querySelector(targetHref) : document.querySelector(".dashboard-page.tab-pane.active");
+      agendarAjusteAbaMobile(paneEl);
     });
 
     document.addEventListener("click", function (ev) {
       const navLink = ev.target && ev.target.closest("#quarto-dashboard-header .navbar-nav .nav-link, .quarto-dashboard-header .navbar-nav .nav-link");
       if (navLink) {
-        setTimeout(function () {
-          centralizarAbasAtivas();
-          const activePane = document.querySelector(".dashboard-page.tab-pane.active");
-          ajustarPlotly(activePane || document);
-          atualizarDicasScrollTabelas();
-        }, 120);
+        const targetHref = navLink.getAttribute("data-bs-target") || navLink.getAttribute("href") || "";
+        const paneEl = targetHref.startsWith("#") ? document.querySelector(targetHref) : document.querySelector(".dashboard-page.tab-pane.active");
+        agendarAjusteAbaMobile(paneEl);
       }
     });
 

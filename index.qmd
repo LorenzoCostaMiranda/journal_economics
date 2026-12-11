@@ -1603,20 +1603,18 @@ body[data-jet-view="painel"] {
 @keyframes jetMacroReveal {
   0% {
     opacity: 0;
-    transform: translateY(18px) scale(0.986);
-    filter: blur(1.5px);
+    transform: translateY(12px) scale(0.99);
   }
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
-    filter: blur(0);
   }
 }
 
 @keyframes jetSubtleFade {
   0% {
-    opacity: 0.25;
-    transform: translateY(6px);
+    opacity: 0.45;
+    transform: translateY(4px);
   }
   100% {
     opacity: 1;
@@ -1626,13 +1624,13 @@ body[data-jet-view="painel"] {
 
 .dashboard-page.anim-macro-enter .bslib-value-box,
 .dashboard-page.anim-macro-enter .card:not(.bslib-value-box) {
-  animation: jetMacroReveal 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: jetMacroReveal 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: var(--jet-stagger, 0ms);
 }
 
 .dashboard-page.anim-subtle-enter .bslib-value-box,
 .dashboard-page.anim-subtle-enter .card:not(.bslib-value-box) {
-  animation: jetSubtleFade 0.23s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: jetSubtleFade 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--jet-stagger, 0ms);
 }
 
@@ -2510,6 +2508,7 @@ body[data-jet-view="database"] #jet-database-view {
 </style>
 <link rel="stylesheet" href="assets/jet_mobile.css" />
 <link rel="stylesheet" href="assets/jet_platform.css" />
+<script src="assets/jet_perf.js"></script>
 <script>
 (function(){
   try {
@@ -4085,6 +4084,16 @@ cat(sprintf(
   function renderizarGraficoMercados() {
     const chartEl = document.getElementById("grafico-cambio-aovivo");
     if (!chartEl || !window.Plotly) return;
+    const tabPane = chartEl.closest(".tab-pane");
+    const viewAtual = document.body ? document.body.getAttribute("data-jet-view") : "";
+    if (viewAtual === "landing" || viewAtual === "database" || (tabPane && !tabPane.classList.contains("active"))) {
+      window._jetPendingMercadosChart = true;
+      return;
+    }
+    if (!chartEl.data && !chartEl.classList.contains("js-plotly-plot") && window.JETPerf) {
+      window.JETPerf.hydratePane(tabPane || document);
+    }
+    window._jetPendingMercadosChart = false;
 
     const ativo = ESTADO_MERCADOS.chartAsset;
     const dias = ESTADO_MERCADOS.chartDays;
@@ -4928,18 +4937,40 @@ cat(sprintf(
 
   function aplicarAnimacaoAba(paneEl, modo) {
     if (!paneEl) return;
+    const agora = Date.now();
+    if (paneEl._jetLastAnimAt && (agora - paneEl._jetLastAnimAt) < 140 && paneEl._jetLastAnimModo === modo) return;
+    paneEl._jetLastAnimAt = agora;
+    paneEl._jetLastAnimModo = modo;
     if (paneEl._jetAnimTimer) clearTimeout(paneEl._jetAnimTimer);
     const cards = paneEl.querySelectorAll(".bslib-value-box, .card:not(.bslib-value-box)");
     paneEl.classList.remove("anim-macro-enter", "anim-subtle-enter");
     cards.forEach((c, idx) => {
-      const passo = (modo === "macro") ? Math.min(idx * 55, 280) : Math.min(idx * 18, 90);
+      const passo = (modo === "macro") ? Math.min(idx * 28, 150) : Math.min(idx * 10, 50);
       c.style.setProperty("--jet-stagger", passo + "ms");
     });
     void paneEl.offsetWidth;
     paneEl.classList.add(modo === "macro" ? "anim-macro-enter" : "anim-subtle-enter");
     paneEl._jetAnimTimer = setTimeout(() => {
       paneEl.classList.remove("anim-macro-enter", "anim-subtle-enter");
-    }, 820);
+    }, 420);
+  }
+
+  function ativarEAtualizarAbaPainel(paneEl, modo, forceResize) {
+    if (!paneEl) return;
+    aplicarAnimacaoAba(paneEl, modo);
+    requestAnimationFrame(() => {
+      if (window.JETPerf) {
+        window.JETPerf.hydratePane(paneEl);
+        window.JETPerf.resizeVisiblePlots(paneEl, !!forceResize);
+      }
+      if ((paneEl.id === "financas-nacionais" || paneEl.querySelector("#grafico-cambio-aovivo")) && window._jetPendingMercadosChart) {
+        renderizarGraficoMercados();
+      }
+      ajustarPlotlyMobile();
+      if (window.jQuery && window.jQuery.fn && window.jQuery.fn.dataTable) {
+        try { window.jQuery(paneEl).find("table.dataTable").DataTable().columns.adjust(); } catch (_) {}
+      }
+    });
   }
 
   function iniciarScrollReveal(rootSelector) {
@@ -5128,36 +5159,17 @@ cat(sprintf(
       const hAtual = decodeURIComponent(window.location.hash || "").toLowerCase();
       const paneHash = (updateHash === false && hAtual && hAtual !== "#painel") ? ativarAbaPorAlvo(hAtual) : null;
       const activePane = paneHash || ((updateHash !== false) ? ativarAbaVisaoGeral() : (document.querySelector(".dashboard-page.tab-pane.active.show") || ativarAbaVisaoGeral()));
-      aplicarAnimacaoAba(activePane, "macro");
       atualizarVisibilidadeBarraTicker();
+      if (window._jetSyncMercadosOnce) window._jetSyncMercadosOnce();
+      ativarEAtualizarAbaPainel(activePane, "macro", true);
       setTimeout(() => {
-        if (updateHash === false && hAtual && hAtual !== "#painel") {
-          ativarAbaPorAlvo(hAtual);
-        } else if (updateHash !== false || !document.querySelector(".dashboard-page.tab-pane.active.show")) {
-          ativarAbaVisaoGeral();
-        }
-        atualizarVisibilidadeBarraTicker();
-        window.dispatchEvent(new Event("resize"));
-        ajustarPlotlyMobile();
-        if (window.Plotly) {
-          document.querySelectorAll(".dashboard-page.tab-pane.active .plotly.html-widget").forEach(el => {
-            try { window.Plotly.Plots.resize(el); } catch (_) {}
-          });
-        }
-      }, 90);
-      setTimeout(() => {
-        if (updateHash === false && hAtual && hAtual !== "#painel") {
-          ativarAbaPorAlvo(hAtual);
-        }
-        atualizarVisibilidadeBarraTicker();
-        if (window.Plotly) {
-          document.querySelectorAll(".dashboard-page.tab-pane.active .plotly.html-widget").forEach(el => {
-            try { window.Plotly.Plots.resize(el); } catch (_) {}
-          });
+        const curActive = document.querySelector(".dashboard-page.tab-pane.active.show") || activePane;
+        if (window.JETPerf && curActive) {
+          window.JETPerf.hydratePane(curActive);
+          window.JETPerf.resizeVisiblePlots(curActive, true);
         }
         ajustarPlotlyMobile();
-        window.dispatchEvent(new Event("resize"));
-      }, 240);
+      }, 120);
     }
   };
 
@@ -5405,6 +5417,7 @@ cat(sprintf(
         if (target && target.startsWith("#")) {
           const pane = document.querySelector(target);
           if (pane) {
+            const paneId = target.replace(/^#/, "");
             document.querySelectorAll(".dashboard-page.tab-pane").forEach(p => p.classList.remove("active", "show"));
             document.querySelectorAll(".navbar-nav .nav-link").forEach(l => {
               l.classList.remove("active");
@@ -5414,12 +5427,8 @@ cat(sprintf(
             this.classList.add("active");
             this.setAttribute("aria-selected", "true");
             try { history.replaceState(null, "", target); } catch(_) {}
-            window.dispatchEvent(new Event("resize"));
-            if (window.Plotly) {
-              pane.querySelectorAll(".plotly.html-widget").forEach(el => {
-                try { window.Plotly.Plots.resize(el); } catch (_) {}
-              });
-            }
+            const modoAnim = ABAS_SETORIAIS_TIMIDAS.has(paneId) ? "subtle" : "macro";
+            ativarEAtualizarAbaPainel(pane, modoAnim, false);
           }
         }
       });
@@ -5490,6 +5499,14 @@ cat(sprintf(
   }
 
   function iniciarPainel() {
+    let mercadosSyncDone = false;
+    window._jetSyncMercadosOnce = function() {
+      if (mercadosSyncDone) return;
+      mercadosSyncDone = true;
+      atualizarTudoTempoReal();
+      atualizarGraficoCambioHistorico();
+    };
+
     criarEcossistemaJET();
     iniciarLightboxEquipe();
     injetarControlesGraficoMercados();
@@ -5500,8 +5517,22 @@ cat(sprintf(
     configurarBotaoAtualizar();
     registrarEventosAbaMercados();
     garantirCliquesAbasNavbar();
-    atualizarTudoTempoReal();
-    atualizarGraficoCambioHistorico();
+    document.addEventListener("click", function(ev) {
+      if (ev.target && ev.target.closest(".bslib-full-screen-enter, .bslib-full-screen-exit")) {
+        setTimeout(() => {
+          const curPane = document.querySelector(".dashboard-page.tab-pane.active") || document;
+          if (window.JETPerf) window.JETPerf.resizeVisiblePlots(curPane, true);
+          ajustarPlotlyMobile();
+        }, 70);
+      }
+    });
+
+    if (detectarViewPeloHash() === "painel") {
+      window._jetSyncMercadosOnce();
+    } else {
+      const agendarIdle = window.requestIdleCallback || (fn => setTimeout(fn, 350));
+      agendarIdle(() => window._jetSyncMercadosOnce());
+    }
     ajustarPlotlyMobile();
     setInterval(atualizarTudoTempoReal, INTERVALO_MS);
   }
@@ -5532,30 +5563,20 @@ cat(sprintf(
     aplicarDatasAtualizacao();
     aplicarAvisosDessazonalizacao();
     atualizarVisibilidadeBarraTicker();
-    aplicarAnimacaoAba(paneEl, modoAnim);
-
-    setTimeout(() => {
-      window.dispatchEvent(new Event("resize"));
-      ajustarPlotlyMobile();
-      if (window.Plotly) {
-        const scope = paneEl || document.querySelector(".dashboard-page.tab-pane.active") || document;
-        scope.querySelectorAll(".plotly.html-widget").forEach(el => {
-          try { window.Plotly.Plots.resize(el); } catch (_) {}
-        });
-      }
-    }, 60);
-    setTimeout(() => {
-      ajustarPlotlyMobile();
-      window.dispatchEvent(new Event("resize"));
-    }, 250);
+    ativarEAtualizarAbaPainel(paneEl, modoAnim, false);
   });
   window.addEventListener("load", () => {
     aplicarDatasAtualizacao();
     aplicarAvisosDessazonalizacao();
-    ajustarPlotlyMobile();
+    if (document.body.getAttribute("data-jet-view") === "painel") {
+      const curPane = document.querySelector(".dashboard-page.tab-pane.active");
+      if (window.JETPerf && curPane) {
+        window.JETPerf.hydratePane(curPane);
+        window.JETPerf.resizeVisiblePlots(curPane, false);
+      }
+      ajustarPlotlyMobile();
+    }
   });
-  setTimeout(() => { aplicarDatasAtualizacao(); aplicarAvisosDessazonalizacao(); ajustarPlotlyMobile(); }, 300);
-  setTimeout(() => { aplicarDatasAtualizacao(); aplicarAvisosDessazonalizacao(); ajustarPlotlyMobile(); }, 1000);
 })();
 
 </script>

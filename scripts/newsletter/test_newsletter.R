@@ -30,11 +30,15 @@ post_fixture <- list(
 )
 res_fix <- extrair_resumo_post(post_fixture)
 assert_true(nchar(res_fix) >= 40L && !grepl("<p>", res_fix, fixed = TRUE), "Fixture deve extrair texto limpo sem tags HTML.")
+post_curto <- list(titulo = "teste 2", subtitulo = "", blocos = list(list(tipo = "texto", dados = list(html = "<p>teste 2</p>"))))
+assert_true(identical(extrair_resumo_post(post_curto), "teste 2"), "Post curto sem subtítulo deve retornar o texto curto.")
 if (file.exists("feed/publicacoes.json")) {
   posts <- jsonlite::fromJSON("feed/publicacoes.json", simplifyVector = FALSE)
   assert_true(length(posts) >= 1L, "publicacoes.json deve conter ao menos 1 matéria.")
-  res <- extrair_resumo_post(posts[[1]])
-  assert_true(nzchar(res) && !grepl("<p>", res, fixed = TRUE), "Resumo extraído de publicacoes.json deve ser texto não-vazio sem tags HTML.")
+  for (p in posts) {
+    res <- extrair_resumo_post(p)
+    assert_true(nzchar(res) && !grepl("<p>", res, fixed = TRUE), "Resumo extraído de publicacoes.json deve ser texto não-vazio sem tags HTML.")
+  }
   cat("[OK] Extração e sanitização de lead de publicacoes.json\n")
 }
 
