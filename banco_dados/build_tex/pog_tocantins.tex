@@ -17,14 +17,14 @@
 \usepackage{parskip}
 \usepackage{float}
 
-% Paleta Institucional JET
-\definecolor{jetnavy}{HTML}{0F2537}
-\definecolor{jetgold}{HTML}{C8942B}
-\definecolor{jetgolddeep}{HTML}{9A6C11}
-\definecolor{jetpaper}{HTML}{FAF8F5}
-\definecolor{jetgray}{HTML}{475569}
-\definecolor{jetline}{HTML}{CBD5E1}
-\definecolor{jetrow}{HTML}{F8FAFC}
+% Paleta Institucional Lastro Norte
+\definecolor{lnnavy}{HTML}{0F2537}
+\definecolor{lngold}{HTML}{C8942B}
+\definecolor{lngolddeep}{HTML}{9A6C11}
+\definecolor{lnpaper}{HTML}{FAF8F5}
+\definecolor{lngray}{HTML}{475569}
+\definecolor{lnline}{HTML}{CBD5E1}
+\definecolor{lnrow}{HTML}{F8FAFC}
 
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
@@ -40,19 +40,19 @@
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \headrulewidth\hfill}}
-\renewcommand{\footrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \footrulewidth\hfill}}
-\fancyhead[L]{\scriptsize\textcolor{jetgray}{\textbf{JORNAL ECONÔMICO DO TOCANTINS (JET)} $\cdot$ BANCO DE DADOS AGROPECUÁRIO}}
-\fancyhead[R]{\scriptsize\textcolor{jetnavy}{\textbf{POG — 2º trimestre 2022 a 1º trimestre 2024}}}
-\fancyfoot[L]{\scriptsize\textcolor{jetgray}{Fonte primária: IBGE — SIDRA (Tabela 915) $\cdot$ Extração automatizada em 13/12/2026}}
-\fancyfoot[R]{\scriptsize\textcolor{jetnavy}{Página \thepage\ de \pageref{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{lnline}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{lnline}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[L]{\scriptsize\textcolor{lngray}{\textbf{LASTRO NORTE} $\cdot$ BANCO DE DADOS AGROPECUÁRIO}}
+\fancyhead[R]{\scriptsize\textcolor{lnnavy}{\textbf{POG — 2º trimestre 2022 a 1º trimestre 2024}}}
+\fancyfoot[L]{\scriptsize\textcolor{lngray}{Fonte primária: IBGE — SIDRA (Tabela 915) $\cdot$ Extração automatizada em 13/12/2026}}
+\fancyfoot[R]{\scriptsize\textcolor{lnnavy}{Página \thepage\ de \pageref{LastPage}}}
 
 % Comando de título de seção padronizado (posições fixas em todas as edições)
 \newcommand{\secaodados}[2]{%
   \vspace{8pt}%
-  {\noindent\large\bfseries\textcolor{jetnavy}{#1.\ #2}}\par%
+  {\noindent\large\bfseries\textcolor{lnnavy}{#1.\ #2}}\par%
   \vspace{1pt}%
-  {\color{jetgold}\hrule height 1.1pt}\vspace{5pt}%
+  {\color{lngold}\hrule height 1.1pt}\vspace{5pt}%
 }
 
 \begin{document}
@@ -61,23 +61,23 @@
 % ==============================================================================
 % MASTHEAD PADRONIZADO (ARQUITETURA FIXA)
 % ==============================================================================
-{\color{jetnavy}\hrule height 2.2pt}
+{\color{lnnavy}\hrule height 2.2pt}
 \vspace{1.5pt}
-{\color{jetgold}\hrule height 0.8pt}
+{\color{lngold}\hrule height 0.8pt}
 \vspace{8pt}
 
 \noindent
 \begin{tabularx}{\textwidth}{@{}Y r@{}}
-  {\scriptsize\bfseries\textcolor{jetgolddeep}{CADERNO DE ESTATÍSTICA DESCRITIVA $\cdot$ SÉRIE HISTÓRICA INTEGRAL}} &
-  {\scriptsize\bfseries\textcolor{jetgray}{TOCANTINS (UF 17)}} \\[3pt]
-  {\LARGE\bfseries\textcolor{jetnavy}{POG — Produção de Ovos de Galinha}} &
-  {\footnotesize\textcolor{jetnavy}{\textbf{Nível Estadual (UF)}}}
+  {\scriptsize\bfseries\textcolor{lngolddeep}{CADERNO DE ESTATÍSTICA DESCRITIVA $\cdot$ SÉRIE HISTÓRICA INTEGRAL}} &
+  {\scriptsize\bfseries\textcolor{lngray}{TOCANTINS (UF 17)}} \\[3pt]
+  {\LARGE\bfseries\textcolor{lnnavy}{POG — Produção de Ovos de Galinha}} &
+  {\footnotesize\textcolor{lnnavy}{\textbf{Nível Estadual (UF)}}}
 \end{tabularx}
 
 \vspace{4pt}
-{\noindent\small\textcolor{jetgray}{Fonte: IBGE — SIDRA (Tabela 915) | Periodicidade: Trimestral | Abrangência: Estadual (Tocantins — granjas comerciais com 10.000 ou mais galinhas poedeiras)}}
+{\noindent\small\textcolor{lngray}{Fonte: IBGE — SIDRA (Tabela 915) | Periodicidade: Trimestral | Abrangência: Estadual (Tocantins — granjas comerciais com 10.000 ou mais galinhas poedeiras)}}
 \vspace{6pt}
-{\color{jetnavy}\hrule height 0.8pt}
+{\color{lnnavy}\hrule height 0.8pt}
 \vspace{8pt}
 
 % ==============================================================================
@@ -85,8 +85,8 @@
 % ==============================================================================
 \noindent\begin{tabularx}{\textwidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
 \toprule
-{\scriptsize\bfseries\textcolor{jetgray}{TRIMESTRES NA SÉRIE}} & {\scriptsize\bfseries\textcolor{jetgray}{ÚLTIMO TRIMESTRE}} & {\scriptsize\bfseries\textcolor{jetgray}{OVOS PRODUZIDOS}} & {\scriptsize\bfseries\textcolor{jetgray}{GALINHAS POEDEIRAS}} \\[2pt]
-{\large\bfseries\textcolor{jetnavy}{8}} & {\large\bfseries\textcolor{jetnavy}{T1/24}} & {\large\bfseries\textcolor{jetnavy}{12.167,0 mil dz}} & {\large\bfseries\textcolor{jetgolddeep}{— cab.}} \\
+{\scriptsize\bfseries\textcolor{lngray}{TRIMESTRES NA SÉRIE}} & {\scriptsize\bfseries\textcolor{lngray}{ÚLTIMO TRIMESTRE}} & {\scriptsize\bfseries\textcolor{lngray}{OVOS PRODUZIDOS}} & {\scriptsize\bfseries\textcolor{lngray}{GALINHAS POEDEIRAS}} \\[2pt]
+{\large\bfseries\textcolor{lnnavy}{8}} & {\large\bfseries\textcolor{lnnavy}{T1/24}} & {\large\bfseries\textcolor{lnnavy}{12.167,0 mil dz}} & {\large\bfseries\textcolor{lngolddeep}{— cab.}} \\
 \bottomrule
 \end{tabularx}\vspace{4pt}
 
@@ -105,7 +105,7 @@ No trimestre mais recente (1º trimestre 2024), foram produzidas \textbf{12.167,
 \textbf{Série / Indicador} & \textbf{N} & \textbf{Mínimo} & \textbf{Média} & \textbf{Mediana} & \textbf{Desv.Pad.} & \textbf{CV} & \textbf{Máximo} & \textbf{Último} \\
 \midrule
  Ovos Produzidos Total (Mil dúzias/Trim.) & 8 & 10.288,0 (T2/22) & 11.723,1 & 11.920,5 & 732,4 & 6,2\% & 12.429,0 (T4/23) & \textbf{12.167,0} \\
-\rowcolor{jetrow} Galinhas Poedeiras (Cabeças/Trim.) & 8 & 1.720.535 (T2/22) & 1.917.882 & 1.948.402 & 127.304 & 6,6\% & 2.081.354 (T3/23) & \textbf{1.974.555} \\
+\rowcolor{lnrow} Galinhas Poedeiras (Cabeças/Trim.) & 8 & 1.720.535 (T2/22) & 1.917.882 & 1.948.402 & 127.304 & 6,6\% & 2.081.354 (T3/23) & \textbf{1.974.555} \\
 \bottomrule
 \end{tabularx}
 }
@@ -138,13 +138,13 @@ No trimestre mais recente (1º trimestre 2024), foram produzidas \textbf{12.167,
 \textbf{Trimestre} & \textbf{Granjas} & \textbf{Poedeiras (cab.)} & \textbf{Produção (mil dz)} & \textbf{Var. YoY} \\
 \midrule
 2º trimestre 2022 & — & 1.720.535 & 10.288,0 & — \\
-\rowcolor{jetrow} 3º trimestre 2022 & — & 1.754.391 & 11.169,0 & — \\
+\rowcolor{lnrow} 3º trimestre 2022 & — & 1.754.391 & 11.169,0 & — \\
 4º trimestre 2022 & — & 1.881.830 & 11.734,0 & — \\
-\rowcolor{jetrow} 1º trimestre 2023 & — & 1.975.275 & 11.473,0 & — \\
+\rowcolor{lnrow} 1º trimestre 2023 & — & 1.975.275 & 11.473,0 & — \\
 2º trimestre 2023 & — & 1.922.248 & 12.107,0 & +17,7\% \\
-\rowcolor{jetrow} 3º trimestre 2023 & — & 2.081.354 & 12.418,0 & +11,2\% \\
+\rowcolor{lnrow} 3º trimestre 2023 & — & 2.081.354 & 12.418,0 & +11,2\% \\
 4º trimestre 2023 & — & 2.032.865 & 12.429,0 & +5,9\% \\
-\rowcolor{jetrow} 1º trimestre 2024 & — & 1.974.555 & 12.167,0 & +6,0\% \\
+\rowcolor{lnrow} 1º trimestre 2024 & — & 1.974.555 & 12.167,0 & +6,0\% \\
 \bottomrule
 \end{tabularx}
 }
@@ -160,7 +160,7 @@ No trimestre mais recente (1º trimestre 2024), foram produzidas \textbf{12.167,
 \textbf{Ano} & \textbf{Trim. Apurados} & \textbf{Poedeiras (méd.)} & \textbf{Ovos Total (mil dz)} & \textbf{Ovos Consumo (mil dz)} \\
 \midrule
 2022 & 3 & 1.785.585 & 33.191,0 & 0,0 \\
-\rowcolor{jetrow} 2023 & 4 & 2.002.936 & 48.427,0 & 0,0 \\
+\rowcolor{lnrow} 2023 & 4 & 2.002.936 & 48.427,0 & 0,0 \\
 2024 & 1 & 1.974.555 & 12.167,0 & 0,0 \\
 \bottomrule
 \end{tabularx}
@@ -168,8 +168,8 @@ No trimestre mais recente (1º trimestre 2024), foram produzidas \textbf{12.167,
 
 
 \vspace{8pt}
-{\color{jetline}\hrule height 0.5pt}
+{\color{lnline}\hrule height 0.5pt}
 \vspace{4pt}
-{\scriptsize\textcolor{jetgray}{\textbf{Nota Metodológica:} Este relatório compõe o repositório aberto de dados brutos e séries históricas do Jornal Econômico do Tocantins (JET). Todos os indicadores, medidas de tendência central, dispersão e taxas de variação são calculados de forma integralmente automatizada e estritamente descritiva a partir dos registros oficiais divulgados por IBGE — SIDRA (Tabela 915), sem projeções subjetivas ou inferências normativas.}}
+{\scriptsize\textcolor{lngray}{\textbf{Nota Metodológica:} Este relatório compõe o repositório aberto de dados brutos e séries históricas do Lastro Norte. Todos os indicadores, medidas de tendência central, dispersão e taxas de variação são calculados de forma integralmente automatizada e estritamente descritiva a partir dos registros oficiais divulgados por IBGE — SIDRA (Tabela 915), sem projeções subjetivas ou inferências normativas.}}
 
 \end{document}

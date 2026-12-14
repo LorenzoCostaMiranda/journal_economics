@@ -1,5 +1,5 @@
-﻿# ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — SCRIPT DE ATUALIZAÇÃO E RENDERIZAÇÃO
+# ==============================================================================
+# LASTRO NORTE — SCRIPT DE ATUALIZAÇÃO E RENDERIZAÇÃO
 # Arquivo: scripts/render_site.ps1
 # Como usar no PowerShell:
 #   .\scripts\render_site.ps1
@@ -31,4 +31,4 @@ Write-Host " 3/3. OTIMIZANDO CACHE DE BIBLIOTECAS COMPARTILHADAS (SHARED LIBS)" 
 Write-Host "======================================================================" -ForegroundColor Cyan
 & $Rscript "scripts/otimizar_build_portal.R"
 
-Write-Host "`n[SUCESSO] Portal JET atualizado e renderizado na íntegra!" -ForegroundColor Green
+Write-Host "`n[SUCESSO] Portal Lastro Norte atualizado e renderizado na íntegra!" -ForegroundColor Green

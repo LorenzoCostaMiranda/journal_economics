@@ -114,15 +114,15 @@ window.Quarto = {
 
 
 
-<section id="manual-da-atualização-de-dados-e-automação-jornal-econômico-do-tocantins-jet" class="level1">
-<h1>Manual da Atualização de Dados e Automação — Jornal Econômico do Tocantins (JET)</h1>
+<section id="manual-da-atualização-de-dados-e-automação-lastro-norte" class="level1">
+<h1>Manual da Atualização de Dados e Automação — Lastro Norte</h1>
 <blockquote class="blockquote">
 <p><strong>Documento Operacional Oficial da Equipe de Dados</strong> <strong>Diretório Raiz do Projeto:</strong> <code>D:\Journal</code> (vinculado à pasta de trabalho do projeto) <strong>Orquestrador Mestre:</strong> <code>scripts/atualizar_sistema_completo.R</code> e <code>scripts/render_site.ps1</code></p>
 </blockquote>
 <hr>
-<section id="visão-geral-da-arquitetura-de-dados-do-jet" class="level2">
-<h2 class="anchored" data-anchor-id="visão-geral-da-arquitetura-de-dados-do-jet">1. Visão Geral da Arquitetura de Dados do JET</h2>
-<p>O ecossistema de dados do <strong>Jornal Econômico do Tocantins (JET)</strong> foi desenhado para operar com <strong>máxima automação, reprodutibilidade e tolerância a falhas</strong>. Todo o fluxo de dados alimenta simultaneamente quatro módulos do portal:</p>
+<section id="visão-geral-da-arquitetura-de-dados-do-lastro-norte" class="level2">
+<h2 class="anchored" data-anchor-id="visão-geral-da-arquitetura-de-dados-do-lastro-norte">1. Visão Geral da Arquitetura de Dados do Lastro Norte</h2>
+<p>O ecossistema de dados do <strong>Lastro Norte</strong> foi desenhado para operar com <strong>máxima automação, reprodutibilidade e tolerância a falhas</strong>. Todo o fluxo de dados alimenta simultaneamente quatro módulos do portal:</p>
 <ol type="1">
 <li><strong>Painel Agropecuário (<code>agro.qmd</code> <span class="math inline">\(\rightarrow\)</span> <code>agro.html</code>)</strong>: 9 abas temáticas consolidadas em <code>dados/painel_agro_dados.rds</code> e <code>dados/mercados_agro.json</code>.</li>
 <li><strong>Banco de Dados Agropecuários (<code>index.qmd#banco-de-dados</code>)</strong>: 9 pesquisas históricas completas desde o primeiro período disponível, com download individual em <strong>Excel (<code>.xlsx</code>)</strong>, <strong>Relatório Estatístico Descritivo (<code>.pdf</code>)</strong> e <strong>Base R (<code>.rds</code>)</strong> em <code>banco_dados/</code>.</li>
@@ -387,7 +387,7 @@ window.Quarto = {
     ├── gerar_publicacoes_banco_agro.R # Gerador dos 9 arquivos Excel e 9 PDFs descritivos do Banco de Dados
     ├── extrair_painel_agro_dados.R    # Consolidador das 9 abas do Painel Agropecuário + registro de 7 dias
     ├── gerar_painel_agro_qmd.R        # Construtor do código-fonte de agro.qmd
-    ├── compilar_boletins_jet.R        # Compilador dos boletins 16:9 FLASH, ZOOM e FORECAST
+    ├── compilar_boletins_ln.R        # Compilador dos boletins 16:9 FLASH, ZOOM e FORECAST
     └── render_site.ps1                # Script PowerShell de atualização + renderização Quarto</code></pre>
 </section>
 </section>

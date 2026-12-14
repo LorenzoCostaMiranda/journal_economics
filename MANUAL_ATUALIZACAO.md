@@ -1,4 +1,4 @@
-# Manual da Atualização de Dados e Automação — Jornal Econômico do Tocantins (JET)
+# Manual da Atualização de Dados e Automação — Lastro Norte
 
 > **Documento Operacional Oficial da Equipe de Dados**
 > **Diretório Raiz do Projeto:** `D:\Journal` (vinculado à pasta de trabalho do projeto)
@@ -6,9 +6,9 @@
 
 ---
 
-## 1. Visão Geral da Arquitetura de Dados do JET
+## 1. Visão Geral da Arquitetura de Dados do Lastro Norte
 
-O ecossistema de dados do **Jornal Econômico do Tocantins (JET)** foi desenhado para operar com **máxima automação, reprodutibilidade e tolerância a falhas**. Todo o fluxo de dados alimenta simultaneamente quatro módulos do portal:
+O ecossistema de dados do **Lastro Norte** foi desenhado para operar com **máxima automação, reprodutibilidade e tolerância a falhas**. Todo o fluxo de dados alimenta simultaneamente quatro módulos do portal:
 
 1. **Painel Agropecuário (`agro.qmd` $\rightarrow$ `agro.html`)**: 9 abas temáticas consolidadas em `dados/painel_agro_dados.rds` e `dados/mercados_agro.json`.
 2. **Banco de Dados Agropecuários (`index.qmd#banco-de-dados`)**: 9 pesquisas históricas completas desde o primeiro período disponível, com download individual em **Excel (`.xlsx`)**, **Relatório Estatístico Descritivo (`.pdf`)** e **Base R (`.rds`)** em `banco_dados/`.
@@ -172,6 +172,6 @@ D:\Journal\
     ├── gerar_publicacoes_banco_agro.R # Gerador dos 9 arquivos Excel e 9 PDFs descritivos do Banco de Dados
     ├── extrair_painel_agro_dados.R    # Consolidador das 9 abas do Painel Agropecuário + registro de 7 dias
     ├── gerar_painel_agro_qmd.R        # Construtor do código-fonte de agro.qmd
-    ├── compilar_boletins_jet.R        # Compilador dos boletins 16:9 FLASH, ZOOM e FORECAST
+    ├── compilar_boletins_ln.R        # Compilador dos boletins 16:9 FLASH, ZOOM e FORECAST
     └── render_site.ps1                # Script PowerShell de atualização + renderização Quarto
 ```

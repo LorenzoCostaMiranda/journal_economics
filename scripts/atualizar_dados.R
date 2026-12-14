@@ -1,5 +1,5 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS
+# LASTRO NORTE
 # Script: scripts/atualizar_dados.R
 # Objetivo:
 #   1. Extrair centralizadamente todas as pesquisas oficiais (SEPLAN-TO, IBGE/SIDRA,

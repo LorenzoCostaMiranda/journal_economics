@@ -1,5 +1,5 @@
 /* ==============================================================================
-   JORNAL ECONÔMICO DO TOCANTINS (JET) — MOTOR INTERATIVO MOBILE (<= 991.98px)
+   LASTRO NORTE — MOTOR INTERATIVO MOBILE (<= 991.98px)
    100% inativo em desktop (>= 992px); restaura snapshots se redimensionado.
    ============================================================================== */
 (function (global) {
@@ -56,7 +56,7 @@
 
   function centralizarAbasAtivas() {
     if (!isMobileViewport()) return;
-    document.querySelectorAll(".jet-eco-nav").forEach(nav => {
+    document.querySelectorAll(".ln-eco-nav").forEach(nav => {
       centralizarBarraHorizontal(nav, nav.querySelector(".active"));
     });
     document.querySelectorAll("#quarto-dashboard-header .navbar-nav, .quarto-dashboard-header .navbar-nav").forEach(nav => {
@@ -77,9 +77,9 @@
       const rect = el.getBoundingClientRect();
       if (rect.width === 0 && !isMob) return;
 
-      if (!el._jetMobSnapshot) {
+      if (!el._lnMobSnapshot) {
         const t0 = el.data[0] || {};
-        el._jetMobSnapshot = {
+        el._lnMobSnapshot = {
           margin: clonarSeguro(el.layout.margin || {}),
           height: el.layout.height || null,
           titleFontSize: el.layout.title && el.layout.title.font ? el.layout.title.font.size : null,
@@ -112,8 +112,8 @@
       }
 
       if (!isMob) {
-        if (el.dataset.jetMobAdjusted === "true") {
-          const s = el._jetMobSnapshot;
+        if (el.dataset.lnMobAdjusted === "true") {
+          const s = el._lnMobSnapshot;
           const restore = {
             margin: clonarSeguro(s.margin),
             height: s.height
@@ -151,13 +151,13 @@
             global.Plotly.relayout(el, restore);
             global.Plotly.Plots.resize(el);
           } catch (_) {}
-          el.dataset.jetMobAdjusted = "false";
+          el.dataset.lnMobAdjusted = "false";
         }
         return;
       }
 
       const trace0 = el.data[0] || {};
-      const snap = el._jetMobSnapshot;
+      const snap = el._lnMobSnapshot;
       const update = {
         dragmode: false,
         "xaxis.fixedrange": true,
@@ -323,30 +323,30 @@
       try {
         global.Plotly.relayout(el, update);
         global.Plotly.Plots.resize(el);
-        el.dataset.jetMobAdjusted = "true";
+        el.dataset.lnMobAdjusted = "true";
       } catch (_) {}
     });
   }
 
   /* 3. Gaveta recolhível de Outras Notícias & Filtros no Feed Mobile */
   function iniciarGavetaFeedMobile() {
-    const ws = document.querySelector(".jet-feed-workspace");
-    const rail = document.querySelector(".jet-news-rail");
+    const ws = document.querySelector(".ln-feed-workspace");
+    const rail = document.querySelector(".ln-news-rail");
     const navList = document.getElementById("feed-nav-list");
     if (!ws || !rail || document.getElementById("btn-mobile-feed-rail")) return;
 
     const btn = document.createElement("button");
     btn.type = "button";
     btn.id = "btn-mobile-feed-rail";
-    btn.className = "jet-mobile-rail-toggle";
+    btn.className = "ln-mobile-rail-toggle";
     btn.setAttribute("aria-expanded", "false");
-    btn.innerHTML = '<span>☰ Outras Notícias &amp; Filtros por Tema</span><span class="jet-mob-pill-count">Abrir</span>';
+    btn.innerHTML = '<span>☰ Outras Notícias &amp; Filtros por Tema</span><span class="ln-mob-pill-count">Abrir</span>';
     ws.insertBefore(btn, rail);
 
-    const pillEl = btn.querySelector(".jet-mob-pill-count");
+    const pillEl = btn.querySelector(".ln-mob-pill-count");
 
     function setCollapsed(collapsed) {
-      rail.classList.toggle("jet-mob-collapsed", collapsed);
+      rail.classList.toggle("ln-mob-collapsed", collapsed);
       btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
       if (pillEl) pillEl.textContent = collapsed ? "Abrir" : "Fechar ✕";
     }
@@ -354,13 +354,13 @@
     setCollapsed(true);
 
     btn.addEventListener("click", function () {
-      const next = !rail.classList.contains("jet-mob-collapsed");
+      const next = !rail.classList.contains("ln-mob-collapsed");
       setCollapsed(next);
     });
 
     if (navList) {
       navList.addEventListener("click", function (ev) {
-        if (window.innerWidth <= 1020 && ev.target && ev.target.closest(".jet-news-nav-item")) {
+        if (window.innerWidth <= 1020 && ev.target && ev.target.closest(".ln-news-nav-item")) {
           setCollapsed(true);
         }
       });
@@ -439,7 +439,7 @@
       ".ipar-micro-tbl-wrap",
       ".mapa-tabela-scroll",
       ".mercados-table-scroll",
-      ".jet-blk-tabela",
+      ".ln-blk-tabela",
       ".dataTables_wrapper"
     ];
     document.querySelectorAll(seletores.join(", ")).forEach(box => {
@@ -448,7 +448,7 @@
       if (!needsScroll) return;
       box.dataset.scrollHintAdded = "true";
       const hint = document.createElement("div");
-      hint.className = "jet-table-scroll-hint";
+      hint.className = "ln-table-scroll-hint";
       hint.textContent = "← Deslize lateralmente para ver mais colunas →";
       if (box.parentNode) {
         box.parentNode.insertBefore(hint, box);
@@ -514,7 +514,7 @@
     });
   }
 
-  global.JETMobile = {
+  global.LNMobile = {
     ajustarPlotly: ajustarPlotly,
     centralizarAbasAtivas: centralizarAbasAtivas,
     executarAjustesMobile: executarAjustesMobile

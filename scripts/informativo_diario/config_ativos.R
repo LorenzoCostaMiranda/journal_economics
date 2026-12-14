@@ -1,5 +1,5 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — MOTOR DO INFORMATIVO DIÁRIO (CONFIG/FMT)
+# LASTRO NORTE — MOTOR DO INFORMATIVO DIÁRIO (CONFIG/FMT)
 # Regras de negócio, catálogo de ativos, cálculo de variação entre edições e
 # formatação enxuta para encaminhamento no WhatsApp e Instagram (sem links).
 # ==============================================================================
@@ -184,7 +184,7 @@ formatar_mensagem_informativo <- function(dados, estado_anterior, numero_edicao,
     sprintf("\U0001f4c5 *%s \u2014 %s*", data_str, dia_sem),
     saudacao,
     "",
-    sprintf("\U0001f5de\ufe0f *INFORMATIVO DI\u00c1RIO N\u00ba %s*", num_fmt),
+    sprintf("\U0001f5de\ufe0f *INFORMATIVO DI\u00c1RIO LASTRO NORTE N\u00ba %s*", num_fmt),
     "*INVESTIMENTOS \u2022 ECONOMIA e AGRONEG\u00d3CIO*",
     "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
     "",
@@ -261,7 +261,7 @@ formatar_mensagem_informativo <- function(dados, estado_anterior, numero_edicao,
     "",
     "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
     sprintf("_Varia\u00e7\u00f5es (%%) vs. %s._", ref_txt),
-    sprintf("_Edi\u00e7\u00e3o das %s \u2022 Jornal Econ\u00f4mico do Tocantins (JET)_", hora_lbl)
+    sprintf("_Edi\u00e7\u00e3o das %s \u2022 Lastro Norte_", hora_lbl)
   )
 
   paste(linhas, collapse = "\n")

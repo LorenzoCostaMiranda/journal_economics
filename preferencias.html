@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Preferências de E-mail | Jornal Econômico do Tocantins (JET)</title>
+  <title>Preferências de E-mail | Lastro Norte</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,800;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -176,9 +176,9 @@
 <body>
   <main class="pref-card">
     <a href="index.html" class="pref-brand">
-      <span class="pref-mono">JET</span>
+      <span class="pref-mono">LN</span>
       <div>
-        <strong>Jornal Econômico do Tocantins</strong>
+        <strong>Lastro Norte</strong>
         <span>Gestão de Assinatura por E-mail</span>
       </div>
     </a>
@@ -216,15 +216,15 @@
     <div id="pref-msg" class="pref-msg"></div>
 
     <div class="pref-back">
-      <a href="news.html">← Voltar ao Feed Analítico do JET</a> &nbsp;·&nbsp; <a href="index.html">Página Inicial</a>
+      <a href="news.html">← Voltar ao Feed Analítico do Lastro Norte</a> &nbsp;·&nbsp; <a href="index.html">Página Inicial</a>
     </div>
   </main>
 
-  <script src="assets/jet_platform_config.js"></script>
+  <script src="assets/ln_platform_config.js"></script>
   <script>
   (function () {
     "use strict";
-    const cfg = window.JET_PLATFORM_CONFIG || {};
+    const cfg = window.LN_PLATFORM_CONFIG || {};
     const params = new URLSearchParams(window.location.search || "");
     const token = (params.get("token") || "").trim();
 
@@ -259,7 +259,7 @@
     async function load() {
       if (!token) {
         loadingEl.style.display = "none";
-        showMsg("Link sem identificador de assinatura. Utilize o link enviado no rodapé de qualquer e-mail do JET ou cadastre-se novamente no portal.", true);
+        showMsg("Link sem identificador de assinatura. Utilize o link enviado no rodapé de qualquer e-mail do Lastro Norte ou cadastre-se novamente no portal.", true);
         return;
       }
       if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
@@ -324,7 +324,7 @@
           chkFeed.checked = false;
           chkBol.checked = false;
           btnSave.textContent = "Reativar recebimento por e-mail";
-          showMsg("Cancelamento concluído. Você não receberá mais e-mails automáticos do JET (pode reativar acima se mudar de ideia).");
+          showMsg("Cancelamento concluído. Você não receberá mais e-mails automáticos do Lastro Norte (pode reativar acima se mudar de ideia).");
         } else {
           showMsg("Não foi possível processar o cancelamento agora.", true);
         }

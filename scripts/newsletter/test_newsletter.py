@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # ==============================================================================
-# TESTES UNITÁRIOS — MOTOR DE NEWSLETTER AUTOMÁTICA JET (PYTHON 3)
+# TESTES UNITÁRIOS — MOTOR DE NEWSLETTER AUTOMÁTICA LASTRO NORTE (PYTHON 3)
 # Independente de dados voláteis de publicacoes.json para nunca bloquear envios!
 # ==============================================================================
 
@@ -17,7 +17,7 @@ def assert_true(cond: bool, msg: str) -> None:
         raise AssertionError(f"FALHA NO TESTE: {msg}")
 
 
-print("=== RODANDO TESTES UNITÁRIOS DE NEWSLETTER JET (PYTHON) ===")
+print("=== RODANDO TESTES UNITÁRIOS DE NEWSLETTER Lastro Norte (PYTHON) ===")
 
 # 1. Regra de negócio: NUNCA incluir FORECAST nos boletins gratuitos (apenas FLASH e ZOOM)
 pdfs_teste = [
@@ -64,7 +64,7 @@ print("[OK] Extração de resumo com fallback para textos curtos e subtítulos v
 
 # 3. Construção de HTML de e-mail com escaping + link LGPD + imagem pública
 html = nl.montar_html_email(
-    kicker="Feed Analítico JET",
+    kicker="Feed Analítico Lastro Norte",
     titulo='Safra <Recorde> & Exportações "TO"',
     subtitulo="",
     corpo_texto="Corpo resumido da matéria.",
@@ -72,7 +72,7 @@ html = nl.montar_html_email(
     cta_url="https://lorenzocostamiranda.github.io/journal_economics/news.html#artigo-1",
     pref_url="https://lorenzocostamiranda.github.io/journal_economics/preferencias.html?token=abc-123",
     img_url=nl.montar_url_imagem_publica("feed/imagens/soja_colheita_to.jpg", "https://lorenzocostamiranda.github.io/journal_economics"),
-    meta_info="30 de Novembro de 2026 · Por Equipe JET",
+    meta_info="30 de Novembro de 2026 · Por Equipe Lastro Norte",
     nome_leitor="Maria <Teste>",
 )
 assert_true("Safra &lt;Recorde&gt; &amp; Exportações &quot;TO&quot;" in html, "Título deve escapar HTML.")
@@ -83,8 +83,8 @@ print("[OK] Geração e segurança do template HTML editorial")
 
 # 4. Fallback de variáveis de ambiente vazias (push/schedule do GitHub Actions)
 modo_vazio = ("".strip() or "auto").lower()
-sender_vazio = "".strip() or "Jornal Econômico do Tocantins (JET)"
-assert_true(modo_vazio == "auto", "JET_NL_MODO vazio deve assumir 'auto'.")
+sender_vazio = "".strip() or "Lastro Norte"
+assert_true(modo_vazio == "auto", "LN_NL_MODO vazio deve assumir 'auto'.")
 assert_true(bool(sender_vazio), "BREVO_SENDER_NAME vazio deve assumir nome padrão.")
 print("[OK] Fallback de variáveis vazias no GitHub Actions")
 print("=== TODOS OS TESTES PASSARAM COM SUCESSO ===")

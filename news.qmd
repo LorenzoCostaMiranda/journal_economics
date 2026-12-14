@@ -1,5 +1,5 @@
 ---
-title: "Feed | Jornal Econômico do Tocantins"
+title: "Feed | Lastro Norte"
 lang: pt-BR
 format:
   html:
@@ -23,24 +23,24 @@ execute:
 <style>
 
 :root {
-  --jet-navy: #0f2537;
-  --jet-teal: #0b3948;
-  --jet-navy-soft: #244b6b;
-  --jet-gold: #c8942b;
-  --jet-gold-deep: #9a6c11;
-  --jet-paper: #faf8f5;
-  --jet-surface: #ffffff;
-  --jet-rule: #cbd5e1;
-  --jet-rule-soft: #e2e8f0;
-  --jet-text: #1e293b;
-  --jet-muted: #475569;
-  --jet-serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --jet-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --ln-navy: #0f2537;
+  --ln-teal: #0b3948;
+  --ln-navy-soft: #244b6b;
+  --ln-gold: #c8942b;
+  --ln-gold-deep: #9a6c11;
+  --ln-paper: #faf8f5;
+  --ln-surface: #ffffff;
+  --ln-rule: #cbd5e1;
+  --ln-rule-soft: #e2e8f0;
+  --ln-text: #1e293b;
+  --ln-muted: #475569;
+  --ln-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --ln-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
 }
 html, body {
-  background-color: var(--jet-paper);
-  color: var(--jet-text);
-  font-family: var(--jet-sans);
+  background-color: var(--ln-paper);
+  color: var(--ln-text);
+  font-family: var(--ln-sans);
   margin: 0;
   padding: 0;
   max-width: 100%;
@@ -48,17 +48,17 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 .quarto-title-banner, #title-block-header, #quarto-header { display: none !important; }
-.jet-eco-topbar {
+.ln-eco-topbar {
   position: sticky;
   top: 0;
   z-index: 1100;
   background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(8px);
-  border-bottom: 1.5px solid var(--jet-navy);
+  border-bottom: 1.5px solid var(--ln-navy);
   width: 100vw;
   margin-left: calc(50% - 50vw);
 }
-.jet-eco-topbar-inner {
+.ln-eco-topbar-inner {
   max-width: 1560px;
   width: 95vw;
   margin: 0 auto;
@@ -69,34 +69,34 @@ html, body {
   gap: 14px;
   flex-wrap: wrap;
 }
-.jet-eco-brand {
+.ln-eco-brand {
   display: inline-flex;
   align-items: center;
   gap: 11px;
   text-decoration: none !important;
-  color: var(--jet-navy) !important;
+  color: var(--ln-navy) !important;
 }
-.jet-monogram-badge {
+.ln-monogram-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 34px;
   height: 34px;
   border-radius: 4px;
-  background: var(--jet-navy);
-  color: var(--jet-gold);
-  font-family: var(--jet-serif);
+  background: var(--ln-navy);
+  color: var(--ln-gold);
+  font-family: var(--ln-serif);
   font-weight: 800;
   font-size: 0.88rem;
   letter-spacing: 0.04em;
-  border: 1px solid var(--jet-gold);
+  border: 1px solid var(--ln-gold);
   flex-shrink: 0;
 }
-.jet-eco-brand-txt { display: flex; flex-direction: column; line-height: 1.15; }
-.jet-eco-brand-txt strong { font-family: var(--jet-serif); font-size: 0.98rem; font-weight: 800; color: var(--jet-navy); }
-.jet-eco-brand-txt span { font-size: 0.67rem; color: #64748b; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
-.jet-eco-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.jet-eco-tab {
+.ln-eco-brand-txt { display: flex; flex-direction: column; line-height: 1.15; }
+.ln-eco-brand-txt strong { font-family: var(--ln-serif); font-size: 0.98rem; font-weight: 800; color: var(--ln-navy); }
+.ln-eco-brand-txt span { font-size: 0.67rem; color: #64748b; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+.ln-eco-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ln-eco-tab {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -106,20 +106,20 @@ html, body {
   font-size: 0.82rem;
   font-weight: 700;
   text-decoration: none !important;
-  color: var(--jet-navy) !important;
+  color: var(--ln-navy) !important;
   background: #ffffff;
-  border: 1px solid var(--jet-rule);
+  border: 1px solid var(--ln-rule);
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   white-space: nowrap;
 }
-.jet-eco-tab:hover { background: var(--jet-paper); border-color: var(--jet-navy); }
-.jet-eco-tab.active {
-  background: var(--jet-navy);
+.ln-eco-tab:hover { background: var(--ln-paper); border-color: var(--ln-navy); }
+.ln-eco-tab.active {
+  background: var(--ln-navy);
   color: #ffffff !important;
-  border-color: var(--jet-navy);
-  box-shadow: inset 0 -2.5px 0 var(--jet-gold);
+  border-color: var(--ln-navy);
+  box-shadow: inset 0 -2.5px 0 var(--ln-gold);
 }
-.jet-panel-svg { width: 15px; height: 15px; flex-shrink: 0; }
+.ln-panel-svg { width: 15px; height: 15px; flex-shrink: 0; }
 
 #quarto-content,
 #quarto-content.page-columns,
@@ -136,46 +136,46 @@ main#quarto-document-content.content {
 }
 /* Em telas desktop (>= 1021px), a barra superior cede lugar ao cabeçalho unificado e a navegação vai para a coluna direita */
 @media (min-width: 1021px) {
-  .jet-eco-topbar {
+  .ln-eco-topbar {
     display: none !important;
   }
 }
-.jet-feed-head {
+.ln-feed-head {
   padding: 12px 0 11px 0;
   margin-bottom: 18px;
-  border-bottom: 1.5px solid var(--jet-navy);
+  border-bottom: 1.5px solid var(--ln-navy);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px;
 }
-.jet-feed-head-editorial {
+.ln-feed-head-editorial {
   text-align: right;
-  border-right: 3.5px solid var(--jet-gold);
+  border-right: 3.5px solid var(--ln-gold);
   padding-right: 12px;
 }
-.jet-feed-head small {
+.ln-feed-head small {
   display: block;
   font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--jet-gold-deep);
+  color: var(--ln-gold-deep);
   margin-bottom: 2px;
 }
-.jet-feed-head h1 {
-  font-family: var(--jet-serif);
+.ln-feed-head h1 {
+  font-family: var(--ln-serif);
   font-size: clamp(1.30rem, 1.85vw, 1.62rem);
   font-weight: 800;
-  color: var(--jet-navy);
+  color: var(--ln-navy);
   margin: 0;
   line-height: 1.08;
 }
-.jet-feed-pager-btn {
-  border: 1px solid var(--jet-rule);
+.ln-feed-pager-btn {
+  border: 1px solid var(--ln-rule);
   background: #ffffff;
-  color: var(--jet-navy);
+  color: var(--ln-navy);
   font-size: 0.78rem;
   font-weight: 700;
   padding: 8px 10px;
@@ -184,11 +184,11 @@ main#quarto-document-content.content {
   width: 100%;
   text-align: center;
 }
-.jet-feed-pager-btn:hover {
-  border-color: var(--jet-navy);
+.ln-feed-pager-btn:hover {
+  border-color: var(--ln-navy);
   background: #f1f5f9;
 }
-.jet-feed-workspace {
+.ln-feed-workspace {
   display: grid !important;
   grid-template-columns: clamp(220px, 18vw, 260px) minmax(0, 880px) clamp(220px, 18vw, 260px) !important;
   justify-content: center;
@@ -196,7 +196,7 @@ main#quarto-document-content.content {
   align-items: start;
   width: 100%;
 }
-.jet-feed-center-col {
+.ln-feed-center-col {
   min-width: 0;
   width: 100%;
   max-width: 880px;
@@ -205,7 +205,7 @@ main#quarto-document-content.content {
   flex-direction: column;
   gap: 34px;
 }
-.jet-feed-right-rail {
+.ln-feed-right-rail {
   min-width: 0;
   position: sticky;
   top: 18px;
@@ -214,10 +214,10 @@ main#quarto-document-content.content {
   gap: 14px;
   box-sizing: border-box;
 }
-.jet-right-card {
+.ln-right-card {
   background: #ffffff;
-  border: 1px solid var(--jet-rule);
-  border-top: 3.5px solid var(--jet-navy);
+  border: 1px solid var(--ln-rule);
+  border-top: 3.5px solid var(--ln-navy);
   border-radius: 6px;
   padding: 13px 14px;
   display: flex;
@@ -226,30 +226,30 @@ main#quarto-document-content.content {
   box-shadow: 0 6px 18px rgba(15, 37, 55, 0.04);
   box-sizing: border-box;
 }
-.jet-right-card.gold-top {
-  border-top-color: var(--jet-gold);
+.ln-right-card.gold-top {
+  border-top-color: var(--ln-gold);
 }
-.jet-right-portal-nav {
+.ln-right-portal-nav {
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
-.jet-right-portal-nav .jet-eco-tab {
+.ln-right-portal-nav .ln-eco-tab {
   width: 100%;
   justify-content: flex-start;
   padding: 7px 11px;
   font-size: 0.79rem;
   box-sizing: border-box;
 }
-.jet-right-portal-nav .jet-eco-tab.active {
-  box-shadow: inset 3.5px 0 0 var(--jet-gold);
+.ln-right-portal-nav .ln-eco-tab.active {
+  box-shadow: inset 3.5px 0 0 var(--ln-gold);
 }
-.jet-right-pager-row {
+.ln-right-pager-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
-.jet-right-boletins-cta {
+.ln-right-boletins-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -264,13 +264,13 @@ main#quarto-document-content.content {
   text-decoration: none !important;
   box-sizing: border-box;
 }
-.jet-right-boletins-cta:hover {
+.ln-right-boletins-cta:hover {
   filter: brightness(0.95);
 }
-.jet-news-rail {
+.ln-news-rail {
   background: #ffffff;
-  border: 1px solid var(--jet-rule);
-  border-top: 3.5px solid var(--jet-navy);
+  border: 1px solid var(--ln-rule);
+  border-top: 3.5px solid var(--ln-navy);
   border-radius: 6px;
   padding: 14px;
   position: sticky;
@@ -283,52 +283,52 @@ main#quarto-document-content.content {
   box-sizing: border-box;
   min-width: 0;
 }
-.jet-rail-title {
-  font-family: var(--jet-serif);
+.ln-rail-title {
+  font-family: var(--ln-serif);
   font-size: 1.08rem;
   font-weight: 800;
-  color: var(--jet-navy);
+  color: var(--ln-navy);
   margin: 0;
 }
-.jet-rail-search,
-.jet-rail-tema-select {
+.ln-rail-search,
+.ln-rail-tema-select {
   width: 100%;
-  border: 1px solid var(--jet-rule);
+  border: 1px solid var(--ln-rule);
   border-radius: 4px;
   padding: 7px 10px;
   font-size: 0.80rem;
-  font-family: var(--jet-sans);
+  font-family: var(--ln-sans);
   box-sizing: border-box;
   background: #ffffff;
-  color: var(--jet-navy);
+  color: var(--ln-navy);
 }
-.jet-rail-tema-select { font-weight: 700; cursor: pointer; }
-.jet-rail-search:focus,
-.jet-rail-tema-select:focus {
+.ln-rail-tema-select { font-weight: 700; cursor: pointer; }
+.ln-rail-search:focus,
+.ln-rail-tema-select:focus {
   outline: none;
-  border-color: var(--jet-navy);
+  border-color: var(--ln-navy);
 }
-.jet-topic-pills {
+.ln-topic-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
 }
-.jet-topic-pill {
-  border: 1px solid var(--jet-rule);
+.ln-topic-pill {
+  border: 1px solid var(--ln-rule);
   background: #ffffff;
-  color: var(--jet-navy);
+  color: var(--ln-navy);
   font-size: 0.69rem;
   font-weight: 700;
   padding: 4px 8px;
   border-radius: 14px;
   cursor: pointer;
 }
-.jet-topic-pill.active {
-  background: var(--jet-navy);
+.ln-topic-pill.active {
+  background: var(--ln-navy);
   color: #ffffff;
-  border-color: var(--jet-navy);
+  border-color: var(--ln-navy);
 }
-.jet-news-nav-list {
+.ln-news-nav-list {
   display: flex;
   flex-direction: column;
   gap: 9px;
@@ -336,7 +336,7 @@ main#quarto-document-content.content {
   overflow-x: hidden;
   padding-right: 4px;
 }
-.jet-news-nav-item {
+.ln-news-nav-item {
   position: relative;
   text-align: left;
   width: 100%;
@@ -352,17 +352,17 @@ main#quarto-document-content.content {
   cursor: pointer;
   transition: all 0.16s ease;
 }
-.jet-news-nav-item:hover {
-  border-color: var(--jet-navy);
+.ln-news-nav-item:hover {
+  border-color: var(--ln-navy);
   background: #ffffff;
 }
-.jet-news-nav-item.active {
-  background: var(--jet-navy);
-  border-color: var(--jet-navy);
+.ln-news-nav-item.active {
+  background: var(--ln-navy);
+  border-color: var(--ln-navy);
   color: #ffffff;
-  box-shadow: inset 3.5px 0 0 var(--jet-gold);
+  box-shadow: inset 3.5px 0 0 var(--ln-gold);
 }
-.jet-news-new-dot {
+.ln-news-new-dot {
   position: absolute;
   top: 7px;
   right: 7px;
@@ -377,7 +377,7 @@ main#quarto-document-content.content {
   align-items: center;
   justify-content: center;
 }
-.jet-news-nav-thumb {
+.ln-news-nav-thumb {
   width: 74px;
   height: 62px;
   object-fit: cover;
@@ -385,54 +385,54 @@ main#quarto-document-content.content {
   background: #e2e8f0;
   display: block;
 }
-.jet-news-nav-meta {
+.ln-news-nav-meta {
   display: flex;
   flex-direction: column;
   gap: 3px;
   min-width: 0;
 }
-.jet-news-nav-tag {
+.ln-news-nav-tag {
   font-size: 0.64rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--jet-gold-deep);
+  color: var(--ln-gold-deep);
 }
-.jet-news-nav-item.active .jet-news-nav-tag { color: #f3be4c; }
-.jet-news-nav-title {
-  font-family: var(--jet-serif);
+.ln-news-nav-item.active .ln-news-nav-tag { color: #f3be4c; }
+.ln-news-nav-title {
+  font-family: var(--ln-serif);
   font-size: 0.85rem;
   font-weight: 700;
   line-height: 1.24;
-  color: var(--jet-navy);
+  color: var(--ln-navy);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.jet-news-nav-item.active .jet-news-nav-title { color: #ffffff; }
-.jet-news-nav-date { font-size: 0.68rem; color: #64748b; }
-.jet-news-nav-item.active .jet-news-nav-date { color: #cbd5e1; }
-.jet-feed-stage { min-width: 0; animation: jetMagFade 0.22s ease-out; }
-.jet-feed-empty-state {
+.ln-news-nav-item.active .ln-news-nav-title { color: #ffffff; }
+.ln-news-nav-date { font-size: 0.68rem; color: #64748b; }
+.ln-news-nav-item.active .ln-news-nav-date { color: #cbd5e1; }
+.ln-feed-stage { min-width: 0; animation: lnMagFade 0.22s ease-out; }
+.ln-feed-empty-state {
   background: #ffffff;
-  border: 1px solid var(--jet-rule);
+  border: 1px solid var(--ln-rule);
   border-radius: 6px;
   padding: 40px 24px;
   text-align: center;
   color: #64748b;
 }
-@keyframes jetMagFade {
+@keyframes lnMagFade {
   from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 /* ==============================================================================
-   JORNAL ECONÔMICO DO TOCANTINS (JET) — MOTOR VISUAL UNIFICADO DO FEED
-   Compartilhado entre o Site Público (news.html) e o JET Feed Studio
+   LASTRO NORTE — MOTOR VISUAL UNIFICADO DO FEED
+   Compartilhado entre o Site Público (news.html) e o Lastro Norte Studio
    ============================================================================== */
 
-.jet-mag-sheet {
+.ln-mag-sheet {
   background: #ffffff;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
@@ -443,7 +443,7 @@ main#quarto-document-content.content {
 }
 
 /* Faixa Superior Institucional da Matéria (Minimalista / Sem Cores) */
-.jet-mag-topbar {
+.ln-mag-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -458,14 +458,14 @@ main#quarto-document-content.content {
   text-transform: uppercase;
   color: #475569;
 }
-.jet-mag-topbar-brand {
+.ln-mag-topbar-brand {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   color: #1e293b;
   font-weight: 700;
 }
-.jet-mag-mini-badge {
+.ln-mag-mini-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -478,14 +478,14 @@ main#quarto-document-content.content {
   font-size: 0.70rem;
   font-weight: 700;
 }
-.jet-mag-topbar-meta {
+.ln-mag-topbar-meta {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
   color: #475569;
 }
-.jet-mag-tema-pill {
+.ln-mag-tema-pill {
   background: transparent;
   border: 1px solid #cbd5e1;
   color: #334155;
@@ -497,19 +497,19 @@ main#quarto-document-content.content {
 }
 
 /* Cabeçalho CORE Travado (Fixo em Todos os 11+ Layouts) */
-.jet-mag-sheet[data-layout="04"] .jet-mag-core-header {
+.ln-mag-sheet[data-layout="04"] .ln-mag-core-header {
   text-align: center;
   border-bottom: 2px double #0f2537;
 }
-.jet-mag-sheet[data-layout="04"] .jet-mag-core-byline {
+.ln-mag-sheet[data-layout="04"] .ln-mag-core-byline {
   justify-content: center;
 }
-.jet-mag-core-header {
+.ln-mag-core-header {
   padding: 16px 30px 16px 30px;
   border-bottom: 1px solid #e2e8f0;
   background: #ffffff;
 }
-.jet-mag-core-kicker {
+.ln-mag-core-kicker {
   display: inline-block;
   font-size: 0.70rem;
   font-weight: 800;
@@ -518,7 +518,7 @@ main#quarto-document-content.content {
   color: #9a6c11;
   margin-bottom: 7px;
 }
-.jet-mag-core-title {
+.ln-mag-core-title {
   font-family: "Newsreader", Georgia, serif;
   font-size: clamp(1.55rem, 2.5vw, 2.25rem);
   font-weight: 800;
@@ -527,14 +527,14 @@ main#quarto-document-content.content {
   letter-spacing: -0.02em;
   margin: 0 0 10px 0;
 }
-.jet-mag-core-sub {
+.ln-mag-core-sub {
   font-size: 0.98rem;
   line-height: 1.56;
   color: #475569;
   font-weight: 500;
   margin: 0 0 14px 0;
 }
-.jet-mag-core-byline {
+.ln-mag-core-byline {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -542,42 +542,42 @@ main#quarto-document-content.content {
   font-size: 0.78rem;
   color: #64748b;
 }
-.jet-mag-core-byline strong {
+.ln-mag-core-byline strong {
   color: #0f2537;
   font-weight: 700;
 }
 
 /* Layout 11: Padrão Jornal Clássico (Horizontalizado conforme prints de referência) */
-.jet-mag-sheet[data-layout="11"] .jet-mag-core-header,
-.jet-mag-sheet[data-layout="11"] .jet-mag-blocks-wrap,
-.jet-mag-sheet[data-layout="11"] .jet-mag-tags-band {
+.ln-mag-sheet[data-layout="11"] .ln-mag-core-header,
+.ln-mag-sheet[data-layout="11"] .ln-mag-blocks-wrap,
+.ln-mag-sheet[data-layout="11"] .ln-mag-tags-band {
   max-width: 860px;
   margin-left: auto;
   margin-right: auto;
 }
-.jet-mag-sheet[data-layout="11"] .jet-mag-core-header {
+.ln-mag-sheet[data-layout="11"] .ln-mag-core-header {
   padding: 26px 24px 18px 24px;
   border-bottom: 1px solid #e2e8f0;
 }
-.jet-mag-sheet[data-layout="11"] .jet-mag-blocks-wrap {
+.ln-mag-sheet[data-layout="11"] .ln-mag-blocks-wrap {
   padding: 20px 24px 26px 24px;
 }
-.jet-mag-sheet[data-layout="11"] .jet-blk-texto p {
+.ln-mag-sheet[data-layout="11"] .ln-blk-texto p {
   font-size: 1.01rem;
   line-height: 1.72;
   color: #1e293b;
   margin-bottom: 16px;
 }
-.jet-mag-sheet[data-layout="11"] .jet-blk-intertitulo h3 {
+.ln-mag-sheet[data-layout="11"] .ln-blk-intertitulo h3 {
   font-size: 1.48rem;
   margin-top: 8px;
   margin-bottom: 6px;
   border-bottom: none;
 }
-.jet-mag-sheet[data-layout="11"] .jet-blk-imagem-frame {
+.ln-mag-sheet[data-layout="11"] .ln-blk-imagem-frame {
   border-radius: 10px;
 }
-.jet-mag-sheet[data-layout="11"] .jet-blk-imagem-caption {
+.ln-mag-sheet[data-layout="11"] .ln-blk-imagem-caption {
   font-style: normal;
   font-size: 0.78rem;
   color: #64748b;
@@ -585,42 +585,42 @@ main#quarto-document-content.content {
 }
 
 /* Grid Modular de 12 Colunas */
-.jet-mag-blocks-wrap {
+.ln-mag-blocks-wrap {
   padding: 22px 30px 26px 30px;
 }
-.jet-mag-grid {
+.ln-mag-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 18px 20px;
   align-items: stretch;
 }
-.jet-blk-cell {
+.ln-blk-cell {
   min-width: 0;
   display: flex;
   flex-direction: column;
 }
-.jet-col-3  { grid-column: span 3; }
-.jet-col-4  { grid-column: span 4; }
-.jet-col-5  { grid-column: span 5; }
-.jet-col-6  { grid-column: span 6; }
-.jet-col-7  { grid-column: span 7; }
-.jet-col-8  { grid-column: span 8; }
-.jet-col-9  { grid-column: span 9; }
-.jet-col-12 { grid-column: span 12; }
+.ln-col-3  { grid-column: span 3; }
+.ln-col-4  { grid-column: span 4; }
+.ln-col-5  { grid-column: span 5; }
+.ln-col-6  { grid-column: span 6; }
+.ln-col-7  { grid-column: span 7; }
+.ln-col-8  { grid-column: span 8; }
+.ln-col-9  { grid-column: span 9; }
+.ln-col-12 { grid-column: span 12; }
 
 /* Bloco: Texto / Mini Parágrafos */
-.jet-blk-texto {
+.ln-blk-texto {
   font-size: 0.94rem;
   line-height: 1.68;
   color: #334155;
 }
-.jet-blk-texto p { margin: 0 0 12px 0; }
-.jet-blk-texto p:last-child { margin-bottom: 0; }
-.jet-blk-texto ul, .jet-blk-texto ol { margin: 6px 0 12px 0; padding-left: 20px; }
-.jet-blk-texto li { margin-bottom: 5px; }
-.jet-blk-texto a { color: #0f2537; text-decoration: underline; text-decoration-color: #c8942b; }
+.ln-blk-texto p { margin: 0 0 12px 0; }
+.ln-blk-texto p:last-child { margin-bottom: 0; }
+.ln-blk-texto ul, .ln-blk-texto ol { margin: 6px 0 12px 0; padding-left: 20px; }
+.ln-blk-texto li { margin-bottom: 5px; }
+.ln-blk-texto a { color: #0f2537; text-decoration: underline; text-decoration-color: #c8942b; }
 
-.jet-mag-sheet[data-layout="07"] .jet-blk-texto.jet-is-lead p:first-of-type::first-letter {
+.ln-mag-sheet[data-layout="07"] .ln-blk-texto.ln-is-lead p:first-of-type::first-letter {
   font-family: "Newsreader", Georgia, serif;
   font-size: 3.1rem;
   font-weight: 800;
@@ -631,7 +631,7 @@ main#quarto-document-content.content {
 }
 
 /* Bloco: Intertítulo */
-.jet-blk-intertitulo h3 {
+.ln-blk-intertitulo h3 {
   font-family: "Newsreader", Georgia, serif;
   font-size: 1.24rem;
   font-weight: 800;
@@ -639,19 +639,19 @@ main#quarto-document-content.content {
   margin: 4px 0 4px 0;
   line-height: 1.22;
 }
-.jet-blk-intertitulo p {
+.ln-blk-intertitulo p {
   font-size: 0.84rem;
   color: #64748b;
   margin: 2px 0 0 0;
 }
 
 /* Bloco: Imagem com Legenda e Título Sobreposto Opcional */
-.jet-blk-imagem {
+.ln-blk-imagem {
   display: flex;
   flex-direction: column;
   height: 100%;
 }
-.jet-blk-imagem-frame {
+.ln-blk-imagem-frame {
   position: relative;
   width: 100%;
   overflow: hidden;
@@ -660,13 +660,13 @@ main#quarto-document-content.content {
   min-height: 180px;
   flex: 1 1 auto;
 }
-.jet-blk-imagem-frame img {
+.ln-blk-imagem-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
-.jet-blk-imagem-empty {
+.ln-blk-imagem-empty {
   width: 100%;
   min-height: 190px;
   height: 100%;
@@ -684,7 +684,7 @@ main#quarto-document-content.content {
   padding: 16px;
   box-sizing: border-box;
 }
-.jet-blk-imagem-overlay {
+.ln-blk-imagem-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(15,37,55,0.06) 20%, rgba(15,37,55,0.86) 100%);
@@ -693,7 +693,7 @@ main#quarto-document-content.content {
   padding: 20px 22px;
   pointer-events: none;
 }
-.jet-blk-imagem-overlay h4 {
+.ln-blk-imagem-overlay h4 {
   font-family: "Newsreader", Georgia, serif;
   font-size: clamp(1.15rem, 1.8vw, 1.62rem);
   font-weight: 800;
@@ -702,65 +702,65 @@ main#quarto-document-content.content {
   line-height: 1.2;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
-.jet-blk-imagem-caption {
+.ln-blk-imagem-caption {
   font-size: 0.76rem;
   color: #475569;
   line-height: 1.44;
   margin-top: 6px;
   font-style: italic;
 }
-.jet-blk-imagem-fonte {
+.ln-blk-imagem-fonte {
   font-style: normal;
   color: #64748b;
   font-weight: 600;
 }
 
 /* Bloco: Caixa Destacada / Flutuante */
-.jet-blk-caixa {
+.ln-blk-caixa {
   border-radius: 6px;
   padding: 18px 20px;
   height: 100%;
   box-sizing: border-box;
 }
-.jet-blk-caixa.estilo-dourado {
+.ln-blk-caixa.estilo-dourado {
   background: linear-gradient(155deg, #f3be4c 0%, #e0a629 100%);
   color: #0f2537;
 }
-.jet-blk-caixa.estilo-azul {
+.ln-blk-caixa.estilo-azul {
   background: #0f2537;
   color: #f8fafc;
 }
-.jet-blk-caixa.estilo-papel {
+.ln-blk-caixa.estilo-papel {
   background: #faf8f5;
   border: 1px solid #e2e8f0;
   border-left: 4px solid #c8942b;
   color: #1e293b;
 }
-.jet-blk-caixa h4 {
+.ln-blk-caixa h4 {
   font-family: "Newsreader", Georgia, serif;
   font-size: 1.12rem;
   font-weight: 800;
   margin: 0 0 8px 0;
   line-height: 1.24;
 }
-.jet-blk-caixa.estilo-azul h4 { color: #f3be4c; }
-.jet-blk-caixa-body {
+.ln-blk-caixa.estilo-azul h4 { color: #f3be4c; }
+.ln-blk-caixa-body {
   font-size: 0.86rem;
   line-height: 1.56;
 }
-.jet-blk-caixa-body p { margin: 0 0 8px 0; }
-.jet-blk-caixa-body p:last-child { margin-bottom: 0; }
-.jet-blk-caixa-body ul, .jet-blk-caixa-body ol { margin: 4px 0 0 0; padding-left: 18px; }
-.jet-blk-caixa-body li { margin-bottom: 5px; }
+.ln-blk-caixa-body p { margin: 0 0 8px 0; }
+.ln-blk-caixa-body p:last-child { margin-bottom: 0; }
+.ln-blk-caixa-body ul, .ln-blk-caixa-body ol { margin: 4px 0 0 0; padding-left: 18px; }
+.ln-blk-caixa-body li { margin-bottom: 5px; }
 
 /* Bloco: Citação */
-.jet-blk-citacao {
+.ln-blk-citacao {
   border-left: 4px solid #c8942b;
   background: #faf8f5;
   padding: 15px 18px;
   border-radius: 0 6px 6px 0;
 }
-.jet-blk-citacao blockquote {
+.ln-blk-citacao blockquote {
   margin: 0;
   font-family: "Newsreader", Georgia, serif;
   font-size: 1.10rem;
@@ -768,7 +768,7 @@ main#quarto-document-content.content {
   color: #0f2537;
   line-height: 1.48;
 }
-.jet-blk-citacao cite {
+.ln-blk-citacao cite {
   display: block;
   margin-top: 7px;
   font-size: 0.76rem;
@@ -778,7 +778,7 @@ main#quarto-document-content.content {
 }
 
 /* Bloco: Cartão KPI */
-.jet-blk-kpi {
+.ln-blk-kpi {
   border-radius: 6px;
   padding: 18px 20px;
   display: flex;
@@ -787,25 +787,25 @@ main#quarto-document-content.content {
   height: 100%;
   box-sizing: border-box;
 }
-.jet-blk-kpi.tema-azul { background: #0f2537; color: #ffffff; border-bottom: 3px solid #c8942b; }
-.jet-blk-kpi.tema-dourado { background: linear-gradient(155deg, #f3be4c 0%, #e0a629 100%); color: #0f2537; }
-.jet-blk-kpi.tema-claro { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0f2537; color: #0f2537; }
-.jet-blk-kpi-val {
+.ln-blk-kpi.tema-azul { background: #0f2537; color: #ffffff; border-bottom: 3px solid #c8942b; }
+.ln-blk-kpi.tema-dourado { background: linear-gradient(155deg, #f3be4c 0%, #e0a629 100%); color: #0f2537; }
+.ln-blk-kpi.tema-claro { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0f2537; color: #0f2537; }
+.ln-blk-kpi-val {
   font-family: "Newsreader", Georgia, serif;
   font-size: 2.05rem;
   font-weight: 800;
   line-height: 1.05;
   margin-bottom: 4px;
 }
-.jet-blk-kpi.tema-azul .jet-blk-kpi-val { color: #f3be4c; }
-.jet-blk-kpi-lbl {
+.ln-blk-kpi.tema-azul .ln-blk-kpi-val { color: #f3be4c; }
+.ln-blk-kpi-lbl {
   font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   opacity: 0.88;
 }
-.jet-blk-kpi-delta {
+.ln-blk-kpi-delta {
   margin-top: 6px;
   font-size: 0.78rem;
   font-weight: 600;
@@ -813,7 +813,7 @@ main#quarto-document-content.content {
 }
 
 /* Bloco: Gráfico Interativo */
-.jet-blk-grafico {
+.ln-blk-grafico {
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 6px;
@@ -823,33 +823,33 @@ main#quarto-document-content.content {
   height: 100%;
   box-sizing: border-box;
 }
-.jet-blk-grafico-head {
+.ln-blk-grafico-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 8px;
   margin-bottom: 8px;
 }
-.jet-blk-grafico-head h4 {
+.ln-blk-grafico-head h4 {
   font-family: "Newsreader", Georgia, serif;
   font-size: 1.02rem;
   font-weight: 800;
   color: #0f2537;
   margin: 0;
 }
-.jet-blk-grafico-unit {
+.ln-blk-grafico-unit {
   font-size: 0.72rem;
   color: #64748b;
   font-weight: 600;
 }
-.jet-blk-grafico-canvas-box {
+.ln-blk-grafico-canvas-box {
   position: relative;
   width: 100%;
   flex: 1 1 auto;
   min-height: 220px;
 }
-.jet-blk-grafico-fonte,
-.jet-blk-tabela-fonte {
+.ln-blk-grafico-fonte,
+.ln-blk-tabela-fonte {
   font-size: 0.72rem;
   color: #64748b;
   font-style: italic;
@@ -857,29 +857,29 @@ main#quarto-document-content.content {
 }
 
 /* Bloco: Mini Tabela Editável */
-.jet-blk-tabela {
+.ln-blk-tabela {
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 6px;
   padding: 14px 16px;
   box-sizing: border-box;
 }
-.jet-blk-tabela h4 {
+.ln-blk-tabela h4 {
   font-family: "Newsreader", Georgia, serif;
   font-size: 1.02rem;
   font-weight: 800;
   color: #0f2537;
   margin: 0 0 10px 0;
 }
-.jet-blk-tabela-scroll {
+.ln-blk-tabela-scroll {
   overflow-x: auto;
 }
-.jet-blk-tabela table {
+.ln-blk-tabela table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.80rem;
 }
-.jet-blk-tabela th {
+.ln-blk-tabela th {
   background: #0f2537;
   color: #ffffff;
   font-weight: 700;
@@ -887,27 +887,27 @@ main#quarto-document-content.content {
   padding: 7px 10px;
   border-bottom: 2px solid #c8942b;
 }
-.jet-blk-tabela td {
+.ln-blk-tabela td {
   padding: 6px 10px;
   border-bottom: 1px solid #e2e8f0;
   color: #334155;
 }
-.jet-blk-tabela tbody tr:nth-child(even) {
+.ln-blk-tabela tbody tr:nth-child(even) {
   background: #faf8f5;
 }
 
 /* Bloco: Divisor & Botão CTA */
-.jet-blk-divisor {
+.ln-blk-divisor {
   border: none;
   border-top: 1.5px solid #cbd5e1;
   margin: 6px 0;
 }
-.jet-blk-cta-wrap {
+.ln-blk-cta-wrap {
   display: flex;
   justify-content: flex-start;
   padding: 4px 0;
 }
-.jet-mag-cta {
+.ln-mag-cta {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -921,26 +921,26 @@ main#quarto-document-content.content {
   border-bottom: 2px solid #c8942b;
   transition: opacity 0.16s ease;
 }
-.jet-mag-cta:hover { opacity: 0.9; }
+.ln-mag-cta:hover { opacity: 0.9; }
 
 /* Rodapé de Assuntos Relacionados (Estilo Print 4) + Autoria */
-.jet-mag-tags-band {
+.ln-mag-tags-band {
   padding: 12px 30px 18px 30px;
   border-top: 1px solid #f1f5f9;
 }
-.jet-mag-tags-band h5 {
+.ln-mag-tags-band h5 {
   font-family: "Newsreader", Georgia, serif;
   font-size: 0.96rem;
   font-weight: 800;
   color: #0f2537;
   margin: 0 0 9px 0;
 }
-.jet-mag-tags-list {
+.ln-mag-tags-list {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
-.jet-mag-tag-chip {
+.ln-mag-tag-chip {
   display: inline-flex;
   align-items: center;
   padding: 4px 13px;
@@ -951,7 +951,7 @@ main#quarto-document-content.content {
   font-size: 0.76rem;
   font-weight: 600;
 }
-.jet-mag-footer {
+.ln-mag-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -965,40 +965,40 @@ main#quarto-document-content.content {
 }
 
 @media (max-width: 900px) {
-  .jet-mag-core-header,
-  .jet-mag-blocks-wrap,
-  .jet-mag-tags-band,
-  .jet-mag-footer {
+  .ln-mag-core-header,
+  .ln-mag-blocks-wrap,
+  .ln-mag-tags-band,
+  .ln-mag-footer {
     padding-left: 16px !important;
     padding-right: 16px !important;
   }
-  .jet-col-3, .jet-col-4, .jet-col-5, .jet-col-6, .jet-col-7, .jet-col-8, .jet-col-9 {
+  .ln-col-3, .ln-col-4, .ln-col-5, .ln-col-6, .ln-col-7, .ln-col-8, .ln-col-9 {
     grid-column: span 12 !important;
   }
 }
 
 @media (max-width: 1020px) {
-  .jet-feed-workspace { grid-template-columns: 1fr !important; }
-  .jet-news-rail { position: static; max-height: none; }
-  .jet-news-nav-list { max-height: 290px; }
-  .jet-feed-head .jet-eco-brand { display: none !important; }
-  .jet-feed-head-editorial {
+  .ln-feed-workspace { grid-template-columns: 1fr !important; }
+  .ln-news-rail { position: static; max-height: none; }
+  .ln-news-nav-list { max-height: 290px; }
+  .ln-feed-head .ln-eco-brand { display: none !important; }
+  .ln-feed-head-editorial {
     text-align: left !important;
     border-right: none !important;
-    border-left: 3.5px solid var(--jet-gold) !important;
+    border-left: 3.5px solid var(--ln-gold) !important;
     padding-right: 0 !important;
     padding-left: 10px !important;
   }
-  .jet-right-portal-card { display: none !important; }
+  .ln-right-portal-card { display: none !important; }
 }
 
 /* Seção Permanente: Top 5 Mais Lidas na Semana (Abaixo do Feed) */
-.jet-most-read-wrap {
+.ln-most-read-wrap {
   width: 100%;
   padding-top: 22px;
-  border-top: 2px solid var(--jet-navy);
+  border-top: 2px solid var(--ln-navy);
 }
-.jet-most-read-head {
+.ln-most-read-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -1006,27 +1006,27 @@ main#quarto-document-content.content {
   gap: 8px;
   margin-bottom: 16px;
 }
-.jet-most-read-head small {
+.ln-most-read-head small {
   display: block;
   font-size: 0.68rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  color: var(--jet-gold-deep);
+  color: var(--ln-gold-deep);
   margin-bottom: 2px;
 }
-.jet-most-read-head h2 {
-  font-family: var(--jet-serif);
+.ln-most-read-head h2 {
+  font-family: var(--ln-serif);
   font-size: 1.48rem;
   font-weight: 800;
-  color: var(--jet-navy);
+  color: var(--ln-navy);
   margin: 0;
 }
-.jet-most-read-list {
+.ln-most-read-list {
   display: flex;
   flex-direction: column;
 }
-.jet-most-read-item {
+.ln-most-read-item {
   display: grid;
   grid-template-columns: minmax(220px, 310px) minmax(0, 1fr);
   gap: 22px;
@@ -1040,18 +1040,18 @@ main#quarto-document-content.content {
   cursor: pointer;
   transition: opacity 0.16s ease;
 }
-.jet-most-read-item:first-child {
+.ln-most-read-item:first-child {
   padding-top: 8px;
 }
-.jet-most-read-item:last-child {
+.ln-most-read-item:last-child {
   border-bottom: none;
 }
-.jet-most-read-item:hover .jet-most-read-title {
+.ln-most-read-item:hover .ln-most-read-title {
   color: #9a6c11;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.jet-most-read-photo {
+.ln-most-read-photo {
   width: 100%;
   aspect-ratio: 16 / 10;
   height: auto;
@@ -1060,20 +1060,20 @@ main#quarto-document-content.content {
   background: #e2e8f0;
   display: block;
 }
-.jet-most-read-body {
+.ln-most-read-body {
   display: flex;
   flex-direction: column;
   gap: 6px;
   min-width: 0;
 }
-.jet-most-read-kicker {
+.ln-most-read-kicker {
   font-size: 0.78rem;
   font-weight: 700;
   color: #334155;
   letter-spacing: 0.01em;
 }
-.jet-most-read-title {
-  font-family: var(--jet-sans);
+.ln-most-read-title {
+  font-family: var(--ln-sans);
   font-size: 1.24rem;
   font-weight: 800;
   line-height: 1.25;
@@ -1081,7 +1081,7 @@ main#quarto-document-content.content {
   margin: 0;
   transition: color 0.15s ease;
 }
-.jet-most-read-snippet {
+.ln-most-read-snippet {
   margin: 2px 0 0 0;
   font-size: 0.87rem;
   line-height: 1.48;
@@ -1090,142 +1090,142 @@ main#quarto-document-content.content {
   align-items: flex-start;
   gap: 7px;
 }
-.jet-most-read-bullet {
+.ln-most-read-bullet {
   color: #9a6c11;
   font-weight: 900;
   line-height: 1.35;
   flex-shrink: 0;
 }
-.jet-most-read-meta {
+.ln-most-read-meta {
   font-size: 0.74rem;
   color: #64748b;
   margin-top: 4px;
 }
 @media (max-width: 720px) {
-  .jet-most-read-item {
+  .ln-most-read-item {
     grid-template-columns: 1fr;
     gap: 12px;
   }
-  .jet-most-read-title {
+  .ln-most-read-title {
     font-size: 1.08rem;
   }
 }
 
 /* ==============================================================================
    TESTE TEMPORÁRIO: BASE PLANA ÚNICA (SEM CARDS FLUTUANTES)
-   Para reverter aos cards flutuantes, basta remover a classe `jet-flat-test`.
+   Para reverter aos cards flutuantes, basta remover a classe `ln-flat-test`.
    ============================================================================== */
-html:has(body.jet-flat-test),
-body.jet-flat-test {
+html:has(body.ln-flat-test),
+body.ln-flat-test {
   background-color: #ffffff !important;
 }
-body.jet-flat-test .jet-eco-topbar {
+body.ln-flat-test .ln-eco-topbar {
   background: #ffffff !important;
   backdrop-filter: none !important;
   border-bottom: 1px solid #cbd5e1 !important;
 }
-body.jet-flat-test .jet-feed-head {
+body.ln-flat-test .ln-feed-head {
   border-bottom: 1px solid #cbd5e1;
 }
-body.jet-flat-test .jet-news-rail {
+body.ln-flat-test .ln-news-rail {
   background: transparent;
   border: none;
-  border-top: 2px solid var(--jet-navy);
+  border-top: 2px solid var(--ln-navy);
   border-right: 1px solid #e2e8f0;
   border-radius: 0;
   box-shadow: none;
   padding: 12px 16px 12px 0;
 }
-body.jet-flat-test .jet-news-nav-item {
+body.ln-flat-test .ln-news-nav-item {
   background: transparent;
   border: none;
   border-bottom: 1px solid #e2e8f0;
   border-radius: 0;
   padding: 10px 22px 10px 6px;
 }
-body.jet-flat-test .jet-news-nav-item:hover {
+body.ln-flat-test .ln-news-nav-item:hover {
   background: #f8fafc;
 }
-body.jet-flat-test .jet-news-nav-item.active {
+body.ln-flat-test .ln-news-nav-item.active {
   background: #f1f5f9;
-  color: var(--jet-navy);
-  box-shadow: inset 3px 0 0 var(--jet-gold);
+  color: var(--ln-navy);
+  box-shadow: inset 3px 0 0 var(--ln-gold);
 }
-body.jet-flat-test .jet-news-nav-item.active .jet-news-nav-title {
-  color: var(--jet-navy);
+body.ln-flat-test .ln-news-nav-item.active .ln-news-nav-title {
+  color: var(--ln-navy);
 }
-body.jet-flat-test .jet-news-nav-item.active .jet-news-nav-tag {
-  color: var(--jet-gold-deep);
+body.ln-flat-test .ln-news-nav-item.active .ln-news-nav-tag {
+  color: var(--ln-gold-deep);
 }
-body.jet-flat-test .jet-news-nav-item.active .jet-news-nav-date {
+body.ln-flat-test .ln-news-nav-item.active .ln-news-nav-date {
   color: #475569;
 }
-body.jet-flat-test .jet-mag-sheet {
+body.ln-flat-test .ln-mag-sheet {
   background: transparent;
   border: none;
   border-radius: 0;
   box-shadow: none;
 }
-body.jet-flat-test .jet-mag-topbar {
+body.ln-flat-test .ln-mag-topbar {
   background: transparent;
   padding-left: 0;
   padding-right: 0;
   border-bottom: 1px solid #cbd5e1;
 }
-body.jet-flat-test .jet-mag-core-header {
+body.ln-flat-test .ln-mag-core-header {
   padding-left: 0;
   padding-right: 0;
 }
-body.jet-flat-test .jet-mag-blocks-wrap {
+body.ln-flat-test .ln-mag-blocks-wrap {
   padding-left: 0;
   padding-right: 0;
 }
-body.jet-flat-test .jet-mag-tags-band {
+body.ln-flat-test .ln-mag-tags-band {
   padding-left: 0;
   padding-right: 0;
 }
-body.jet-flat-test .jet-mag-footer {
+body.ln-flat-test .ln-mag-footer {
   background: transparent;
   padding-left: 0;
   padding-right: 0;
   border-top: 1px solid #cbd5e1;
 }
 @media (max-width: 1020px) {
-  body.jet-flat-test .jet-news-rail {
+  body.ln-flat-test .ln-news-rail {
     border-right: none;
     border-bottom: 1px solid #cbd5e1;
     padding: 12px 0 16px 0;
   }
 }
 </style>
-<link rel="stylesheet" href="assets/jet_mobile.css" />
-<link rel="stylesheet" href="assets/jet_platform.css" />
+<link rel="stylesheet" href="assets/ln_mobile.css" />
+<link rel="stylesheet" href="assets/ln_platform.css" />
 
 
-<header class="jet-eco-topbar">
-  <div class="jet-eco-topbar-inner">
-    <a href="index.html" class="jet-eco-brand">
-      <span class="jet-monogram-badge" aria-hidden="true">JET</span>
-      <div class="jet-eco-brand-txt">
-        <strong>Jornal Econômico do Tocantins</strong>
+<header class="ln-eco-topbar">
+  <div class="ln-eco-topbar-inner">
+    <a href="index.html" class="ln-eco-brand">
+      <span class="ln-monogram-badge" aria-hidden="true">LN</span>
+      <div class="ln-eco-brand-txt">
+        <strong>Lastro Norte</strong>
         <span>Inteligência Agropecuária &amp; Econômica</span>
       </div>
     </a>
-    <nav class="jet-eco-nav" aria-label="Navegação Principal JET">
-      <a href="index.html" class="jet-eco-tab">Início</a>
-      <a href="news.html" class="jet-eco-tab active">Feed</a>
-      <a href="boletins.html" class="jet-eco-tab">Boletins</a>
-      <a href="index.html#banco-de-dados" class="jet-eco-tab">Banco de Dados</a>
-      <a href="agro.html" class="jet-eco-tab">
-        <svg class="jet-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <nav class="ln-eco-nav" aria-label="Navegação Principal Lastro Norte">
+      <a href="index.html" class="ln-eco-tab">Início</a>
+      <a href="news.html" class="ln-eco-tab active">Feed</a>
+      <a href="boletins.html" class="ln-eco-tab">Boletins</a>
+      <a href="index.html#banco-de-dados" class="ln-eco-tab">Banco de Dados</a>
+      <a href="agro.html" class="ln-eco-tab">
+        <svg class="ln-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 22V10"></path>
           <path d="M12 14c-4 0-7-3-7-7 4 0 7 3 7 7z"></path>
           <path d="M12 11c4 0 7-3 7-7-4 0-7 3-7 7z"></path>
         </svg>
         <span>Painel Agropecuário</span>
       </a>
-      <a href="index.html#painel" class="jet-eco-tab">
-        <svg class="jet-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <a href="index.html#painel" class="ln-eco-tab">
+        <svg class="ln-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="3"></rect>
           <line x1="8" y1="16" x2="8" y2="11"></line>
           <line x1="12" y1="16" x2="12" y2="7"></line>
@@ -1237,61 +1237,61 @@ body.jet-flat-test .jet-mag-footer {
   </div>
 </header>
 
-<section class="jet-feed-head">
-  <a href="index.html" class="jet-eco-brand">
-    <span class="jet-monogram-badge" aria-hidden="true">JET</span>
-    <div class="jet-eco-brand-txt">
-      <strong>Jornal Econômico do Tocantins</strong>
+<section class="ln-feed-head">
+  <a href="index.html" class="ln-eco-brand">
+    <span class="ln-monogram-badge" aria-hidden="true">LN</span>
+    <div class="ln-eco-brand-txt">
+      <strong>Lastro Norte</strong>
       <span>Inteligência Agropecuária &amp; Econômica</span>
     </div>
   </a>
-  <div class="jet-feed-head-editorial">
+  <div class="ln-feed-head-editorial">
     <small>Caderno Editorial &nbsp;·&nbsp; Revista Digital</small>
     <h1>Feed Analítico</h1>
   </div>
 </section>
 
-<div class="jet-feed-workspace">
-  <div class="jet-news-rail" role="navigation" aria-label="Lista de notícias do Feed">
+<div class="ln-feed-workspace">
+  <div class="ln-news-rail" role="navigation" aria-label="Lista de notícias do Feed">
     <div>
-      <h2 class="jet-rail-title">Outras Notícias do Feed</h2>
+      <h2 class="ln-rail-title">Outras Notícias do Feed</h2>
       <span style="font-size:0.74rem;color:#64748b;">Filtre por tema ou clique para alternar a matéria</span>
     </div>
-    <input type="search" id="feed-busca-input" class="jet-rail-search" placeholder="Buscar por título, autor ou assunto..." aria-label="Buscar notícias do Feed" />
-    <select id="feed-tema-select" class="jet-rail-tema-select" aria-label="Filtrar por Tema">
+    <input type="search" id="feed-busca-input" class="ln-rail-search" placeholder="Buscar por título, autor ou assunto..." aria-label="Buscar notícias do Feed" />
+    <select id="feed-tema-select" class="ln-rail-tema-select" aria-label="Filtrar por Tema">
       <option value="ALL">Todos os temas</option>
     </select>
-    <div class="jet-topic-pills" id="feed-topic-pills"></div>
-    <div class="jet-news-nav-list" id="feed-nav-list"></div>
+    <div class="ln-topic-pills" id="feed-topic-pills"></div>
+    <div class="ln-news-nav-list" id="feed-nav-list"></div>
   </div>
 
-  <div class="jet-feed-center-col">
-    <div class="jet-feed-stage" id="feed-stage"></div>
-    <div id="jet-inline-sub-feed"></div>
-    <section class="jet-most-read-wrap" id="feed-most-read" aria-label="Mais lidas na semana"></section>
+  <div class="ln-feed-center-col">
+    <div class="ln-feed-stage" id="feed-stage"></div>
+    <div id="ln-inline-sub-feed"></div>
+    <section class="ln-most-read-wrap" id="feed-most-read" aria-label="Mais lidas na semana"></section>
   </div>
 
-  <div class="jet-feed-right-rail" role="complementary" aria-label="Menu do Portal e Navegação">
-    <div class="jet-right-card jet-right-portal-card">
+  <div class="ln-feed-right-rail" role="complementary" aria-label="Menu do Portal e Navegação">
+    <div class="ln-right-card ln-right-portal-card">
       <div>
-        <h2 class="jet-rail-title" style="font-size:0.96rem;">Explorar Portal</h2>
+        <h2 class="ln-rail-title" style="font-size:0.96rem;">Explorar Portal</h2>
         <span style="font-size:0.72rem;color:#64748b;">Acesse os painéis e módulos</span>
       </div>
-      <nav class="jet-right-portal-nav" aria-label="Menu Lateral do Portal">
-        <a href="index.html" class="jet-eco-tab">Início</a>
-        <a href="news.html" class="jet-eco-tab active">Feed</a>
-        <a href="boletins.html" class="jet-eco-tab">Boletins</a>
-        <a href="index.html#banco-de-dados" class="jet-eco-tab">Banco de Dados</a>
-        <a href="agro.html" class="jet-eco-tab">
-          <svg class="jet-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <nav class="ln-right-portal-nav" aria-label="Menu Lateral do Portal">
+        <a href="index.html" class="ln-eco-tab">Início</a>
+        <a href="news.html" class="ln-eco-tab active">Feed</a>
+        <a href="boletins.html" class="ln-eco-tab">Boletins</a>
+        <a href="index.html#banco-de-dados" class="ln-eco-tab">Banco de Dados</a>
+        <a href="agro.html" class="ln-eco-tab">
+          <svg class="ln-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 22V10"></path>
             <path d="M12 14c-4 0-7-3-7-7 4 0 7 3 7 7z"></path>
             <path d="M12 11c4 0 7-3 7-7-4 0-7 3 7 7z"></path>
           </svg>
           <span>Painel Agropecuário</span>
         </a>
-        <a href="index.html#painel" class="jet-eco-tab">
-          <svg class="jet-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <a href="index.html#painel" class="ln-eco-tab">
+          <svg class="ln-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="3"></rect>
             <line x1="8" y1="16" x2="8" y2="11"></line>
             <line x1="12" y1="16" x2="12" y2="7"></line>
@@ -1302,21 +1302,21 @@ body.jet-flat-test .jet-mag-footer {
       </nav>
     </div>
 
-    <div class="jet-right-card gold-top jet-right-nav-card">
+    <div class="ln-right-card gold-top ln-right-nav-card">
       <div>
-        <h2 class="jet-rail-title" style="font-size:0.96rem;">Edições &amp; Boletins</h2>
+        <h2 class="ln-rail-title" style="font-size:0.96rem;">Edições &amp; Boletins</h2>
         <span style="font-size:0.72rem;color:#64748b;">Alterne entre matérias do Feed</span>
       </div>
-      <div class="jet-right-pager-row">
-        <button type="button" class="jet-feed-pager-btn" id="btn-feed-prev">← Anterior</button>
-        <button type="button" class="jet-feed-pager-btn" id="btn-feed-next">Próxima →</button>
+      <div class="ln-right-pager-row">
+        <button type="button" class="ln-feed-pager-btn" id="btn-feed-prev">← Anterior</button>
+        <button type="button" class="ln-feed-pager-btn" id="btn-feed-next">Próxima →</button>
       </div>
-      <a href="boletins.html" class="jet-right-boletins-cta">Ver Boletins PDF 16:9 →</a>
+      <a href="boletins.html" class="ln-right-boletins-cta">Ver Boletins PDF 16:9 →</a>
     </div>
   </div>
 </div>
 
-<script id="jet-feed-fallback-json" type="application/json">
+<script id="ln-feed-fallback-json" type="application/json">
 [
   {
     "id": "2026-11-30_safra_conab_lspa",
@@ -1325,7 +1325,7 @@ body.jet-flat-test .jet-mag-footer {
     "data_iso": "2026-11-30",
     "data_extenso": "30 de Novembro de 2026",
     "autor": "Lorenzo Costa & Tarcisio Iago",
-    "cargo_autor": "Economistas JET",
+    "cargo_autor": "Economistas Lastro Norte",
     "titulo": "Sucessão Soja-Milho 2ª Safra Eleva Produção do Tocantins ao Recorde de 9,23 Milhões de Toneladas",
     "subtitulo": "Ganho de escala produtiva por hectare supera a expansão física de área colhida na última década e consolida os polos agrícolas tocantinenses no corredor exportador do Arco Norte.",
     "capa_url": "feed/imagens/soja_colheita_to.jpg",
@@ -1348,7 +1348,7 @@ body.jet-flat-test .jet-mag-footer {
           "overlayTitulo": "Safra Tocantinense Supera Marca de 9,23 Mi de Toneladas",
           "usarOverlay": true,
           "legenda": "Colheita mecanizada em talhões de dupla safra nos polos de Campos Lindos, Porto Nacional e Pedro Afonso.",
-          "fonte": "Acervo JET"
+          "fonte": "Acervo Lastro Norte"
         },
         "minHeight": 290
       },
@@ -1378,7 +1378,7 @@ body.jet-flat-test .jet-mag-footer {
           "overlayTitulo": "",
           "usarOverlay": false,
           "legenda": "Ampliação da capacidade estática de armazenagem e terminais ferroviários reduz o frete rural na entressafra.",
-          "fonte": "Acervo JET"
+          "fonte": "Acervo Lastro Norte"
         },
         "minHeight": 220
       },
@@ -1430,9 +1430,9 @@ body.jet-flat-test .jet-mag-footer {
     "data_iso": "2026-11-28",
     "data_extenso": "28 de Novembro de 2026",
     "autor": "Lorenzo Costa & Tarcisio Iago",
-    "cargo_autor": "Economistas JET",
+    "cargo_autor": "Economistas Lastro Norte",
     "titulo": "Agropecuária Responde por 95,2% da Pauta Exportadora e Projeta US$ 3,69 Bilhões até 2030",
-    "subtitulo": "Índices próprios do ICEX-Agro JET mostram sustentação de receitas cambiais mesmo após oscilações nos preços internacionais das commodities agrícolas e proteicas.",
+    "subtitulo": "Índices próprios do ICEX-Agro Lastro Norte mostram sustentação de receitas cambiais mesmo após oscilações nos preços internacionais das commodities agrícolas e proteicas.",
     "capa_url": "feed/imagens/exportacao_porto_graos.jpg",
     "tags": [
       "Comércio Exterior",
@@ -1453,7 +1453,7 @@ body.jet-flat-test .jet-mag-footer {
           "overlayTitulo": "Panorama Exportador Tocantinense",
           "usarOverlay": true,
           "legenda": "Embarque graneleiro para os mercados asiático e europeu consolida superávit comercial líquido do setor primário.",
-          "fonte": "Acervo JET"
+          "fonte": "Acervo Lastro Norte"
         },
         "minHeight": 290
       },
@@ -1473,7 +1473,7 @@ body.jet-flat-test .jet-mag-footer {
         "tipo": "texto",
         "colSpan": 6,
         "dados": {
-          "html": "<p><strong>Dinâmica de Preço, Quantum e Receita no ICEX-Agro<\/strong><\/p><p>Segundo o indicador proprietário ICEX-Agro JET (base fixa 2019 = 100), o índice de receita externa atingiu 233,1 pontos em 2026, apoiado fortemente pela expansão física do volume embarcado (Índice de Quantum em 171,4 pontos) frente a um índice de preços médios de 136,1 pontos.<\/p><p>Na ponta importadora, as compras externas do agronegócio permanecem concentradas em fertilizantes NPK, defensivos agrícolas e componentes mecânicos, preservando elevado saldo comercial líquido ao Estado em todos os doze meses analisados.<\/p>"
+          "html": "<p><strong>Dinâmica de Preço, Quantum e Receita no ICEX-Agro<\/strong><\/p><p>Segundo o indicador proprietário ICEX-Agro Lastro Norte (base fixa 2019 = 100), o índice de receita externa atingiu 233,1 pontos em 2026, apoiado fortemente pela expansão física do volume embarcado (Índice de Quantum em 171,4 pontos) frente a um índice de preços médios de 136,1 pontos.<\/p><p>Na ponta importadora, as compras externas do agronegócio permanecem concentradas em fertilizantes NPK, defensivos agrícolas e componentes mecânicos, preservando elevado saldo comercial líquido ao Estado em todos os doze meses analisados.<\/p>"
         },
         "isLead": true
       },
@@ -1496,7 +1496,7 @@ body.jet-flat-test .jet-mag-footer {
           "overlayTitulo": "",
           "usarOverlay": false,
           "legenda": "Movimentação conteinerizada de carnes bovinas e subprodutos amplia diversificação geográfica de destinos.",
-          "fonte": "Acervo JET"
+          "fonte": "Acervo Lastro Norte"
         },
         "minHeight": 220
       },
@@ -1526,7 +1526,7 @@ body.jet-flat-test .jet-mag-footer {
     "data_iso": "2026-11-26",
     "data_extenso": "26 de Novembro de 2026",
     "autor": "Tarcisio Iago & Lorenzo Costa",
-    "cargo_autor": "Economistas JET",
+    "cargo_autor": "Economistas Lastro Norte",
     "titulo": "Rebanho Bovino Atinge 11,53 Milhões de Cabeças e Cadeia de Proteína Integra Carne, Leite e Ovos",
     "subtitulo": "Dados combinados da PPM, Abate Frigorífico, Leite Industrial (PTL) e Ovos Comerciais (POG) revelam maior conversão de grãos em proteína animal dentro do Estado.",
     "capa_url": "feed/imagens/pecuaria_bovinos_to.jpg",
@@ -1549,7 +1549,7 @@ body.jet-flat-test .jet-mag-footer {
           "overlayTitulo": "Intensificação Pecuária no Tocantins",
           "usarOverlay": false,
           "legenda": "Rebanho bovino tocantinense cresce com ganhos de lotação por hectare e maior giro frigorífico trimestral.",
-          "fonte": "Acervo JET"
+          "fonte": "Acervo Lastro Norte"
         },
         "minHeight": 290
       },
@@ -1600,7 +1600,7 @@ body.jet-flat-test .jet-mag-footer {
           "overlayTitulo": "",
           "usarOverlay": false,
           "legenda": "Bacias leiteiras monitoradas pela PTL e granjas comerciais da POG ampliam a oferta regional de proteína.",
-          "fonte": "Acervo JET"
+          "fonte": "Acervo Lastro Norte"
         },
         "minHeight": 220
       },
@@ -1622,7 +1622,7 @@ body.jet-flat-test .jet-mag-footer {
     "data_iso": "2026-11-24",
     "data_extenso": "24 de Novembro de 2026",
     "autor": "Lorenzo Costa",
-    "cargo_autor": "Economista JET",
+    "cargo_autor": "Economista Lastro Norte",
     "titulo": "Silvicultura e Extração Vegetal Somam R$ 183,4 Milhões com Expansão de Florestas Plantadas",
     "subtitulo": "Levantamento anual da PEVS/IBGE destaca 132,8 mil hectares de florestas comerciais ao lado das cadeias tradicionais do babaçu e da bioeconomia do Cerrado.",
     "capa_url": "feed/imagens/silvicultura_eucalipto_to.jpg",
@@ -1655,7 +1655,7 @@ body.jet-flat-test .jet-mag-footer {
           "overlayTitulo": "Base Florestal Plantada no Tocantins",
           "usarOverlay": false,
           "legenda": "Talhões de eucalipto voltados para energia industrial, celulose e madeira tratada compõem a fronteira florestal estadual.",
-          "fonte": "Acervo JET"
+          "fonte": "Acervo Lastro Norte"
         },
         "minHeight": 290
       },
@@ -1688,7 +1688,7 @@ body.jet-flat-test .jet-mag-footer {
           "overlayTitulo": "",
           "usarOverlay": false,
           "legenda": "Extrativismo sustentável de amêndoas de babaçu, pequi e produtos não madeireiros gera renda em comunidades rurais.",
-          "fonte": "Acervo JET"
+          "fonte": "Acervo Lastro Norte"
         },
         "minHeight": 220
       },
@@ -1718,7 +1718,7 @@ body.jet-flat-test .jet-mag-footer {
     "data_iso": "2026-11-22",
     "data_extenso": "22 de Novembro de 2026",
     "autor": "Tarcisio Iago",
-    "cargo_autor": "Economista JET",
+    "cargo_autor": "Economista Lastro Norte",
     "titulo": "Agropecuária Mantém 31,8 Mil Vínculos Formais e Supera 3,78 Mil Empresas Rurais Ativas no Estado",
     "subtitulo": "Sazonalidade de entressafra ajusta contratações no Novo CAGED enquanto o estoque de CNPJs na Seção A da CNAE registra crescimento líquido positivo.",
     "capa_url": "feed/imagens/emprego_agro_tecnologia.jpg",
@@ -1750,7 +1750,7 @@ body.jet-flat-test .jet-mag-footer {
           "overlayTitulo": "Modernização e Qualificação no Trabalho Rural",
           "usarOverlay": false,
           "legenda": "Operação mecanizada e agricultura de precisão elevam o salário médio inicial nas propriedades rurais do Tocantins.",
-          "fonte": "Acervo JET"
+          "fonte": "Acervo Lastro Norte"
         },
         "minHeight": 290
       },
@@ -1784,7 +1784,7 @@ body.jet-flat-test .jet-mag-footer {
           "overlayTitulo": "",
           "usarOverlay": false,
           "legenda": "Formalização empresarial na agropecuária reflete maior profissionalização societária e acesso ao crédito rural.",
-          "fonte": "Acervo JET"
+          "fonte": "Acervo Lastro Norte"
         },
         "minHeight": 220
       },
@@ -1811,8 +1811,8 @@ body.jet-flat-test .jet-mag-footer {
 </script>
 <script>
 /* ==============================================================================
-   JORNAL ECONÔMICO DO TOCANTINS (JET) — RENDERIZADOR UNIVERSAL DE FEEDS (JS)
-   Compartilhado entre o Site Público (news.html) e o JET Feed Studio
+   LASTRO NORTE — RENDERIZADOR UNIVERSAL DE FEEDS (JS)
+   Compartilhado entre o Site Público (news.html) e o Lastro Norte Studio
    Suporta os 11 Layouts (01–10 Revista + 11 Padrão Jornal) e Blocos Livres 12-Col
    ============================================================================== */
 
@@ -1832,13 +1832,13 @@ body.jet-flat-test .jet-mag-footer {
   ];
 
   const AUTHORS_PRESETS = [
-    { nome: "Lorenzo Costa", cargo: "Economista / Analista de Dados JET" },
-    { nome: "Tarcisio Iago", cargo: "Economista JET" },
-    { nome: "Gustavo Guimarães", cargo: "Graduado em Direito / Análise Institucional JET" },
-    { nome: "Lorenzo Costa & Tarcisio Iago", cargo: "Economistas JET" },
-    { nome: "Lorenzo Costa & Gustavo Guimarães", cargo: "Economia & Análise Institucional JET" },
-    { nome: "Gustavo Guimarães & Tarcisio Iago", cargo: "Análise Institucional & Economia JET" },
-    { nome: "Equipe Econômica JET", cargo: "Jornal Econômico do Tocantins" }
+    { nome: "Lorenzo Costa", cargo: "Economista / Analista de Dados Lastro Norte" },
+    { nome: "Tarcisio Iago", cargo: "Economista Lastro Norte" },
+    { nome: "Gustavo Guimarães", cargo: "Graduado em Direito / Análise Institucional Lastro Norte" },
+    { nome: "Lorenzo Costa & Tarcisio Iago", cargo: "Economistas Lastro Norte" },
+    { nome: "Lorenzo Costa & Gustavo Guimarães", cargo: "Economia & Análise Institucional Lastro Norte" },
+    { nome: "Gustavo Guimarães & Tarcisio Iago", cargo: "Análise Institucional & Economia Lastro Norte" },
+    { nome: "Equipe Econômica Lastro Norte", cargo: "Lastro Norte" }
   ];
 
   let uidCounter = 1;
@@ -2138,7 +2138,7 @@ body.jet-flat-test .jet-mag-footer {
       data_iso: new Date().toISOString().slice(0, 10),
       data_extenso: formatDatePt(new Date().toISOString().slice(0, 10)),
       autor: "",
-      cargo_autor: "Economista JET",
+      cargo_autor: "Economista Lastro Norte",
       titulo: "",
       subtitulo: "",
       capa_url: "",
@@ -2202,8 +2202,8 @@ body.jet-flat-test .jet-mag-footer {
   const chartInstances = new Map();
 
   // Plugin leve do Chart.js para exibir sempre rótulos numéricos sobre barras/pontos
-  const jetValueLabelsPlugin = {
-    id: "jetValueLabels",
+  const lnValueLabelsPlugin = {
+    id: "lnValueLabels",
     afterDatasetsDraw(chart) {
       const ctx = chart.ctx;
       const chartType = chart.config.type;
@@ -2297,7 +2297,7 @@ body.jet-flat-test .jet-mag-footer {
           }
         }
       },
-      plugins: [jetValueLabelsPlugin]
+      plugins: [lnValueLabelsPlugin]
     });
     chartInstances.set(canvasEl, instance);
   }
@@ -2310,23 +2310,23 @@ body.jet-flat-test .jet-mag-footer {
     switch (blk.tipo) {
       case "texto": {
         const html = sanitizeRichHtml(d.html || "");
-        const leadCls = blk.isLead ? " jet-is-lead" : "";
+        const leadCls = blk.isLead ? " ln-is-lead" : "";
         if (editable) {
-          return `<div class="jet-blk-texto${leadCls} jet-ed-rich" contenteditable="true" data-field="html" data-placeholder="Digite os parágrafos da análise econômica aqui (selecione o texto para formatar)...">${html}</div>`;
+          return `<div class="ln-blk-texto${leadCls} ln-ed-rich" contenteditable="true" data-field="html" data-placeholder="Digite os parágrafos da análise econômica aqui (selecione o texto para formatar)...">${html}</div>`;
         }
-        return `<div class="jet-blk-texto${leadCls}">${html || "<p></p>"}</div>`;
+        return `<div class="ln-blk-texto${leadCls}">${html || "<p></p>"}</div>`;
       }
 
       case "intertitulo": {
         if (editable) {
           return `
-            <div class="jet-blk-intertitulo">
-              <h3 contenteditable="true" class="jet-ed-inline" data-field="titulo" data-placeholder="Digite o intertítulo da seção...">${escHtml(d.titulo || "")}</h3>
-              ${d.subtitulo !== undefined ? `<p contenteditable="true" class="jet-ed-inline" data-field="subtitulo" data-placeholder="Subtítulo opcional da seção...">${escHtml(d.subtitulo || "")}</p>` : ""}
+            <div class="ln-blk-intertitulo">
+              <h3 contenteditable="true" class="ln-ed-inline" data-field="titulo" data-placeholder="Digite o intertítulo da seção...">${escHtml(d.titulo || "")}</h3>
+              ${d.subtitulo !== undefined ? `<p contenteditable="true" class="ln-ed-inline" data-field="subtitulo" data-placeholder="Subtítulo opcional da seção...">${escHtml(d.subtitulo || "")}</p>` : ""}
             </div>`;
         }
         return `
-          <div class="jet-blk-intertitulo">
+          <div class="ln-blk-intertitulo">
             <h3>${escHtml(d.titulo || "")}</h3>
             ${d.subtitulo ? `<p>${escHtml(d.subtitulo)}</p>` : ""}
           </div>`;
@@ -2339,21 +2339,21 @@ body.jet-flat-test .jet-mag-footer {
         const hasOverlay = !!(d.usarOverlay && (d.overlayTitulo || editable));
         const innerImg = src
           ? `<img src="${escHtml(src)}" alt="${escHtml(d.legenda || "Imagem da matéria")}" loading="lazy" decoding="async" style="object-position:${escHtml(focusPos)};" />`
-          : `<div class="jet-blk-imagem-empty"><span>Nenhuma imagem selecionada</span><small>${editable ? "Use o botão 'Enviar Imagem do PC' no painel do bloco ou clique para escolher" : ""}</small></div>`;
+          : `<div class="ln-blk-imagem-empty"><span>Nenhuma imagem selecionada</span><small>${editable ? "Use o botão 'Enviar Imagem do PC' no painel do bloco ou clique para escolher" : ""}</small></div>`;
         const overlayHtml = hasOverlay
-          ? `<div class="jet-blk-imagem-overlay">${editable
-              ? `<h4 contenteditable="true" class="jet-ed-inline" style="pointer-events:auto;width:100%;" data-field="overlayTitulo" data-placeholder="Título sobreposto na imagem...">${escHtml(d.overlayTitulo || "")}</h4>`
+          ? `<div class="ln-blk-imagem-overlay">${editable
+              ? `<h4 contenteditable="true" class="ln-ed-inline" style="pointer-events:auto;width:100%;" data-field="overlayTitulo" data-placeholder="Título sobreposto na imagem...">${escHtml(d.overlayTitulo || "")}</h4>`
               : `<h4>${escHtml(d.overlayTitulo || "")}</h4>`
             }</div>`
           : "";
         const capHtml = editable
-          ? `<div class="jet-blk-imagem-caption"><span contenteditable="true" class="jet-ed-inline" data-field="legenda" data-placeholder="Legenda da imagem...">${escHtml(d.legenda || "")}</span> · <span contenteditable="true" class="jet-ed-inline jet-blk-imagem-fonte" data-field="fonte" data-placeholder="Foto: Crédito / Fonte">${escHtml(d.fonte || "")}</span></div>`
+          ? `<div class="ln-blk-imagem-caption"><span contenteditable="true" class="ln-ed-inline" data-field="legenda" data-placeholder="Legenda da imagem...">${escHtml(d.legenda || "")}</span> · <span contenteditable="true" class="ln-ed-inline ln-blk-imagem-fonte" data-field="fonte" data-placeholder="Foto: Crédito / Fonte">${escHtml(d.fonte || "")}</span></div>`
           : ((d.legenda || d.fonte)
-              ? `<div class="jet-blk-imagem-caption">${escHtml(d.legenda || "")}${d.legenda && d.fonte ? " — " : ""}${d.fonte ? `<span class="jet-blk-imagem-fonte">${escHtml(d.fonte)}</span>` : ""}</div>`
+              ? `<div class="ln-blk-imagem-caption">${escHtml(d.legenda || "")}${d.legenda && d.fonte ? " — " : ""}${d.fonte ? `<span class="ln-blk-imagem-fonte">${escHtml(d.fonte)}</span>` : ""}</div>`
               : "");
         return `
-          <div class="jet-blk-imagem">
-            <div class="jet-blk-imagem-frame" style="${hStyle}">${innerImg}${overlayHtml}</div>
+          <div class="ln-blk-imagem">
+            <div class="ln-blk-imagem-frame" style="${hStyle}">${innerImg}${overlayHtml}</div>
             ${capHtml}
           </div>`;
       }
@@ -2363,28 +2363,28 @@ body.jet-flat-test .jet-mag-footer {
         const bodyHtml = sanitizeRichHtml(d.html || "");
         if (editable) {
           return `
-            <div class="jet-blk-caixa estilo-${escHtml(est)}">
-              <h4 contenteditable="true" class="jet-ed-inline" data-field="titulo" data-placeholder="Título da caixa destacada...">${escHtml(d.titulo || "")}</h4>
-              <div class="jet-blk-caixa-body jet-ed-rich" contenteditable="true" data-field="html" data-placeholder="Escreva pontos-chave ou informações de destaque...">${bodyHtml}</div>
+            <div class="ln-blk-caixa estilo-${escHtml(est)}">
+              <h4 contenteditable="true" class="ln-ed-inline" data-field="titulo" data-placeholder="Título da caixa destacada...">${escHtml(d.titulo || "")}</h4>
+              <div class="ln-blk-caixa-body ln-ed-rich" contenteditable="true" data-field="html" data-placeholder="Escreva pontos-chave ou informações de destaque...">${bodyHtml}</div>
             </div>`;
         }
         return `
-          <div class="jet-blk-caixa estilo-${escHtml(est)}">
+          <div class="ln-blk-caixa estilo-${escHtml(est)}">
             ${d.titulo ? `<h4>${escHtml(d.titulo)}</h4>` : ""}
-            <div class="jet-blk-caixa-body">${bodyHtml}</div>
+            <div class="ln-blk-caixa-body">${bodyHtml}</div>
           </div>`;
       }
 
       case "citacao": {
         if (editable) {
           return `
-            <div class="jet-blk-citacao">
-              <blockquote contenteditable="true" class="jet-ed-inline" data-field="texto" data-placeholder="Digite uma citação ou frase de destaque...">${escHtml(d.texto || "")}</blockquote>
-              <cite contenteditable="true" class="jet-ed-inline" data-field="autor" data-placeholder="Fonte ou autor da citação (opcional)...">${escHtml(d.autor || "")}</cite>
+            <div class="ln-blk-citacao">
+              <blockquote contenteditable="true" class="ln-ed-inline" data-field="texto" data-placeholder="Digite uma citação ou frase de destaque...">${escHtml(d.texto || "")}</blockquote>
+              <cite contenteditable="true" class="ln-ed-inline" data-field="autor" data-placeholder="Fonte ou autor da citação (opcional)...">${escHtml(d.autor || "")}</cite>
             </div>`;
         }
         return `
-          <div class="jet-blk-citacao">
+          <div class="ln-blk-citacao">
             <blockquote>${escHtml(d.texto || "")}</blockquote>
             ${d.autor ? `<cite>${escHtml(d.autor)}</cite>` : ""}
           </div>`;
@@ -2394,32 +2394,32 @@ body.jet-flat-test .jet-mag-footer {
         const tm = d.tema || "azul";
         if (editable) {
           return `
-            <div class="jet-blk-kpi tema-${escHtml(tm)}">
-              <div class="jet-blk-kpi-val jet-ed-inline" contenteditable="true" data-field="valor" data-placeholder="0,0 Mi">${escHtml(d.valor || "")}</div>
-              <div class="jet-blk-kpi-lbl jet-ed-inline" contenteditable="true" data-field="rotulo" data-placeholder="Rótulo do indicador">${escHtml(d.rotulo || "")}</div>
-              <div class="jet-blk-kpi-delta jet-ed-inline" contenteditable="true" data-field="detalhe" data-placeholder="Variação ou contexto (opcional)">${escHtml(d.detalhe || "")}</div>
+            <div class="ln-blk-kpi tema-${escHtml(tm)}">
+              <div class="ln-blk-kpi-val ln-ed-inline" contenteditable="true" data-field="valor" data-placeholder="0,0 Mi">${escHtml(d.valor || "")}</div>
+              <div class="ln-blk-kpi-lbl ln-ed-inline" contenteditable="true" data-field="rotulo" data-placeholder="Rótulo do indicador">${escHtml(d.rotulo || "")}</div>
+              <div class="ln-blk-kpi-delta ln-ed-inline" contenteditable="true" data-field="detalhe" data-placeholder="Variação ou contexto (opcional)">${escHtml(d.detalhe || "")}</div>
             </div>`;
         }
         return `
-          <div class="jet-blk-kpi tema-${escHtml(tm)}">
-            <div class="jet-blk-kpi-val">${escHtml(d.valor || "")}</div>
-            <div class="jet-blk-kpi-lbl">${escHtml(d.rotulo || "")}</div>
-            ${d.detalhe ? `<div class="jet-blk-kpi-delta">${escHtml(d.detalhe)}</div>` : ""}
+          <div class="ln-blk-kpi tema-${escHtml(tm)}">
+            <div class="ln-blk-kpi-val">${escHtml(d.valor || "")}</div>
+            <div class="ln-blk-kpi-lbl">${escHtml(d.rotulo || "")}</div>
+            ${d.detalhe ? `<div class="ln-blk-kpi-delta">${escHtml(d.detalhe)}</div>` : ""}
           </div>`;
       }
 
       case "grafico": {
         const hBox = blk.minHeight ? `${Math.max(190, parseInt(blk.minHeight, 10) - 65)}px` : "230px";
         return `
-          <div class="jet-blk-grafico">
-            <div class="jet-blk-grafico-head">
+          <div class="ln-blk-grafico">
+            <div class="ln-blk-grafico-head">
               <h4>${escHtml(d.titulo || "Gráfico Analítico")}</h4>
-              ${d.unidade ? `<span class="jet-blk-grafico-unit">${escHtml(d.unidade)}</span>` : ""}
+              ${d.unidade ? `<span class="ln-blk-grafico-unit">${escHtml(d.unidade)}</span>` : ""}
             </div>
-            <div class="jet-blk-grafico-canvas-box" style="height:${hBox};">
+            <div class="ln-blk-grafico-canvas-box" style="height:${hBox};">
               <canvas data-chart-block="${escHtml(blk.id)}"></canvas>
             </div>
-            ${d.fonte ? `<div class="jet-blk-grafico-fonte">${escHtml(d.fonte)}</div>` : ""}
+            ${d.fonte ? `<div class="ln-blk-grafico-fonte">${escHtml(d.fonte)}</div>` : ""}
           </div>`;
       }
 
@@ -2429,26 +2429,26 @@ body.jet-flat-test .jet-mag-footer {
         const ths = cols.map(c => `<th>${escHtml(c)}</th>`).join("");
         const trs = rows.map(r => `<tr>${cols.map((_, ci) => `<td>${escHtml((r && r[ci]) || "")}</td>`).join("")}</tr>`).join("");
         return `
-          <div class="jet-blk-tabela">
+          <div class="ln-blk-tabela">
             ${d.titulo ? `<h4>${escHtml(d.titulo)}</h4>` : ""}
-            <div class="jet-blk-tabela-scroll">
+            <div class="ln-blk-tabela-scroll">
               <table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>
             </div>
-            ${d.fonte ? `<div class="jet-blk-tabela-fonte">${escHtml(d.fonte)}</div>` : ""}
+            ${d.fonte ? `<div class="ln-blk-tabela-fonte">${escHtml(d.fonte)}</div>` : ""}
           </div>`;
       }
 
       case "cta": {
         const txt = d.texto || "Explorar Painel Agropecuário →";
         const url = d.url || "agro.html";
-        return `<div class="jet-blk-cta-wrap"><a href="${escHtml(url)}" class="jet-mag-cta">${escHtml(txt)}</a></div>`;
+        return `<div class="ln-blk-cta-wrap"><a href="${escHtml(url)}" class="ln-mag-cta">${escHtml(txt)}</a></div>`;
       }
 
       case "divisor":
-        return `<hr class="jet-blk-divisor" />`;
+        return `<hr class="ln-blk-divisor" />`;
 
       default:
-        return `<div class="jet-blk-texto">${sanitizeRichHtml(d.html || "")}</div>`;
+        return `<div class="ln-blk-texto">${sanitizeRichHtml(d.html || "")}</div>`;
     }
   }
 
@@ -2485,9 +2485,9 @@ body.jet-flat-test .jet-mag-footer {
     const blocks = options.editable ? rawBlocks : rawBlocks.filter(b => !isBlockEmpty(b));
 
     const tagsHtml = tags.length > 0
-      ? `<div class="jet-mag-tags-band">
+      ? `<div class="ln-mag-tags-band">
            <h5>Assuntos Relacionados</h5>
-           <div class="jet-mag-tags-list">${tags.map(t => `<span class="jet-mag-tag-chip">${escHtml(t)}</span>`).join("")}</div>
+           <div class="ln-mag-tags-list">${tags.map(t => `<span class="ln-mag-tag-chip">${escHtml(t)}</span>`).join("")}</div>
          </div>`
       : "";
 
@@ -2497,43 +2497,43 @@ body.jet-flat-test .jet-mag-footer {
       if (options.renderBlockWrapper) {
         return options.renderBlockWrapper(blk, idx, span, inner);
       }
-      return `<div class="jet-blk-cell jet-col-${span}" data-block-id="${escHtml(blk.id)}">${inner}</div>`;
+      return `<div class="ln-blk-cell ln-col-${span}" data-block-id="${escHtml(blk.id)}">${inner}</div>`;
     }).join("\n");
 
     containerEl.innerHTML = `
-      <article class="jet-mag-sheet" data-layout="${escHtml(layoutId)}">
-        <div class="jet-mag-topbar">
-          <div class="jet-mag-topbar-brand">
-            <span class="jet-mag-mini-badge">JET</span>
-            <span>Jornal Econômico do Tocantins</span>
+      <article class="ln-mag-sheet" data-layout="${escHtml(layoutId)}">
+        <div class="ln-mag-topbar">
+          <div class="ln-mag-topbar-brand">
+            <span class="ln-mag-mini-badge">LN</span>
+            <span>Lastro Norte</span>
           </div>
-          <div class="jet-mag-topbar-meta">
-            <span class="jet-mag-tema-pill">${escHtml(tema)}</span>
+          <div class="ln-mag-topbar-meta">
+            <span class="ln-mag-tema-pill">${escHtml(tema)}</span>
             <span>${escHtml(dataExt)}</span>
           </div>
         </div>
-        <header class="jet-mag-core-header">
-          <h1 class="jet-mag-core-title">${escHtml(titulo)}</h1>
-          ${subtitulo ? `<p class="jet-mag-core-sub">${escHtml(subtitulo)}</p>` : ""}
-          <div class="jet-mag-core-byline">
+        <header class="ln-mag-core-header">
+          <h1 class="ln-mag-core-title">${escHtml(titulo)}</h1>
+          ${subtitulo ? `<p class="ln-mag-core-sub">${escHtml(subtitulo)}</p>` : ""}
+          <div class="ln-mag-core-byline">
             ${autor ? `<span>Por <strong>${escHtml(autor)}</strong>${cargo ? ` • ${escHtml(cargo)}` : ""}</span>` : ""}
             ${dataExt ? `<span>Publicado em ${escHtml(dataExt)}</span>` : ""}
           </div>
         </header>
-        <div class="jet-mag-blocks-wrap">
-          <div class="jet-mag-grid" data-jet-grid="true">
+        <div class="ln-mag-blocks-wrap">
+          <div class="ln-mag-grid" data-ln-grid="true">
             ${blocksHtml}
           </div>
         </div>
         ${tagsHtml}
-        <footer class="jet-mag-footer">
+        <footer class="ln-mag-footer">
           <div>
-            <strong>${escHtml(autor || "Equipe Econômica JET")}</strong>
+            <strong>${escHtml(autor || "Equipe Econômica Lastro Norte")}</strong>
             ${cargo ? ` &nbsp;·&nbsp; ${escHtml(cargo)}` : ""}
             ${dataExt ? ` &nbsp;·&nbsp; ${escHtml(dataExt)}` : ""}
           </div>
           <div>
-            <span>Jornal Econômico do Tocantins • Editoria ${escHtml(tema)}</span>
+            <span>Lastro Norte • Editoria ${escHtml(tema)}</span>
           </div>
         </footer>
       </article>
@@ -2548,7 +2548,7 @@ body.jet-flat-test .jet-mag-footer {
     });
   }
 
-  global.JETFeedRenderer = {
+  global.LNFeedRenderer = {
     THEMES,
     AUTHORS_PRESETS,
     LAYOUTS,
@@ -2570,9 +2570,9 @@ body.jet-flat-test .jet-mag-footer {
 <script>
 (function() {
   // TESTE TEMPORÁRIO: ativa layout em base plana única (remova esta linha para voltar aos cards flutuantes)
-  document.body.classList.add("jet-flat-test");
+  document.body.classList.add("ln-flat-test");
 
-  const R = window.JETFeedRenderer;
+  const R = window.LNFeedRenderer;
   const navListEl = document.getElementById("feed-nav-list");
   const pillsEl = document.getElementById("feed-topic-pills");
   const temaSelEl = document.getElementById("feed-tema-select");
@@ -2587,7 +2587,7 @@ body.jet-flat-test .jet-mag-footer {
 
   function parseFallback() {
     try {
-      const txt = (document.getElementById("jet-feed-fallback-json") || {}).textContent || "[]";
+      const txt = (document.getElementById("ln-feed-fallback-json") || {}).textContent || "[]";
       return JSON.parse(txt);
     } catch (_) { return []; }
   }
@@ -2646,27 +2646,27 @@ body.jet-flat-test .jet-mag-footer {
       const dt = p.data_extenso || R.formatDatePt(p.data_iso) || p.data_iso || "";
       const snippet = extractPostSnippet(p);
       return `
-        <button type="button" class="jet-most-read-item" data-post-id="${R.escHtml(p.id)}">
-          <img src="${R.escHtml(thumb)}" alt="${R.escHtml(p.titulo)}" class="jet-most-read-photo" loading="lazy" decoding="async" />
-          <div class="jet-most-read-body">
-            <span class="jet-most-read-kicker">${R.escHtml(p.tema || "Economia TO")}</span>
-            <h3 class="jet-most-read-title">${R.escHtml(p.titulo)}</h3>
-            ${snippet ? `<p class="jet-most-read-snippet"><span class="jet-most-read-bullet">•</span><span>${R.escHtml(snippet)}</span></p>` : ""}
-            <span class="jet-most-read-meta">${R.escHtml(dt)} — Em ${R.escHtml(p.tema || "Feed JET")}${p.autor ? ` · Por ${R.escHtml(p.autor)}` : ""}</span>
+        <button type="button" class="ln-most-read-item" data-post-id="${R.escHtml(p.id)}">
+          <img src="${R.escHtml(thumb)}" alt="${R.escHtml(p.titulo)}" class="ln-most-read-photo" loading="lazy" decoding="async" />
+          <div class="ln-most-read-body">
+            <span class="ln-most-read-kicker">${R.escHtml(p.tema || "Economia TO")}</span>
+            <h3 class="ln-most-read-title">${R.escHtml(p.titulo)}</h3>
+            ${snippet ? `<p class="ln-most-read-snippet"><span class="ln-most-read-bullet">•</span><span>${R.escHtml(snippet)}</span></p>` : ""}
+            <span class="ln-most-read-meta">${R.escHtml(dt)} — Em ${R.escHtml(p.tema || "Feed Lastro Norte")}${p.autor ? ` · Por ${R.escHtml(p.autor)}` : ""}</span>
           </div>
         </button>`;
     }).join("");
 
     mostReadEl.innerHTML = `
-      <div class="jet-most-read-head">
+      <div class="ln-most-read-head">
         <div>
-          <small>Destaques da Semana · Top 5 JET</small>
+          <small>Destaques da Semana · Top 5 Lastro Norte</small>
           <h2>Mais Lidas na Semana</h2>
         </div>
       </div>
-      <div class="jet-most-read-list">${cardsHtml}</div>`;
+      <div class="ln-most-read-list">${cardsHtml}</div>`;
 
-    Array.from(mostReadEl.querySelectorAll(".jet-most-read-item")).forEach(btn => {
+    Array.from(mostReadEl.querySelectorAll(".ln-most-read-item")).forEach(btn => {
       btn.addEventListener("click", () => ativarPost(btn.getAttribute("data-post-id"), true, true));
     });
   }
@@ -2674,16 +2674,16 @@ body.jet-flat-test .jet-mag-footer {
   function ativarPost(postId, updateHash, scrollToTop) {
     const post = allPosts.find(p => p.id === postId) || filteredPosts[0] || allPosts[0];
     if (!post) {
-      stageEl.innerHTML = '<div class="jet-feed-empty-state">Nenhuma matéria encontrada para os filtros selecionados.</div>';
+      stageEl.innerHTML = '<div class="ln-feed-empty-state">Nenhuma matéria encontrada para os filtros selecionados.</div>';
       return;
     }
     activePostId = post.id;
-    Array.from(navListEl.querySelectorAll(".jet-news-nav-item")).forEach(btn => {
+    Array.from(navListEl.querySelectorAll(".ln-news-nav-item")).forEach(btn => {
       btn.classList.toggle("active", btn.getAttribute("data-post-id") === post.id);
     });
     R.renderPost(stageEl, post, { imgPrefix: "" });
     try {
-      window.dispatchEvent(new CustomEvent("jet:post-change", {
+      window.dispatchEvent(new CustomEvent("ln:post-change", {
         detail: { id: post.id || "", titulo: post.titulo || "", tema: post.tema || "feed" }
       }));
     } catch (_) {}
@@ -2711,23 +2711,23 @@ body.jet-flat-test .jet-mag-footer {
     }
 
     navListEl.innerHTML = filteredPosts.map(p => {
-      const cls = p.id === activePostId ? "jet-news-nav-item active" : "jet-news-nav-item";
+      const cls = p.id === activePostId ? "ln-news-nav-item active" : "ln-news-nav-item";
       const thumb = p.capa_url ? R.resolveImgUrl(p.capa_url, "") : "feed/imagens/soja_colheita_to.jpg";
-      const dot = ehRecente7d(p.data_iso) ? '<span class="jet-news-new-dot" title="Publicado nos últimos 7 dias">!</span>' : "";
+      const dot = ehRecente7d(p.data_iso) ? '<span class="ln-news-new-dot" title="Publicado nos últimos 7 dias">!</span>' : "";
       const dt = p.data_extenso || R.formatDatePt(p.data_iso) || p.data_iso;
       return `
         <button type="button" class="${cls}" data-post-id="${R.escHtml(p.id)}">
           ${dot}
-          <img src="${R.escHtml(thumb)}" alt="${R.escHtml(p.titulo)}" class="jet-news-nav-thumb" loading="lazy" decoding="async" />
-          <div class="jet-news-nav-meta">
-            <span class="jet-news-nav-tag">${R.escHtml(p.tema || "Geral")}</span>
-            <strong class="jet-news-nav-title">${R.escHtml(p.titulo)}</strong>
-            <span class="jet-news-nav-date">${R.escHtml(dt)}</span>
+          <img src="${R.escHtml(thumb)}" alt="${R.escHtml(p.titulo)}" class="ln-news-nav-thumb" loading="lazy" decoding="async" />
+          <div class="ln-news-nav-meta">
+            <span class="ln-news-nav-tag">${R.escHtml(p.tema || "Geral")}</span>
+            <strong class="ln-news-nav-title">${R.escHtml(p.titulo)}</strong>
+            <span class="ln-news-nav-date">${R.escHtml(dt)}</span>
           </div>
         </button>`;
     }).join("");
 
-    Array.from(navListEl.querySelectorAll(".jet-news-nav-item")).forEach(btn => {
+    Array.from(navListEl.querySelectorAll(".ln-news-nav-item")).forEach(btn => {
       btn.addEventListener("click", () => ativarPost(btn.getAttribute("data-post-id"), true));
     });
   }
@@ -2745,10 +2745,10 @@ body.jet-flat-test .jet-mag-footer {
       }).join("");
     temaSelEl.value = activeTopic;
 
-    pillsEl.innerHTML = `<button type="button" class="jet-topic-pill ${activeTopic === "ALL" ? "active" : ""}" data-topic="ALL">Todas</button>` +
-      lista.map(t => `<button type="button" class="jet-topic-pill ${activeTopic === t ? "active" : ""}" data-topic="${R.escHtml(t)}">${R.escHtml(t)}</button>`).join("");
+    pillsEl.innerHTML = `<button type="button" class="ln-topic-pill ${activeTopic === "ALL" ? "active" : ""}" data-topic="ALL">Todas</button>` +
+      lista.map(t => `<button type="button" class="ln-topic-pill ${activeTopic === t ? "active" : ""}" data-topic="${R.escHtml(t)}">${R.escHtml(t)}</button>`).join("");
 
-    Array.from(pillsEl.querySelectorAll(".jet-topic-pill")).forEach(pill => {
+    Array.from(pillsEl.querySelectorAll(".ln-topic-pill")).forEach(pill => {
       pill.addEventListener("click", () => {
         activeTopic = pill.getAttribute("data-topic") || "ALL";
         renderThemeFilters();
@@ -2803,9 +2803,9 @@ body.jet-flat-test .jet-mag-footer {
     .catch(() => {});
 })();
 </script>
-<script src="assets/jet_perf.js" defer></script>
-<script src="assets/jet_mobile.js" defer></script>
-<script src="assets/jet_platform_config.js" defer></script>
-<script src="assets/jet_platform.js" defer></script>
+<script src="assets/ln_perf.js" defer></script>
+<script src="assets/ln_mobile.js" defer></script>
+<script src="assets/ln_platform_config.js" defer></script>
+<script src="assets/ln_platform.js" defer></script>
 ```
 

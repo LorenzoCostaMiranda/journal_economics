@@ -1,5 +1,5 @@
 # ==============================================================================
-# TESTES AUTOMATIZADOS — INFORMATIVO DIÁRIO JET
+# TESTES AUTOMATIZADOS — INFORMATIVO DIÁRIO LASTRO NORTE
 # ==============================================================================
 
 .libPaths(c("C:/Users/Lorenzo Costa/AppData/Local/R/win-library/4.4", .libPaths()))
@@ -71,7 +71,8 @@ msg_tarde <- formatar_mensagem_informativo(dados_mock, estado_17h, 2L, as.POSIXc
 
 assert_true(grepl("Bom dia!", msg_manha, fixed = TRUE), "Mensagem manha tem Bom dia!")
 assert_true(grepl("Boa tarde!", msg_tarde, fixed = TRUE), "Mensagem tarde tem Boa tarde!")
-assert_true(grepl("INFORMATIVO DIÁRIO Nº 001", msg_manha, fixed = TRUE), "Numero do diario destacado 001")
+assert_true(grepl("INFORMATIVO DIÁRIO LASTRO NORTE Nº 001", msg_manha, fixed = TRUE), "Numero do diario destacado 001")
+assert_true(grepl("Lastro Norte_", msg_tarde, fixed = TRUE), "Rodape da mensagem assinado como Lastro Norte")
 assert_true(grepl("Arroz Casca (sc 50kg): *R$ 123,60* (\U0001f7e2 +3,00%)", msg_manha, fixed = TRUE), "Arroz com variacao calculada vs edicao anterior")
 assert_true(!grepl("http://|https://|\\.html", msg_manha), "Zero links do site na mensagem pre-lancamento")
 

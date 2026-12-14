@@ -1,5 +1,5 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS
+# LASTRO NORTE
 # Script: scripts/extrair_agro_to.R
 # Objetivo:
 #   Extrair, limpar, consolidar e salvar de forma enxuta (compress = "xz") todas

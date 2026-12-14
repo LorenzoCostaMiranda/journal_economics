@@ -11,7 +11,7 @@
 
 1. No Telegram, procure o usuário oficial **`@BotFather`** (com selo azul verificado) e toque em **Começar** (`/start`).
 2. Envie o comando: `/newbot`
-3. Escolha um nome de exibição (ex.: `Informativo JET`) e depois um usuário terminado em `bot` (ex.: `jet_informativo_bot`).
+3. Escolha um nome de exibição (ex.: `Informativo Lastro Norte`) e depois um usuário terminado em `bot` (ex.: `lastro_norte_bot`).
 4. O `@BotFather` vai responder com um **Token** parecido com:
    `7891234567:AAHxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`
    → **Copie esse token** (esse será seu Secret `TELEGRAM_BOT_TOKEN`).
@@ -20,8 +20,8 @@
 
 ## Passo 2 — Adicionar o Bot ao Grupo da Equipe e Pegar o `CHAT_ID` (~1 min)
 
-1. Abra ou crie o grupo da equipe no Telegram (ex.: *Equipe JET — Informativo*).
-2. Toque no nome do grupo → **Adicionar membros** → procure o `@` do seu bot (`@jet_informativo_bot`) e adicione ele ao grupo.
+1. Abra ou crie o grupo da equipe no Telegram (ex.: *Equipe Lastro Norte — Informativo*).
+2. Toque no nome do grupo → **Adicionar membros** → procure o `@` do seu bot (`@lastro_norte_bot`) e adicione ele ao grupo.
    *(Se o grupo for restrito apenas para admins enviarem mensagens, dê permissão de Administrador para o bot).*
 3. **Envie uma mensagem qualquer no grupo** (ex.: `"oi robo"`).
 4. Abra no navegador do celular ou PC o link abaixo substituindo `SEU_TOKEN` pelo token do Passo 1:
@@ -44,7 +44,7 @@ No repositório `journal_economics` no GitHub:
 
 ## Passo 4 — Testar agora com 1 clique
 
-1. Vá em **Actions → Informativo Diario JET (10h e 17h BRT - Telegram)**.
+1. Vá em **Actions → Informativo Diario Lastro Norte (10h e 17h BRT - Telegram)**.
 2. No canto direito superior, clique no botão verde **`Run workflow`**.
 3. **Se estiver testando num sábado, domingo ou fora de hora, MARQUE a caixinha `forcar_envio`** ✅ (deixe `dry_run` desmarcado ⬜) e clique em **`Run workflow`**.
 4. Em ~20 segundos o **Informativo Diário Nº 001** cai no grupo do Telegram!

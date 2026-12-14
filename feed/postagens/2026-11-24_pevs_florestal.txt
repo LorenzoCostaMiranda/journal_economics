@@ -4,7 +4,7 @@ DATA_ISO: 2026-11-24
 EDITORIA: SILVICULTURA & BIOECONOMIA • PEVS / IBGE
 PESQUISA: Florestal & PEVS
 AUTOR: Lorenzo Costa
-CARGO_AUTOR: Economista JET
+CARGO_AUTOR: Economista Lastro Norte
 TITULO: Silvicultura e Extração Vegetal Somam R$ 183,4 Milhões com Expansão de Florestas Plantadas
 SUBTITULO: Levantamento anual da PEVS/IBGE destaca 132,8 mil hectares de florestas comerciais ao lado das cadeias tradicionais do babaçu e da bioeconomia do Cerrado.
 IMAGEM_PRINCIPAL: feed/imagens/silvicultura_eucalipto_to.jpg

@@ -1,5 +1,5 @@
 /* ==============================================================================
-   JET FEED STUDIO — ADAPTADOR HÍBRIDO DE ARMAZENAMENTO E PUBLICAÇÃO
+   LASTRO NORTE STUDIO — ADAPTADOR HÍBRIDO DE ARMAZENAMENTO E PUBLICAÇÃO
    Suporta automaticamente:
      1. Modo Local (Servidor R httpuv em 127.0.0.1:4321 gravando direto em D:/Journal/feed)
      2. Modo Online (GitHub REST API gravando JSON e imagens direto no repositório oficial)
@@ -8,7 +8,7 @@
 (function (global) {
   "use strict";
 
-  const STORAGE_KEY = "jet_feed_studio_config_v1";
+  const STORAGE_KEY = "ln_feed_studio_config_v1";
 
   const DEFAULT_CONFIG = {
     mode: "auto", // "local" | "github" | "auto"
@@ -16,7 +16,7 @@
     repo: "journal_economics",
     branch: "main",
     token: "",
-    editorName: "Equipe Econômica JET",
+    editorName: "Equipe Econômica Lastro Norte",
     autoGitPush: true
   };
 
@@ -228,7 +228,7 @@
     async testConnection(tempCfg) {
       if (await detectLocalServer()) {
         activeMode = "local";
-        return { ok: true, mode: "local", msg: "Servidor Local JET conectado em D:/Journal." };
+        return { ok: true, mode: "local", msg: "Servidor Local Lastro Norte conectado em D:/Journal." };
       }
       const cfg = saveConfig(tempCfg || {});
       const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}`;
@@ -389,7 +389,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             publicacoes: publicacoesList,
-            commitMsg: commitMsg || "feat(feed): atualiza publicacoes via JET Feed Studio",
+            commitMsg: commitMsg || "feat(feed): atualiza publicacoes via Lastro Norte Studio",
             gitPush: pushNow !== false && !!loadConfig().autoGitPush
           })
         });
@@ -397,7 +397,7 @@
         if (!res.ok || !j.ok) throw new Error(j.error || "Erro ao publicar localmente.");
         return j;
       }
-      await ghPutContent("feed/publicacoes.json", utf8ToBase64(payload), commitMsg || "feat(feed): publica/atualiza materia via JET Feed Studio");
+      await ghPutContent("feed/publicacoes.json", utf8ToBase64(payload), commitMsg || "feat(feed): publica/atualiza materia via Lastro Norte Studio");
       return { ok: true, pushed: true };
     },
 
@@ -433,5 +433,5 @@
     }
   };
 
-  global.JETStudioStorage = StudioStorage;
+  global.LNStudioStorage = StudioStorage;
 })(window);

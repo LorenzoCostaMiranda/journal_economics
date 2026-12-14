@@ -1,5 +1,5 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS
+# LASTRO NORTE
 # Script: scripts/extrair_arrecadacao_to.R
 # Objetivo:
 #   1. Extrair automaticamente os dados oficiais de Arrecadação Tributária e

@@ -4,7 +4,7 @@ DATA_ISO: 2026-11-22
 EDITORIA: TRABALHO & EMPRESAS RURAIS • NOVO CAGED / RAIS / CNPJ
 PESQUISA: Trabalho & Empresas
 AUTOR: Tarcisio Iago
-CARGO_AUTOR: Economista JET
+CARGO_AUTOR: Economista Lastro Norte
 TITULO: Agropecuária Mantém 31,8 Mil Vínculos Formais e Supera 3,78 Mil Empresas Rurais Ativas no Estado
 SUBTITULO: Sazonalidade de entressafra ajusta contratações no Novo CAGED enquanto o estoque de CNPJs na Seção A da CNAE registra crescimento líquido positivo.
 IMAGEM_PRINCIPAL: feed/imagens/emprego_agro_tecnologia.jpg

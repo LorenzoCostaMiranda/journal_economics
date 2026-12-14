@@ -1,5 +1,5 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS
+# LASTRO NORTE
 # Script: scripts/utils_debug_log.R
 # Objetivo:
 #   1. Padronizar avisos detalhados de console, rastreamento de erros e tempo de

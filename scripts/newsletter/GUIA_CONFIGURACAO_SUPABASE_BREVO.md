@@ -6,8 +6,8 @@ Todo o código do portal já está pronto. Para ativar o banco privado de assina
 
 ## Etapa 1 — Criar Projeto Gratuito na Supabase (Banco Privado + Telemetria)
 
-1. Acesse [supabase.com](https://supabase.com), crie uma conta gratuita e clique em **New Project** (ex.: nome `jet-platform`, região `South America (São Paulo)` se disponível ou `US East`).
-2. No menu lateral esquerdo, abra **SQL Editor → New query**, cole **todo o conteúdo** de `supabase/schema_jet_platform.sql` e clique em **Run**.
+1. Acesse [supabase.com](https://supabase.com), crie uma conta gratuita e clique em **New Project** (ex.: nome `ln-platform`, região `South America (São Paulo)` se disponível ou `US East`).
+2. No menu lateral esquerdo, abra **SQL Editor → New query**, cole **todo o conteúdo** de `supabase/schema_ln_platform.sql` e clique em **Run**.
 3. Ainda no **SQL Editor**, defina o **Token Privado da Equipe** que liberará a aba **`3. Audiência & Analytics`** dentro do Studio.
    - **Dica — 1 Token Único para Tudo:** você pode colar exatamente o **mesmo Token do GitHub (`github_pat_...`)** usado pela redação no Studio! Assim, cada membro da equipe informa apenas **um único token** ao entrar no Studio e já acessa tanto a publicação de matérias quanto as métricas de audiência/e-mails:
 
@@ -27,16 +27,16 @@ Todo o código do portal já está pronto. Para ativar o banco privado de assina
 
 ---
 
-## Etapa 2 — Conectar o Portal Público (`assets/jet_platform_config.js`)
+## Etapa 2 — Conectar o Portal Público (`assets/ln_platform_config.js`)
 
-Abra o arquivo `D:\Journal\assets\jet_platform_config.js` e preencha apenas os campos públicos:
+Abra o arquivo `D:\Journal\assets\ln_platform_config.js` e preencha apenas os campos públicos:
 
 ```js
-window.JET_PLATFORM_CONFIG = {
+window.LN_PLATFORM_CONFIG = {
   supabaseUrl: "https://SEU_PROJETO.supabase.co",
   supabaseAnonKey: "SUA_CHAVE_ANON_PUBLICA",
   siteBaseUrl: "https://lorenzocostamiranda.github.io/journal_economics",
-  portalTitle: "Jornal Econômico do Tocantins",
+  portalTitle: "Lastro Norte",
   enableTelemetryInLocalhost: false
 };
 ```
@@ -65,14 +65,14 @@ No repositório no GitHub (`Settings → Secrets and variables → Actions → N
 | `SUPABASE_SERVICE_ROLE_KEY` | Chave `service_role` copiada na Etapa 1 |
 | `BREVO_API_KEY` | Chave `xkeysib-...` copiada na Etapa 3 |
 | `BREVO_SENDER_EMAIL` | E-mail verificado na Brevo |
-| `BREVO_SENDER_NAME` | `Jornal Econômico do Tocantins (JET)` *(opcional)* |
+| `BREVO_SENDER_NAME` | `Lastro Norte` *(opcional)* |
 
 ---
 
 ## Primeiro Teste Recomendado
 
 1. Cadastre seu próprio e-mail pelo botão **Receber por e-mail** no site oficial.
-2. No GitHub, abra **Actions → Newsletter Automatica JET → Run workflow**:
+2. No GitHub, abra **Actions → Newsletter Automatica Lastro Norte → Run workflow**:
    - Na primeira vez, rode uma vez com `modo = baseline` para marcar as matérias e PDFs antigos como histórico (evitando enviar edições passadas).
    - Em seguida, rode com `modo = feed` e `email_teste = seu@email.com` para validar o visual editorial do e-mail e o link `preferencias.html?token=...`.
 3. Acesse **`https://lorenzocostamiranda.github.io/journal_economics/studio/`**, clique na aba **`3. Audiência & Analytics`** (ou acesse `studio/#analytics`) e acompanhe tráfego, tempo médio, base de e-mails e downloads em tempo real.

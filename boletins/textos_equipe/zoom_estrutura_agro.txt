@@ -1,12 +1,12 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — ARQUIVO DE REDAÇÃO: BOLETIM ZOOM
+# LASTRO NORTE — ARQUIVO DE REDAÇÃO: BOLETIM ZOOM
 # Tipo: ZOOM (Análise Estrutural Profunda — 20+ páginas, formato 16:9 Pezco)
 # Pesquisas cobertas: PAM, PPM, PEVS, Comex Stat, RAIS/CAGED Agro e CNPJ Agro
 # Como editar: Altere apenas o texto após os dois-pontos (:). Mantenha as chaves.
 # ==============================================================================
 
 EDICAO_MES_ANO: Novembro de 2026
-AUTORES: Equipe Econômica JET — Lorenzo Costa & Tarcisio Iago
+AUTORES: Equipe Econômica Lastro Norte — Lorenzo Costa & Tarcisio Iago
 
 RESUMO_1_TITULO: Lavouras temporárias e permanentes (PAM) alcançam R$ 15,07 bilhões em valor bruto
 RESUMO_1_TEXTO: A Produção Agrícola Municipal (PAM/IBGE) revela a consolidação do Tocantins como potência agrícola do MATOPIBA, com 2,38 milhões de hectares colhidos e forte concentração nos polos de Campos Lindos, Porto Nacional e Pedro Afonso.

@@ -1,6 +1,6 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — COMPILADOR DO FEED EDITORIAL (10 LAYOUTS)
-# Script: scripts/compilar_feed_jet.R
+# LASTRO NORTE — COMPILADOR DO FEED EDITORIAL (10 LAYOUTS)
+# Script: scripts/compilar_feed_ln.R
 # Objetivo:
 #   1. Ler todas as matérias escritas em texto simples em feed/postagens/*.txt
 #   2. Aplicar um dos 10 layouts estilo revista/newsletter web (01..10 ou aleatorio)
@@ -97,11 +97,11 @@ ler_post_feed <- function(arquivo_txt) {
   dados$ARQUIVO <- basename(arquivo_txt)
   dados$DATA <- dados$DATA %||% format(Sys.Date(), "%d de %B de %Y")
   dados$DATA_ISO <- dados$DATA_ISO %||% as.character(Sys.Date())
-  dados$EDITORIA <- dados$EDITORIA %||% "ANÁLISE ECONÔMICA • JET"
+  dados$EDITORIA <- dados$EDITORIA %||% "ANÁLISE ECONÔMICA • Lastro Norte"
   dados$PESQUISA <- dados$PESQUISA %||% "Conjuntura Agro"
-  dados$AUTOR <- dados$AUTOR %||% "Equipe Econômica JET"
-  dados$CARGO_AUTOR <- dados$CARGO_AUTOR %||% "Economistas JET"
-  dados$TITULO <- dados$TITULO %||% "Nota Técnica do Jornal Econômico do Tocantins"
+  dados$AUTOR <- dados$AUTOR %||% "Equipe Econômica Lastro Norte"
+  dados$CARGO_AUTOR <- dados$CARGO_AUTOR %||% "Economistas Lastro Norte"
+  dados$TITULO <- dados$TITULO %||% "Nota Técnica do Lastro Norte"
   dados$SUBTITULO <- dados$SUBTITULO %||% ""
   dados$IMAGEM_PRINCIPAL <- dados$IMAGEM_PRINCIPAL %||% "feed/imagens/soja_colheita_to.jpg"
   dados$TITULO_IMAGEM_PRINCIPAL <- dados$TITULO_IMAGEM_PRINCIPAL %||% dados$TITULO
@@ -177,7 +177,7 @@ DESCRICOES_LAYOUTS <- c(
 # ------------------------------------------------------------------------------
 CSS_REVISTA_LAYOUTS <- '
 /* Folha da Matéria no Palco (Aparência Web + Revista) */
-.jet-mag-sheet {
+.ln-mag-sheet {
   background: #ffffff;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
@@ -186,7 +186,7 @@ CSS_REVISTA_LAYOUTS <- '
   color: #1e293b;
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
 }
-.jet-mag-topbar {
+.ln-mag-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -201,14 +201,14 @@ CSS_REVISTA_LAYOUTS <- '
   text-transform: uppercase;
   color: #475569;
 }
-.jet-mag-topbar-brand {
+.ln-mag-topbar-brand {
   display: inline-flex;
   align-items: center;
   gap: 9px;
   color: #0f2537;
   font-weight: 800;
 }
-.jet-mag-mini-badge {
+.ln-mag-mini-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -221,10 +221,10 @@ CSS_REVISTA_LAYOUTS <- '
   font-size: 0.72rem;
   font-weight: 800;
 }
-.jet-mag-body {
+.ln-mag-body {
   padding: 26px 30px 28px 30px;
 }
-.jet-mag-kicker {
+.ln-mag-kicker {
   display: inline-block;
   font-size: 0.71rem;
   font-weight: 800;
@@ -233,7 +233,7 @@ CSS_REVISTA_LAYOUTS <- '
   color: #9a6c11;
   margin-bottom: 6px;
 }
-.jet-mag-h1 {
+.ln-mag-h1 {
   font-family: "Newsreader", Georgia, serif;
   font-weight: 800;
   color: #0f2537;
@@ -241,14 +241,14 @@ CSS_REVISTA_LAYOUTS <- '
   letter-spacing: -0.02em;
   margin: 0 0 12px 0;
 }
-.jet-mag-sub {
+.ln-mag-sub {
   font-size: 0.98rem;
   color: #475569;
   line-height: 1.56;
   margin: 0 0 16px 0;
   font-weight: 500;
 }
-.jet-mag-h3 {
+.ln-mag-h3 {
   font-family: "Newsreader", Georgia, serif;
   font-size: 1.18rem;
   font-weight: 800;
@@ -256,59 +256,59 @@ CSS_REVISTA_LAYOUTS <- '
   margin: 0 0 8px 0;
   line-height: 1.24;
 }
-.jet-mag-p {
+.ln-mag-p {
   font-size: 0.91rem;
   line-height: 1.66;
   color: #334155;
   margin: 0 0 13px 0;
 }
-.jet-mag-p:last-child {
+.ln-mag-p:last-child {
   margin-bottom: 0;
 }
-.jet-mag-photo-frame {
+.ln-mag-photo-frame {
   position: relative;
   overflow: hidden;
   border-radius: 4px;
   background: #0f2537;
 }
-.jet-mag-photo-frame img {
+.ln-mag-photo-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
-.jet-mag-caption {
+.ln-mag-caption {
   font-size: 0.75rem;
   color: #475569;
   line-height: 1.44;
   margin-top: 7px;
   font-style: italic;
 }
-.jet-mag-gold-box {
+.ln-mag-gold-box {
   background: linear-gradient(155deg, #f3be4c 0%, #e0a629 100%);
   color: #0f2537;
   border-radius: 5px;
   padding: 18px 18px 16px 18px;
 }
-.jet-mag-gold-box h4 {
+.ln-mag-gold-box h4 {
   font-family: "Newsreader", Georgia, serif;
   font-size: 1.12rem;
   font-weight: 800;
   margin: 0 0 8px 0;
   color: #0f2537;
 }
-.jet-mag-gold-box ul,
-.jet-mag-list {
+.ln-mag-gold-box ul,
+.ln-mag-list {
   margin: 0;
   padding-left: 17px;
   font-size: 0.83rem;
   line-height: 1.5;
 }
-.jet-mag-gold-box li,
-.jet-mag-list li {
+.ln-mag-gold-box li,
+.ln-mag-list li {
   margin-bottom: 6px;
 }
-.jet-mag-kpi-big {
+.ln-mag-kpi-big {
   font-family: "Newsreader", Georgia, serif;
   font-size: 2.05rem;
   font-weight: 800;
@@ -316,28 +316,28 @@ CSS_REVISTA_LAYOUTS <- '
   color: #0f2537;
   margin-bottom: 3px;
 }
-.jet-mag-kpi-lbl {
+.ln-mag-kpi-lbl {
   font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   opacity: 0.85;
 }
-.jet-mag-navy-box {
+.ln-mag-navy-box {
   background: #0f2537;
   color: #f8fafc;
   border-radius: 5px;
   padding: 22px 22px 18px 22px;
 }
-.jet-mag-navy-box h3,
-.jet-mag-navy-box h4 {
+.ln-mag-navy-box h3,
+.ln-mag-navy-box h4 {
   color: #ffffff;
   font-family: "Newsreader", Georgia, serif;
 }
-.jet-mag-navy-box .jet-mag-kpi-big {
+.ln-mag-navy-box .ln-mag-kpi-big {
   color: #f3be4c;
 }
-.jet-mag-quote {
+.ln-mag-quote {
   border-left: 3.5px solid #c8942b;
   background: #faf8f5;
   padding: 12px 16px;
@@ -348,7 +348,7 @@ CSS_REVISTA_LAYOUTS <- '
   color: #0f2537;
   line-height: 1.48;
 }
-.jet-mag-footer {
+.ln-mag-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -360,7 +360,7 @@ CSS_REVISTA_LAYOUTS <- '
   font-size: 0.80rem;
   color: #475569;
 }
-.jet-mag-cta {
+.ln-mag-cta {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -373,7 +373,7 @@ CSS_REVISTA_LAYOUTS <- '
   text-decoration: none !important;
   transition: background 0.16s ease;
 }
-.jet-mag-cta:hover {
+.ln-mag-cta:hover {
   background: #1a3a54;
 }
 
@@ -705,15 +705,15 @@ CSS_REVISTA_LAYOUTS <- '
     grid-template-columns: 1fr;
   }
   .l03-banner-inner { flex-direction: column; align-items: flex-start; }
-  .jet-mag-body { padding: 18px 16px; }
-  .jet-mag-topbar, .jet-mag-footer { padding: 12px 16px; }
+  .ln-mag-body { padding: 18px 16px; }
+  .ln-mag-topbar, .ln-mag-footer { padding: 12px 16px; }
 }
 '
 
 # ------------------------------------------------------------------------------
 # 3. RENDERIZADOR DOS 10 LAYOUTS MODULARES
 # ------------------------------------------------------------------------------
-gerar_ul_itens <- function(itens, cls = "jet-mag-list") {
+gerar_ul_itens <- function(itens, cls = "ln-mag-list") {
   lis <- paste0("<li>", vapply(itens, fmt_rich_txt, character(1)), "</li>", collapse = "")
   sprintf('<ul class="%s">%s</ul>', cls, lis)
 }
@@ -753,20 +753,20 @@ renderizar_layout_revista <- function(post, layout_id = post$LAYOUT_ID, img_pref
   }
 
   topbar <- sprintf('
-    <div class="jet-mag-topbar">
-      <span class="jet-mag-topbar-brand"><span class="jet-mag-mini-badge">JET</span> %s</span>
+    <div class="ln-mag-topbar">
+      <span class="ln-mag-topbar-brand"><span class="ln-mag-mini-badge">LN</span> %s</span>
       %s
     </div>', ed, badge_layout)
 
   footer <- sprintf('
-    <div class="jet-mag-footer">
+    <div class="ln-mag-footer">
       <div>Por <strong>%s</strong> • %s &nbsp;|&nbsp; <span style="color:#64748b;">%s (Layout %s)</span></div>
-      <a href="%s" class="jet-mag-cta">%s</a>
+      <a href="%s" class="ln-mag-cta">%s</a>
     </div>', autor, cargo, dt, lid, lnk_u, lnk_t)
 
   corpo <- switch(lid,
     "01" = sprintf('
-      <div class="jet-mag-body">
+      <div class="ln-mag-body">
         <div class="l01-ribbon">
           <div class="l01-ribbon-tag">Edição Analítica • %s</div>
           <div class="l01-ribbon-bar"></div>
@@ -779,30 +779,30 @@ renderizar_layout_revista <- function(post, layout_id = post$LAYOUT_ID, img_pref
             </div>
           </div>
           <div style="display:flex;flex-direction:column;justify-content:center;">
-            <span class="jet-mag-kicker">%s</span>
-            <p class="jet-mag-sub" style="color:#0f2537;font-weight:600;">%s</p>
-            <p class="jet-mag-p">%s</p>
+            <span class="ln-mag-kicker">%s</span>
+            <p class="ln-mag-sub" style="color:#0f2537;font-weight:600;">%s</p>
+            <p class="ln-mag-p">%s</p>
           </div>
         </div>
         <div class="l01-bot-grid">
           <div>
-            <h3 class="jet-mag-h3">%s</h3>
-            <p class="jet-mag-p">%s</p>
-            <div class="jet-mag-quote">“%s”</div>
+            <h3 class="ln-mag-h3">%s</h3>
+            <p class="ln-mag-p">%s</p>
+            <div class="ln-mag-quote">“%s”</div>
           </div>
           <div>
-            <div class="jet-mag-photo-frame" style="height:210px;">
+            <div class="ln-mag-photo-frame" style="height:210px;">
               <img src="%s" alt="%s" />
             </div>
-            <p class="jet-mag-caption">%s</p>
-            <h3 class="jet-mag-h3" style="margin-top:12px;">%s</h3>
-            <p class="jet-mag-p">%s</p>
+            <p class="ln-mag-caption">%s</p>
+            <h3 class="ln-mag-h3" style="margin-top:12px;">%s</h3>
+            <p class="ln-mag-p">%s</p>
           </div>
           <div style="display:flex;flex-direction:column;gap:14px;">
-            <p class="jet-mag-p">%s</p>
-            <div class="jet-mag-gold-box">
-              <div class="jet-mag-kpi-big">%s</div>
-              <div class="jet-mag-kpi-lbl" style="margin-bottom:10px;">%s</div>
+            <p class="ln-mag-p">%s</p>
+            <div class="ln-mag-gold-box">
+              <div class="ln-mag-kpi-big">%s</div>
+              <div class="ln-mag-kpi-lbl" style="margin-bottom:10px;">%s</div>
               <h4>%s</h4>
               %s
             </div>
@@ -812,48 +812,48 @@ renderizar_layout_revista <- function(post, layout_id = post$LAYOUT_ID, img_pref
 
     "02" = sprintf('
       <div class="l02-color-bar">%s &nbsp;•&nbsp; %s</div>
-      <div class="jet-mag-body">
+      <div class="ln-mag-body">
         <div class="l02-top-grid">
           <div>
-            <div class="jet-mag-photo-frame" style="height:310px;border:1px solid #cbd5e1;">
+            <div class="ln-mag-photo-frame" style="height:310px;border:1px solid #cbd5e1;">
               <img src="%s" alt="%s" />
             </div>
-            <p class="jet-mag-caption">%s</p>
+            <p class="ln-mag-caption">%s</p>
           </div>
           <div>
-            <h2 class="jet-mag-h1 l02-title-underline" style="font-size:clamp(1.65rem,2.4vw,2.2rem);">%s</h2>
-            <p class="jet-mag-sub">%s</p>
-            <p class="jet-mag-p">%s</p>
+            <h2 class="ln-mag-h1 l02-title-underline" style="font-size:clamp(1.65rem,2.4vw,2.2rem);">%s</h2>
+            <p class="ln-mag-sub">%s</p>
+            <p class="ln-mag-p">%s</p>
           </div>
         </div>
         <div class="l02-bot-grid">
           <div class="l02-col">
-            <h3 class="jet-mag-h3">%s</h3>
+            <h3 class="ln-mag-h3">%s</h3>
             %s
             <div style="margin-top:16px;padding-top:12px;border-top:2px solid #9a6c11;">
-              <div class="jet-mag-kpi-big">%s</div>
-              <div class="jet-mag-kpi-lbl">%s</div>
+              <div class="ln-mag-kpi-big">%s</div>
+              <div class="ln-mag-kpi-lbl">%s</div>
             </div>
           </div>
           <div class="l02-col">
-            <h3 class="jet-mag-h3">%s</h3>
-            <p class="jet-mag-p">%s</p>
-            <h3 class="jet-mag-h3" style="margin-top:14px;">%s</h3>
-            <p class="jet-mag-p">%s</p>
+            <h3 class="ln-mag-h3">%s</h3>
+            <p class="ln-mag-p">%s</p>
+            <h3 class="ln-mag-h3" style="margin-top:14px;">%s</h3>
+            <p class="ln-mag-p">%s</p>
           </div>
           <div class="l02-col">
-            <h3 class="jet-mag-h3">Síntese &amp; Leitura Regional</h3>
-            <p class="jet-mag-p">%s</p>
-            <div class="jet-mag-photo-frame" style="height:135px;margin-top:12px;">
+            <h3 class="ln-mag-h3">Síntese &amp; Leitura Regional</h3>
+            <p class="ln-mag-p">%s</p>
+            <div class="ln-mag-photo-frame" style="height:135px;margin-top:12px;">
               <img src="%s" alt="%s" />
             </div>
-            <p class="jet-mag-caption">%s</p>
+            <p class="ln-mag-caption">%s</p>
           </div>
         </div>
       </div>', ed, dt, img1, t_img1, leg1, titulo, sub, p1, cx_t, cx_ul, kpi_v, kpi_r, s1, p2, s2, p3, p4, img2, leg2, leg2),
 
     "03" = sprintf('
-      <div class="jet-mag-body">
+      <div class="ln-mag-body">
         <div class="l03-banner">
           <img src="%s" alt="%s" />
           <div class="l03-banner-inner">
@@ -862,69 +862,69 @@ renderizar_layout_revista <- function(post, layout_id = post$LAYOUT_ID, img_pref
               <h2>%s</h2>
             </div>
             <div class="l03-kpi-card">
-              <div class="jet-mag-kpi-big" style="font-size:1.85rem;">%s</div>
-              <div class="jet-mag-kpi-lbl" style="color:#475569;">%s</div>
+              <div class="ln-mag-kpi-big" style="font-size:1.85rem;">%s</div>
+              <div class="ln-mag-kpi-lbl" style="color:#475569;">%s</div>
             </div>
           </div>
         </div>
         <div class="l03-bot-grid">
           <div>
-            <p class="jet-mag-sub" style="color:#0f2537;font-weight:600;">%s</p>
+            <p class="ln-mag-sub" style="color:#0f2537;font-weight:600;">%s</p>
             <h3 class="l03-gold-heading">%s</h3>
-            <p class="jet-mag-p">%s</p>
-            <p class="jet-mag-p">%s</p>
+            <p class="ln-mag-p">%s</p>
+            <p class="ln-mag-p">%s</p>
             <h3 class="l03-gold-heading">%s</h3>
-            <p class="jet-mag-p">%s</p>
+            <p class="ln-mag-p">%s</p>
           </div>
-          <div class="jet-mag-navy-box" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div class="ln-mag-navy-box" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
             <div>
-              <span class="jet-mag-kicker" style="color:#f3be4c;">Em Foco • %s</span>
+              <span class="ln-mag-kicker" style="color:#f3be4c;">Em Foco • %s</span>
               <h3 style="margin:2px 0 10px 0;font-size:1.28rem;">%s</h3>
-              <p class="jet-mag-p" style="color:#e2e8f0;">%s</p>
+              <p class="ln-mag-p" style="color:#e2e8f0;">%s</p>
               <div style="margin-top:10px;color:#f1f5f9;">%s</div>
             </div>
             <div>
-              <div class="jet-mag-photo-frame" style="height:175px;border:1px solid rgba(255,255,255,0.2);">
+              <div class="ln-mag-photo-frame" style="height:175px;border:1px solid rgba(255,255,255,0.2);">
                 <img src="%s" alt="%s" />
               </div>
-              <p class="jet-mag-caption" style="color:#cbd5e1;margin-bottom:0;">%s</p>
+              <p class="ln-mag-caption" style="color:#cbd5e1;margin-bottom:0;">%s</p>
             </div>
           </div>
         </div>
       </div>', img1, t_img1, pesq, titulo, kpi_v, kpi_r, sub, s1, p1, p2, s2, p3, pesq, cx_t, p4, cx_ul, img2, leg2, leg2),
 
     "04" = sprintf('
-      <div class="jet-mag-body">
+      <div class="ln-mag-body">
         <div class="l04-masthead">
-          <span class="jet-mag-kicker">%s &nbsp;•&nbsp; %s</span>
-          <h2 class="jet-mag-h1" style="font-size:clamp(1.65rem,2.4vw,2.2rem);margin-bottom:8px;">%s</h2>
-          <p class="jet-mag-sub" style="max-width:860px;margin:0 auto;">%s</p>
+          <span class="ln-mag-kicker">%s &nbsp;•&nbsp; %s</span>
+          <h2 class="ln-mag-h1" style="font-size:clamp(1.65rem,2.4vw,2.2rem);margin-bottom:8px;">%s</h2>
+          <p class="ln-mag-sub" style="max-width:860px;margin:0 auto;">%s</p>
         </div>
         <div class="l04-cols">
           <div>
-            <h3 class="jet-mag-h3">%s</h3>
-            <p class="jet-mag-p">%s</p>
-            <div class="jet-mag-quote">“%s”</div>
-            <p class="jet-mag-p">%s</p>
+            <h3 class="ln-mag-h3">%s</h3>
+            <p class="ln-mag-p">%s</p>
+            <div class="ln-mag-quote">“%s”</div>
+            <p class="ln-mag-p">%s</p>
           </div>
           <div>
-            <div class="jet-mag-photo-frame" style="height:190px;">
+            <div class="ln-mag-photo-frame" style="height:190px;">
               <img src="%s" alt="%s" />
             </div>
-            <p class="jet-mag-caption">%s</p>
-            <div class="jet-mag-photo-frame" style="height:170px;margin-top:14px;">
+            <p class="ln-mag-caption">%s</p>
+            <div class="ln-mag-photo-frame" style="height:170px;margin-top:14px;">
               <img src="%s" alt="%s" />
             </div>
-            <p class="jet-mag-caption">%s</p>
+            <p class="ln-mag-caption">%s</p>
           </div>
           <div style="display:flex;flex-direction:column;gap:14px;">
-            <div class="jet-mag-navy-box">
-              <div class="jet-mag-kpi-big">%s</div>
-              <div class="jet-mag-kpi-lbl" style="color:#cbd5e1;">%s</div>
+            <div class="ln-mag-navy-box">
+              <div class="ln-mag-kpi-big">%s</div>
+              <div class="ln-mag-kpi-lbl" style="color:#cbd5e1;">%s</div>
             </div>
-            <h3 class="jet-mag-h3">%s</h3>
-            <p class="jet-mag-p">%s</p>
-            <p class="jet-mag-p">%s</p>
+            <h3 class="ln-mag-h3">%s</h3>
+            <p class="ln-mag-p">%s</p>
+            <p class="ln-mag-p">%s</p>
             <div style="background:#faf8f5;border:1px solid #cbd5e1;border-top:3px solid #c8942b;padding:12px 14px;border-radius:4px;">
               <h4 style="font-family:\'Newsreader\',serif;font-size:0.98rem;font-weight:800;color:#0f2537;margin:0 0 6px 0;">%s</h4>
               %s
@@ -934,18 +934,18 @@ renderizar_layout_revista <- function(post, layout_id = post$LAYOUT_ID, img_pref
       </div>', ed, dt, titulo, sub, s1, p1, cit, p2, img1, t_img1, leg1, img2, leg2, leg2, kpi_v, kpi_r, s2, p3, p4, cx_t, cx_ul),
 
     "05" = sprintf('
-      <div class="jet-mag-body">
+      <div class="ln-mag-body">
         <div class="l05-row-a">
           <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
             <div>
-              <span class="jet-mag-kicker">%s</span>
-              <h2 class="jet-mag-h1" style="font-size:clamp(1.5rem,2.1vw,1.95rem);">%s</h2>
-              <p class="jet-mag-sub">%s</p>
+              <span class="ln-mag-kicker">%s</span>
+              <h2 class="ln-mag-h1" style="font-size:clamp(1.5rem,2.1vw,1.95rem);">%s</h2>
+              <p class="ln-mag-sub">%s</p>
             </div>
-            <div class="jet-mag-gold-box" style="padding:14px 16px;">
+            <div class="ln-mag-gold-box" style="padding:14px 16px;">
               <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:6px;">
-                <span class="jet-mag-kpi-big" style="font-size:1.7rem;">%s</span>
-                <span class="jet-mag-kpi-lbl">%s</span>
+                <span class="ln-mag-kpi-big" style="font-size:1.7rem;">%s</span>
+                <span class="ln-mag-kpi-lbl">%s</span>
               </div>
               <div style="font-size:0.82rem;font-weight:600;">“%s”</div>
             </div>
@@ -961,10 +961,10 @@ renderizar_layout_revista <- function(post, layout_id = post$LAYOUT_ID, img_pref
         </div>
         <div class="l05-row-b">
           <div>
-            <div class="jet-mag-photo-frame" style="height:220px;">
+            <div class="ln-mag-photo-frame" style="height:220px;">
               <img src="%s" alt="%s" />
             </div>
-            <p class="jet-mag-caption">%s</p>
+            <p class="ln-mag-caption">%s</p>
             <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:12px 14px;border-radius:4px;margin-top:10px;">
               <h4 style="font-family:\'Newsreader\',serif;font-size:0.98rem;font-weight:800;color:#0f2537;margin:0 0 6px 0;">%s</h4>
               %s
@@ -972,14 +972,14 @@ renderizar_layout_revista <- function(post, layout_id = post$LAYOUT_ID, img_pref
           </div>
           <div class="l05-prose-2col">
             <div>
-              <h3 class="jet-mag-h3">%s</h3>
-              <p class="jet-mag-p">%s</p>
-              <p class="jet-mag-p">%s</p>
+              <h3 class="ln-mag-h3">%s</h3>
+              <p class="ln-mag-p">%s</p>
+              <p class="ln-mag-p">%s</p>
             </div>
             <div>
-              <h3 class="jet-mag-h3">%s</h3>
-              <p class="jet-mag-p">%s</p>
-              <p class="jet-mag-p">%s</p>
+              <h3 class="ln-mag-h3">%s</h3>
+              <p class="ln-mag-p">%s</p>
+              <p class="ln-mag-p">%s</p>
             </div>
           </div>
         </div>
@@ -990,13 +990,13 @@ renderizar_layout_revista <- function(post, layout_id = post$LAYOUT_ID, img_pref
         <div class="l06-sidebar">
           <div>
             <span style="display:inline-block;background:#c8942b;color:#0f2537;padding:3px 9px;border-radius:3px;font-size:0.68rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;">%s</span>
-            <div class="jet-mag-kpi-big" style="color:#f3be4c;margin-top:12px;">%s</div>
-            <div class="jet-mag-kpi-lbl" style="color:#cbd5e1;">%s</div>
+            <div class="ln-mag-kpi-big" style="color:#f3be4c;margin-top:12px;">%s</div>
+            <div class="ln-mag-kpi-lbl" style="color:#cbd5e1;">%s</div>
           </div>
-          <div class="jet-mag-photo-frame" style="height:170px;border:1.5px solid rgba(255,255,255,0.22);">
+          <div class="ln-mag-photo-frame" style="height:170px;border:1.5px solid rgba(255,255,255,0.22);">
             <img src="%s" alt="%s" />
           </div>
-          <p class="jet-mag-caption" style="color:#cbd5e1;margin-top:-8px;">%s</p>
+          <p class="ln-mag-caption" style="color:#cbd5e1;margin-top:-8px;">%s</p>
           <div style="border-top:1px solid rgba(255,255,255,0.18);padding-top:12px;">
             <h4 style="font-family:\'Newsreader\',serif;font-size:1.06rem;font-weight:800;color:#ffffff;margin:0 0 8px 0;">%s</h4>
             %s
@@ -1006,33 +1006,33 @@ renderizar_layout_revista <- function(post, layout_id = post$LAYOUT_ID, img_pref
           </div>
         </div>
         <div class="l06-main">
-          <span class="jet-mag-kicker">%s &nbsp;•&nbsp; %s</span>
-          <h2 class="jet-mag-h1" style="font-size:clamp(1.6rem,2.3vw,2.15rem);">%s</h2>
-          <p class="jet-mag-sub">%s</p>
-          <div class="jet-mag-photo-frame" style="height:245px;">
+          <span class="ln-mag-kicker">%s &nbsp;•&nbsp; %s</span>
+          <h2 class="ln-mag-h1" style="font-size:clamp(1.6rem,2.3vw,2.15rem);">%s</h2>
+          <p class="ln-mag-sub">%s</p>
+          <div class="ln-mag-photo-frame" style="height:245px;">
             <img src="%s" alt="%s" />
           </div>
-          <p class="jet-mag-caption">%s</p>
+          <p class="ln-mag-caption">%s</p>
           <div class="l06-2col">
             <div>
-              <h3 class="jet-mag-h3">%s</h3>
-              <p class="jet-mag-p">%s</p>
-              <p class="jet-mag-p">%s</p>
+              <h3 class="ln-mag-h3">%s</h3>
+              <p class="ln-mag-p">%s</p>
+              <p class="ln-mag-p">%s</p>
             </div>
             <div>
-              <h3 class="jet-mag-h3">%s</h3>
-              <p class="jet-mag-p">%s</p>
-              <p class="jet-mag-p">%s</p>
+              <h3 class="ln-mag-h3">%s</h3>
+              <p class="ln-mag-p">%s</p>
+              <p class="ln-mag-p">%s</p>
             </div>
           </div>
         </div>
       </div>', pesq, kpi_v, kpi_r, img2, leg2, leg2, cx_t, cx_ul, cit, ed, dt, titulo, sub, img1, t_img1, leg1, s1, p1, p2, s2, p3, p4),
 
     "07" = sprintf('
-      <div class="jet-mag-body">
-        <span class="jet-mag-kicker">%s &nbsp;•&nbsp; %s</span>
-        <h2 class="jet-mag-h1" style="font-size:clamp(1.65rem,2.35vw,2.2rem);">%s</h2>
-        <p class="jet-mag-sub" style="border-bottom:1.5px solid #e2e8f0;padding-bottom:14px;">%s</p>
+      <div class="ln-mag-body">
+        <span class="ln-mag-kicker">%s &nbsp;•&nbsp; %s</span>
+        <h2 class="ln-mag-h1" style="font-size:clamp(1.65rem,2.35vw,2.2rem);">%s</h2>
+        <p class="ln-mag-sub" style="border-bottom:1.5px solid #e2e8f0;padding-bottom:14px;">%s</p>
         <div class="l07-strip">
           <div class="l01-hero-overlay" style="min-height:225px;border-bottom:3px solid #c8942b;">
             <img src="%s" alt="%s" />
@@ -1040,100 +1040,100 @@ renderizar_layout_revista <- function(post, layout_id = post$LAYOUT_ID, img_pref
               <h2 style="font-size:1.18rem;">%s</h2>
             </div>
           </div>
-          <div class="jet-mag-photo-frame" style="min-height:225px;">
+          <div class="ln-mag-photo-frame" style="min-height:225px;">
             <img src="%s" alt="%s" />
           </div>
-          <div class="jet-mag-gold-box" style="display:flex;flex-direction:column;justify-content:center;text-align:center;">
-            <div class="jet-mag-kpi-big">%s</div>
-            <div class="jet-mag-kpi-lbl">%s</div>
+          <div class="ln-mag-gold-box" style="display:flex;flex-direction:column;justify-content:center;text-align:center;">
+            <div class="ln-mag-kpi-big">%s</div>
+            <div class="ln-mag-kpi-lbl">%s</div>
           </div>
         </div>
         <div class="l07-cols-3">
           <div>
-            <h3 class="jet-mag-h3">%s</h3>
-            <p class="jet-mag-p l07-dropcap">%s</p>
-            <p class="jet-mag-p">%s</p>
+            <h3 class="ln-mag-h3">%s</h3>
+            <p class="ln-mag-p l07-dropcap">%s</p>
+            <p class="ln-mag-p">%s</p>
           </div>
           <div>
-            <h3 class="jet-mag-h3">%s</h3>
-            <p class="jet-mag-p">%s</p>
-            <p class="jet-mag-p">%s</p>
+            <h3 class="ln-mag-h3">%s</h3>
+            <p class="ln-mag-p">%s</p>
+            <p class="ln-mag-p">%s</p>
           </div>
           <div>
             <div style="background:#faf8f5;border:1px solid #cbd5e1;border-top:3.5px solid #0f2537;padding:16px;border-radius:4px;">
               <h4 style="font-family:\'Newsreader\',serif;font-size:1.05rem;font-weight:800;color:#0f2537;margin:0 0 8px 0;">%s</h4>
               %s
             </div>
-            <div class="jet-mag-quote" style="margin-top:14px;">“%s”</div>
+            <div class="ln-mag-quote" style="margin-top:14px;">“%s”</div>
           </div>
         </div>
       </div>', ed, dt, titulo, sub, img1, t_img1, t_img1, img2, leg2, kpi_v, kpi_r, s1, p1, p2, s2, p3, p4, cx_t, cx_ul, cit),
 
     "08" = sprintf('
-      <div class="jet-mag-body">
+      <div class="ln-mag-body">
         <div style="border-bottom:2px solid #0f2537;padding-bottom:14px;margin-bottom:22px;">
-          <span class="jet-mag-kicker">%s &nbsp;•&nbsp; %s</span>
-          <h2 class="jet-mag-h1" style="font-size:clamp(1.6rem,2.3vw,2.15rem);">%s</h2>
-          <p class="jet-mag-sub" style="margin-bottom:0;">%s</p>
+          <span class="ln-mag-kicker">%s &nbsp;•&nbsp; %s</span>
+          <h2 class="ln-mag-h1" style="font-size:clamp(1.6rem,2.3vw,2.15rem);">%s</h2>
+          <p class="ln-mag-sub" style="margin-bottom:0;">%s</p>
         </div>
         <div class="l08-grid">
           <div>
-            <h3 class="jet-mag-h3">%s</h3>
-            <p class="jet-mag-p">%s</p>
-            <p class="jet-mag-p">%s</p>
-            <div class="jet-mag-quote">“%s”</div>
+            <h3 class="ln-mag-h3">%s</h3>
+            <p class="ln-mag-p">%s</p>
+            <p class="ln-mag-p">%s</p>
+            <div class="ln-mag-quote">“%s”</div>
           </div>
           <div>
-            <div class="jet-mag-photo-frame" style="height:260px;border-radius:5px 5px 0 0;">
+            <div class="ln-mag-photo-frame" style="height:260px;border-radius:5px 5px 0 0;">
               <img src="%s" alt="%s" />
             </div>
-            <div class="jet-mag-gold-box" style="border-radius:0 0 5px 5px;">
-              <div class="jet-mag-kpi-big">%s</div>
-              <div class="jet-mag-kpi-lbl" style="margin-bottom:8px;">%s</div>
+            <div class="ln-mag-gold-box" style="border-radius:0 0 5px 5px;">
+              <div class="ln-mag-kpi-big">%s</div>
+              <div class="ln-mag-kpi-lbl" style="margin-bottom:8px;">%s</div>
               <h4 style="margin-top:6px;">%s</h4>
               %s
             </div>
           </div>
           <div>
-            <h3 class="jet-mag-h3">%s</h3>
-            <p class="jet-mag-p">%s</p>
-            <p class="jet-mag-p">%s</p>
-            <div class="jet-mag-photo-frame" style="height:145px;margin-top:10px;">
+            <h3 class="ln-mag-h3">%s</h3>
+            <p class="ln-mag-p">%s</p>
+            <p class="ln-mag-p">%s</p>
+            <div class="ln-mag-photo-frame" style="height:145px;margin-top:10px;">
               <img src="%s" alt="%s" />
             </div>
-            <p class="jet-mag-caption">%s</p>
+            <p class="ln-mag-caption">%s</p>
           </div>
         </div>
       </div>', ed, dt, titulo, sub, s1, p1, p2, cit, img1, t_img1, kpi_v, kpi_r, cx_t, cx_ul, s2, p3, p4, img2, leg2, leg2),
 
     "09" = sprintf('
-      <div class="jet-mag-body">
+      <div class="ln-mag-body">
         <div class="l09-wrap">
           <div style="display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-              <span class="jet-mag-kicker">%s &nbsp;•&nbsp; %s</span>
-              <h2 class="jet-mag-h1" style="font-size:clamp(1.55rem,2.2vw,2.05rem);">%s</h2>
-              <p class="jet-mag-sub">%s</p>
+              <span class="ln-mag-kicker">%s &nbsp;•&nbsp; %s</span>
+              <h2 class="ln-mag-h1" style="font-size:clamp(1.55rem,2.2vw,2.05rem);">%s</h2>
+              <p class="ln-mag-sub">%s</p>
               <div class="l05-prose-2col" style="margin-top:12px;">
                 <div>
-                  <h3 class="jet-mag-h3">%s</h3>
-                  <p class="jet-mag-p">%s</p>
-                  <p class="jet-mag-p">%s</p>
+                  <h3 class="ln-mag-h3">%s</h3>
+                  <p class="ln-mag-p">%s</p>
+                  <p class="ln-mag-p">%s</p>
                 </div>
                 <div>
-                  <h3 class="jet-mag-h3">%s</h3>
-                  <p class="jet-mag-p">%s</p>
-                  <p class="jet-mag-p">%s</p>
+                  <h3 class="ln-mag-h3">%s</h3>
+                  <p class="ln-mag-p">%s</p>
+                  <p class="ln-mag-p">%s</p>
                 </div>
               </div>
             </div>
             <div class="l09-twin-boxes">
-              <div class="jet-mag-navy-box">
-                <div class="jet-mag-kpi-big">%s</div>
-                <div class="jet-mag-kpi-lbl" style="color:#cbd5e1;margin-bottom:8px;">%s</div>
+              <div class="ln-mag-navy-box">
+                <div class="ln-mag-kpi-big">%s</div>
+                <div class="ln-mag-kpi-lbl" style="color:#cbd5e1;margin-bottom:8px;">%s</div>
                 <div style="font-size:0.80rem;font-style:italic;color:#e2e8f0;">“%s”</div>
               </div>
-              <div class="jet-mag-gold-box">
+              <div class="ln-mag-gold-box">
                 <h4>%s</h4>
                 %s
               </div>
@@ -1147,7 +1147,7 @@ renderizar_layout_revista <- function(post, layout_id = post$LAYOUT_ID, img_pref
                 <h3 style="font-family:\'Newsreader\',serif;font-size:1.35rem;font-weight:800;color:#ffffff;margin:10px 0 0 0;">%s</h3>
               </div>
               <div style="background:rgba(15,37,55,0.86);border:1px solid rgba(255,255,255,0.2);border-radius:4px;padding:10px;">
-                <div class="jet-mag-photo-frame" style="height:105px;margin-bottom:6px;">
+                <div class="ln-mag-photo-frame" style="height:105px;margin-bottom:6px;">
                   <img src="%s" alt="%s" />
                 </div>
                 <div style="font-size:0.75rem;color:#e2e8f0;line-height:1.4;">%s</div>
@@ -1158,40 +1158,40 @@ renderizar_layout_revista <- function(post, layout_id = post$LAYOUT_ID, img_pref
       </div>', ed, dt, titulo, sub, s1, p1, p2, s2, p3, p4, kpi_v, kpi_r, cit, cx_t, cx_ul, img1, t_img1, pesq, t_img1, img2, leg2, leg2),
 
     "10" = sprintf('
-      <div class="jet-mag-body">
+      <div class="ln-mag-body">
         <div class="l10-wrap">
           <div style="border-right:1.5px solid #e2e8f0;padding-right:20px;">
-            <span class="jet-mag-kicker">%s &nbsp;•&nbsp; %s</span>
-            <h2 class="jet-mag-h1" style="font-size:clamp(1.6rem,2.1vw,2.05rem);">%s</h2>
-            <p class="jet-mag-sub">%s</p>
-            <div class="jet-mag-quote">“%s”</div>
-            <div class="jet-mag-navy-box" style="margin-top:14px;">
-              <div class="jet-mag-kpi-big">%s</div>
-              <div class="jet-mag-kpi-lbl" style="color:#cbd5e1;">%s</div>
+            <span class="ln-mag-kicker">%s &nbsp;•&nbsp; %s</span>
+            <h2 class="ln-mag-h1" style="font-size:clamp(1.6rem,2.1vw,2.05rem);">%s</h2>
+            <p class="ln-mag-sub">%s</p>
+            <div class="ln-mag-quote">“%s”</div>
+            <div class="ln-mag-navy-box" style="margin-top:14px;">
+              <div class="ln-mag-kpi-big">%s</div>
+              <div class="ln-mag-kpi-lbl" style="color:#cbd5e1;">%s</div>
             </div>
           </div>
           <div class="l10-mod-grid">
             <div class="l10-tile" style="padding:10px;">
-              <div class="jet-mag-photo-frame" style="height:190px;">
+              <div class="ln-mag-photo-frame" style="height:190px;">
                 <img src="%s" alt="%s" />
               </div>
-              <p class="jet-mag-caption" style="margin-bottom:0;">%s</p>
+              <p class="ln-mag-caption" style="margin-bottom:0;">%s</p>
             </div>
             <div class="l10-tile">
-              <h3 class="jet-mag-h3">%s</h3>
-              <p class="jet-mag-p">%s</p>
-              <p class="jet-mag-p">%s</p>
+              <h3 class="ln-mag-h3">%s</h3>
+              <p class="ln-mag-p">%s</p>
+              <p class="ln-mag-p">%s</p>
             </div>
             <div class="l10-tile">
-              <h3 class="jet-mag-h3">%s</h3>
-              <p class="jet-mag-p">%s</p>
-              <p class="jet-mag-p">%s</p>
+              <h3 class="ln-mag-h3">%s</h3>
+              <p class="ln-mag-p">%s</p>
+              <p class="ln-mag-p">%s</p>
             </div>
             <div class="l10-tile" style="padding:10px;display:flex;flex-direction:column;gap:10px;">
-              <div class="jet-mag-photo-frame" style="height:130px;">
+              <div class="ln-mag-photo-frame" style="height:130px;">
                 <img src="%s" alt="%s" />
               </div>
-              <div class="jet-mag-gold-box" style="padding:12px 14px;">
+              <div class="ln-mag-gold-box" style="padding:12px 14px;">
                 <h4 style="font-size:0.98rem;">%s</h4>
                 %s
               </div>
@@ -1201,7 +1201,7 @@ renderizar_layout_revista <- function(post, layout_id = post$LAYOUT_ID, img_pref
       </div>', ed, dt, titulo, sub, cit, kpi_v, kpi_r, img1, t_img1, leg1, s1, p1, p2, s2, p3, p4, img2, leg2, cx_t, cx_ul)
   )
 
-  sprintf('<article class="jet-mag-sheet" data-layout="%s">%s%s%s</article>', lid, topbar, corpo, footer)
+  sprintf('<article class="ln-mag-sheet" data-layout="%s">%s%s%s</article>', lid, topbar, corpo, footer)
 }
 
 # ------------------------------------------------------------------------------
@@ -1209,33 +1209,33 @@ renderizar_layout_revista <- function(post, layout_id = post$LAYOUT_ID, img_pref
 # ------------------------------------------------------------------------------
 gerar_topbar_html <- function(aba_ativa = c("feed", "boletins")) {
   aba_ativa <- match.arg(aba_ativa)
-  cls_feed <- if (aba_ativa == "feed") "jet-eco-tab active" else "jet-eco-tab"
-  cls_bol  <- if (aba_ativa == "boletins") "jet-eco-tab active" else "jet-eco-tab"
+  cls_feed <- if (aba_ativa == "feed") "ln-eco-tab active" else "ln-eco-tab"
+  cls_bol  <- if (aba_ativa == "boletins") "ln-eco-tab active" else "ln-eco-tab"
   sprintf('
-<header class="jet-eco-topbar">
-  <div class="jet-eco-topbar-inner">
-    <a href="index.html" class="jet-eco-brand">
-      <span class="jet-monogram-badge" aria-hidden="true">JET</span>
-      <div class="jet-eco-brand-txt">
-        <strong>Jornal Econômico do Tocantins</strong>
+<header class="ln-eco-topbar">
+  <div class="ln-eco-topbar-inner">
+    <a href="index.html" class="ln-eco-brand">
+      <span class="ln-monogram-badge" aria-hidden="true">LN</span>
+      <div class="ln-eco-brand-txt">
+        <strong>Lastro Norte</strong>
         <span>Inteligência Agropecuária &amp; Econômica</span>
       </div>
     </a>
-    <nav class="jet-eco-nav" aria-label="Navegação Principal JET">
-      <a href="index.html" class="jet-eco-tab">Início</a>
+    <nav class="ln-eco-nav" aria-label="Navegação Principal Lastro Norte">
+      <a href="index.html" class="ln-eco-tab">Início</a>
       <a href="news.html" class="%s">Feed</a>
       <a href="boletins.html" class="%s">Boletins</a>
-      <a href="index.html#banco-de-dados" class="jet-eco-tab">Banco de Dados</a>
-      <a href="agro.html" class="jet-eco-tab">
-        <svg class="jet-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <a href="index.html#banco-de-dados" class="ln-eco-tab">Banco de Dados</a>
+      <a href="agro.html" class="ln-eco-tab">
+        <svg class="ln-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 22V10"></path>
           <path d="M12 14c-4 0-7-3-7-7 4 0 7 3 7 7z"></path>
           <path d="M12 11c4 0 7-3 7-7-4 0-7 3-7 7z"></path>
         </svg>
         <span>Painel Agropecuário</span>
       </a>
-      <a href="index.html#painel" class="jet-eco-tab">
-        <svg class="jet-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <a href="index.html#painel" class="ln-eco-tab">
+        <svg class="ln-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="3"></rect>
           <line x1="8" y1="16" x2="8" y2="11"></line>
           <line x1="12" y1="16" x2="12" y2="7"></line>
@@ -1250,24 +1250,24 @@ gerar_topbar_html <- function(aba_ativa = c("feed", "boletins")) {
 
 CSS_TOPBAR_COMUM <- '
 :root {
-  --jet-navy: #0f2537;
-  --jet-teal: #0b3948;
-  --jet-navy-soft: #244b6b;
-  --jet-gold: #c8942b;
-  --jet-gold-deep: #9a6c11;
-  --jet-paper: #faf8f5;
-  --jet-surface: #ffffff;
-  --jet-rule: #cbd5e1;
-  --jet-rule-soft: #e2e8f0;
-  --jet-text: #1e293b;
-  --jet-muted: #475569;
-  --jet-serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --jet-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --ln-navy: #0f2537;
+  --ln-teal: #0b3948;
+  --ln-navy-soft: #244b6b;
+  --ln-gold: #c8942b;
+  --ln-gold-deep: #9a6c11;
+  --ln-paper: #faf8f5;
+  --ln-surface: #ffffff;
+  --ln-rule: #cbd5e1;
+  --ln-rule-soft: #e2e8f0;
+  --ln-text: #1e293b;
+  --ln-muted: #475569;
+  --ln-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --ln-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
 }
 html, body {
-  background-color: var(--jet-paper);
-  color: var(--jet-text);
-  font-family: var(--jet-sans);
+  background-color: var(--ln-paper);
+  color: var(--ln-text);
+  font-family: var(--ln-sans);
   margin: 0;
   padding: 0;
   max-width: 100%;
@@ -1275,17 +1275,17 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 .quarto-title-banner, #title-block-header, #quarto-header { display: none !important; }
-.jet-eco-topbar {
+.ln-eco-topbar {
   position: sticky;
   top: 0;
   z-index: 1100;
   background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(8px);
-  border-bottom: 1.5px solid var(--jet-navy);
+  border-bottom: 1.5px solid var(--ln-navy);
   width: 100vw;
   margin-left: calc(50% - 50vw);
 }
-.jet-eco-topbar-inner {
+.ln-eco-topbar-inner {
   max-width: 1560px;
   width: 95vw;
   margin: 0 auto;
@@ -1296,34 +1296,34 @@ html, body {
   gap: 14px;
   flex-wrap: wrap;
 }
-.jet-eco-brand {
+.ln-eco-brand {
   display: inline-flex;
   align-items: center;
   gap: 11px;
   text-decoration: none !important;
-  color: var(--jet-navy) !important;
+  color: var(--ln-navy) !important;
 }
-.jet-monogram-badge {
+.ln-monogram-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 34px;
   height: 34px;
   border-radius: 4px;
-  background: var(--jet-navy);
-  color: var(--jet-gold);
-  font-family: var(--jet-serif);
+  background: var(--ln-navy);
+  color: var(--ln-gold);
+  font-family: var(--ln-serif);
   font-weight: 800;
   font-size: 0.88rem;
   letter-spacing: 0.04em;
-  border: 1px solid var(--jet-gold);
+  border: 1px solid var(--ln-gold);
   flex-shrink: 0;
 }
-.jet-eco-brand-txt { display: flex; flex-direction: column; line-height: 1.15; }
-.jet-eco-brand-txt strong { font-family: var(--jet-serif); font-size: 0.98rem; font-weight: 800; color: var(--jet-navy); }
-.jet-eco-brand-txt span { font-size: 0.67rem; color: #64748b; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
-.jet-eco-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.jet-eco-tab {
+.ln-eco-brand-txt { display: flex; flex-direction: column; line-height: 1.15; }
+.ln-eco-brand-txt strong { font-family: var(--ln-serif); font-size: 0.98rem; font-weight: 800; color: var(--ln-navy); }
+.ln-eco-brand-txt span { font-size: 0.67rem; color: #64748b; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+.ln-eco-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ln-eco-tab {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1333,20 +1333,20 @@ html, body {
   font-size: 0.82rem;
   font-weight: 700;
   text-decoration: none !important;
-  color: var(--jet-navy) !important;
+  color: var(--ln-navy) !important;
   background: #ffffff;
-  border: 1px solid var(--jet-rule);
+  border: 1px solid var(--ln-rule);
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   white-space: nowrap;
 }
-.jet-eco-tab:hover { background: var(--jet-paper); border-color: var(--jet-navy); }
-.jet-eco-tab.active {
-  background: var(--jet-navy);
+.ln-eco-tab:hover { background: var(--ln-paper); border-color: var(--ln-navy); }
+.ln-eco-tab.active {
+  background: var(--ln-navy);
   color: #ffffff !important;
-  border-color: var(--jet-navy);
-  box-shadow: inset 0 -2.5px 0 var(--jet-gold);
+  border-color: var(--ln-navy);
+  box-shadow: inset 0 -2.5px 0 var(--ln-gold);
 }
-.jet-panel-svg { width: 15px; height: 15px; flex-shrink: 0; }
+.ln-panel-svg { width: 15px; height: 15px; flex-shrink: 0; }
 '
 
 # ------------------------------------------------------------------------------
@@ -1357,8 +1357,8 @@ if (!file.exists("feed/publicacoes.json") && file.exists("scripts/migrar_feed_pa
   source("scripts/migrar_feed_para_json.R", local = TRUE)
 }
 pub_json_raw <- paste(readLines("feed/publicacoes.json", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
-css_feed_shared <- paste(readLines("feed/jet_feed_styles.css", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
-js_feed_renderer <- paste(readLines("feed/jet_feed_renderer.js", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+css_feed_shared <- paste(readLines("feed/ln_feed_styles.css", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+js_feed_renderer <- paste(readLines("feed/ln_feed_renderer.js", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
 
 # Garante catálogo de 11 layouts (01..10 + 11 Padrão Jornal) em feed/layouts_exemplos/
 for (i_lay in 1:11) {
@@ -1368,7 +1368,7 @@ for (i_lay in 1:11) {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Layout ', lid, ' | Catálogo Feed JET</title>
+<title>Layout ', lid, ' | Catálogo Feed Lastro Norte</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;0,6..72,800;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1392,11 +1392,11 @@ for (i_lay in 1:11) {
     (function() {
       const posts = ', pub_json_raw, ';
       const basePost = JSON.parse(JSON.stringify(posts[(', i_lay, ' - 1) % posts.length]));
-      const info = window.JETFeedRenderer.LAYOUTS["', lid, '"];
+      const info = window.LNFeedRenderer.LAYOUTS["', lid, '"];
       document.getElementById("lay-title").textContent = "LAYOUT ', lid, ' DE 11 — " + info.nome;
       document.getElementById("lay-desc").textContent = " • " + info.descricao;
-      window.JETFeedRenderer.applyLayoutPresetToPost(basePost, "', lid, '");
-      window.JETFeedRenderer.renderPost(document.getElementById("cat-stage"), basePost, { imgPrefix: "../" });
+      window.LNFeedRenderer.applyLayoutPresetToPost(basePost, "', lid, '");
+      window.LNFeedRenderer.renderPost(document.getElementById("cat-stage"), basePost, { imgPrefix: "../" });
     })();
   </script>
 </body>
@@ -1409,7 +1409,7 @@ doc_catalogo <- paste0('<!DOCTYPE html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Catálogo Oficial dos 11 Layouts do Feed | JET</title>
+<title>Catálogo Oficial dos 11 Layouts do Feed | Lastro Norte</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;0,6..72,800;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1441,8 +1441,8 @@ doc_catalogo <- paste0('<!DOCTYPE html>
   <header class="cat-header">
     <div class="cat-header-inner">
       <div>
-        <h1>Catálogo Visual dos 11 Layouts do Feed JET</h1>
-        <p>Modelos editáveis no <strong>JET Feed Studio</strong> (01–10 revista/newsletter + 11 Padrão Jornal horizontalizado).</p>
+        <h1>Catálogo Visual dos 11 Layouts do Feed Lastro Norte</h1>
+        <p>Modelos editáveis no <strong>Lastro Norte Studio</strong> (01–10 revista/newsletter + 11 Padrão Jornal horizontalizado).</p>
       </div>
       <a href="../../news.html" style="background:#c8942b;color:#0f2537;padding:8px 15px;border-radius:4px;font-weight:800;font-size:0.82rem;text-decoration:none;">Ir para a Aba Feed →</a>
     </div>
@@ -1466,7 +1466,7 @@ doc_catalogo <- paste0('<!DOCTYPE html>
       const posts = ', pub_json_raw, ';
       const nav = document.getElementById("cat-nav");
       const stage = document.getElementById("cat-stage");
-      const layouts = window.JETFeedRenderer.LAYOUTS;
+      const layouts = window.LNFeedRenderer.LAYOUTS;
       const ids = Object.keys(layouts).sort();
       function showLayout(lid, idx) {
         nav.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-lid") === lid));
@@ -1475,8 +1475,8 @@ doc_catalogo <- paste0('<!DOCTYPE html>
         document.getElementById("cat-desc-text").textContent = info.descricao;
         document.getElementById("cat-desc-link").href = "layout_" + lid + "_exemplo.html";
         const clone = JSON.parse(JSON.stringify(posts[idx % posts.length]));
-        window.JETFeedRenderer.applyLayoutPresetToPost(clone, lid);
-        window.JETFeedRenderer.renderPost(stage, clone, { imgPrefix: "../" });
+        window.LNFeedRenderer.applyLayoutPresetToPost(clone, lid);
+        window.LNFeedRenderer.renderPost(stage, clone, { imgPrefix: "../" });
       }
       ids.forEach((lid, idx) => {
         const btn = document.createElement("button");
@@ -1500,7 +1500,7 @@ cat("[OK] 11 exemplos de layouts + CATALOGO_11_LAYOUTS.html gravados em D:/Journ
 # 6. GERA news.qmd (ABA FEED DINÂMICA LENDO feed/publicacoes.json + FALLBACK)
 # ------------------------------------------------------------------------------
 news_qmd <- paste0('---
-title: "Feed | Jornal Econômico do Tocantins"
+title: "Feed | Lastro Norte"
 lang: pt-BR
 format:
   html:
@@ -1508,7 +1508,7 @@ format:
     page-layout: full
     toc: false
     smooth-scroll: true
-    embed-resources: true
+    embed-resources: false
 execute:
   echo: false
   warning: false
@@ -1536,64 +1536,64 @@ main#quarto-document-content.content {
   padding: 0 12px 54px 12px !important;
   box-sizing: border-box !important;
 }
-.jet-feed-head {
+.ln-feed-head {
   padding: 18px 0 14px 0;
   margin-bottom: 20px;
-  border-bottom: 2px solid var(--jet-navy);
+  border-bottom: 2px solid var(--ln-navy);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px;
 }
-.jet-feed-head small {
+.ln-feed-head small {
   display: block;
   font-size: 0.70rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--jet-gold-deep);
+  color: var(--ln-gold-deep);
   margin-bottom: 4px;
 }
-.jet-feed-head h1 {
-  font-family: var(--jet-serif);
+.ln-feed-head h1 {
+  font-family: var(--ln-serif);
   font-size: clamp(1.75rem, 2.7vw, 2.3rem);
   font-weight: 800;
-  color: var(--jet-navy);
+  color: var(--ln-navy);
   margin: 0;
   line-height: 1.1;
 }
-.jet-feed-head-right {
+.ln-feed-head-right {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
-.jet-feed-pager-btn {
-  border: 1px solid var(--jet-rule);
+.ln-feed-pager-btn {
+  border: 1px solid var(--ln-rule);
   background: #ffffff;
-  color: var(--jet-navy);
+  color: var(--ln-navy);
   font-size: 0.78rem;
   font-weight: 700;
   padding: 7px 12px;
   border-radius: 4px;
   cursor: pointer;
 }
-.jet-feed-pager-btn:hover {
-  border-color: var(--jet-navy);
+.ln-feed-pager-btn:hover {
+  border-color: var(--ln-navy);
   background: #f1f5f9;
 }
-.jet-feed-workspace {
+.ln-feed-workspace {
   display: grid !important;
   grid-template-columns: 335px minmax(0, 1fr) !important;
   gap: 24px;
   align-items: start;
   width: 100%;
 }
-.jet-news-rail {
+.ln-news-rail {
   background: #ffffff;
-  border: 1px solid var(--jet-rule);
-  border-top: 3.5px solid var(--jet-navy);
+  border: 1px solid var(--ln-rule);
+  border-top: 3.5px solid var(--ln-navy);
   border-radius: 6px;
   padding: 16px;
   position: sticky;
@@ -1606,52 +1606,52 @@ main#quarto-document-content.content {
   box-sizing: border-box;
   min-width: 0;
 }
-.jet-rail-title {
-  font-family: var(--jet-serif);
+.ln-rail-title {
+  font-family: var(--ln-serif);
   font-size: 1.08rem;
   font-weight: 800;
-  color: var(--jet-navy);
+  color: var(--ln-navy);
   margin: 0;
 }
-.jet-rail-search,
-.jet-rail-tema-select {
+.ln-rail-search,
+.ln-rail-tema-select {
   width: 100%;
-  border: 1px solid var(--jet-rule);
+  border: 1px solid var(--ln-rule);
   border-radius: 4px;
   padding: 7px 10px;
   font-size: 0.80rem;
-  font-family: var(--jet-sans);
+  font-family: var(--ln-sans);
   box-sizing: border-box;
   background: #ffffff;
-  color: var(--jet-navy);
+  color: var(--ln-navy);
 }
-.jet-rail-tema-select { font-weight: 700; cursor: pointer; }
-.jet-rail-search:focus,
-.jet-rail-tema-select:focus {
+.ln-rail-tema-select { font-weight: 700; cursor: pointer; }
+.ln-rail-search:focus,
+.ln-rail-tema-select:focus {
   outline: none;
-  border-color: var(--jet-navy);
+  border-color: var(--ln-navy);
 }
-.jet-topic-pills {
+.ln-topic-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
 }
-.jet-topic-pill {
-  border: 1px solid var(--jet-rule);
+.ln-topic-pill {
+  border: 1px solid var(--ln-rule);
   background: #ffffff;
-  color: var(--jet-navy);
+  color: var(--ln-navy);
   font-size: 0.69rem;
   font-weight: 700;
   padding: 4px 8px;
   border-radius: 14px;
   cursor: pointer;
 }
-.jet-topic-pill.active {
-  background: var(--jet-navy);
+.ln-topic-pill.active {
+  background: var(--ln-navy);
   color: #ffffff;
-  border-color: var(--jet-navy);
+  border-color: var(--ln-navy);
 }
-.jet-news-nav-list {
+.ln-news-nav-list {
   display: flex;
   flex-direction: column;
   gap: 9px;
@@ -1659,7 +1659,7 @@ main#quarto-document-content.content {
   overflow-x: hidden;
   padding-right: 4px;
 }
-.jet-news-nav-item {
+.ln-news-nav-item {
   position: relative;
   text-align: left;
   width: 100%;
@@ -1675,17 +1675,17 @@ main#quarto-document-content.content {
   cursor: pointer;
   transition: all 0.16s ease;
 }
-.jet-news-nav-item:hover {
-  border-color: var(--jet-navy);
+.ln-news-nav-item:hover {
+  border-color: var(--ln-navy);
   background: #ffffff;
 }
-.jet-news-nav-item.active {
-  background: var(--jet-navy);
-  border-color: var(--jet-navy);
+.ln-news-nav-item.active {
+  background: var(--ln-navy);
+  border-color: var(--ln-navy);
   color: #ffffff;
-  box-shadow: inset 3.5px 0 0 var(--jet-gold);
+  box-shadow: inset 3.5px 0 0 var(--ln-gold);
 }
-.jet-news-new-dot {
+.ln-news-new-dot {
   position: absolute;
   top: 7px;
   right: 7px;
@@ -1700,7 +1700,7 @@ main#quarto-document-content.content {
   align-items: center;
   justify-content: center;
 }
-.jet-news-nav-thumb {
+.ln-news-nav-thumb {
   width: 74px;
   height: 62px;
   object-fit: cover;
@@ -1708,44 +1708,44 @@ main#quarto-document-content.content {
   background: #e2e8f0;
   display: block;
 }
-.jet-news-nav-meta {
+.ln-news-nav-meta {
   display: flex;
   flex-direction: column;
   gap: 3px;
   min-width: 0;
 }
-.jet-news-nav-tag {
+.ln-news-nav-tag {
   font-size: 0.64rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--jet-gold-deep);
+  color: var(--ln-gold-deep);
 }
-.jet-news-nav-item.active .jet-news-nav-tag { color: #f3be4c; }
-.jet-news-nav-title {
-  font-family: var(--jet-serif);
+.ln-news-nav-item.active .ln-news-nav-tag { color: #f3be4c; }
+.ln-news-nav-title {
+  font-family: var(--ln-serif);
   font-size: 0.85rem;
   font-weight: 700;
   line-height: 1.24;
-  color: var(--jet-navy);
+  color: var(--ln-navy);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.jet-news-nav-item.active .jet-news-nav-title { color: #ffffff; }
-.jet-news-nav-date { font-size: 0.68rem; color: #64748b; }
-.jet-news-nav-item.active .jet-news-nav-date { color: #cbd5e1; }
-.jet-feed-stage { min-width: 0; animation: jetMagFade 0.22s ease-out; }
-.jet-feed-empty-state {
+.ln-news-nav-item.active .ln-news-nav-title { color: #ffffff; }
+.ln-news-nav-date { font-size: 0.68rem; color: #64748b; }
+.ln-news-nav-item.active .ln-news-nav-date { color: #cbd5e1; }
+.ln-feed-stage { min-width: 0; animation: lnMagFade 0.22s ease-out; }
+.ln-feed-empty-state {
   background: #ffffff;
-  border: 1px solid var(--jet-rule);
+  border: 1px solid var(--ln-rule);
   border-radius: 6px;
   padding: 40px 24px;
   text-align: center;
   color: #64748b;
 }
-@keyframes jetMagFade {
+@keyframes lnMagFade {
   from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
@@ -1753,44 +1753,44 @@ main#quarto-document-content.content {
 ', css_feed_shared, '
 
 @media (max-width: 1020px) {
-  .jet-feed-workspace { grid-template-columns: 1fr !important; }
-  .jet-news-rail { position: static; max-height: none; }
-  .jet-news-nav-list { max-height: 290px; }
+  .ln-feed-workspace { grid-template-columns: 1fr !important; }
+  .ln-news-rail { position: static; max-height: none; }
+  .ln-news-nav-list { max-height: 290px; }
 }
 </style>
 
 ', gerar_topbar_html("feed"), '
 
-<section class="jet-feed-head">
+<section class="ln-feed-head">
   <div>
-    <small>Jornal Econômico do Tocantins &nbsp;·&nbsp; Caderno Editorial em Formato Revista Digital</small>
-    <h1>Feed Analítico JET</h1>
+    <small>Lastro Norte &nbsp;·&nbsp; Caderno Editorial em Formato Revista Digital</small>
+    <h1>Feed Analítico Lastro Norte</h1>
   </div>
-  <div class="jet-feed-head-right">
-    <button type="button" class="jet-feed-pager-btn" id="btn-feed-prev">← Anterior</button>
-    <button type="button" class="jet-feed-pager-btn" id="btn-feed-next">Próxima →</button>
-    <a href="boletins.html" class="jet-mag-cta" style="background:#c8942b;color:#0f2537 !important;">Ver Boletins PDF 16:9 →</a>
+  <div class="ln-feed-head-right">
+    <button type="button" class="ln-feed-pager-btn" id="btn-feed-prev">← Anterior</button>
+    <button type="button" class="ln-feed-pager-btn" id="btn-feed-next">Próxima →</button>
+    <a href="boletins.html" class="ln-mag-cta" style="background:#c8942b;color:#0f2537 !important;">Ver Boletins PDF 16:9 →</a>
   </div>
 </section>
 
-<div class="jet-feed-workspace">
-  <div class="jet-news-rail" role="navigation" aria-label="Lista de notícias do Feed">
+<div class="ln-feed-workspace">
+  <div class="ln-news-rail" role="navigation" aria-label="Lista de notícias do Feed">
     <div>
-      <h2 class="jet-rail-title">Outras Notícias do Feed</h2>
+      <h2 class="ln-rail-title">Outras Notícias do Feed</h2>
       <span style="font-size:0.74rem;color:#64748b;">Filtre por tema ou clique para alternar a matéria</span>
     </div>
-    <input type="search" id="feed-busca-input" class="jet-rail-search" placeholder="Buscar por título, autor ou assunto..." aria-label="Buscar notícias do Feed" />
-    <select id="feed-tema-select" class="jet-rail-tema-select" aria-label="Filtrar por Tema">
+    <input type="search" id="feed-busca-input" class="ln-rail-search" placeholder="Buscar por título, autor ou assunto..." aria-label="Buscar notícias do Feed" />
+    <select id="feed-tema-select" class="ln-rail-tema-select" aria-label="Filtrar por Tema">
       <option value="ALL">Todos os temas</option>
     </select>
-    <div class="jet-topic-pills" id="feed-topic-pills"></div>
-    <div class="jet-news-nav-list" id="feed-nav-list"></div>
+    <div class="ln-topic-pills" id="feed-topic-pills"></div>
+    <div class="ln-news-nav-list" id="feed-nav-list"></div>
   </div>
 
-  <div class="jet-feed-stage" id="feed-stage"></div>
+  <div class="ln-feed-stage" id="feed-stage"></div>
 </div>
 
-<script id="jet-feed-fallback-json" type="application/json">
+<script id="ln-feed-fallback-json" type="application/json">
 ', pub_json_raw, '
 </script>
 <script>
@@ -1798,7 +1798,7 @@ main#quarto-document-content.content {
 </script>
 <script>
 (function() {
-  const R = window.JETFeedRenderer;
+  const R = window.LNFeedRenderer;
   const navListEl = document.getElementById("feed-nav-list");
   const pillsEl = document.getElementById("feed-topic-pills");
   const temaSelEl = document.getElementById("feed-tema-select");
@@ -1812,7 +1812,7 @@ main#quarto-document-content.content {
 
   function parseFallback() {
     try {
-      const txt = (document.getElementById("jet-feed-fallback-json") || {}).textContent || "[]";
+      const txt = (document.getElementById("ln-feed-fallback-json") || {}).textContent || "[]";
       return JSON.parse(txt);
     } catch (_) { return []; }
   }
@@ -1828,11 +1828,11 @@ main#quarto-document-content.content {
   function ativarPost(postId, updateHash) {
     const post = allPosts.find(p => p.id === postId) || filteredPosts[0] || allPosts[0];
     if (!post) {
-      stageEl.innerHTML = \'<div class="jet-feed-empty-state">Nenhuma matéria encontrada para os filtros selecionados.</div>\';
+      stageEl.innerHTML = \'<div class="ln-feed-empty-state">Nenhuma matéria encontrada para os filtros selecionados.</div>\';
       return;
     }
     activePostId = post.id;
-    Array.from(navListEl.querySelectorAll(".jet-news-nav-item")).forEach(btn => {
+    Array.from(navListEl.querySelectorAll(".ln-news-nav-item")).forEach(btn => {
       btn.classList.toggle("active", btn.getAttribute("data-post-id") === post.id);
     });
     R.renderPost(stageEl, post, { imgPrefix: "" });
@@ -1859,23 +1859,23 @@ main#quarto-document-content.content {
     }
 
     navListEl.innerHTML = filteredPosts.map(p => {
-      const cls = p.id === activePostId ? "jet-news-nav-item active" : "jet-news-nav-item";
+      const cls = p.id === activePostId ? "ln-news-nav-item active" : "ln-news-nav-item";
       const thumb = p.capa_url ? R.resolveImgUrl(p.capa_url, "") : "feed/imagens/soja_colheita_to.jpg";
-      const dot = ehRecente7d(p.data_iso) ? \'<span class="jet-news-new-dot" title="Publicado nos últimos 7 dias">!</span>\' : "";
+      const dot = ehRecente7d(p.data_iso) ? \'<span class="ln-news-new-dot" title="Publicado nos últimos 7 dias">!</span>\' : "";
       const dt = p.data_extenso || R.formatDatePt(p.data_iso) || p.data_iso;
       return `
         <button type="button" class="${cls}" data-post-id="${R.escHtml(p.id)}">
           ${dot}
-          <img src="${R.escHtml(thumb)}" alt="${R.escHtml(p.titulo)}" class="jet-news-nav-thumb" />
-          <div class="jet-news-nav-meta">
-            <span class="jet-news-nav-tag">${R.escHtml(p.tema || "Geral")}</span>
-            <strong class="jet-news-nav-title">${R.escHtml(p.titulo)}</strong>
-            <span class="jet-news-nav-date">${R.escHtml(dt)} &nbsp;·&nbsp; Layout ${R.escHtml(p.layout_base || "01")}</span>
+          <img src="${R.escHtml(thumb)}" alt="${R.escHtml(p.titulo)}" class="ln-news-nav-thumb" />
+          <div class="ln-news-nav-meta">
+            <span class="ln-news-nav-tag">${R.escHtml(p.tema || "Geral")}</span>
+            <strong class="ln-news-nav-title">${R.escHtml(p.titulo)}</strong>
+            <span class="ln-news-nav-date">${R.escHtml(dt)} &nbsp;·&nbsp; Layout ${R.escHtml(p.layout_base || "01")}</span>
           </div>
         </button>`;
     }).join("");
 
-    Array.from(navListEl.querySelectorAll(".jet-news-nav-item")).forEach(btn => {
+    Array.from(navListEl.querySelectorAll(".ln-news-nav-item")).forEach(btn => {
       btn.addEventListener("click", () => ativarPost(btn.getAttribute("data-post-id"), true));
     });
   }
@@ -1893,10 +1893,10 @@ main#quarto-document-content.content {
       }).join("");
     temaSelEl.value = activeTopic;
 
-    pillsEl.innerHTML = `<button type="button" class="jet-topic-pill ${activeTopic === "ALL" ? "active" : ""}" data-topic="ALL">Todas</button>` +
-      lista.map(t => `<button type="button" class="jet-topic-pill ${activeTopic === t ? "active" : ""}" data-topic="${R.escHtml(t)}">${R.escHtml(t)}</button>`).join("");
+    pillsEl.innerHTML = `<button type="button" class="ln-topic-pill ${activeTopic === "ALL" ? "active" : ""}" data-topic="ALL">Todas</button>` +
+      lista.map(t => `<button type="button" class="ln-topic-pill ${activeTopic === t ? "active" : ""}" data-topic="${R.escHtml(t)}">${R.escHtml(t)}</button>`).join("");
 
-    Array.from(pillsEl.querySelectorAll(".jet-topic-pill")).forEach(pill => {
+    Array.from(pillsEl.querySelectorAll(".ln-topic-pill")).forEach(pill => {
       pill.addEventListener("click", () => {
         activeTopic = pill.getAttribute("data-topic") || "ALL";
         renderThemeFilters();
@@ -1951,6 +1951,10 @@ main#quarto-document-content.content {
     .catch(() => {});
 })();
 </script>
+<script src="assets/ln_perf.js" defer></script>
+<script src="assets/ln_mobile.js" defer></script>
+<script src="assets/ln_platform_config.js" defer></script>
+<script src="assets/ln_platform.js" defer></script>
 ```
 ')
 writeLines(news_qmd, "news.qmd", useBytes = TRUE)
@@ -1959,30 +1963,30 @@ cat("[OK] news.qmd (Feed dinâmico conectado a publicacoes.json + 9 temas + 11 l
 # ------------------------------------------------------------------------------
 # 7. GERA boletins.qmd (ABA DEDICADA AOS BOLETINS FLASH, ZOOM E FORECAST)
 # ------------------------------------------------------------------------------
-cat_bol <- tryCatch(jsonlite::fromJSON("dados/catalogo_boletins_jet.json", simplifyDataFrame = FALSE), error = function(e) list())
+cat_bol <- tryCatch(jsonlite::fromJSON("dados/catalogo_boletins_ln.json", simplifyDataFrame = FALSE), error = function(e) list())
 cards_bol_html <- paste0(sapply(cat_bol, function(b) {
-  tags_html <- paste0(sapply(b$pesquisas, function(tg) sprintf('<span class="jet-boletim-tag">%s</span>', esc_html(tg))), collapse = "")
+  tags_html <- paste0(sapply(b$pesquisas, function(tg) sprintf('<span class="ln-boletim-tag">%s</span>', esc_html(tg))), collapse = "")
   dest_html <- paste0(sapply(b$destaques, function(ds) sprintf('<li>%s</li>', fmt_rich_txt(ds))), collapse = "")
   sprintf('
-    <article class="jet-boletim-card" data-tipo="%s">
+    <article class="ln-boletim-card" data-tipo="%s">
       <div>
-        <div class="jet-boletim-toprow">
-          <span class="jet-boletim-badge">BOLETIM %s</span>
-          <span class="jet-boletim-meta">%s Páginas • 16:9 • %s</span>
+        <div class="ln-boletim-toprow">
+          <span class="ln-boletim-badge">BOLETIM %s</span>
+          <span class="ln-boletim-meta">%s Páginas • 16:9 • %s</span>
         </div>
         <h3>%s</h3>
-        <p class="jet-boletim-sub">%s</p>
-        <div class="jet-boletim-tags">%s</div>
-        <div class="jet-boletim-highlights">
+        <p class="ln-boletim-sub">%s</p>
+        <div class="ln-boletim-tags">%s</div>
+        <div class="ln-boletim-highlights">
           <strong>Mensagens Principais da Edição</strong>
           <ul>%s</ul>
         </div>
       </div>
-      <div class="jet-boletim-actions">
-        <span class="jet-boletim-size">PDF Widescreen 16:9 • %s</span>
-        <div class="jet-btn-group">
-          <a href="%s" target="_blank" class="jet-btn-pdf outline">Ler PDF ↗</a>
-          <a href="%s" download class="jet-btn-pdf solid">Baixar ↓</a>
+      <div class="ln-boletim-actions">
+        <span class="ln-boletim-size">PDF Widescreen 16:9 • %s</span>
+        <div class="ln-btn-group">
+          <a href="%s" target="_blank" class="ln-btn-pdf outline">Ler PDF ↗</a>
+          <a href="%s" download class="ln-btn-pdf solid">Baixar ↓</a>
         </div>
       </div>
     </article>',
@@ -1992,7 +1996,7 @@ cards_bol_html <- paste0(sapply(cat_bol, function(b) {
 }), collapse = "\n")
 
 boletins_qmd <- paste0('---
-title: "Boletins | Jornal Econômico do Tocantins"
+title: "Boletins | Lastro Norte"
 lang: pt-BR
 format:
   html:
@@ -2000,7 +2004,7 @@ format:
     page-layout: full
     toc: false
     smooth-scroll: true
-    embed-resources: true
+    embed-resources: false
 execute:
   echo: false
   warning: false
@@ -2027,12 +2031,12 @@ main#quarto-document-content.content {
   padding: 0 16px 60px 16px !important;
   box-sizing: border-box !important;
 }
-.jet-bol-masthead {
+.ln-bol-masthead {
   padding: 24px 0 18px 0;
   margin-bottom: 24px;
-  border-bottom: 2px solid var(--jet-navy);
+  border-bottom: 2px solid var(--ln-navy);
 }
-.jet-bol-masthead-top {
+.ln-bol-masthead-top {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -2044,23 +2048,23 @@ main#quarto-document-content.content {
   color: #64748b;
   padding-bottom: 10px;
   margin-bottom: 12px;
-  border-bottom: 1px solid var(--jet-rule-soft);
+  border-bottom: 1px solid var(--ln-rule-soft);
 }
-.jet-bol-masthead h1 {
-  font-family: var(--jet-serif);
+.ln-bol-masthead h1 {
+  font-family: var(--ln-serif);
   font-size: clamp(1.9rem, 3vw, 2.45rem);
   font-weight: 800;
-  color: var(--jet-navy);
+  color: var(--ln-navy);
   margin: 0 0 6px 0;
 }
-.jet-bol-masthead p {
+.ln-bol-masthead p {
   margin: 0;
   font-size: 0.96rem;
-  color: var(--jet-muted);
+  color: var(--ln-muted);
   max-width: 880px;
   line-height: 1.55;
 }
-.jet-sec-header {
+.ln-sec-header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -2068,49 +2072,49 @@ main#quarto-document-content.content {
   gap: 14px;
   margin-bottom: 18px;
 }
-.jet-sec-header small {
+.ln-sec-header small {
   display: block;
   font-size: 0.70rem;
   font-weight: 800;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: var(--jet-gold-deep);
+  color: var(--ln-gold-deep);
   margin-bottom: 3px;
 }
-.jet-sec-header h2 {
-  font-family: var(--jet-serif);
+.ln-sec-header h2 {
+  font-family: var(--ln-serif);
   font-size: 1.52rem;
   font-weight: 800;
-  color: var(--jet-navy);
+  color: var(--ln-navy);
   margin: 0;
 }
-.jet-filter-pills { display: inline-flex; gap: 6px; flex-wrap: wrap; }
-.jet-filter-btn {
-  border: 1px solid var(--jet-rule);
+.ln-filter-pills { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.ln-filter-btn {
+  border: 1px solid var(--ln-rule);
   background: #ffffff;
-  color: var(--jet-navy);
+  color: var(--ln-navy);
   font-size: 0.76rem;
   font-weight: 700;
   padding: 6px 13px;
   border-radius: 20px;
   cursor: pointer;
 }
-.jet-filter-btn.active {
-  background: var(--jet-navy);
+.ln-filter-btn.active {
+  background: var(--ln-navy);
   color: #ffffff;
-  border-color: var(--jet-navy);
-  box-shadow: inset 0 -2px 0 var(--jet-gold);
+  border-color: var(--ln-navy);
+  box-shadow: inset 0 -2px 0 var(--ln-gold);
 }
-.jet-boletins-grid {
+.ln-boletins-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   margin-bottom: 30px;
 }
-.jet-boletim-card {
-  background: var(--jet-surface);
-  border: 1px solid var(--jet-rule);
-  border-top: 4px solid var(--jet-navy);
+.ln-boletim-card {
+  background: var(--ln-surface);
+  border: 1px solid var(--ln-rule);
+  border-top: 4px solid var(--ln-navy);
   border-radius: 6px;
   padding: 22px;
   display: flex;
@@ -2118,78 +2122,80 @@ main#quarto-document-content.content {
   justify-content: space-between;
   box-shadow: 0 4px 14px rgba(15, 37, 55, 0.04);
 }
-.jet-boletim-card[data-tipo="FLASH"] { border-top-color: #0b3948; }
-.jet-boletim-card[data-tipo="ZOOM"] { border-top-color: #0f2537; }
-.jet-boletim-card[data-tipo="FORECAST"] { border-top-color: #c8942b; }
-.jet-boletim-toprow { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 11px; }
-.jet-boletim-badge {
+.ln-boletim-card[data-tipo="FLASH"] { border-top-color: #0b3948; }
+.ln-boletim-card[data-tipo="ZOOM"] { border-top-color: #0f2537; }
+.ln-boletim-card[data-tipo="FORECAST"] { border-top-color: #c8942b; }
+.ln-boletim-toprow { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 11px; }
+.ln-boletim-badge {
   padding: 3px 10px;
   border-radius: 4px;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.07em;
   color: #ffffff;
-  background: var(--jet-navy);
+  background: var(--ln-navy);
 }
-.jet-boletim-card[data-tipo="FLASH"] .jet-boletim-badge { background: #0b3948; }
-.jet-boletim-card[data-tipo="FORECAST"] .jet-boletim-badge { background: #9a6c11; }
-.jet-boletim-meta { font-size: 0.72rem; font-weight: 700; color: #64748b; }
-.jet-boletim-card h3 { font-family: var(--jet-serif); font-size: 1.24rem; font-weight: 800; color: var(--jet-navy); margin: 0 0 8px 0; line-height: 1.22; }
-.jet-boletim-sub { font-size: 0.85rem; color: var(--jet-muted); line-height: 1.5; margin: 0 0 12px 0; }
-.jet-boletim-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
-.jet-boletim-tag { font-size: 0.68rem; font-weight: 700; color: var(--jet-navy); background: #f1f5f9; border: 1px solid #e2e8f0; padding: 2px 7px; border-radius: 3px; }
-.jet-boletim-highlights { background: #f8fafc; border-left: 3px solid var(--jet-gold); padding: 10px 12px; margin-bottom: 16px; border-radius: 0 4px 4px 0; }
-.jet-boletim-highlights strong { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--jet-gold-deep); margin-bottom: 5px; }
-.jet-boletim-highlights ul { margin: 0; padding-left: 15px; font-size: 0.78rem; color: #334155; line-height: 1.44; }
-.jet-boletim-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--jet-rule-soft); }
-.jet-boletim-size { font-size: 0.72rem; color: #64748b; font-weight: 600; }
-.jet-btn-group { display: inline-flex; gap: 6px; }
-.jet-btn-pdf { padding: 7px 12px; border-radius: 4px; font-size: 0.76rem; font-weight: 700; text-decoration: none !important; }
-.jet-btn-pdf.outline { background: #ffffff; color: var(--jet-navy) !important; border: 1px solid var(--jet-navy); }
-.jet-btn-pdf.solid { background: var(--jet-navy); color: #ffffff !important; border: 1px solid var(--jet-navy); }
-.jet-bol-info-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; }
-.jet-side-box { background: #ffffff; border: 1px solid var(--jet-rule); border-top: 3px solid var(--jet-navy); border-radius: 6px; padding: 20px 24px; }
-.jet-side-box h4 { font-family: var(--jet-serif); font-size: 1.15rem; font-weight: 800; color: var(--jet-navy); margin: 0 0 12px 0; padding-bottom: 8px; border-bottom: 1px solid var(--jet-rule-soft); }
-.jet-author-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.jet-author-header { display: flex; align-items: center; gap: 11px; margin-bottom: 7px; }
-.jet-author-photo-thumb { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--jet-gold); flex-shrink: 0; }
-.jet-author-name { font-family: var(--jet-serif); font-size: 0.98rem; font-weight: 800; color: var(--jet-navy); margin: 0; }
-.jet-author-role { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--jet-gold-deep); }
-.jet-author-bio { font-size: 0.80rem; color: var(--jet-muted); line-height: 1.5; margin: 0; }
-@media (max-width: 1024px) { .jet-boletins-grid, .jet-bol-info-grid, .jet-author-grid { grid-template-columns: 1fr; } }
+.ln-boletim-card[data-tipo="FLASH"] .ln-boletim-badge { background: #0b3948; }
+.ln-boletim-card[data-tipo="FORECAST"] .ln-boletim-badge { background: #9a6c11; }
+.ln-boletim-meta { font-size: 0.72rem; font-weight: 700; color: #64748b; }
+.ln-boletim-card h3 { font-family: var(--ln-serif); font-size: 1.24rem; font-weight: 800; color: var(--ln-navy); margin: 0 0 8px 0; line-height: 1.22; }
+.ln-boletim-sub { font-size: 0.85rem; color: var(--ln-muted); line-height: 1.5; margin: 0 0 12px 0; }
+.ln-boletim-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+.ln-boletim-tag { font-size: 0.68rem; font-weight: 700; color: var(--ln-navy); background: #f1f5f9; border: 1px solid #e2e8f0; padding: 2px 7px; border-radius: 3px; }
+.ln-boletim-highlights { background: #f8fafc; border-left: 3px solid var(--ln-gold); padding: 10px 12px; margin-bottom: 16px; border-radius: 0 4px 4px 0; }
+.ln-boletim-highlights strong { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ln-gold-deep); margin-bottom: 5px; }
+.ln-boletim-highlights ul { margin: 0; padding-left: 15px; font-size: 0.78rem; color: #334155; line-height: 1.44; }
+.ln-boletim-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--ln-rule-soft); }
+.ln-boletim-size { font-size: 0.72rem; color: #64748b; font-weight: 600; }
+.ln-btn-group { display: inline-flex; gap: 6px; }
+.ln-btn-pdf { padding: 7px 12px; border-radius: 4px; font-size: 0.76rem; font-weight: 700; text-decoration: none !important; }
+.ln-btn-pdf.outline { background: #ffffff; color: var(--ln-navy) !important; border: 1px solid var(--ln-navy); }
+.ln-btn-pdf.solid { background: var(--ln-navy); color: #ffffff !important; border: 1px solid var(--ln-navy); }
+.ln-bol-info-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; }
+.ln-side-box { background: #ffffff; border: 1px solid var(--ln-rule); border-top: 3px solid var(--ln-navy); border-radius: 6px; padding: 20px 24px; }
+.ln-side-box h4 { font-family: var(--ln-serif); font-size: 1.15rem; font-weight: 800; color: var(--ln-navy); margin: 0 0 12px 0; padding-bottom: 8px; border-bottom: 1px solid var(--ln-rule-soft); }
+.ln-author-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ln-author-header { display: flex; align-items: center; gap: 11px; margin-bottom: 7px; }
+.ln-author-photo-thumb { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--ln-gold); flex-shrink: 0; }
+.ln-author-name { font-family: var(--ln-serif); font-size: 0.98rem; font-weight: 800; color: var(--ln-navy); margin: 0; }
+.ln-author-role { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ln-gold-deep); }
+.ln-author-bio { font-size: 0.80rem; color: var(--ln-muted); line-height: 1.5; margin: 0; }
+@media (max-width: 1024px) { .ln-boletins-grid, .ln-bol-info-grid, .ln-author-grid { grid-template-columns: 1fr; } }
 </style>
+<link rel="stylesheet" href="assets/ln_mobile.css" />
+<link rel="stylesheet" href="assets/ln_platform.css" />
 
 ', gerar_topbar_html("boletins"), '
 
-<section class="jet-bol-masthead">
-  <div class="jet-bol-masthead-top">
+<section class="ln-bol-masthead">
+  <div class="ln-bol-masthead-top">
     <span>PALMAS — TOCANTINS &nbsp;·&nbsp; SÉRIES OFICIAIS DE RELATÓRIOS 16:9</span>
     <span>PADRÃO PEZCO ECONOMICS DE INTELIGÊNCIA SETORIAL</span>
   </div>
   <div>
-    <h1>Boletins Executivos JET</h1>
-    <p>Relatórios técnicos em formato widescreen 16:9 elaborados pela equipe de economistas do <strong>Jornal Econômico do Tocantins (JET)</strong>: conjuntura tempestiva (<strong>FLASH</strong>), radiografia estrutural dos 139 municípios (<strong>ZOOM</strong>) e projeções estatísticas multi-cenários (<strong>FORECAST</strong>).</p>
+    <h1>Boletins Executivos Lastro Norte</h1>
+    <p>Relatórios técnicos em formato widescreen 16:9 elaborados pela equipe de economistas do <strong>Lastro Norte</strong>: conjuntura tempestiva (<strong>FLASH</strong>), radiografia estrutural dos 139 municípios (<strong>ZOOM</strong>) e projeções estatísticas multi-cenários (<strong>FORECAST</strong>).</p>
   </div>
 </section>
 
 <section id="estante-boletins">
-  <div class="jet-sec-header">
+  <div class="ln-sec-header">
     <div>
       <small>Downloads Diretos em PDF Widescreen 16:9</small>
       <h2>Estante Oficial: FLASH, ZOOM &amp; FORECAST</h2>
     </div>
-    <div class="jet-filter-pills" role="tablist" aria-label="Filtrar Boletins">
-      <button type="button" class="jet-filter-btn active" data-filter="ALL">Todos (3)</button>
-      <button type="button" class="jet-filter-btn" data-filter="FLASH">FLASH • Conjuntura</button>
-      <button type="button" class="jet-filter-btn" data-filter="ZOOM">ZOOM • Estrutura</button>
-      <button type="button" class="jet-filter-btn" data-filter="FORECAST">FORECAST • Projeções</button>
+    <div class="ln-filter-pills" role="tablist" aria-label="Filtrar Boletins">
+      <button type="button" class="ln-filter-btn active" data-filter="ALL">Todos (3)</button>
+      <button type="button" class="ln-filter-btn" data-filter="FLASH">FLASH • Conjuntura</button>
+      <button type="button" class="ln-filter-btn" data-filter="ZOOM">ZOOM • Estrutura</button>
+      <button type="button" class="ln-filter-btn" data-filter="FORECAST">FORECAST • Projeções</button>
     </div>
   </div>
-  <div class="jet-boletins-grid">', cards_bol_html, '</div>
+  <div class="ln-boletins-grid">', cards_bol_html, '</div>
 </section>
 
-<div class="jet-bol-info-grid">
-  <section class="jet-side-box">
+<div class="ln-bol-info-grid">
+  <section class="ln-side-box">
     <h4>Arquitetura das Três Séries de Boletins</h4>
     <ul style="margin:0;padding-left:18px;font-size:0.86rem;color:#334155;line-height:1.6;">
       <li style="margin-bottom:8px;"><strong>FLASH (até 10 pág.):</strong> Conjuntura de curto prazo para pesquisas mensais e trimestrais (<em>CONAB, LSPA, ABATE, PTL, POG e Comex Stat</em>).</li>
@@ -2198,22 +2204,22 @@ main#quarto-document-content.content {
     </ul>
   </section>
 
-  <section class="jet-side-box">
+  <section class="ln-side-box">
     <h4>Corpo Técnico Responsável</h4>
-    <div class="jet-author-grid">
+    <div class="ln-author-grid">
       <div>
-        <div class="jet-author-header">
-          <img src="assets/autores/tarcisio_iago.jpg" alt="Tarcisio Iago" class="jet-author-photo-thumb" style="object-position:72% 16%;" />
-          <div><h5 class="jet-author-name">Tarcisio Iago</h5><span class="jet-author-role">Economista</span></div>
+        <div class="ln-author-header">
+          <img src="assets/autores/tarcisio_iago.jpg" alt="Tarcisio Iago" class="ln-author-photo-thumb" style="object-position:72% 16%;" />
+          <div><h5 class="ln-author-name">Tarcisio Iago</h5><span class="ln-author-role">Economista</span></div>
         </div>
-        <p class="jet-author-bio">Análise conjuntural regional, comércio exterior, mercado de trabalho formal e demografia empresarial.</p>
+        <p class="ln-author-bio">Análise conjuntural regional, comércio exterior, mercado de trabalho formal e demografia empresarial.</p>
       </div>
       <div>
-        <div class="jet-author-header">
-          <img src="assets/autores/lorenzo_costa.jpg" alt="Lorenzo Costa" class="jet-author-photo-thumb" style="object-position:28% 16%;" />
-          <div><h5 class="jet-author-name">Lorenzo Costa</h5><span class="jet-author-role">Graduado em Economia</span></div>
+        <div class="ln-author-header">
+          <img src="assets/autores/lorenzo_costa.jpg" alt="Lorenzo Costa" class="ln-author-photo-thumb" style="object-position:28% 16%;" />
+          <div><h5 class="ln-author-name">Lorenzo Costa</h5><span class="ln-author-role">Graduado em Economia</span></div>
         </div>
-        <p class="jet-author-bio">Inteligência de dados agropecuários, séries temporais e modelagem econométrica de cenários.</p>
+        <p class="ln-author-bio">Inteligência de dados agropecuários, séries temporais e modelagem econométrica de cenários.</p>
       </div>
     </div>
   </section>
@@ -2221,8 +2227,8 @@ main#quarto-document-content.content {
 
 <script>
 (function() {
-  const btns = document.querySelectorAll(".jet-filter-btn");
-  const cards = document.querySelectorAll(".jet-boletim-card");
+  const btns = document.querySelectorAll(".ln-filter-btn");
+  const cards = document.querySelectorAll(".ln-boletim-card");
   btns.forEach(btn => {
     btn.addEventListener("click", function() {
       const f = this.getAttribute("data-filter") || "ALL";
@@ -2236,6 +2242,10 @@ main#quarto-document-content.content {
   });
 })();
 </script>
+<script src="assets/ln_perf.js" defer></script>
+<script src="assets/ln_mobile.js" defer></script>
+<script src="assets/ln_platform_config.js" defer></script>
+<script src="assets/ln_platform.js" defer></script>
 ```
 ')
 writeLines(boletins_qmd, "boletins.qmd", useBytes = TRUE)

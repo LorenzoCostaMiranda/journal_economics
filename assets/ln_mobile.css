@@ -1,13 +1,13 @@
 /* ==============================================================================
-   JORNAL ECONÔMICO DO TOCANTINS (JET) — CAMADA RESPONSIVA MOBILE UNIFICADA
+   LASTRO NORTE — CAMADA RESPONSIVA MOBILE UNIFICADA
    Escopo estrito: <= 991.98px (Tablets e Smartphones).
    Desktop (>= 992px) permanece 100% inalterado.
    ============================================================================== */
 
 /* Ocultos no desktop; ativados apenas abaixo de 1020px / 991.98px */
-.jet-mobile-rail-toggle,
-.jet-team-tap-hint,
-.jet-table-scroll-hint,
+.ln-mobile-rail-toggle,
+.ln-team-tap-hint,
+.ln-table-scroll-hint,
 .to-svg-mobile-card {
   display: none;
 }
@@ -16,28 +16,28 @@
    1. TABLETS E TELAS MÉDIAS (<= 1020px) — FEED & GRADES GERAIS
    ============================================================================== */
 @media (max-width: 1020px) {
-  .jet-feed-workspace {
+  .ln-feed-workspace {
     display: flex !important;
     flex-direction: column !important;
     gap: 14px !important;
   }
-  .jet-feed-center-col {
+  .ln-feed-center-col {
     order: 1 !important;
     width: 100% !important;
     max-width: 100% !important;
     gap: 24px !important;
   }
-  .jet-feed-spacer {
+  .ln-feed-spacer {
     display: none !important;
   }
-  .jet-feed-right-rail {
+  .ln-feed-right-rail {
     order: 2 !important;
     position: static !important;
     width: 100% !important;
   }
 
   /* Botão compacto no topo para abrir/recolher Outras Notícias & Filtros */
-  .jet-mobile-rail-toggle {
+  .ln-mobile-rail-toggle {
     display: flex !important;
     align-items: center;
     justify-content: space-between;
@@ -56,7 +56,7 @@
     box-sizing: border-box;
     text-align: left;
   }
-  .jet-mobile-rail-toggle span.jet-mob-pill-count {
+  .ln-mobile-rail-toggle span.ln-mob-pill-count {
     font-size: 0.72rem;
     font-weight: 700;
     color: #9a6c11;
@@ -68,16 +68,16 @@
   }
 
   /* Caixa lateral vira gaveta recolhível logo abaixo do botão */
-  .jet-news-rail {
+  .ln-news-rail {
     order: 0 !important;
     position: static !important;
     max-height: none !important;
     width: 100% !important;
   }
-  .jet-news-rail.jet-mob-collapsed {
+  .ln-news-rail.ln-mob-collapsed {
     display: none !important;
   }
-  .jet-news-nav-list {
+  .ln-news-nav-list {
     max-height: 310px !important;
   }
 }
@@ -150,9 +150,9 @@
     gap: 10px !important;
   }
 
-  /* Cabeçalho Unificado das 4 Páginas (#jet-ecosystem-bar e .jet-eco-topbar) */
-  #jet-ecosystem-bar,
-  .jet-eco-topbar {
+  /* Cabeçalho Unificado das 4 Páginas (#ln-ecosystem-bar e .ln-eco-topbar) */
+  #ln-ecosystem-bar,
+  .ln-eco-topbar {
     position: sticky !important;
     top: 0 !important;
     z-index: 1120 !important;
@@ -161,8 +161,8 @@
     background: rgba(255, 255, 255, 0.98) !important;
     backdrop-filter: blur(8px) !important;
   }
-  .jet-eco-inner,
-  .jet-eco-topbar-inner {
+  .ln-eco-inner,
+  .ln-eco-topbar-inner {
     width: 100% !important;
     max-width: 100% !important;
     padding: 8px 10px 6px 10px !important;
@@ -171,25 +171,25 @@
     align-items: stretch !important;
     box-sizing: border-box !important;
   }
-  .jet-eco-brand {
+  .ln-eco-brand {
     justify-content: flex-start !important;
     gap: 8px !important;
   }
-  .jet-monogram-badge {
+  .ln-monogram-badge {
     width: 28px !important;
     height: 28px !important;
     font-size: 0.74rem !important;
   }
-  .jet-eco-brand-txt strong {
+  .ln-eco-brand-txt strong {
     font-size: 0.94rem !important;
     line-height: 1.15 !important;
   }
-  .jet-eco-brand-txt span {
+  .ln-eco-brand-txt span {
     display: none !important;
   }
 
   /* Trilho horizontal deslizável estilo Portal para os 6 destinos */
-  .jet-eco-nav {
+  .ln-eco-nav {
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
@@ -205,11 +205,11 @@
     padding: 2px 2px 4px 2px !important;
     grid-template-columns: none !important;
   }
-  .jet-eco-nav::-webkit-scrollbar {
+  .ln-eco-nav::-webkit-scrollbar {
     display: none;
   }
-  .jet-eco-btn,
-  .jet-eco-tab {
+  .ln-eco-btn,
+  .ln-eco-tab {
     flex: 0 0 auto !important;
     width: auto !important;
     white-space: nowrap !important;
@@ -239,8 +239,8 @@
     margin: 0 !important;
     align-self: flex-start !important;
   }
-  body:not([data-jet-view="landing"]) #quarto-dashboard-header #dashboard-collapse,
-  body:not([data-jet-view="landing"]) #quarto-dashboard-header .navbar-collapse,
+  body:not([data-ln-view="landing"]) #quarto-dashboard-header #dashboard-collapse,
+  body:not([data-ln-view="landing"]) #quarto-dashboard-header .navbar-collapse,
   .quarto-dashboard-header #dashboard-collapse,
   .quarto-dashboard-header .navbar-collapse {
     display: flex !important;
@@ -327,8 +327,8 @@
   .dashboard-page .card:has(.atualizado) > .card-header {
     padding-right: 36px !important;
   }
-  .dashboard-page .card.atualizado .jet-table-scroll-hint,
-  .dashboard-page .card:has(.atualizado) .jet-table-scroll-hint {
+  .dashboard-page .card.atualizado .ln-table-scroll-hint,
+  .dashboard-page .card:has(.atualizado) .ln-table-scroll-hint {
     padding-right: 28px !important;
   }
   /* Evita corte lateral do caption de resumo em tabelas DataTables */
@@ -357,7 +357,7 @@
   }
 
   /* Indicador discreto de scroll horizontal para tabelas largas */
-  .jet-table-scroll-hint {
+  .ln-table-scroll-hint {
     display: flex !important;
     align-items: center;
     justify-content: flex-end;
@@ -372,7 +372,7 @@
   .mapa-tabela-scroll,
   .dataTables_wrapper,
   .mercados-table-scroll,
-  .jet-blk-tabela {
+  .ln-blk-tabela {
     overflow-x: auto !important;
     -webkit-overflow-scrolling: touch !important;
     max-width: 100% !important;
@@ -472,7 +472,7 @@
   }
 
   /* Dica sutil nas fotos da equipe (somente celular/tablet) */
-  .jet-team-tap-hint {
+  .ln-team-tap-hint {
     display: inline-flex !important;
     align-items: center;
     gap: 4px;
@@ -485,56 +485,56 @@
     border-radius: 999px;
     padding: 2px 9px;
   }
-  .jet-photo-modal {
+  .ln-photo-modal {
     padding: 14px !important;
   }
-  .jet-photo-modal-card {
+  .ln-photo-modal-card {
     max-height: 90vh !important;
     overflow-y: auto !important;
   }
-  .jet-photo-modal-img {
+  .ln-photo-modal-img {
     max-height: 54vh !important;
   }
 
   /* Landing & Banco de Dados em tela pequena */
-  .jet-landing-shell,
-  .jet-db-shell {
+  .ln-landing-shell,
+  .ln-db-shell {
     padding: 20px 12px 36px 12px !important;
   }
-  .jet-hero-pills {
+  .ln-hero-pills {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 8px !important;
   }
-  .jet-db-dl-btn {
+  .ln-db-dl-btn {
     min-height: 44px !important;
     width: 100% !important;
     justify-content: center !important;
   }
 
   /* Boletins 16:9 no celular */
-  .jet-boletim-card {
+  .ln-boletim-card {
     padding: 16px !important;
   }
-  .jet-boletim-actions {
+  .ln-boletim-actions {
     flex-direction: column !important;
     align-items: stretch !important;
     gap: 10px !important;
   }
-  .jet-btn-group {
+  .ln-btn-group {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     gap: 8px !important;
     width: 100% !important;
   }
-  .jet-btn-pdf {
+  .ln-btn-pdf {
     min-height: 42px !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     text-align: center !important;
   }
-  .jet-filter-pills {
+  .ln-filter-pills {
     width: 100% !important;
     overflow-x: auto !important;
     flex-wrap: nowrap !important;
@@ -542,7 +542,7 @@
     scrollbar-width: none !important;
     padding-bottom: 2px;
   }
-  .jet-filter-btn {
+  .ln-filter-btn {
     flex: 0 0 auto !important;
     min-height: 36px !important;
   }
@@ -560,76 +560,76 @@
   }
 
   /* Cabeçalho do Feed mais enxuto */
-  .jet-feed-head {
+  .ln-feed-head {
     padding: 8px 0 !important;
     margin-bottom: 10px !important;
     gap: 8px !important;
   }
-  .jet-feed-head h1 {
+  .ln-feed-head h1 {
     font-size: 1.32rem !important;
   }
-  .jet-feed-head-right {
+  .ln-feed-head-right {
     width: 100% !important;
     justify-content: space-between !important;
   }
-  .jet-feed-pager-btn {
+  .ln-feed-pager-btn {
     min-height: 38px !important;
     padding: 6px 11px !important;
     font-size: 0.76rem !important;
   }
 
   /* Leitura confortável do artigo do Feed no celular */
-  .jet-mag-topbar {
+  .ln-mag-topbar {
     padding: 8px 0 !important;
     font-size: 0.66rem !important;
     gap: 6px !important;
   }
-  .jet-mag-core-header {
+  .ln-mag-core-header {
     padding: 14px 0 !important;
   }
-  .jet-mag-core-title {
+  .ln-mag-core-title {
     font-size: clamp(1.32rem, 5.8vw, 1.68rem) !important;
     line-height: 1.18 !important;
   }
-  .jet-mag-core-sub {
+  .ln-mag-core-sub {
     font-size: 0.93rem !important;
     line-height: 1.56 !important;
   }
-  .jet-blk-texto,
-  .jet-blk-texto p,
-  .jet-blk-texto li {
+  .ln-blk-texto,
+  .ln-blk-texto p,
+  .ln-blk-texto li {
     font-size: 0.97rem !important;
     line-height: 1.66 !important;
   }
-  .jet-blk-imagem-frame {
+  .ln-blk-imagem-frame {
     height: auto !important;
     min-height: 180px !important;
     max-height: 265px !important;
   }
-  .jet-blk-imagem-frame img {
+  .ln-blk-imagem-frame img {
     max-height: 265px !important;
   }
-  .jet-blk-grafico-canvas-box {
+  .ln-blk-grafico-canvas-box {
     height: 240px !important;
   }
 
   /* Top 5 Mais Lidas na Semana no celular */
-  .jet-most-read-head h2 {
+  .ln-most-read-head h2 {
     font-size: 1.28rem !important;
   }
-  .jet-most-read-item {
+  .ln-most-read-item {
     grid-template-columns: 1fr !important;
     gap: 10px !important;
     padding: 16px 0 !important;
   }
-  .jet-most-read-photo {
+  .ln-most-read-photo {
     max-height: 215px !important;
   }
-  .jet-most-read-title {
+  .ln-most-read-title {
     font-size: 1.08rem !important;
     line-height: 1.26 !important;
   }
-  .jet-most-read-snippet {
+  .ln-most-read-snippet {
     font-size: 0.85rem !important;
   }
 
@@ -701,10 +701,10 @@
    4. TELAS BEM ESTREITAS (<= 480px)
    ============================================================================== */
 @media (max-width: 480px) {
-  .jet-hero-pills {
+  .ln-hero-pills {
     grid-template-columns: 1fr !important;
   }
-  .jet-eco-brand-txt strong {
+  .ln-eco-brand-txt strong {
     font-size: 0.88rem !important;
   }
   .bslib-value-box .value-box-showcase {
@@ -713,11 +713,11 @@
   .bslib-value-box .value-box-value {
     font-size: 0.86rem !important;
   }
-  .jet-team-card {
+  .ln-team-card {
     align-items: center !important;
     text-align: center !important;
   }
-  .jet-team-card img {
+  .ln-team-card img {
     width: 92px !important;
     height: 92px !important;
     margin: 0 auto !important;

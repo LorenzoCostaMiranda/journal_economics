@@ -1,5 +1,5 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — OTIMIZADOR PÓS-RENDER QUARTO
+# LASTRO NORTE — OTIMIZADOR PÓS-RENDER QUARTO
 # Script: scripts/otimizar_build_portal.R
 # Objetivo:
 #   1. Consolidar bibliotecas pesadas (Plotly 2.25, Bootstrap, jQuery, HTMLWidgets)

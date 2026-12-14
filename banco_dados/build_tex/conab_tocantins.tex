@@ -17,14 +17,14 @@
 \usepackage{parskip}
 \usepackage{float}
 
-% Paleta Institucional JET
-\definecolor{jetnavy}{HTML}{0F2537}
-\definecolor{jetgold}{HTML}{C8942B}
-\definecolor{jetgolddeep}{HTML}{9A6C11}
-\definecolor{jetpaper}{HTML}{FAF8F5}
-\definecolor{jetgray}{HTML}{475569}
-\definecolor{jetline}{HTML}{CBD5E1}
-\definecolor{jetrow}{HTML}{F8FAFC}
+% Paleta Institucional Lastro Norte
+\definecolor{lnnavy}{HTML}{0F2537}
+\definecolor{lngold}{HTML}{C8942B}
+\definecolor{lngolddeep}{HTML}{9A6C11}
+\definecolor{lnpaper}{HTML}{FAF8F5}
+\definecolor{lngray}{HTML}{475569}
+\definecolor{lnline}{HTML}{CBD5E1}
+\definecolor{lnrow}{HTML}{F8FAFC}
 
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
@@ -40,19 +40,19 @@
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \headrulewidth\hfill}}
-\renewcommand{\footrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \footrulewidth\hfill}}
-\fancyhead[L]{\scriptsize\textcolor{jetgray}{\textbf{JORNAL ECONÔMICO DO TOCANTINS (JET)} $\cdot$ BANCO DE DADOS AGROPECUÁRIO}}
-\fancyhead[R]{\scriptsize\textcolor{jetnavy}{\textbf{CONAB — 1987/88 a 2025/26}}}
-\fancyfoot[L]{\scriptsize\textcolor{jetgray}{Fonte primária: CONAB — Companhia Nacional de Abastecimento (Portal de Informações Agropecuárias) $\cdot$ Extração automatizada em 13/12/2026}}
-\fancyfoot[R]{\scriptsize\textcolor{jetnavy}{Página \thepage\ de \pageref{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{lnline}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{lnline}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[L]{\scriptsize\textcolor{lngray}{\textbf{LASTRO NORTE} $\cdot$ BANCO DE DADOS AGROPECUÁRIO}}
+\fancyhead[R]{\scriptsize\textcolor{lnnavy}{\textbf{CONAB — 1987/88 a 2025/26}}}
+\fancyfoot[L]{\scriptsize\textcolor{lngray}{Fonte primária: CONAB — Companhia Nacional de Abastecimento (Portal de Informações Agropecuárias) $\cdot$ Extração automatizada em 13/12/2026}}
+\fancyfoot[R]{\scriptsize\textcolor{lnnavy}{Página \thepage\ de \pageref{LastPage}}}
 
 % Comando de título de seção padronizado (posições fixas em todas as edições)
 \newcommand{\secaodados}[2]{%
   \vspace{8pt}%
-  {\noindent\large\bfseries\textcolor{jetnavy}{#1.\ #2}}\par%
+  {\noindent\large\bfseries\textcolor{lnnavy}{#1.\ #2}}\par%
   \vspace{1pt}%
-  {\color{jetgold}\hrule height 1.1pt}\vspace{5pt}%
+  {\color{lngold}\hrule height 1.1pt}\vspace{5pt}%
 }
 
 \begin{document}
@@ -61,23 +61,23 @@
 % ==============================================================================
 % MASTHEAD PADRONIZADO (ARQUITETURA FIXA)
 % ==============================================================================
-{\color{jetnavy}\hrule height 2.2pt}
+{\color{lnnavy}\hrule height 2.2pt}
 \vspace{1.5pt}
-{\color{jetgold}\hrule height 0.8pt}
+{\color{lngold}\hrule height 0.8pt}
 \vspace{8pt}
 
 \noindent
 \begin{tabularx}{\textwidth}{@{}Y r@{}}
-  {\scriptsize\bfseries\textcolor{jetgolddeep}{CADERNO DE ESTATÍSTICA DESCRITIVA $\cdot$ SÉRIE HISTÓRICA INTEGRAL}} &
-  {\scriptsize\bfseries\textcolor{jetgray}{TOCANTINS (UF 17)}} \\[3pt]
-  {\LARGE\bfseries\textcolor{jetnavy}{CONAB — Acompanhamento da Safra Brasileira de Grãos}} &
-  {\footnotesize\textcolor{jetnavy}{\textbf{Nível Estadual (UF)}}}
+  {\scriptsize\bfseries\textcolor{lngolddeep}{CADERNO DE ESTATÍSTICA DESCRITIVA $\cdot$ SÉRIE HISTÓRICA INTEGRAL}} &
+  {\scriptsize\bfseries\textcolor{lngray}{TOCANTINS (UF 17)}} \\[3pt]
+  {\LARGE\bfseries\textcolor{lnnavy}{CONAB — Acompanhamento da Safra Brasileira de Grãos}} &
+  {\footnotesize\textcolor{lnnavy}{\textbf{Nível Estadual (UF)}}}
 \end{tabularx}
 
 \vspace{4pt}
-{\noindent\small\textcolor{jetgray}{Fonte: CONAB — Companhia Nacional de Abastecimento (Portal de Informações Agropecuárias) | Periodicidade: Por Ano-Safra (atualização mensal nos levantamentos de safra) | Abrangência: Estadual (Tocantins — série histórica oficial CONAB divulgada por UF)}}
+{\noindent\small\textcolor{lngray}{Fonte: CONAB — Companhia Nacional de Abastecimento (Portal de Informações Agropecuárias) | Periodicidade: Por Ano-Safra (atualização mensal nos levantamentos de safra) | Abrangência: Estadual (Tocantins — série histórica oficial CONAB divulgada por UF)}}
 \vspace{6pt}
-{\color{jetnavy}\hrule height 0.8pt}
+{\color{lnnavy}\hrule height 0.8pt}
 \vspace{8pt}
 
 % ==============================================================================
@@ -85,8 +85,8 @@
 % ==============================================================================
 \noindent\begin{tabularx}{\textwidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
 \toprule
-{\scriptsize\bfseries\textcolor{jetgray}{SAFRAS NA SÉRIE}} & {\scriptsize\bfseries\textcolor{jetgray}{SAFRA ATUAL}} & {\scriptsize\bfseries\textcolor{jetgray}{ÁREA PLANTADA}} & {\scriptsize\bfseries\textcolor{jetgray}{SAFRA DE GRÃOS}} \\[2pt]
-{\large\bfseries\textcolor{jetnavy}{39}} & {\large\bfseries\textcolor{jetnavy}{2025/26}} & {\large\bfseries\textcolor{jetnavy}{2.515,7 mil ha}} & {\large\bfseries\textcolor{jetgolddeep}{9.747,7 mil t}} \\
+{\scriptsize\bfseries\textcolor{lngray}{SAFRAS NA SÉRIE}} & {\scriptsize\bfseries\textcolor{lngray}{SAFRA ATUAL}} & {\scriptsize\bfseries\textcolor{lngray}{ÁREA PLANTADA}} & {\scriptsize\bfseries\textcolor{lngray}{SAFRA DE GRÃOS}} \\[2pt]
+{\large\bfseries\textcolor{lnnavy}{39}} & {\large\bfseries\textcolor{lnnavy}{2025/26}} & {\large\bfseries\textcolor{lnnavy}{2.515,7 mil ha}} & {\large\bfseries\textcolor{lngolddeep}{9.747,7 mil t}} \\
 \bottomrule
 \end{tabularx}\vspace{4pt}
 
@@ -105,7 +105,7 @@ Paralelamente, a produtividade física média ponderada passou de \textbf{1.440 
 \textbf{Série / Indicador} & \textbf{N} & \textbf{Mínimo} & \textbf{Média} & \textbf{Mediana} & \textbf{Desv.Pad.} & \textbf{CV} & \textbf{Máximo} & \textbf{Último} \\
 \midrule
  Produção Total de Grãos (Mil t) & 39 & 359,9 (1989/90) & 2.680,5 & 1.575,4 & 2.673,3 & 99,7\% & 9.747,7 (2025/26) & \textbf{9.747,7} \\
-\rowcolor{jetrow} Área Plantada de Grãos (Mil ha) & 39 & 214,7 (1995/96) & 862,7 & 584,7 & 685,9 & 79,5\% & 2.515,7 (2025/26) & \textbf{2.515,7} \\
+\rowcolor{lnrow} Área Plantada de Grãos (Mil ha) & 39 & 214,7 (1995/96) & 862,7 & 584,7 & 685,9 & 79,5\% & 2.515,7 (2025/26) & \textbf{2.515,7} \\
  Produtividade Média Ponderada (kg/ha) & 39 & 1.081 (1989/90) & 2.650 & 2.524 & 732 & 27,6\% & 3.875 (2025/26) & \textbf{3.875} \\
 \bottomrule
 \end{tabularx}
@@ -139,19 +139,19 @@ Paralelamente, a produtividade física média ponderada passou de \textbf{1.440 
 \textbf{Ano-Safra} & \textbf{Área Plantada (mil ha)} & \textbf{Produção (mil t)} & \textbf{Produtiv. (kg/ha)} & \textbf{Var. Safra} \\
 \midrule
 1987/88 & 582,5 & 838,7 & 1.440 & — \\
-\rowcolor{jetrow} 1996/97 & 217,8 & 482,9 & 2.217 & -1,5\% \\
+\rowcolor{lnrow} 1996/97 & 217,8 & 482,9 & 2.217 & -1,5\% \\
 2006/07 & 537,3 & 1.371,1 & 2.552 & +17,3\% \\
-\rowcolor{jetrow} 2015/16 & 1.235,0 & 2.966,9 & 2.402 & -30,3\% \\
+\rowcolor{lnrow} 2015/16 & 1.235,0 & 2.966,9 & 2.402 & -30,3\% \\
 2016/17 & 1.385,7 & 4.564,6 & 3.294 & +53,9\% \\
-\rowcolor{jetrow} 2017/18 & 1.408,5 & 4.639,3 & 3.294 & +1,6\% \\
+\rowcolor{lnrow} 2017/18 & 1.408,5 & 4.639,3 & 3.294 & +1,6\% \\
 2018/19 & 1.458,8 & 5.086,4 & 3.487 & +9,6\% \\
-\rowcolor{jetrow} 2019/20 & 1.566,4 & 5.865,7 & 3.745 & +15,3\% \\
+\rowcolor{lnrow} 2019/20 & 1.566,4 & 5.865,7 & 3.745 & +15,3\% \\
 2020/21 & 1.634,2 & 5.539,3 & 3.390 & -5,6\% \\
-\rowcolor{jetrow} 2021/22 & 1.986,1 & 6.992,7 & 3.521 & +26,2\% \\
+\rowcolor{lnrow} 2021/22 & 1.986,1 & 6.992,7 & 3.521 & +26,2\% \\
 2022/23 & 2.132,0 & 7.735,8 & 3.628 & +10,6\% \\
-\rowcolor{jetrow} 2023/24 & 2.210,3 & 7.165,6 & 3.242 & -7,4\% \\
+\rowcolor{lnrow} 2023/24 & 2.210,3 & 7.165,6 & 3.242 & -7,4\% \\
 2024/25 & 2.423,1 & 9.197,4 & 3.796 & +28,4\% \\
-\rowcolor{jetrow} 2025/26 & 2.515,7 & 9.747,7 & 3.875 & +6,0\% \\
+\rowcolor{lnrow} 2025/26 & 2.515,7 & 9.747,7 & 3.875 & +6,0\% \\
 \bottomrule
 \end{tabularx}
 }
@@ -167,13 +167,13 @@ Paralelamente, a produtividade física média ponderada passou de \textbf{1.440 
 \textbf{Grão / Cultura} & \textbf{Área (mil ha)} & \textbf{Produção (mil t)} & \textbf{Produtiv. (kg/ha)} & \textbf{Part. \%} \\
 \midrule
 Soja & 1.645,9 & 5.994,4 & 3.642 & 61,50\% \\
-\rowcolor{jetrow} Milho & 498,3 & 2.722,6 & 5.464 & 27,93\% \\
+\rowcolor{lnrow} Milho & 498,3 & 2.722,6 & 5.464 & 27,93\% \\
 Arroz & 107,3 & 636,2 & 5.929 & 6,53\% \\
-\rowcolor{jetrow} Sorgo Granifero & 71,9 & 181,2 & 2.520 & 1,86\% \\
+\rowcolor{lnrow} Sorgo Granifero & 71,9 & 181,2 & 2.520 & 1,86\% \\
 Feijao & 128,8 & 141,6 & 1.099 & 1,45\% \\
-\rowcolor{jetrow} Caroco De Algodao & 10,2 & 27,2 & 2.667 & 0,28\% \\
+\rowcolor{lnrow} Caroco De Algodao & 10,2 & 27,2 & 2.667 & 0,28\% \\
 Gergelim & 41,9 & 21,5 & 513 & 0,22\% \\
-\rowcolor{jetrow} Algodao Em Pluma & 10,2 & 18,2 & 1.784 & 0,19\% \\
+\rowcolor{lnrow} Algodao Em Pluma & 10,2 & 18,2 & 1.784 & 0,19\% \\
 Amendoim & 1,2 & 4,8 & 4.000 & 0,05\% \\
 \bottomrule
 \end{tabularx}
@@ -181,8 +181,8 @@ Amendoim & 1,2 & 4,8 & 4.000 & 0,05\% \\
 
 
 \vspace{8pt}
-{\color{jetline}\hrule height 0.5pt}
+{\color{lnline}\hrule height 0.5pt}
 \vspace{4pt}
-{\scriptsize\textcolor{jetgray}{\textbf{Nota Metodológica:} Este relatório compõe o repositório aberto de dados brutos e séries históricas do Jornal Econômico do Tocantins (JET). Todos os indicadores, medidas de tendência central, dispersão e taxas de variação são calculados de forma integralmente automatizada e estritamente descritiva a partir dos registros oficiais divulgados por CONAB — Companhia Nacional de Abastecimento (Portal de Informações Agropecuárias), sem projeções subjetivas ou inferências normativas.}}
+{\scriptsize\textcolor{lngray}{\textbf{Nota Metodológica:} Este relatório compõe o repositório aberto de dados brutos e séries históricas do Lastro Norte. Todos os indicadores, medidas de tendência central, dispersão e taxas de variação são calculados de forma integralmente automatizada e estritamente descritiva a partir dos registros oficiais divulgados por CONAB — Companhia Nacional de Abastecimento (Portal de Informações Agropecuárias), sem projeções subjetivas ou inferências normativas.}}
 
 \end{document}

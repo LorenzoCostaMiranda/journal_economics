@@ -655,7 +655,7 @@ body.quarto-dashboard:has(#mapas.active) {
 .ipar-nota-lista li { margin-bottom: 4px; }
 
 /* BARRA SUPERIOR DE ECOSSISTEMA */
-#jet-ecosystem-bar {
+#ln-ecosystem-bar {
   position: relative !important;
   top: auto !important;
   z-index: 1000;
@@ -665,7 +665,7 @@ body.quarto-dashboard:has(#mapas.active) {
   width: 100%;
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
-.jet-eco-inner {
+.ln-eco-inner {
   max-width: 1320px;
   margin: 0 auto;
   padding: 8px 18px;
@@ -675,13 +675,13 @@ body.quarto-dashboard:has(#mapas.active) {
   gap: 12px;
   flex-wrap: wrap;
 }
-.jet-eco-brand {
+.ln-eco-brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   text-decoration: none !important;
 }
-.jet-monogram-badge {
+.ln-monogram-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -695,7 +695,7 @@ body.quarto-dashboard:has(#mapas.active) {
   font-size: 0.80rem;
   font-weight: 800;
 }
-.jet-eco-brand-txt strong {
+.ln-eco-brand-txt strong {
   display: block;
   font-family: "Newsreader", Georgia, serif;
   font-size: 1.04rem;
@@ -703,7 +703,7 @@ body.quarto-dashboard:has(#mapas.active) {
   color: #0f2537;
   line-height: 1.1;
 }
-.jet-eco-brand-txt span {
+.ln-eco-brand-txt span {
   display: block;
   font-size: 0.63rem;
   font-weight: 600;
@@ -711,13 +711,13 @@ body.quarto-dashboard:has(#mapas.active) {
   letter-spacing: 0.8px;
   color: #64748b;
 }
-.jet-eco-nav {
+.ln-eco-nav {
   display: flex;
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
 }
-.jet-eco-btn {
+.ln-eco-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -732,17 +732,17 @@ body.quarto-dashboard:has(#mapas.active) {
   text-decoration: none !important;
   transition: all 0.16s ease;
 }
-.jet-eco-btn:hover {
+.ln-eco-btn:hover {
   background: #faf8f5;
   border-color: #0f2537;
 }
-.jet-eco-btn.active {
+.ln-eco-btn.active {
   background: #0f2537;
   color: #ffffff !important;
   border-color: #0f2537;
   border-bottom: 3px solid #c8942b;
 }
-.jet-panel-svg {
+.ln-panel-svg {
   width: 14px;
   height: 14px;
   flex-shrink: 0;
@@ -880,10 +880,10 @@ body.quarto-dashboard:has(#mapas.active) {
 .mapa-btn-camada.active { background: #0f2537; color: #c8942b; border-color: #0f2537; }
 
 /* ANIMAÇÕES DE FLASH */
-@keyframes jetPriceFlashUp { 0% { background-color: rgba(34, 197, 94, 0.28); } 100% { background-color: transparent; } }
-@keyframes jetPriceFlashDown { 0% { background-color: rgba(239, 68, 68, 0.26); } 100% { background-color: transparent; } }
-.jet-flash-up { animation: jetPriceFlashUp 1.1s ease-out; }
-.jet-flash-down { animation: jetPriceFlashDown 1.1s ease-out; }
+@keyframes lnPriceFlashUp { 0% { background-color: rgba(34, 197, 94, 0.28); } 100% { background-color: transparent; } }
+@keyframes lnPriceFlashDown { 0% { background-color: rgba(239, 68, 68, 0.26); } 100% { background-color: transparent; } }
+.ln-flash-up { animation: lnPriceFlashUp 1.1s ease-out; }
+.ln-flash-down { animation: lnPriceFlashDown 1.1s ease-out; }
 
 /* ============================================================================
    SINALIZADOR DE INFORMAÇÃO NOVA (7 DIAS) + DATA TÍMIDA NAS VALUEBOXES
@@ -934,7 +934,7 @@ body.quarto-dashboard:has(#mapas.active) {
    Nível 1 (Visão Inicial / Lavouras e Safra): Revelação Macro Editorial
    Nível 2 (Abas Setoriais): Micro-Transição Sutil e Contínua
    ============================================================================ */
-@keyframes jetMacroReveal {
+@keyframes lnMacroReveal {
   0% {
     opacity: 0;
     transform: translateY(12px) scale(0.99);
@@ -944,7 +944,7 @@ body.quarto-dashboard:has(#mapas.active) {
     transform: translateY(0) scale(1);
   }
 }
-@keyframes jetSubtleFade {
+@keyframes lnSubtleFade {
   0% {
     opacity: 0.45;
     transform: translateY(4px);
@@ -956,13 +956,13 @@ body.quarto-dashboard:has(#mapas.active) {
 }
 .dashboard-page.anim-macro-enter .bslib-value-box,
 .dashboard-page.anim-macro-enter .card:not(.bslib-value-box) {
-  animation: jetMacroReveal 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: var(--jet-stagger, 0ms);
+  animation: lnMacroReveal 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--ln-stagger, 0ms);
 }
 .dashboard-page.anim-subtle-enter .bslib-value-box,
 .dashboard-page.anim-subtle-enter .card:not(.bslib-value-box) {
-  animation: jetSubtleFade 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--jet-stagger, 0ms);
+  animation: lnSubtleFade 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--ln-stagger, 0ms);
 }
 @media (prefers-reduced-motion: reduce) {
   .dashboard-page.anim-macro-enter .bslib-value-box,
@@ -974,9 +974,9 @@ body.quarto-dashboard:has(#mapas.active) {
 }
 
 @media (max-width: 768px) {
-  .jet-eco-inner { padding: 6px 10px; }
-  .jet-eco-nav { width: 100%; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 5px !important; }
-  .jet-eco-btn { width: 100%; padding: 7px 8px; font-size: 0.76rem; }
+  .ln-eco-inner { padding: 6px 10px; }
+  .ln-eco-nav { width: 100%; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 5px !important; }
+  .ln-eco-btn { width: 100%; padding: 7px 8px; font-size: 0.76rem; }
   #barra-cotacoes-aovivo { height: 34px; font-size: 11px; }
   .ticker-item { padding: 0 10px; }
 }
@@ -1010,9 +1010,9 @@ body.quarto-dashboard:has(#mapas.active) {
   font-weight: 700 !important;
 }
 </style>
-<link rel="stylesheet" href="assets/jet_mobile.css" />
-<link rel="stylesheet" href="assets/jet_platform.css" />
-<script src="assets/jet_perf.js"></script>
+<link rel="stylesheet" href="assets/ln_mobile.css" />
+<link rel="stylesheet" href="assets/ln_platform.css" />
+<script src="assets/ln_perf.js"></script>
 ```
 
 ```{r}
@@ -1329,30 +1329,30 @@ grafico_barras_horiz <- function(df, x, y, cor = "#0f2537", titulo_x = "", fonte
 ```
 
 ```{=html}
-<header id="jet-ecosystem-bar">
-  <div class="jet-eco-inner">
-    <a href="index.html#inicio" class="jet-eco-brand">
-      <span class="jet-monogram-badge" aria-hidden="true">JET</span>
-      <div class="jet-eco-brand-txt">
-        <strong>Jornal Econômico do Tocantins</strong>
+<header id="ln-ecosystem-bar">
+  <div class="ln-eco-inner">
+    <a href="index.html#inicio" class="ln-eco-brand">
+      <span class="ln-monogram-badge" aria-hidden="true">LN</span>
+      <div class="ln-eco-brand-txt">
+        <strong>Lastro Norte</strong>
         <span>Painel Agropecuário • Observatório Setorial</span>
       </div>
     </a>
-    <nav class="jet-eco-nav" aria-label="Navegação Principal do Ecossistema JET">
-      <a href="index.html#inicio" class="jet-eco-btn">Início</a>
-      <a href="news.html" class="jet-eco-btn">Feed</a>
-      <a href="boletins.html" class="jet-eco-btn">Boletins</a>
-      <a href="index.html#banco-de-dados" class="jet-eco-btn">Banco de Dados</a>
-      <a href="agro.html" class="jet-eco-btn active">
-        <svg class="jet-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <nav class="ln-eco-nav" aria-label="Navegação Principal do Ecossistema Lastro Norte">
+      <a href="index.html#inicio" class="ln-eco-btn">Início</a>
+      <a href="news.html" class="ln-eco-btn">Feed</a>
+      <a href="boletins.html" class="ln-eco-btn">Boletins</a>
+      <a href="index.html#banco-de-dados" class="ln-eco-btn">Banco de Dados</a>
+      <a href="agro.html" class="ln-eco-btn active">
+        <svg class="ln-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 22V10"></path>
           <path d="M12 14c-4 0-7-3-7-7 4 0 7 3 7 7z"></path>
           <path d="M12 11c4 0 7-3 7-7-4 0-7 3-7 7z"></path>
         </svg>
         <span>Painel Agropecuário</span>
       </a>
-      <a href="index.html#painel" class="jet-eco-btn">
-        <svg class="jet-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <a href="index.html#painel" class="ln-eco-btn">
+        <svg class="ln-panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="3"></rect>
           <line x1="8" y1="16" x2="8" y2="11"></line>
           <line x1="12" y1="16" x2="12" y2="7"></line>
@@ -2569,7 +2569,7 @@ list(
 
 ```{r}
 #| content: valuebox
-#| title: "ICEX-Agro JET (Receita FOB Exportação)"
+#| title: "ICEX-Agro Lastro Norte (Receita FOB Exportação)"
 icex_df <- agro_dados$indicadores_proprios$icex_anual
 ult_icex <- tail(icex_df, 1)
 list(
@@ -2594,7 +2594,7 @@ y_max_ipar <- max(c(s_uf$indice_orig, s_uf$indice_sa), na.rm = TRUE) * 1.18
 anns_ipar <- list(
   list(
     x = 0, y = 0, yshift = -34,
-    text = paste0("<i>Elaboração: JET (IPAR-TO • Base 2019 = 100). Ref.: ", ipar_agro$periodo_referencia, ".</i>"),
+    text = paste0("<i>Elaboração: Lastro Norte (IPAR-TO • Base 2019 = 100). Ref.: ", ipar_agro$periodo_referencia, ".</i>"),
     showarrow = FALSE, xref = "paper", yref = "paper", xanchor = "left", yanchor = "top",
     font = list(size = 8.4, color = "#64748b")
   )
@@ -2739,10 +2739,10 @@ p_vab <- plot_ly(data = vab_df, x = ~ano) |>
 p_vab
 ```
 
-### ICEX-Agro JET — Índices de Comércio Exterior da Agropecuária Tocantinense (Base 100 = 2019) {width="52%"}
+### ICEX-Agro Lastro Norte — Índices de Comércio Exterior da Agropecuária Tocantinense (Base 100 = 2019) {width="52%"}
 
 ```{r}
-#| title: "ICEX-Agro JET — Índices de Comércio Exterior da Agropecuária Tocantinense (Base 100 = 2019)"
+#| title: "ICEX-Agro Lastro Norte — Índices de Comércio Exterior da Agropecuária Tocantinense (Base 100 = 2019)"
 y_min_icex <- min(c(icex_df$Indice_Valor_Base100, icex_df$Indice_Quantum_Base100, icex_df$Indice_Preco_Base100), na.rm = TRUE) * 0.45
 y_max_icex <- max(c(icex_df$Indice_Valor_Base100, icex_df$Indice_Quantum_Base100, icex_df$Indice_Preco_Base100), na.rm = TRUE) * 1.28
 pts_icex <- rbind(
@@ -2753,7 +2753,7 @@ pts_icex <- rbind(
 anns_icex <- c(
   list(list(
     x = 0, y = 0, yshift = -32,
-    text = "<i>Metodologia: ICEX-Agro JET (base 2019 = 100; Comex Stat). Elaboração: JET.</i>",
+    text = "<i>Metodologia: ICEX-Agro Lastro Norte (base 2019 = 100; Comex Stat). Elaboração: Lastro Norte.</i>",
     showarrow = FALSE, xref = "paper", yref = "paper", xanchor = "left", yanchor = "top", font = list(size = 8.4, color = "#64748b")
   )),
   rotulos_multi_sem_colisao(pts_icex, "Ano", "Valor", "Cor", y_min = y_min_icex, y_max = y_max_icex, altura_plot_px = 195, gap_px = 21, casas = 0, dedup_iguais = TRUE)
@@ -2828,7 +2828,7 @@ cat(sprintf(
     <span class="ipar-nota-kicker">Guia de Leitura Rápida • Sem Jargão Técnico</span>
     <h4 class="ipar-nota-titulo">O que é e como ler o IPAR-TO?</h4>
     <p class="ipar-nota-texto">
-      O <strong>IPAR-TO (Índice de Performance Agropecuário Regional do Tocantins)</strong> é o termômetro mensal criado pela equipe econômica do Jornal Econômico do Tocantins para acompanhar, em tempo oportuno, o ritmo real da produção física agropecuária no Estado e em suas 8 microrregiões geográficas.
+      O <strong>IPAR-TO (Índice de Performance Agropecuário Regional do Tocantins)</strong> é o termômetro mensal criado pela equipe econômica do Lastro Norte para acompanhar, em tempo oportuno, o ritmo real da produção física agropecuária no Estado e em suas 8 microrregiões geográficas.
     </p>
     <div class="ipar-nota-box">
       <strong>Por que ele foi criado?</strong>
@@ -2847,7 +2847,7 @@ cat(sprintf(
     </div>
     <div class="ipar-nota-box azul" style="margin-bottom:0;">
       <strong>Volume físico não é preço de venda</strong>
-      <p>O IPAR-TO acompanha <strong>quantidade física produzida</strong> (toneladas colhidas, carcaças abatidas e litros captados), separando o esforço real de produção das oscilações cambiais ou das cotações internacionais. Para observar preços externos e divisas, consulte o gráfico do <strong>ICEX-Agro JET</strong> nesta mesma seção.</p>
+      <p>O IPAR-TO acompanha <strong>quantidade física produzida</strong> (toneladas colhidas, carcaças abatidas e litros captados), separando o esforço real de produção das oscilações cambiais ou das cotações internacionais. Para observar preços externos e divisas, consulte o gráfico do <strong>ICEX-Agro Lastro Norte</strong> nesta mesma seção.</p>
     </div>
   </div>
 
@@ -3259,7 +3259,7 @@ if (is.null(reg_up_agro) && file.exists("dados/registro_atualizacoes.rds")) {
 }
 cat(sprintf(
   '<script>
-window.JET_AGRO_DATA = %s;
+window.LN_AGRO_DATA = %s;
 </script>
 ',
   jsonlite::toJSON(list(
@@ -3283,8 +3283,8 @@ window.JET_AGRO_DATA = %s;
 <script>
 (function() {
   const INTERVALO_MS = 30000;
-  const AGRO_INIT = (window.JET_AGRO_DATA && window.JET_AGRO_DATA.mercados) || {};
-  const MAP_INIT = (window.JET_AGRO_DATA && window.JET_AGRO_DATA.mapas) || {};
+  const AGRO_INIT = (window.LN_AGRO_DATA && window.LN_AGRO_DATA.mercados) || {};
+  const MAP_INIT = (window.LN_AGRO_DATA && window.LN_AGRO_DATA.mapas) || {};
 
   const UNID_TICKER = {
     soja: "/ sc 60kg",
@@ -3329,9 +3329,9 @@ window.JET_AGRO_DATA = %s;
     ESTADO_AGRO.prevPrices[id] = val;
     if (typeof old === "number" && old !== val) {
       const row = el.closest("tr") || el;
-      row.classList.remove("jet-flash-up", "jet-flash-down");
+      row.classList.remove("ln-flash-up", "ln-flash-down");
       void row.offsetWidth;
-      row.classList.add(val > old ? "jet-flash-up" : "jet-flash-down");
+      row.classList.add(val > old ? "ln-flash-up" : "ln-flash-down");
     }
   }
 
@@ -3441,7 +3441,7 @@ window.JET_AGRO_DATA = %s;
         const chartEl = document.getElementById("grafico-agro-aovivo");
         if (chartEl && Array.isArray(sSoja.dates) && sSoja.dates.length > 0 && Array.isArray(sSoja.values_brl)) {
           const eixo = sSoja.dates.map(iso => { const p = String(iso).split("-"); return p.length === 3 ? `${p[2]}/${p[1]}` : iso; });
-          window._jetPendingSoja = { x: eixo, y: sSoja.values_brl };
+          window._lnPendingSoja = { x: eixo, y: sSoja.values_brl };
           if (window.Plotly && chartEl.data && chartEl.classList.contains("js-plotly-plot")) {
             try { window.Plotly.restyle(chartEl, { x: [eixo], y: [sSoja.values_brl] }, [0]); } catch (_) {}
           }
@@ -3454,7 +3454,7 @@ window.JET_AGRO_DATA = %s;
 
   function posicionarBarraEcossistema() {
     const headerDash = document.querySelector("#quarto-dashboard-header") || document.body.firstElementChild;
-    const ecoBar = document.getElementById("jet-ecosystem-bar");
+    const ecoBar = document.getElementById("ln-ecosystem-bar");
     if (ecoBar && headerDash && ecoBar !== headerDash) {
       document.body.insertBefore(ecoBar, headerDash);
     }
@@ -3466,20 +3466,20 @@ window.JET_AGRO_DATA = %s;
   function aplicarAnimacaoAba(paneEl, modo) {
     if (!paneEl) return;
     const agora = Date.now();
-    if (paneEl._jetLastAnimAt && (agora - paneEl._jetLastAnimAt) < 140 && paneEl._jetLastAnimModo === modo) return;
-    paneEl._jetLastAnimAt = agora;
-    paneEl._jetLastAnimModo = modo;
-    if (paneEl._jetAnimTimer) clearTimeout(paneEl._jetAnimTimer);
+    if (paneEl._lnLastAnimAt && (agora - paneEl._lnLastAnimAt) < 140 && paneEl._lnLastAnimModo === modo) return;
+    paneEl._lnLastAnimAt = agora;
+    paneEl._lnLastAnimModo = modo;
+    if (paneEl._lnAnimTimer) clearTimeout(paneEl._lnAnimTimer);
     paneEl.classList.remove("anim-macro-enter", "anim-subtle-enter");
     const cards = paneEl.querySelectorAll(".bslib-value-box, .card:not(.bslib-value-box)");
     cards.forEach((el, idx) => {
       const delay = modo === "macro" ? Math.min(idx * 28, 150) : Math.min(idx * 10, 50);
-      el.style.setProperty("--jet-stagger", `${delay}ms`);
+      el.style.setProperty("--ln-stagger", `${delay}ms`);
     });
     void paneEl.offsetWidth;
     paneEl.classList.add(modo === "macro" ? "anim-macro-enter" : "anim-subtle-enter");
     // Remove as classes de animação após finalizar para não prender o modo janela cheia (bslib-full-screen)
-    paneEl._jetAnimTimer = setTimeout(() => {
+    paneEl._lnAnimTimer = setTimeout(() => {
       paneEl.classList.remove("anim-macro-enter", "anim-subtle-enter");
     }, 420);
   }
@@ -3497,14 +3497,14 @@ window.JET_AGRO_DATA = %s;
   function dentroJanela7Dias(dataStr) {
     const dt = parseDataBR(dataStr);
     if (!dt) return false;
-    const hojeIso = (window.JET_AGRO_DATA && window.JET_AGRO_DATA.hoje_iso) || null;
+    const hojeIso = (window.LN_AGRO_DATA && window.LN_AGRO_DATA.hoje_iso) || null;
     const ref = hojeIso ? new Date(hojeIso + "T12:00:00") : new Date();
     const diffDias = (ref.getTime() - dt.getTime()) / (1000 * 3600 * 24);
     return diffDias >= -1.5 && diffDias <= 7.5;
   }
 
   function aplicarDatasAtualizacaoAgro() {
-    const reg = (window.JET_AGRO_DATA && window.JET_AGRO_DATA.registro_atualizacoes) || {};
+    const reg = (window.LN_AGRO_DATA && window.LN_AGRO_DATA.registro_atualizacoes) || {};
     const hojeBR = new Date().toLocaleDateString("pt-BR");
     const mapaAbaDatas = {
       "lavouras-e-safra": {
@@ -3577,17 +3577,17 @@ window.JET_AGRO_DATA = %s;
     if (!pane) return;
     aplicarAnimacaoAba(pane, modo);
     requestAnimationFrame(() => {
-      if (window.JETPerf) {
-        window.JETPerf.hydratePane(pane);
-        window.JETPerf.resizeVisiblePlots(pane, false);
+      if (window.LNPerf) {
+        window.LNPerf.hydratePane(pane);
+        window.LNPerf.resizeVisiblePlots(pane, false);
       }
-      if (pane.id === "mercados-agro" && window._jetPendingSoja && window.Plotly) {
+      if (pane.id === "mercados-agro" && window._lnPendingSoja && window.Plotly) {
         const chartEl = document.getElementById("grafico-agro-aovivo");
         if (chartEl && chartEl.data) {
-          try { window.Plotly.restyle(chartEl, { x: [window._jetPendingSoja.x], y: [window._jetPendingSoja.y] }, [0]); } catch (_) {}
+          try { window.Plotly.restyle(chartEl, { x: [window._lnPendingSoja.x], y: [window._lnPendingSoja.y] }, [0]); } catch (_) {}
         }
       }
-      if (window.JETMobile) window.JETMobile.ajustarPlotly(pane);
+      if (window.LNMobile) window.LNMobile.ajustarPlotly(pane);
       if (window.jQuery && window.jQuery.fn && window.jQuery.fn.dataTable) {
         try { window.jQuery(pane).find("table.dataTable").DataTable().columns.adjust(); } catch (_) {}
       }
@@ -3641,7 +3641,7 @@ window.JET_AGRO_DATA = %s;
 
     // 2. Vincula seletor estático de Geografia (#sel-ipar-geo-agro) ao gráfico Plotly do card
     const sel = document.getElementById("sel-ipar-geo-agro");
-    const iparPack = window.JET_AGRO_DATA && window.JET_AGRO_DATA.ipar;
+    const iparPack = window.LN_AGRO_DATA && window.LN_AGRO_DATA.ipar;
     if (!sel || !iparPack || !iparPack.series_por_geografia) return;
     const card = sel.closest(".card");
     const plotEl = document.getElementById("plotly-ipar-agro-serie") || (card && card.querySelector(".plotly.html-widget"));
@@ -3659,7 +3659,7 @@ window.JET_AGRO_DATA = %s;
       const hoverSa = s.periodo.map((p, i) => `${p} • ${geo}<br>Dessazonalizado: ${fmt1(s.sa[i])} pts<br>Var. Mensal: ${s.mom_sa[i] >= 0 ? "+" : ""}${fmt2(s.mom_sa[i])}%`);
       const anns = [{
         x: 0, y: 0, yshift: -34, xref: "paper", yref: "paper", xanchor: "left", yanchor: "top", showarrow: false,
-        text: `<i>Elaboração: JET (IPAR-TO • ${geo} • Base 2019 = 100). Ref.: ${iparPack.periodo_referencia}.</i>`,
+        text: `<i>Elaboração: Lastro Norte (IPAR-TO • ${geo} • Base 2019 = 100). Ref.: ${iparPack.periodo_referencia}.</i>`,
         font: { size: 8.4, color: "#64748b" }
       }];
       for (let i = 0; i < n; i++) {
@@ -3689,24 +3689,24 @@ window.JET_AGRO_DATA = %s;
         { x: s.data, y: s.orig, type: "scatter", mode: "lines", name: "Original (Safra)", line: { color: "rgba(200, 148, 43, 0.72)", width: 1.8, dash: "dot" }, text: hoverOrig, hoverinfo: "text" },
         { x: s.data, y: s.sa, type: "scatter", mode: "lines", name: "Dessazonalizado (Tendência)", line: { color: "#0f2537", width: 3 }, text: hoverSa, hoverinfo: "text" }
       ], baseLay, { displayModeBar: false });
-      plotEl.dataset.jetMobAdjusted = "false";
-      if (plotEl._jetMobSnapshot) plotEl._jetMobSnapshot.annotations = JSON.parse(JSON.stringify(anns));
-      if (window.JETMobile) window.JETMobile.ajustarPlotly(plotEl.closest(".card") || document);
+      plotEl.dataset.lnMobAdjusted = "false";
+      if (plotEl._lnMobSnapshot) plotEl._lnMobSnapshot.annotations = JSON.parse(JSON.stringify(anns));
+      if (window.LNMobile) window.LNMobile.ajustarPlotly(plotEl.closest(".card") || document);
     });
   }
 
   function redimensionarPlotsVisiveis(forceResize) {
     const activePane = document.querySelector(".dashboard-page.tab-pane.active") || document;
-    if (window.JETPerf) {
-      window.JETPerf.hydratePane(activePane);
-      window.JETPerf.resizeVisiblePlots(activePane, !!forceResize);
+    if (window.LNPerf) {
+      window.LNPerf.hydratePane(activePane);
+      window.LNPerf.resizeVisiblePlots(activePane, !!forceResize);
     } else if (window.Plotly) {
       activePane.querySelectorAll(".plotly.html-widget").forEach(function(el) {
         try { window.Plotly.Plots.resize(el); } catch (_) {}
       });
     }
-    if (window.JETMobile) {
-      window.JETMobile.ajustarPlotly(activePane);
+    if (window.LNMobile) {
+      window.LNMobile.ajustarPlotly(activePane);
     }
   }
 
@@ -3726,7 +3726,7 @@ window.JET_AGRO_DATA = %s;
     const activePane = document.querySelector(".dashboard-page.tab-pane.active") || document.getElementById("lavouras-e-safra");
     if (activePane) {
       aplicarAnimacaoAba(activePane, "macro");
-      if (window.JETPerf) window.JETPerf.hydratePane(activePane);
+      if (window.LNPerf) window.LNPerf.hydratePane(activePane);
     }
     const agendarSync = window.requestIdleCallback || (fn => setTimeout(fn, 350));
     agendarSync(() => sincronizarMercadosAgro());
@@ -3742,7 +3742,7 @@ window.JET_AGRO_DATA = %s;
   }
 })();
 </script>
-<script src="assets/jet_mobile.js" defer></script>
-<script src="assets/jet_platform_config.js" defer></script>
-<script src="assets/jet_platform.js" defer></script>
+<script src="assets/ln_mobile.js" defer></script>
+<script src="assets/ln_platform_config.js" defer></script>
+<script src="assets/ln_platform.js" defer></script>
 ```

@@ -1,12 +1,12 @@
 /* ==============================================================================
-   JET FEED STUDIO — CONTROLADOR DO EDITOR VISUAL E DO GERENCIADOR DE FEEDS
+   LASTRO NORTE STUDIO — CONTROLADOR DO EDITOR VISUAL E DO GERENCIADOR DE FEEDS
    ============================================================================== */
 
 (function () {
   "use strict";
 
-  const R = window.JETFeedRenderer;
-  const S = window.JETStudioStorage;
+  const R = window.LNFeedRenderer;
+  const S = window.LNStudioStorage;
 
   const state = {
     env: "editor", // "editor" | "manager"
@@ -86,7 +86,7 @@
   // Garante que as imagens no canvas usem URL legível pelo Studio (sem alterar o valor salvo no JSON)
   function hydrateImageUrlsInDom(rootEl) {
     if (!rootEl) return;
-    Array.from(rootEl.querySelectorAll(".jet-blk-imagem-frame img")).forEach(img => {
+    Array.from(rootEl.querySelectorAll(".ln-blk-imagem-frame img")).forEach(img => {
       const rawSrc = img.getAttribute("src") || "";
       if (rawSrc && !/^(https?:|data:|blob:)/i.test(rawSrc)) {
         const fb = resolveStudioImgFallback(rawSrc);
@@ -158,7 +158,7 @@
         document.getElementById("modal-auth").classList.add("st-hidden");
         updateConnectionUI(true);
         await loadStudioData();
-        if (state.env === "analytics" && window.JETAnalyticsPanel) window.JETAnalyticsPanel.onTabActivated();
+        if (state.env === "analytics" && window.LNAnalyticsPanel) window.LNAnalyticsPanel.onTabActivated();
         return;
       } catch (_) {
         updateConnectionUI(false);
@@ -181,7 +181,7 @@
       repo: document.getElementById("auth-repo").value.trim(),
       branch: document.getElementById("auth-branch").value.trim() || "main",
       token: document.getElementById("auth-token").value.trim(),
-      editorName: document.getElementById("auth-editor-name").value.trim() || "Equipe Econômica JET",
+      editorName: document.getElementById("auth-editor-name").value.trim() || "Equipe Econômica Lastro Norte",
       autoGitPush: document.getElementById("auth-auto-push").checked
     };
     try {
@@ -189,7 +189,7 @@
       updateConnectionUI(true);
       await loadStudioData();
       document.getElementById("modal-auth").classList.add("st-hidden");
-      if (state.env === "analytics" && window.JETAnalyticsPanel) window.JETAnalyticsPanel.onTabActivated();
+      if (state.env === "analytics" && window.LNAnalyticsPanel) window.LNAnalyticsPanel.onTabActivated();
       toast("Conexão estabelecida e bases carregadas!", "ok");
     } catch (e) {
       errEl.textContent = e.message;
@@ -305,11 +305,11 @@
 
   function bindCoreInputEvents() {
     const syncTextHeaderLive = () => {
-      const h1 = document.querySelector("#editor-canvas-sheet .jet-mag-core-title");
-      const sub = document.querySelector("#editor-canvas-sheet .jet-mag-core-sub");
-      const kicker = document.querySelector("#editor-canvas-sheet .jet-mag-core-kicker");
-      const pill = document.querySelector("#editor-canvas-sheet .jet-mag-tema-pill");
-      const byline = document.querySelector("#editor-canvas-sheet .jet-mag-core-byline");
+      const h1 = document.querySelector("#editor-canvas-sheet .ln-mag-core-title");
+      const sub = document.querySelector("#editor-canvas-sheet .ln-mag-core-sub");
+      const kicker = document.querySelector("#editor-canvas-sheet .ln-mag-core-kicker");
+      const pill = document.querySelector("#editor-canvas-sheet .ln-mag-tema-pill");
+      const byline = document.querySelector("#editor-canvas-sheet .ln-mag-core-byline");
       if (h1) h1.textContent = state.post.titulo || "Sem título definido";
       if (kicker) kicker.textContent = state.post.tema || "Tema obrigatório";
       if (pill) pill.textContent = state.post.tema || "Tema";
@@ -411,7 +411,7 @@
 
     const canResizeH = (blk.tipo === "imagem" || blk.tipo === "grafico" || blk.tipo === "caixa" || blk.tipo === "kpi");
     return `
-      <div class="jet-blk-cell jet-col-${span} st-blk-wrap${isSel}" data-block-id="${R.escHtml(blk.id)}" data-block-idx="${idx}" draggable="true">
+      <div class="ln-blk-cell ln-col-${span} st-blk-wrap${isSel}" data-block-id="${R.escHtml(blk.id)}" data-block-idx="${idx}" draggable="true">
         <div class="st-blk-ctrlbar">
           <div class="st-blk-ctrl-left">
             <span class="st-drag-handle" title="Arraste para mover">⋮⋮</span>
@@ -467,7 +467,7 @@
         ed.addEventListener("input", () => {
           const fld = ed.getAttribute("data-field");
           if (!fld) return;
-          if (ed.classList.contains("jet-ed-rich")) {
+          if (ed.classList.contains("ln-ed-rich")) {
             blk.dados[fld] = ed.innerHTML;
           } else {
             blk.dados[fld] = ed.textContent;
@@ -562,9 +562,9 @@
           const onMove = mv => {
             const nextH = Math.min(720, Math.max(140, startH + (mv.clientY - startY)));
             blk.minHeight = nextH;
-            const frame = wrap.querySelector(".jet-blk-imagem-frame");
+            const frame = wrap.querySelector(".ln-blk-imagem-frame");
             if (frame) frame.style.height = nextH + "px";
-            const gBox = wrap.querySelector(".jet-blk-grafico-canvas-box");
+            const gBox = wrap.querySelector(".ln-blk-grafico-canvas-box");
             if (gBox) gBox.style.height = Math.max(180, nextH - 65) + "px";
           };
           const onUp = () => {
@@ -585,7 +585,7 @@
           ev.preventDefault();
           ev.stopPropagation();
           wrap.setAttribute("draggable", "false");
-          const gridEl = wrap.closest(".jet-post-grid");
+          const gridEl = wrap.closest(".ln-post-grid");
           const gridWidth = gridEl ? Math.max(360, gridEl.getBoundingClientRect().width) : 780;
           const colWidth = gridWidth / 12;
           const startX = ev.clientX;
@@ -601,8 +601,8 @@
           wrap.classList.add("st-resizing-w");
 
           const applyColClass = cols => {
-            for (let c = 1; c <= 12; c++) wrap.classList.remove(`jet-col-${c}`);
-            wrap.classList.add(`jet-col-${cols}`);
+            for (let c = 1; c <= 12; c++) wrap.classList.remove(`ln-col-${c}`);
+            wrap.classList.add(`ln-col-${cols}`);
             badge.textContent = `Largura: ${cols}/12 (${Math.round((cols / 12) * 100)}%)`;
           };
 
@@ -674,8 +674,8 @@
         <div class="st-fg">
           <label for="insp-caixa-estilo">Estilo Visual da Caixa</label>
           <select id="insp-caixa-estilo" class="st-select">
-            <option value="dourado">Dourada JET (Destaque)</option>
-            <option value="azul">Azul-Marinho JET</option>
+            <option value="dourado">Dourada Lastro Norte (Destaque)</option>
+            <option value="azul">Azul-Marinho Lastro Norte</option>
             <option value="papel">Papel Editorial com Filete</option>
           </select>
         </div>`;
@@ -684,8 +684,8 @@
         <div class="st-fg">
           <label for="insp-kpi-tema">Cor do Cartão KPI</label>
           <select id="insp-kpi-tema" class="st-select">
-            <option value="azul">Azul-Marinho JET</option>
-            <option value="dourado">Dourado JET</option>
+            <option value="azul">Azul-Marinho Lastro Norte</option>
+            <option value="dourado">Dourado Lastro Norte</option>
             <option value="claro">Claro com Borda Lateral</option>
           </select>
         </div>`;
@@ -1068,7 +1068,7 @@
   document.getElementById("btn-novo-feed").addEventListener("click", () => {
     state.post = R.buildBlankPost("01");
     const cfg = S.getConfig();
-    if (cfg.editorName && cfg.editorName !== "Equipe Econômica JET") {
+    if (cfg.editorName && cfg.editorName !== "Equipe Econômica Lastro Norte") {
       // Deixa o autor vazio por padrão ou opcional — usuário pediu editor vazio sem dados!
     }
     state.selectedBlockId = null;
@@ -1214,8 +1214,8 @@
     if (env === "manager") {
       renderManagerFiltersOptions();
       renderManagerList();
-    } else if (env === "analytics" && window.JETAnalyticsPanel) {
-      window.JETAnalyticsPanel.onTabActivated();
+    } else if (env === "analytics" && window.LNAnalyticsPanel) {
+      window.LNAnalyticsPanel.onTabActivated();
     }
   }
   document.getElementById("tab-env-editor").addEventListener("click", () => switchEnvironment("editor"));

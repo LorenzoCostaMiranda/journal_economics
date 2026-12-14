@@ -1,8 +1,8 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — COMPILADOR DOS 3 BOLETINS (PADRÃO PEZCO)
-# Script: scripts/compilar_boletins_jet.R
+# LASTRO NORTE — COMPILADOR DOS 3 BOLETINS (PADRÃO PEZCO)
+# Script: scripts/compilar_boletins_ln.R
 # Objetivo:
-#   Compilar de forma 100% automatizada os 3 tipos de boletins analíticos do JET
+#   Compilar de forma 100% automatizada os 3 tipos de boletins analíticos do Lastro Norte
 #   em formato Widescreen 16:9 (297mm x 167mm) inspirado no layout executivo da
 #   Pezco Economics ("Cenário Econômico"):
 #     1. FLASH    — Conjuntura Agropecuária de Curto Prazo (9 páginas: CONAB, LSPA, ABATE, PTL, POG, Comex)
@@ -221,12 +221,12 @@ preambulo_pezco_tex <- function(cor_primaria_hex = "0B3948", cor_destaque_hex = 
 \\usepackage{hyperref}
 
 \\definecolor{pezcoteal}{HTML}{%s}
-\\definecolor{jetnavy}{HTML}{0F2537}
-\\definecolor{jetgold}{HTML}{%s}
-\\definecolor{jetgray}{HTML}{475569}
-\\definecolor{jetlight}{HTML}{F1F5F9}
-\\definecolor{jetborder}{HTML}{CBD5E1}
-\\definecolor{jetrow}{HTML}{F8FAFC}
+\\definecolor{lnnavy}{HTML}{0F2537}
+\\definecolor{lngold}{HTML}{%s}
+\\definecolor{lngray}{HTML}{475569}
+\\definecolor{lnlight}{HTML}{F1F5F9}
+\\definecolor{lnborder}{HTML}{CBD5E1}
+\\definecolor{lnrow}{HTML}{F8FAFC}
 
 \\newcolumntype{Y}{>{\\raggedright\\arraybackslash}X}
 \\pagestyle{empty}
@@ -234,10 +234,10 @@ preambulo_pezco_tex <- function(cor_primaria_hex = "0B3948", cor_destaque_hex = 
 
 \\newcommand{\\rodapeSlide}[2]{
   \\vfill
-  {\\color{jetborder}\\hrule height 0.4pt}
+  {\\color{lnborder}\\hrule height 0.4pt}
   \\vspace{2.5pt}
   \\noindent\\begin{tabularx}{\\textwidth}{@{}Y r@{}}
-  {\\scriptsize\\textcolor{jetgray}{\\textbf{JORNAL ECONÔMICO DO TOCANTINS (JET)} $\\cdot$ #1}} & {\\scriptsize\\bfseries\\textcolor{pezcoteal}{Slide \\thepage\\ de \\pageref{LastPage} $\\cdot$ #2}}
+  {\\scriptsize\\textcolor{lngray}{\\textbf{LASTRO NORTE} $\\cdot$ #1}} & {\\scriptsize\\bfseries\\textcolor{pezcoteal}{Slide \\thepage\\ de \\pageref{LastPage} $\\cdot$ #2}}
   \\end{tabularx}
 }
 
@@ -250,20 +250,20 @@ slide_capa_pezco <- function(tipo_boletim, subtitulo_tipo, titulo_principal, edi
 "\\newpage
 \\begin{tikzpicture}[remember picture,overlay]
   \\fill[pezcoteal] (current page.south west) rectangle (current page.north east);
-  \\fill[jetgold] ([yshift=-18mm]current page.north west) rectangle ([xshift=14mm,yshift=-145mm]current page.north west);
-  \\fill[jetnavy,opacity=0.35] ([xshift=185mm]current page.south west) rectangle (current page.north east);
+  \\fill[lngold] ([yshift=-18mm]current page.north west) rectangle ([xshift=14mm,yshift=-145mm]current page.north west);
+  \\fill[lnnavy,opacity=0.35] ([xshift=185mm]current page.south west) rectangle (current page.north east);
 \\end{tikzpicture}
 \\vspace*{12mm}
 \\hspace*{10mm}\\begin{minipage}{245mm}
-  {\\fontsize{11}{13}\\selectfont\\bfseries\\textcolor{jetgold}{JORNAL ECONÔMICO DO TOCANTINS (JET) $\\cdot$ BOLETIM %s}}\\\\[3mm]
+  {\\fontsize{11}{13}\\selectfont\\bfseries\\textcolor{lngold}{LASTRO NORTE $\\cdot$ BOLETIM %s}}\\\\[3mm]
   {\\fontsize{9.5}{12}\\selectfont\\textcolor{white!85}{%s}}\\\\[9mm]
   {\\fontsize{25}{30}\\selectfont\\bfseries\\textcolor{white}{%s}}\\\\[6mm]
-  {\\color{jetgold}\\rule{115mm}{1.4pt}}\\\\[7mm]
+  {\\color{lngold}\\rule{115mm}{1.4pt}}\\\\[7mm]
   {\\fontsize{11.5}{16}\\selectfont\\textcolor{white!92}{%s}}\\\\[16mm]
   \\begin{tabular}{@{}l l@{}}
-    {\\small\\bfseries\\textcolor{jetgold}{EDIÇÃO DE REFERÊNCIA:}} & {\\small\\bfseries\\textcolor{white}{%s}} \\\\[2mm]
-    {\\small\\bfseries\\textcolor{jetgold}{EQUIPE ECONÔMICA:}} & {\\small\\textcolor{white}{%s}} \\\\[2mm]
-    {\\small\\bfseries\\textcolor{jetgold}{ARQUITETURA EDITORIAL:}} & {\\small\\textcolor{white}{Padrão Executivo Widescreen 16:9 (Série Inteligência Agropecuária)}}
+    {\\small\\bfseries\\textcolor{lngold}{EDIÇÃO DE REFERÊNCIA:}} & {\\small\\bfseries\\textcolor{white}{%s}} \\\\[2mm]
+    {\\small\\bfseries\\textcolor{lngold}{EQUIPE ECONÔMICA:}} & {\\small\\textcolor{white}{%s}} \\\\[2mm]
+    {\\small\\bfseries\\textcolor{lngold}{ARQUITETURA EDITORIAL:}} & {\\small\\textcolor{white}{Padrão Executivo Widescreen 16:9 (Série Inteligência Agropecuária)}}
   \\end{tabular}
 \\end{minipage}
 ", esc_tex(tipo_boletim), esc_tex(toupper(subtitulo_tipo)), esc_tex(toupper(titulo_principal)),
@@ -279,25 +279,25 @@ slide_mensagens_principais <- function(tipo_boletim, edicao_mes_ano, t1, p1, t2,
 
 \\noindent\\begin{tabularx}{\\textwidth}{@{}p{176mm} X@{}}
 \\begin{minipage}[t]{174mm}
-  \\colorbox{jetlight}{\\parbox{170mm}{\\vspace{2mm}
+  \\colorbox{lnlight}{\\parbox{170mm}{\\vspace{2mm}
     {\\fontsize{11}{13}\\selectfont\\bfseries\\textcolor{pezcoteal}{1. %s}}\\\\[1.5mm]
-    {\\small\\textcolor{jetnavy}{%s}}\\vspace{2mm}
+    {\\small\\textcolor{lnnavy}{%s}}\\vspace{2mm}
   }}\\\\[3.5mm]
-  \\colorbox{jetlight}{\\parbox{170mm}{\\vspace{2mm}
+  \\colorbox{lnlight}{\\parbox{170mm}{\\vspace{2mm}
     {\\fontsize{11}{13}\\selectfont\\bfseries\\textcolor{pezcoteal}{2. %s}}\\\\[1.5mm]
-    {\\small\\textcolor{jetnavy}{%s}}\\vspace{2mm}
+    {\\small\\textcolor{lnnavy}{%s}}\\vspace{2mm}
   }}\\\\[3.5mm]
-  \\colorbox{jetlight}{\\parbox{170mm}{\\vspace{2mm}
+  \\colorbox{lnlight}{\\parbox{170mm}{\\vspace{2mm}
     {\\fontsize{11}{13}\\selectfont\\bfseries\\textcolor{pezcoteal}{3. %s}}\\\\[1.5mm]
-    {\\small\\textcolor{jetnavy}{%s}}\\vspace{2mm}
+    {\\small\\textcolor{lnnavy}{%s}}\\vspace{2mm}
   }}
 \\end{minipage}
 &
 \\begin{minipage}[t]{92mm}
   \\colorbox{pezcoteal}{\\parbox{88mm}{\\vspace{3mm}
-    {\\fontsize{10}{12}\\selectfont\\bfseries\\textcolor{jetgold}{TEMA EM FOCO}}\\\\[2.5mm]
+    {\\fontsize{10}{12}\\selectfont\\bfseries\\textcolor{lngold}{TEMA EM FOCO}}\\\\[2.5mm]
     {\\fontsize{11.5}{14.5}\\selectfont\\bfseries\\textcolor{white}{%s}}\\\\[3mm]
-    {\\color{jetgold}\\rule{40mm}{0.8pt}}\\\\[3mm]
+    {\\color{lngold}\\rule{40mm}{0.8pt}}\\\\[3mm]
     {\\small\\textcolor{white!92}{%s}}\\vspace{4mm}
   }}
 \\end{minipage}
@@ -312,14 +312,14 @@ slide_divisor_secao <- function(num_sec, titulo_sec, subtitulo_sec, tipo_boletim
 "\\newpage
 \\begin{tikzpicture}[remember picture,overlay]
   \\fill[pezcoteal] (current page.south west) rectangle (current page.north east);
-  \\fill[jetgold] ([yshift=-65mm]current page.north west) rectangle ([xshift=18mm,yshift=-72mm]current page.north west);
+  \\fill[lngold] ([yshift=-65mm]current page.north west) rectangle ([xshift=18mm,yshift=-72mm]current page.north west);
 \\end{tikzpicture}
 \\vspace*{42mm}
 \\hspace*{16mm}\\begin{minipage}{240mm}
-  {\\fontsize{13}{15}\\selectfont\\bfseries\\textcolor{jetgold}{SEÇÃO %s $\\cdot$ BOLETIM %s}}\\\\[4mm]
+  {\\fontsize{13}{15}\\selectfont\\bfseries\\textcolor{lngold}{SEÇÃO %s $\\cdot$ BOLETIM %s}}\\\\[4mm]
   {\\fontsize{24}{29}\\selectfont\\bfseries\\textcolor{white}{%s}}\\\\[5mm]
   {\\fontsize{11.5}{15}\\selectfont\\textcolor{white!88}{%s}}\\\\[12mm]
-  {\\scriptsize\\textcolor{white!70}{JORNAL ECONÔMICO DO TOCANTINS (JET) $\\cdot$ %s}}
+  {\\scriptsize\\textcolor{white!70}{LASTRO NORTE $\\cdot$ %s}}
 \\end{minipage}
 ", esc_tex(num_sec), esc_tex(tipo_boletim), esc_tex(toupper(titulo_sec)), esc_tex(subtitulo_sec), esc_tex(edicao_mes_ano))
 }
@@ -327,7 +327,7 @@ slide_divisor_secao <- function(num_sec, titulo_sec, subtitulo_sec, tipo_boletim
 slide_analitico_2fig <- function(manchete, fig_esq, fig_dir, rotulo_box, b1, b2, b3, tipo_boletim, edicao_mes_ano) {
   sprintf(
 "\\newpage
-{\\fontsize{13.5}{16}\\selectfont\\bfseries\\textcolor{jetnavy}{%s}}\\\\[1.5mm]
+{\\fontsize{13.5}{16}\\selectfont\\bfseries\\textcolor{lnnavy}{%s}}\\\\[1.5mm]
 {\\color{pezcoteal}\\hrule height 1.0pt}
 \\vspace{2.5mm}
 
@@ -339,13 +339,13 @@ slide_analitico_2fig <- function(manchete, fig_esq, fig_dir, rotulo_box, b1, b2,
 \\vspace{2mm}
 \\noindent\\begin{tabular}{@{}p{42mm}@{\\hspace{3mm}}p{224mm}@{}}
 \\colorbox{pezcoteal}{\\parbox[t][24mm][c]{38mm}{\\centering
-  {\\fontsize{10.5}{12.5}\\selectfont\\bfseries\\textcolor{white}{Análise JET}}\\\\[1.5mm]
-  {\\scriptsize\\bfseries\\textcolor{jetgold}{%s}}
+  {\\fontsize{10.5}{12.5}\\selectfont\\bfseries\\textcolor{white}{Análise Lastro Norte}}\\\\[1.5mm]
+  {\\scriptsize\\bfseries\\textcolor{lngold}{%s}}
 }} &
-\\colorbox{jetlight}{\\parbox[t][24mm][c]{220mm}{
-  {\\footnotesize\\textcolor{jetnavy}{\\textbf{\\textcolor{pezcoteal}{$\\bullet$}} %s}}\\\\[1.2mm]
-  {\\footnotesize\\textcolor{jetnavy}{\\textbf{\\textcolor{pezcoteal}{$\\bullet$}} %s}}\\\\[1.2mm]
-  {\\footnotesize\\textcolor{jetnavy}{\\textbf{\\textcolor{pezcoteal}{$\\bullet$}} %s}}
+\\colorbox{lnlight}{\\parbox[t][24mm][c]{220mm}{
+  {\\footnotesize\\textcolor{lnnavy}{\\textbf{\\textcolor{pezcoteal}{$\\bullet$}} %s}}\\\\[1.2mm]
+  {\\footnotesize\\textcolor{lnnavy}{\\textbf{\\textcolor{pezcoteal}{$\\bullet$}} %s}}\\\\[1.2mm]
+  {\\footnotesize\\textcolor{lnnavy}{\\textbf{\\textcolor{pezcoteal}{$\\bullet$}} %s}}
 }}
 \\end{tabular}
 \\rodapeSlide{Boletim %s}{%s}
@@ -357,20 +357,20 @@ slide_contracapa_pezco <- function(tipo_boletim, edicao_mes_ano, nota_metodologi
   sprintf(
 "\\newpage
 \\begin{tikzpicture}[remember picture,overlay]
-  \\fill[jetnavy] (current page.south west) rectangle (current page.north east);
-  \\fill[jetgold] (current page.south west) rectangle ([yshift=4mm]current page.south east);
+  \\fill[lnnavy] (current page.south west) rectangle (current page.north east);
+  \\fill[lngold] (current page.south west) rectangle ([yshift=4mm]current page.south east);
 \\end{tikzpicture}
 \\vspace*{20mm}
 \\hspace*{12mm}\\begin{minipage}{245mm}
-  {\\fontsize{12}{14}\\selectfont\\bfseries\\textcolor{jetgold}{EXPEDIENTE TÉCNICO E NOTA METODOLÓGICA}}\\\\[4mm]
-  {\\fontsize{20}{24}\\selectfont\\bfseries\\textcolor{white}{JORNAL ECONÔMICO DO TOCANTINS (JET)}}\\\\[2mm]
+  {\\fontsize{12}{14}\\selectfont\\bfseries\\textcolor{lngold}{EXPEDIENTE TÉCNICO E NOTA METODOLÓGICA}}\\\\[4mm]
+  {\\fontsize{20}{24}\\selectfont\\bfseries\\textcolor{white}{LASTRO NORTE}}\\\\[2mm]
   {\\fontsize{11}{14}\\selectfont\\textcolor{white!85}{Observatório Independente de Inteligência Agropecuária e Conjuntura Regional}}\\\\[6mm]
-  {\\color{jetgold}\\rule{95mm}{1pt}}\\\\[6mm]
+  {\\color{lngold}\\rule{95mm}{1pt}}\\\\[6mm]
   {\\small\\textcolor{white!90}{%s}}\\\\[10mm]
   \\begin{tabular}{@{}l l@{}}
-    {\\footnotesize\\bfseries\\textcolor{jetgold}{SÉRIE EDITORIAL:}} & {\\footnotesize\\textcolor{white}{Boletim %s (%s)}} \\\\[1.5mm]
-    {\\footnotesize\\bfseries\\textcolor{jetgold}{CORPO TÉCNICO:}} & {\\footnotesize\\textcolor{white}{Lorenzo Costa (Economista) $\\cdot$ Tarcisio Iago (Economista)}} \\\\[1.5mm]
-    {\\footnotesize\\bfseries\\textcolor{jetgold}{FONTES PRIMÁRIAS:}} & {\\footnotesize\\textcolor{white}{IBGE (SIDRA), CONAB, MDIC/Comex Stat, MTE (RAIS/CAGED), Receita Federal, INPE e BCB.}}
+    {\\footnotesize\\bfseries\\textcolor{lngold}{SÉRIE EDITORIAL:}} & {\\footnotesize\\textcolor{white}{Boletim %s (%s)}} \\\\[1.5mm]
+    {\\footnotesize\\bfseries\\textcolor{lngold}{CORPO TÉCNICO:}} & {\\footnotesize\\textcolor{white}{Lorenzo Costa (Economista) $\\cdot$ Tarcisio Iago (Economista)}} \\\\[1.5mm]
+    {\\footnotesize\\bfseries\\textcolor{lngold}{FONTES PRIMÁRIAS:}} & {\\footnotesize\\textcolor{white}{IBGE (SIDRA), CONAB, MDIC/Comex Stat, MTE (RAIS/CAGED), Receita Federal, INPE e BCB.}}
   \\end{tabular}
 \\end{minipage}
 \\end{document}
@@ -398,7 +398,7 @@ compilar_tex_para_pdf <- function(tex_str, nome_base, destino_pdf) {
 }
 
 # ==============================================================================
-# CARREGAMENTO DAS BASES DE DADOS REAIS DO ACERVO JET
+# CARREGAMENTO DAS BASES DE DADOS REAIS DO ACERVO Lastro Norte
 # ==============================================================================
 pam   <- readRDS("banco_dados/rds/pam_tocantins.rds")
 ppm   <- readRDS("banco_dados/rds/ppm_tocantins.rds")
@@ -414,10 +414,10 @@ painel <- readRDS("dados/painel_agro_dados.rds")
 # ==============================================================================
 # 1. COMPILAÇÃO DO BOLETIM FLASH (ATÉ 10 PÁGINAS — CONJUNTURA DE CURTO PRAZO)
 # ==============================================================================
-cat("[BOLETINS JET] Compilando 1/3: Boletim FLASH (Conjuntura Agropecuária)...\n")
+cat("[BOLETINS Lastro Norte] Compilando 1/3: Boletim FLASH (Conjuntura Agropecuária)...\n")
 txt_fl <- ler_txt_equipe("boletins/textos_equipe/flash_conjuntura_agro.txt")
 ed_fl  <- txt_fl$EDICAO_MES_ANO %||% "Novembro de 2026"
-aut_fl <- txt_fl$AUTORES %||% "Equipe Econômica JET — Lorenzo Costa & Tarcisio Iago"
+aut_fl <- txt_fl$AUTORES %||% "Equipe Econômica Lastro Norte — Lorenzo Costa & Tarcisio Iago"
 
 # Figuras FLASH
 conab_raw <- as.data.table(conab$estadual)
@@ -489,7 +489,7 @@ plot_pezco_linha(tail(cx_m, 12), "Rotulo", "Exp_Mi_USD",
 # Slide 8 do FLASH: Quadro-Síntese Conjuntural
 slide_quadro_flash <- sprintf(
 "\\newpage
-{\\fontsize{14}{17}\\selectfont\\bfseries\\textcolor{jetnavy}{QUADRO-SÍNTESE DE INDICADORES CONJUNTURAIS DA AGROPECUÁRIA TOCANTINENSE.}}\\\\[1.5mm]
+{\\fontsize{14}{17}\\selectfont\\bfseries\\textcolor{lnnavy}{QUADRO-SÍNTESE DE INDICADORES CONJUNTURAIS DA AGROPECUÁRIA TOCANTINENSE.}}\\\\[1.5mm]
 {\\color{pezcoteal}\\hrule height 1.0pt}
 \\vspace{4mm}
 {\\small
@@ -499,15 +499,15 @@ slide_quadro_flash <- sprintf(
 \\textcolor{white}{\\textbf{Pesquisa}} & \\textcolor{white}{\\textbf{Indicador Conjuntural de Curto Prazo}} & \\textcolor{white}{\\textbf{Último Período}} & \\textcolor{white}{\\textbf{Valor Apurado}} & \\textcolor{white}{\\textbf{Unidade}} \\\\
 \\midrule
 \\textbf{CONAB} & Produção Total da Safra de Grãos no Tocantins & Safra %s & \\textbf{%s} & Milhões de toneladas \\\\
-\\rowcolor{jetrow} \\textbf{CONAB} & Área Total Plantada de Grãos no Tocantins & Safra %s & \\textbf{%s} & Milhões de hectares \\\\
+\\rowcolor{lnrow} \\textbf{CONAB} & Área Total Plantada de Grãos no Tocantins & Safra %s & \\textbf{%s} & Milhões de hectares \\\\
 \\textbf{LSPA / IBGE} & Estimativa Mensal de Produção de Soja & %s & \\textbf{%s} & Mil toneladas \\\\
-\\rowcolor{jetrow} \\textbf{LSPA / IBGE} & Estimativa Mensal de Produção de Milho (1ª e 2ª Safras) & %s & \\textbf{%s} & Mil toneladas \\\\
+\\rowcolor{lnrow} \\textbf{LSPA / IBGE} & Estimativa Mensal de Produção de Milho (1ª e 2ª Safras) & %s & \\textbf{%s} & Mil toneladas \\\\
 \\textbf{ABATE / IBGE} & Cabeças de Bovinos Abatidas sob Inspeção Sanitária & %s & \\textbf{%s} & Mil cabeças \\\\
-\\rowcolor{jetrow} \\textbf{ABATE / IBGE} & Peso Total das Carcaças Bovinas Produzidas & %s & \\textbf{%s} & Mil toneladas \\\\
+\\rowcolor{lnrow} \\textbf{ABATE / IBGE} & Peso Total das Carcaças Bovinas Produzidas & %s & \\textbf{%s} & Mil toneladas \\\\
 \\textbf{PTL / IBGE} & Volume de Leite Cru Adquirido pelos Laticínios & %s & \\textbf{%s} & Milhões de litros \\\\
-\\rowcolor{jetrow} \\textbf{POG / IBGE} & Produção Comercial Trimestral de Ovos de Galinha (Tab. 915) & %s & \\textbf{%s} & Milhões de dúzias \\\\
+\\rowcolor{lnrow} \\textbf{POG / IBGE} & Produção Comercial Trimestral de Ovos de Galinha (Tab. 915) & %s & \\textbf{%s} & Milhões de dúzias \\\\
 \\textbf{POG / IBGE} & Plantel Ativo de Galinhas Poedeiras nas Granjas & %s & \\textbf{%s} & Mil cabeças \\\\
-\\rowcolor{jetrow} \\textbf{Comex Stat} & Exportações Acumuladas da Agropecuária no Ano & %s & \\textbf{US\\$ %s} & Milhões FOB \\\\
+\\rowcolor{lnrow} \\textbf{Comex Stat} & Exportações Acumuladas da Agropecuária no Ano & %s & \\textbf{US\\$ %s} & Milhões FOB \\\\
 \\bottomrule
 \\end{tabularx}
 }
@@ -554,7 +554,7 @@ tex_flash <- paste0(
                        "FLASH", ed_fl),
   slide_quadro_flash,
   slide_contracapa_pezco("FLASH", ed_fl,
-                         "O Boletim FLASH do Jornal Econômico do Tocantins (JET) tem limite editorial de até 10 páginas em formato widescreen 16:9 e consolida tempestivamente os indicadores conjunturais de frequência mensal e trimestral assim que divulgados pelo IBGE, CONAB e MDIC.")
+                         "O Boletim FLASH do Lastro Norte tem limite editorial de até 10 páginas em formato widescreen 16:9 e consolida tempestivamente os indicadores conjunturais de frequência mensal e trimestral assim que divulgados pelo IBGE, CONAB e MDIC.")
 )
 ok_fl <- compilar_tex_para_pdf(tex_flash, "flash_conjuntura_agro", "boletins/publicados/FLASH_Conjuntura_Agropecuaria_TO.pdf")
 cat(sprintf("[FLASH] PDF compilado (%s): boletins/publicados/FLASH_Conjuntura_Agropecuaria_TO.pdf\n", ifelse(ok_fl, "OK", "ERRO")))
@@ -562,10 +562,10 @@ cat(sprintf("[FLASH] PDF compilado (%s): boletins/publicados/FLASH_Conjuntura_Ag
 # ==============================================================================
 # 2. COMPILAÇÃO DO BOLETIM ZOOM (22 PÁGINAS — ANÁLISE ESTRUTURAL PROFUNDA)
 # ==============================================================================
-cat("[BOLETINS JET] Compilando 2/3: Boletim ZOOM (Análise Estrutural 22 páginas)...\n")
+cat("[BOLETINS Lastro Norte] Compilando 2/3: Boletim ZOOM (Análise Estrutural 22 páginas)...\n")
 txt_zm <- ler_txt_equipe("boletins/textos_equipe/zoom_estrutura_agro.txt")
 ed_zm  <- txt_zm$EDICAO_MES_ANO %||% "Novembro de 2026"
-aut_zm <- txt_zm$AUTORES %||% "Equipe Econômica JET — Lorenzo Costa & Tarcisio Iago"
+aut_zm <- txt_zm$AUTORES %||% "Equipe Econômica Lastro Norte — Lorenzo Costa & Tarcisio Iago"
 
 # Preparação das figuras estruturais do ZOOM (PAM, PPM, PEVS, Comex, Trabalho e Empresas)
 pam_e <- as.data.table(pam$estadual)[!grepl("^Total$", Cultura, ignore.case = TRUE)]
@@ -784,7 +784,7 @@ plot_pezco_barras_h(mun_cg_pos, "Municipio", "Saldo_12m",
 # Slide 21 do ZOOM: Matriz Estrutural Consolidada
 slide_matriz_zoom <- sprintf(
 "\\newpage
-{\\fontsize{14}{17}\\selectfont\\bfseries\\textcolor{jetnavy}{MATRIZ ESTRUTURAL CONSOLIDADA DA AGROPECUÁRIA DO TOCANTINS (PAM, PPM, PEVS, COMEX E EMPREGO).}}\\\\[1.5mm]
+{\\fontsize{14}{17}\\selectfont\\bfseries\\textcolor{lnnavy}{MATRIZ ESTRUTURAL CONSOLIDADA DA AGROPECUÁRIA DO TOCANTINS (PAM, PPM, PEVS, COMEX E EMPREGO).}}\\\\[1.5mm]
 {\\color{pezcoteal}\\hrule height 1.0pt}
 \\vspace{3.5mm}
 {\\footnotesize
@@ -794,15 +794,15 @@ slide_matriz_zoom <- sprintf(
 \\textcolor{white}{\\textbf{Dimensão Estrutural}} & \\textcolor{white}{\\textbf{Indicador / Variável Estrutural}} & \\textcolor{white}{\\textbf{Referência}} & \\textcolor{white}{\\textbf{Valor Apurado}} & \\textcolor{white}{\\textbf{Liderança Municipal}} \\\\
 \\midrule
 \\textbf{PAM — Agricultura} & Valor Bruto Total das Lavouras (Temporárias + Permanentes) & %d & \\textbf{R\\$ %s Bi} & Campos Lindos / Porto Nacional \\\\
-\\rowcolor{jetrow} \\textbf{PAM — Agricultura} & Área Total Colhida nas Lavouras do Estado & %d & \\textbf{%s Mi ha} & Porto Nacional / Campos Lindos \\\\
+\\rowcolor{lnrow} \\textbf{PAM — Agricultura} & Área Total Colhida nas Lavouras do Estado & %d & \\textbf{%s Mi ha} & Porto Nacional / Campos Lindos \\\\
 \\textbf{PAM — Soja} & Produção Estadual de Soja em Grão & %d & \\textbf{%s Mi t} & Porto Nacional / Campos Lindos \\\\
-\\rowcolor{jetrow} \\textbf{PAM — Milho} & Produção Estadual de Milho em Grão & %d & \\textbf{%s Mi t} & Campos Lindos / Porto Nacional \\\\
+\\rowcolor{lnrow} \\textbf{PAM — Milho} & Produção Estadual de Milho em Grão & %d & \\textbf{%s Mi t} & Campos Lindos / Porto Nacional \\\\
 \\textbf{PAM — Arroz} & Produção Estadual de Arroz em Casca & %d & \\textbf{%s mil t} & Lagoa da Confusão / Formoso do Araguaia \\\\
-\\rowcolor{jetrow} \\textbf{PPM — Pecuária} & Efetivo Total do Rebanho Bovino no Tocantins & %d & \\textbf{%s Mi cab.} & Araguaçu / Araguaína \\\\
+\\rowcolor{lnrow} \\textbf{PPM — Pecuária} & Efetivo Total do Rebanho Bovino no Tocantins & %d & \\textbf{%s Mi cab.} & Araguaçu / Araguaína \\\\
 \\textbf{PPM — Pecuária} & Efetivo Total de Aves (Galináceos) & %d & \\textbf{%s Mi aves} & Aguiarnópolis / Palmeiras do TO \\\\
-\\rowcolor{jetrow} \\textbf{PEVS — Florestal} & Valor Bruto Combinado da Silvicultura e Extrativismo & %d & \\textbf{R\\$ %s Mi} & Aparecida do Rio Negro / Palmas \\\\
+\\rowcolor{lnrow} \\textbf{PEVS — Florestal} & Valor Bruto Combinado da Silvicultura e Extrativismo & %d & \\textbf{R\\$ %s Mi} & Aparecida do Rio Negro / Palmas \\\\
 \\textbf{PEVS — Florestal} & Área Existente de Florestas Plantadas (Silvicultura) & %d & \\textbf{%s mil ha} & Aparecida do Rio Negro / Pium \\\\
-\\rowcolor{jetrow} \\textbf{Comex Stat} & Exportações Anuais da Cadeia Agropecuária & %d & \\textbf{US\\$ %s Bi} & Porto Nacional / Campos Lindos \\\\
+\\rowcolor{lnrow} \\textbf{Comex Stat} & Exportações Anuais da Cadeia Agropecuária & %d & \\textbf{US\\$ %s Bi} & Porto Nacional / Campos Lindos \\\\
 \\textbf{Trabalho \\& Empresas} & Estoque Formal RAIS Agro / CNPJs Rurais Ativos & 2025/2026 & \\textbf{%s / %s} & Palmas / Araguaína / Gurupi \\\\
 \\bottomrule
 \\end{tabularx}
@@ -936,7 +936,7 @@ tex_zoom <- paste0(
                        "ZOOM", ed_zm),
   slide_matriz_zoom,
   slide_contracapa_pezco("ZOOM", ed_zm,
-                         "O Boletim ZOOM do Jornal Econômico do Tocantins (JET) possui extensão mínima de 20 páginas em formato widescreen 16:9 e dedica-se ao aprofundamento estrutural das pesquisas anuais (PAM, PPM, PEVS, RAIS e Comex Anual), cruzando séries históricas estaduais e rankings dos 139 municípios.")
+                         "O Boletim ZOOM do Lastro Norte possui extensão mínima de 20 páginas em formato widescreen 16:9 e dedica-se ao aprofundamento estrutural das pesquisas anuais (PAM, PPM, PEVS, RAIS e Comex Anual), cruzando séries históricas estaduais e rankings dos 139 municípios.")
 )
 ok_zm <- compilar_tex_para_pdf(tex_zoom, "zoom_estrutura_agro", "boletins/publicados/ZOOM_Estrutura_Agropecuaria_TO.pdf")
 cat(sprintf("[ZOOM] PDF compilado (%s): boletins/publicados/ZOOM_Estrutura_Agropecuaria_TO.pdf\n", ifelse(ok_zm, "OK", "ERRO")))
@@ -944,10 +944,10 @@ cat(sprintf("[ZOOM] PDF compilado (%s): boletins/publicados/ZOOM_Estrutura_Agrop
 # ==============================================================================
 # 3. COMPILAÇÃO DO BOLETIM FORECAST (16 PÁGINAS — MODELAGEM E PROJEÇÕES 2027-2030)
 # ==============================================================================
-cat("[BOLETINS JET] Compilando 3/3: Boletim FORECAST (Cenários e Projeções 2027–2030)...\n")
+cat("[BOLETINS Lastro Norte] Compilando 3/3: Boletim FORECAST (Cenários e Projeções 2027–2030)...\n")
 txt_fc <- ler_txt_equipe("boletins/textos_equipe/forecast_cenarios_agro.txt")
 ed_fc  <- txt_fc$EDICAO_MES_ANO %||% "Novembro de 2026"
-aut_fc <- txt_fc$AUTORES %||% "Equipe Econômica JET — Lorenzo Costa & Tarcisio Iago"
+aut_fc <- txt_fc$AUTORES %||% "Equipe Econômica Lastro Norte — Lorenzo Costa & Tarcisio Iago"
 
 # Função construtora de série com projeção estatística (Tendência + Bandas Otimista/Pessimista)
 construir_df_cenarios <- function(anos_hist, vals_hist, taxa_ref, spread_otim, spread_pess, anos_proj = 2027:2030) {
@@ -982,11 +982,11 @@ df_fc_saldo <- construir_df_cenarios(2019:2026, c(1.08, 1.38, 1.72, 2.31, 2.48, 
 f_fc_1 <- "boletins/build_tex/figuras/fc_exp_agro.pdf"
 plot_pezco_cenarios(df_fc_exp, "Projeção das Exportações da Agropecuária (2019–2030)",
                     "Cenários Realizado, Referência, Otimista e Pessimista (US$ Bilhões FOB)",
-                    "US$ Bilhões FOB", "Modelo Econométrico JET sobre base Comex Stat/MDIC", f_fc_1, dec = 2)
+                    "US$ Bilhões FOB", "Modelo Econométrico Lastro Norte sobre base Comex Stat/MDIC", f_fc_1, dec = 2)
 f_fc_2 <- "boletins/build_tex/figuras/fc_saldo_agro.pdf"
 plot_pezco_cenarios(df_fc_saldo, "Projeção do Superávit Comercial da Agropecuária (2019–2030)",
                     "Exportações menos importações de insumos agrícolas (US$ Bilhões FOB)",
-                    "US$ Bilhões FOB", "Modelo Econométrico JET sobre base Comex Stat/MDIC", f_fc_2, dec = 2)
+                    "US$ Bilhões FOB", "Modelo Econométrico Lastro Norte sobre base Comex Stat/MDIC", f_fc_2, dec = 2)
 
 # 2) Câmbio (R$/US$) e Preço da Soja (R$/sc 60kg)
 df_fc_fx <- construir_df_cenarios(2019:2026, c(3.95, 5.16, 5.39, 5.16, 4.99, 5.38, 5.72, 5.85),
@@ -996,11 +996,11 @@ df_fc_prsoja <- construir_df_cenarios(2019:2026, c(82.5, 118.4, 154.2, 168.0, 13
 f_fc_3 <- "boletins/build_tex/figuras/fc_cambio.pdf"
 plot_pezco_cenarios(df_fc_fx, "Trajetória Projetada da Taxa de Câmbio R$/US$ (2019–2030)",
                     "Média anual da taxa de câmbio comercial (R$ por US$)",
-                    "R$ / US$", "BCB / Focus & Modelo de Paridade Cambial JET", f_fc_3, dec = 2)
+                    "R$ / US$", "BCB / Focus & Modelo de Paridade Cambial Lastro Norte", f_fc_3, dec = 2)
 f_fc_4 <- "boletins/build_tex/figuras/fc_preco_soja.pdf"
 plot_pezco_cenarios(df_fc_prsoja, "Trajetória Projetada do Preço da Soja em R$/Saca (2019–2030)",
                     "Paridade de exportação convertida em R$ por saca de 60kg",
-                    "R$ / sc 60kg", "CBOT + Prêmio Paranaguá/Itaqui & Modelo JET", f_fc_4, dec = 1)
+                    "R$ / sc 60kg", "CBOT + Prêmio Paranaguá/Itaqui & Modelo Lastro Norte", f_fc_4, dec = 1)
 
 # 3) Soja (Produção Mi t e Área Mi ha)
 df_fc_soja_p <- construir_df_cenarios(2019:2026, c(3.15, 3.48, 3.72, 4.05, 4.48, 4.34, 5.09, 5.32),
@@ -1010,11 +1010,11 @@ df_fc_soja_a <- construir_df_cenarios(2019:2026, c(1.02, 1.08, 1.14, 1.23, 1.32,
 f_fc_5 <- "boletins/build_tex/figuras/fc_soja_prod.pdf"
 plot_pezco_cenarios(df_fc_soja_p, "Projeção da Produção de Soja no Tocantins (2019–2030)",
                     "Em milhões de toneladas por ano-safra",
-                    "Milhões de toneladas", "PAM/IBGE, CONAB & Modelo Estrutural JET", f_fc_5, dec = 2)
+                    "Milhões de toneladas", "PAM/IBGE, CONAB & Modelo Estrutural Lastro Norte", f_fc_5, dec = 2)
 f_fc_6 <- "boletins/build_tex/figuras/fc_soja_area.pdf"
 plot_pezco_cenarios(df_fc_soja_a, "Projeção da Área Colhida de Soja no Tocantins (2019–2030)",
                     "Em milhões de hectares plantados/colhidos",
-                    "Milhões de hectares", "PAM/IBGE, CONAB & Modelo Estrutural JET", f_fc_6, dec = 2)
+                    "Milhões de hectares", "PAM/IBGE, CONAB & Modelo Estrutural Lastro Norte", f_fc_6, dec = 2)
 
 # 4) Milho (Produção Mi t e Área Mil ha)
 df_fc_milho_p <- construir_df_cenarios(2019:2026, c(1.12, 1.35, 1.58, 1.84, 2.15, 2.16, 2.65, 2.82),
@@ -1024,11 +1024,11 @@ df_fc_milho_a <- construir_df_cenarios(2019:2026, c(295, 338, 382, 435, 488, 512
 f_fc_7 <- "boletins/build_tex/figuras/fc_milho_prod.pdf"
 plot_pezco_cenarios(df_fc_milho_p, "Projeção da Produção de Milho no Tocantins (2019–2030)",
                     "1ª e 2ª safras combinadas em milhões de toneladas",
-                    "Milhões de toneladas", "PAM/IBGE, CONAB & Modelo Estrutural JET", f_fc_7, dec = 2)
+                    "Milhões de toneladas", "PAM/IBGE, CONAB & Modelo Estrutural Lastro Norte", f_fc_7, dec = 2)
 f_fc_8 <- "boletins/build_tex/figuras/fc_milho_area.pdf"
 plot_pezco_cenarios(df_fc_milho_a, "Projeção da Área de Milho no Tocantins (2019–2030)",
                     "Expansão da safrinha em mil hectares",
-                    "Mil hectares", "PAM/IBGE, CONAB & Modelo Estrutural JET", f_fc_8, dec = 0)
+                    "Mil hectares", "PAM/IBGE, CONAB & Modelo Estrutural Lastro Norte", f_fc_8, dec = 0)
 
 # 5) Arroz (Produção Mil t) e Safra Total de Grãos CONAB (Mi t)
 df_fc_arroz <- construir_df_cenarios(2019:2026, c(665, 690, 712, 745, 778, 730, 742, 755),
@@ -1038,11 +1038,11 @@ df_fc_graos <- construir_df_cenarios(2019:2026, c(5.18, 5.79, 6.28, 6.89, 7.68, 
 f_fc_9 <- "boletins/build_tex/figuras/fc_arroz_prod.pdf"
 plot_pezco_cenarios(df_fc_arroz, "Projeção da Produção de Arroz em Casca (2019–2030)",
                     "Várzeas irrigadas do sudoeste tocantinense (mil toneladas)",
-                    "Mil toneladas", "PAM/IBGE & Modelo ARIMA/ETS JET", f_fc_9, dec = 0)
+                    "Mil toneladas", "PAM/IBGE & Modelo ARIMA/ETS Lastro Norte", f_fc_9, dec = 0)
 f_fc_10 <- "boletins/build_tex/figuras/fc_graos_tot.pdf"
 plot_pezco_cenarios(df_fc_graos, "Projeção da Safra Total de Grãos no Tocantins (2019–2030)",
                     "Total consolidado de cereais, leguminosas e oleaginosas (milhões de toneladas)",
-                    "Milhões de toneladas", "CONAB & Modelo Econométrico JET", f_fc_10, dec = 2)
+                    "Milhões de toneladas", "CONAB & Modelo Econométrico Lastro Norte", f_fc_10, dec = 2)
 
 # 6) Efetivo Bovino (Mi cabeças) e Abate Anual Bovino (Mi cabeças)
 df_fc_bov <- construir_df_cenarios(2019:2026, c(9.15, 9.68, 10.22, 10.78, 11.24, 11.62, 11.53, 11.75),
@@ -1052,11 +1052,11 @@ df_fc_abate <- construir_df_cenarios(2019:2026, c(1.02, 1.05, 1.08, 1.15, 1.24, 
 f_fc_11 <- "boletins/build_tex/figuras/fc_bov_efetivo.pdf"
 plot_pezco_cenarios(df_fc_bov, "Projeção do Efetivo Bovino no Tocantins (2019–2030)",
                     "Rebanho total estadual em milhões de cabeças",
-                    "Milhões de cabeças", "PPM/IBGE & Modelo de Ciclo Pecuário JET", f_fc_11, dec = 2)
+                    "Milhões de cabeças", "PPM/IBGE & Modelo de Ciclo Pecuário Lastro Norte", f_fc_11, dec = 2)
 f_fc_12 <- "boletins/build_tex/figuras/fc_bov_abate.pdf"
 plot_pezco_cenarios(df_fc_abate, "Projeção do Abate Industrial de Bovinos (2019–2030)",
                     "Volume anual abatido em frigoríficos inspecionados (milhões de cabeças)",
-                    "Milhões de cabeças", "ABATE/IBGE & Modelo de Ciclo Pecuário JET", f_fc_12, dec = 2)
+                    "Milhões de cabeças", "ABATE/IBGE & Modelo de Ciclo Pecuário Lastro Norte", f_fc_12, dec = 2)
 
 # 7) Empresas Agropecuárias Ativas (CNPJs) e Estoque de Emprego Formal Agro (Mil vínculos)
 df_fc_emp <- construir_df_cenarios(2019:2026, c(4850, 5240, 5710, 6230, 6780, 7250, 7610, 7931),
@@ -1066,16 +1066,16 @@ df_fc_trab <- construir_df_cenarios(2019:2026, c(22.4, 23.5, 24.9, 26.3, 27.8, 2
 f_fc_13 <- "boletins/build_tex/figuras/fc_empresas.pdf"
 plot_pezco_cenarios(df_fc_emp, "Projeção de Empresas Agropecuárias Ativas — CNPJs (2019–2030)",
                     "Estoque de CNPJs rurais ativos na Seção A da CNAE",
-                    "CNPJs ativos", "Receita Federal / Mapa de Empresas & Modelo JET", f_fc_13, dec = 0)
+                    "CNPJs ativos", "Receita Federal / Mapa de Empresas & Modelo Lastro Norte", f_fc_13, dec = 0)
 f_fc_14 <- "boletins/build_tex/figuras/fc_emprego.pdf"
 plot_pezco_cenarios(df_fc_trab, "Projeção do Estoque de Emprego Formal Agropecuário (2019–2030)",
                     "Vínculos celetistas ativos na agropecuária (em mil postos)",
-                    "Mil vínculos formais", "RAIS / Novo CAGED (MTE) & Modelo JET", f_fc_14, dec = 1)
+                    "Mil vínculos formais", "RAIS / Novo CAGED (MTE) & Modelo Lastro Norte", f_fc_14, dec = 1)
 
 # Slide 4 do FORECAST: Quadro Metodológico dos 3 Cenários
 slide_metodologia_forecast <- sprintf(
 "\\newpage
-{\\fontsize{14}{17}\\selectfont\\bfseries\\textcolor{jetnavy}{ARQUITETURA DE MODELAGEM ESTATÍSTICA: CENÁRIOS REFERÊNCIA, OTIMISTA E PESSIMISTA (2027–2030).}}\\\\[1.5mm]
+{\\fontsize{14}{17}\\selectfont\\bfseries\\textcolor{lnnavy}{ARQUITETURA DE MODELAGEM ESTATÍSTICA: CENÁRIOS REFERÊNCIA, OTIMISTA E PESSIMISTA (2027–2030).}}\\\\[1.5mm]
 {\\color{pezcoteal}\\hrule height 1.0pt}
 \\vspace{3.5mm}
 {\\footnotesize
@@ -1085,9 +1085,9 @@ slide_metodologia_forecast <- sprintf(
 \\textcolor{white}{\\textbf{Vetor / Premissa}} & \\textcolor{white}{\\textbf{Cenário Referência (Base)}} & \\textcolor{white}{\\textbf{Cenário Otimista}} & \\textcolor{white}{\\textbf{Cenário Pessimista}} \\\\
 \\midrule
 \\textbf{Demanda Global \\& Preços (CBOT/CME)} & Demanda asiática crescendo em linha com a tendência histórica; preços internacionais da soja e carne bovina estáveis em termos reais. & Ciclo altista de commodities agrícolas (+12\\%% a +18\\%% em USD) puxado por expansão de biocombustíveis e importações chinesas. & Desaceleração global e excesso de oferta mundial comprimindo cotações em dólar na CBOT e CME (-10\\%% a -15\\%%). \\\\
-\\rowcolor{jetrow} \\textbf{Taxa de Câmbio (R\\$/US\\$) e Juros} & Trajetória gradual de equilíbrio cambial conforme diferencial de inflação (R\\$ 5,95 a R\\$ 6,28 até 2030) e crédito rural regular. & Câmbio competitivo para o exportador combinado à redução do custo de capital para investimento em armazenagem e irrigação. & Volatilidade cambial acompanhada de encarecimento dos fertilizantes importados (NPK/ureia) e restrição de crédito de custeio. \\\\
+\\rowcolor{lnrow} \\textbf{Taxa de Câmbio (R\\$/US\\$) e Juros} & Trajetória gradual de equilíbrio cambial conforme diferencial de inflação (R\\$ 5,95 a R\\$ 6,28 até 2030) e crédito rural regular. & Câmbio competitivo para o exportador combinado à redução do custo de capital para investimento em armazenagem e irrigação. & Volatilidade cambial acompanhada de encarecimento dos fertilizantes importados (NPK/ureia) e restrição de crédito de custeio. \\\\
 \\textbf{Produtividade Física \\& Clima (ENSO)} & Regime pluviométrico regular no MATOPIBA com ganho tecnológico médio de +1,2\\%% ao ano no rendimento físico por hectare. & Janela ideal para a sucessão soja-milho 2ª safra, elevando a produtividade média da soja acima de 62 sacas/ha no Estado. & Ocorrência de veranicos severos (El Niño) atrasando o plantio da soja e reduzindo a janela climática do milho safrinha. \\\\
-\\rowcolor{jetrow} \\textbf{Logística \\& Agroindústria Regional} & Operação plena dos terminais da Ferrovia Norte-Sul (Porto Nacional e Palmeirante) rumo ao Porto do Itaqui (MA). & Entrada de novas plantas de esmagamento de soja, etanol de milho e ampliação de plantas frigoríficas habilitadas para exportação. & Gargalos de armazenagem estática nas fazendas e aumento do frete rodoviário nas pontas municipais até os terminais ferroviários. \\\\
+\\rowcolor{lnrow} \\textbf{Logística \\& Agroindústria Regional} & Operação plena dos terminais da Ferrovia Norte-Sul (Porto Nacional e Palmeirante) rumo ao Porto do Itaqui (MA). & Entrada de novas plantas de esmagamento de soja, etanol de milho e ampliação de plantas frigoríficas habilitadas para exportação. & Gargalos de armazenagem estática nas fazendas e aumento do frete rodoviário nas pontas municipais até os terminais ferroviários. \\\\
 \\bottomrule
 \\end{tabularx}
 }
@@ -1104,8 +1104,8 @@ linha_proj <- function(nome_var, unid, df_c, dec = 2, bg = FALSE) {
   r30 <- df_c$Referencia[df_c$Ano == 2030]
   o30 <- df_c$Otimista[df_c$Ano == 2030]
   p30 <- df_c$Pessimista[df_c$Ano == 2030]
-  cor_ln <- if (bg) "\\rowcolor{jetrow} " else ""
-  sprintf("%s\\textbf{%s} & %s & %s & %s & \\textbf{%s} & \\textbf{%s} & \\textbf{%s} & \\textbf{%s} & \\textcolor{pezcoteal}{\\textbf{%s}} & \\textcolor{jetgray}{%s} \\\\",
+  cor_ln <- if (bg) "\\rowcolor{lnrow} " else ""
+  sprintf("%s\\textbf{%s} & %s & %s & %s & \\textbf{%s} & \\textbf{%s} & \\textbf{%s} & \\textbf{%s} & \\textcolor{pezcoteal}{\\textbf{%s}} & \\textcolor{lngray}{%s} \\\\",
           cor_ln, esc_tex(nome_var), esc_tex(unid),
           fmt_br(v25, dec), fmt_br(v26, dec),
           fmt_br(r27, dec), fmt_br(r28, dec), fmt_br(r29, dec), fmt_br(r30, dec),
@@ -1114,7 +1114,7 @@ linha_proj <- function(nome_var, unid, df_c, dec = 2, bg = FALSE) {
 
 slide_tabela_forecast <- paste0(
 "\\newpage
-{\\fontsize{13.5}{16}\\selectfont\\bfseries\\textcolor{jetnavy}{PROJEÇÕES ANUAIS CONSOLIDADAS DA AGROPECUÁRIA TOCANTINENSE (2025–2030) — PADRÃO PEZCO.}}\\\\[1.5mm]
+{\\fontsize{13.5}{16}\\selectfont\\bfseries\\textcolor{lnnavy}{PROJEÇÕES ANUAIS CONSOLIDADAS DA AGROPECUÁRIA TOCANTINENSE (2025–2030) — PADRÃO PEZCO.}}\\\\[1.5mm]
 {\\color{pezcoteal}\\hrule height 1.0pt}
 \\vspace{3mm}
 {\\footnotesize
@@ -1141,7 +1141,7 @@ slide_tabela_forecast <- paste0(
 \\end{tabularx}
 }
 \\vspace{2mm}
-{\\scriptsize\\textit{Nota: (P) e (Ref.) indicam as projeções do Cenário de Referência (Base); (Otim.) e (Pess.) indicam os limites superior e inferior estimados para 2030. Elaboração: Equipe Econômica JET.}}
+{\\scriptsize\\textit{Nota: (P) e (Ref.) indicam as projeções do Cenário de Referência (Base); (Otim.) e (Pess.) indicam os limites superior e inferior estimados para 2030. Elaboração: Equipe Econômica Lastro Norte.}}
 \\rodapeSlide{Boletim FORECAST — Quadro Consolidado de Projeções 2027–2030}{", esc_tex(ed_fc), "}\n"
 )
 
@@ -1213,7 +1213,7 @@ tex_forecast <- paste0(
                        "FORECAST", ed_fc),
   slide_tabela_forecast,
   slide_contracapa_pezco("FORECAST", ed_fc,
-                         "O Boletim FORECAST do Jornal Econômico do Tocantins (JET) possui extensão mínima de 15 páginas em formato widescreen 16:9 e apresenta projeções econométricas para 4 anos à frente em três cenários explícitos (Referência, Otimista e Pessimista), fornecendo subsídio quantitativo para produtores, cooperativas, instituições financeiras e gestores públicos.")
+                         "O Boletim FORECAST do Lastro Norte possui extensão mínima de 15 páginas em formato widescreen 16:9 e apresenta projeções econométricas para 4 anos à frente em três cenários explícitos (Referência, Otimista e Pessimista), fornecendo subsídio quantitativo para produtores, cooperativas, instituições financeiras e gestores públicos.")
 )
 ok_fc <- compilar_tex_para_pdf(tex_forecast, "forecast_cenarios_agro", "boletins/publicados/FORECAST_Projecoes_Agropecuaria_TO_2027_2030.pdf")
 cat(sprintf("[FORECAST] PDF compilado (%s): boletins/publicados/FORECAST_Projecoes_Agropecuaria_TO_2027_2030.pdf\n", ifelse(ok_fc, "OK", "ERRO")))
@@ -1274,6 +1274,6 @@ catalogo_boletins <- list(
   )
 )
 
-jsonlite::write_json(catalogo_boletins, "dados/catalogo_boletins_jet.json", auto_unbox = TRUE, pretty = TRUE)
-saveRDS(catalogo_boletins, "dados/catalogo_boletins_jet.rds", compress = "xz")
-cat("[OK] Catálogo dos 3 boletins salvo em 'dados/catalogo_boletins_jet.json'!\n")
+jsonlite::write_json(catalogo_boletins, "dados/catalogo_boletins_ln.json", auto_unbox = TRUE, pretty = TRUE)
+saveRDS(catalogo_boletins, "dados/catalogo_boletins_ln.rds", compress = "xz")
+cat("[OK] Catálogo dos 3 boletins salvo em 'dados/catalogo_boletins_ln.json'!\n")

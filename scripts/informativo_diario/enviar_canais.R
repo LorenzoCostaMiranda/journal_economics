@@ -1,5 +1,5 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — MÓDULO DE ENVIO (TELEGRAM OFICIAL)
+# LASTRO NORTE — MÓDULO DE ENVIO (TELEGRAM OFICIAL)
 # Canal principal 100% oficial e gratuito: Bot API do Telegram.
 # Suporte secundario opcional: WhatsApp via Green-API.
 # Lê exclusivamente variáveis de ambiente (GitHub Secrets) — zero segredos no código.

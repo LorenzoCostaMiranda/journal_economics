@@ -1,5 +1,5 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS
+# LASTRO NORTE
 # Script: scripts/dessazonalizacao_pib.R
 # Objetivo:
 #   1. Ler a série encadeada do PIB Trimestral do Tocantins (aba "Série Encadeada"

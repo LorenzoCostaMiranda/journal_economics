@@ -1,5 +1,5 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — PUBLICAÇÃO DO IPAR-TO NO PORTAL
+# LASTRO NORTE — PUBLICAÇÃO DO IPAR-TO NO PORTAL
 # Script: scripts/atualizar_ipar_to.R
 # Objetivo:
 #   Integrar os resultados oficiais processados do IPAR-TO (Índice de
@@ -13,8 +13,8 @@ if (!file.exists("index.qmd") && dir.exists("D:/Journal")) {
   setwd("D:/Journal")
 }
 
-atualizar_ipar_jet <- function() {
-  cat(">>> [IPAR-TO] Atualizando base pública do IPAR-TO para o JET...\n")
+atualizar_ipar_ln <- function() {
+  cat(">>> [IPAR-TO] Atualizando base pública do IPAR-TO para o Lastro Norte...\n")
 
   dir.create("dados", showWarnings = FALSE, recursive = TRUE)
 
@@ -29,7 +29,7 @@ atualizar_ipar_jet <- function() {
       cat("    [AVISO] Fonte IPER-TO_v2 não encontrada no disco; preservando cache 'dados/ipar_to.rds'.\n")
       return(invisible(readRDS("dados/ipar_to.rds")))
     }
-    stop("Nenhuma base IPAR-TO encontrada para publicação no JET.")
+    stop("Nenhuma base IPAR-TO encontrada para publicação no Lastro Norte.")
   }
 
   raw_ipar <- readRDS(origem_rds)
@@ -174,7 +174,7 @@ atualizar_ipar_jet <- function() {
     )
   }), geografias)
 
-  ipar_jet <- list(
+  ipar_ln <- list(
     ultima_atualizacao = format(Sys.Date(), "%d/%m/%Y"),
     periodo_referencia = ult_periodo_ext,
     periodo_curto = ult_periodo_curto,
@@ -202,17 +202,17 @@ atualizar_ipar_jet <- function() {
     series_por_geografia = series_json_geo
   )
 
-  saveRDS(ipar_jet, "dados/ipar_to.rds", compress = "xz")
+  saveRDS(ipar_ln, "dados/ipar_to.rds", compress = "xz")
   jsonlite::write_json(
     list(
-      ultima_atualizacao = ipar_jet$ultima_atualizacao,
-      periodo_referencia = ipar_jet$periodo_referencia,
-      periodo_curto = ipar_jet$periodo_curto,
-      correlacao_vab_nivel = ipar_jet$correlacao_vab_nivel,
-      resumo_uf = ipar_jet$resumo_uf,
-      ranking_micro = ipar_jet$ranking_micro,
-      validacao_vab_agro = ipar_jet$validacao_vab_agro,
-      series_por_geografia = ipar_jet$series_por_geografia
+      ultima_atualizacao = ipar_ln$ultima_atualizacao,
+      periodo_referencia = ipar_ln$periodo_referencia,
+      periodo_curto = ipar_ln$periodo_curto,
+      correlacao_vab_nivel = ipar_ln$correlacao_vab_nivel,
+      resumo_uf = ipar_ln$resumo_uf,
+      ranking_micro = ipar_ln$ranking_micro,
+      validacao_vab_agro = ipar_ln$validacao_vab_agro,
+      series_por_geografia = ipar_ln$series_por_geografia
     ),
     "dados/ipar_to.json",
     auto_unbox = TRUE,
@@ -223,9 +223,9 @@ atualizar_ipar_jet <- function() {
     "[OK] IPAR-TO salvo em 'dados/ipar_to.rds' e 'dados/ipar_to.json' (Ref: %s | TO SA: %.1f | MoM: %+.2f%% | r VAB: %.3f)\n",
     ult_periodo_ext, ult_uf$indice_sa, ult_uf$var_mom_sa_pct, cor_vab
   ))
-  invisible(ipar_jet)
+  invisible(ipar_ln)
 }
 
 if (sys.nframe() == 0L) {
-  atualizar_ipar_jet()
+  atualizar_ipar_ln()
 }

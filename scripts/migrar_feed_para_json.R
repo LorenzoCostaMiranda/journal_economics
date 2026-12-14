@@ -1,5 +1,5 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — MIGRAÇÃO ÚNICA (.txt -> publicacoes.json)
+# LASTRO NORTE — MIGRAÇÃO ÚNICA (.txt -> publicacoes.json)
 # ==============================================================================
 .libPaths(c("C:/Users/Lorenzo Costa/AppData/Local/R/win-library/4.4", .libPaths()))
 if (dir.exists("D:/Journal")) setwd("D:/Journal")
@@ -69,7 +69,7 @@ for (idx in seq_along(arquivos)) {
 
   b_img1 <- mk_blk(paste0(slug, "_b1"), "imagem", if (lid %in% c("01","02")) 7 else 8,
                    list(src = d$IMAGEM_PRINCIPAL %||% "", overlayTitulo = d$TITULO_IMAGEM_PRINCIPAL %||% "",
-                        usarOverlay = (lid %in% c("01","03","05")), legenda = d$LEGENDA_IMAGEM_PRINCIPAL %||% "", fonte = "Acervo JET"),
+                        usarOverlay = (lid %in% c("01","03","05")), legenda = d$LEGENDA_IMAGEM_PRINCIPAL %||% "", fonte = "Acervo Lastro Norte"),
                    minHeight = 290)
   b_txt1 <- mk_blk(paste0(slug, "_b2"), "texto", if (lid %in% c("01","02")) 5 else 6,
                    list(html = paste0("<p><strong>", d$SUBTITULO_1 %||% "", "</strong></p><p>", d$PARAGRAFO_1 %||% "", "</p><p>", d$PARAGRAFO_2 %||% "", "</p>")),
@@ -78,7 +78,7 @@ for (idx in seq_along(arquivos)) {
                    list(html = paste0("<p><strong>", d$SUBTITULO_2 %||% "", "</strong></p><p>", d$PARAGRAFO_3 %||% "", "</p><p>", d$PARAGRAFO_4 %||% "", "</p>")))
   b_img2 <- mk_blk(paste0(slug, "_b4"), "imagem", 4,
                    list(src = d$IMAGEM_SECUNDARIA %||% "", overlayTitulo = "", usarOverlay = FALSE,
-                        legenda = d$LEGENDA_IMAGEM_SECUNDARIA %||% "", fonte = "Acervo JET"),
+                        legenda = d$LEGENDA_IMAGEM_SECUNDARIA %||% "", fonte = "Acervo Lastro Norte"),
                    minHeight = 220)
   b_caixa <- mk_blk(paste0(slug, "_b5"), "caixa", 4,
                     list(titulo = d$CAIXA_DESTAQUE_TITULO %||% "Destaques", html = itens_ul,
@@ -114,8 +114,8 @@ for (idx in seq_along(arquivos)) {
     tema = tema,
     data_iso = d$DATA_ISO %||% as.character(Sys.Date()),
     data_extenso = d$DATA %||% "",
-    autor = d$AUTOR %||% "Equipe Econômica JET",
-    cargo_autor = d$CARGO_AUTOR %||% "Economistas JET",
+    autor = d$AUTOR %||% "Equipe Econômica Lastro Norte",
+    cargo_autor = d$CARGO_AUTOR %||% "Economistas Lastro Norte",
     titulo = d$TITULO %||% "",
     subtitulo = d$SUBTITULO %||% "",
     capa_url = d$IMAGEM_PRINCIPAL %||% "",

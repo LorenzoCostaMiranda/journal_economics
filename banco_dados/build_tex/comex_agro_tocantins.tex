@@ -17,14 +17,14 @@
 \usepackage{parskip}
 \usepackage{float}
 
-% Paleta Institucional JET
-\definecolor{jetnavy}{HTML}{0F2537}
-\definecolor{jetgold}{HTML}{C8942B}
-\definecolor{jetgolddeep}{HTML}{9A6C11}
-\definecolor{jetpaper}{HTML}{FAF8F5}
-\definecolor{jetgray}{HTML}{475569}
-\definecolor{jetline}{HTML}{CBD5E1}
-\definecolor{jetrow}{HTML}{F8FAFC}
+% Paleta Institucional Lastro Norte
+\definecolor{lnnavy}{HTML}{0F2537}
+\definecolor{lngold}{HTML}{C8942B}
+\definecolor{lngolddeep}{HTML}{9A6C11}
+\definecolor{lnpaper}{HTML}{FAF8F5}
+\definecolor{lngray}{HTML}{475569}
+\definecolor{lnline}{HTML}{CBD5E1}
+\definecolor{lnrow}{HTML}{F8FAFC}
 
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
@@ -40,19 +40,19 @@
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \headrulewidth\hfill}}
-\renewcommand{\footrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \footrulewidth\hfill}}
-\fancyhead[L]{\scriptsize\textcolor{jetgray}{\textbf{JORNAL ECONÔMICO DO TOCANTINS (JET)} $\cdot$ BANCO DE DADOS AGROPECUÁRIO}}
-\fancyhead[R]{\scriptsize\textcolor{jetnavy}{\textbf{Comex Stat — 1997-01 a 2026-11}}}
-\fancyfoot[L]{\scriptsize\textcolor{jetgray}{Fonte primária: MDIC — Secretaria de Comércio Exterior (Comex Stat) $\cdot$ Extração automatizada em 13/12/2026}}
-\fancyfoot[R]{\scriptsize\textcolor{jetnavy}{Página \thepage\ de \pageref{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{lnline}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{lnline}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[L]{\scriptsize\textcolor{lngray}{\textbf{LASTRO NORTE} $\cdot$ BANCO DE DADOS AGROPECUÁRIO}}
+\fancyhead[R]{\scriptsize\textcolor{lnnavy}{\textbf{Comex Stat — 1997-01 a 2026-11}}}
+\fancyfoot[L]{\scriptsize\textcolor{lngray}{Fonte primária: MDIC — Secretaria de Comércio Exterior (Comex Stat) $\cdot$ Extração automatizada em 13/12/2026}}
+\fancyfoot[R]{\scriptsize\textcolor{lnnavy}{Página \thepage\ de \pageref{LastPage}}}
 
 % Comando de título de seção padronizado (posições fixas em todas as edições)
 \newcommand{\secaodados}[2]{%
   \vspace{8pt}%
-  {\noindent\large\bfseries\textcolor{jetnavy}{#1.\ #2}}\par%
+  {\noindent\large\bfseries\textcolor{lnnavy}{#1.\ #2}}\par%
   \vspace{1pt}%
-  {\color{jetgold}\hrule height 1.1pt}\vspace{5pt}%
+  {\color{lngold}\hrule height 1.1pt}\vspace{5pt}%
 }
 
 \begin{document}
@@ -61,23 +61,23 @@
 % ==============================================================================
 % MASTHEAD PADRONIZADO (ARQUITETURA FIXA)
 % ==============================================================================
-{\color{jetnavy}\hrule height 2.2pt}
+{\color{lnnavy}\hrule height 2.2pt}
 \vspace{1.5pt}
-{\color{jetgold}\hrule height 0.8pt}
+{\color{lngold}\hrule height 0.8pt}
 \vspace{8pt}
 
 \noindent
 \begin{tabularx}{\textwidth}{@{}Y r@{}}
-  {\scriptsize\bfseries\textcolor{jetgolddeep}{CADERNO DE ESTATÍSTICA DESCRITIVA $\cdot$ SÉRIE HISTÓRICA INTEGRAL}} &
-  {\scriptsize\bfseries\textcolor{jetgray}{TOCANTINS (UF 17)}} \\[3pt]
-  {\LARGE\bfseries\textcolor{jetnavy}{Comex Stat — Estatísticas de Comércio Exterior do Agronegócio}} &
-  {\footnotesize\textcolor{jetnavy}{\textbf{Estadual + 139 Municípios}}}
+  {\scriptsize\bfseries\textcolor{lngolddeep}{CADERNO DE ESTATÍSTICA DESCRITIVA $\cdot$ SÉRIE HISTÓRICA INTEGRAL}} &
+  {\scriptsize\bfseries\textcolor{lngray}{TOCANTINS (UF 17)}} \\[3pt]
+  {\LARGE\bfseries\textcolor{lnnavy}{Comex Stat — Estatísticas de Comércio Exterior do Agronegócio}} &
+  {\footnotesize\textcolor{lnnavy}{\textbf{Estadual + 139 Municípios}}}
 \end{tabularx}
 
 \vspace{4pt}
-{\noindent\small\textcolor{jetgray}{Fonte: MDIC — Secretaria de Comércio Exterior (Comex Stat) | Periodicidade: Mensal | Abrangência: Estadual (Tocantins) e Municipal (municípios exportadores/importadores)}}
+{\noindent\small\textcolor{lngray}{Fonte: MDIC — Secretaria de Comércio Exterior (Comex Stat) | Periodicidade: Mensal | Abrangência: Estadual (Tocantins) e Municipal (municípios exportadores/importadores)}}
 \vspace{6pt}
-{\color{jetnavy}\hrule height 0.8pt}
+{\color{lnnavy}\hrule height 0.8pt}
 \vspace{8pt}
 
 % ==============================================================================
@@ -85,8 +85,8 @@
 % ==============================================================================
 \noindent\begin{tabularx}{\textwidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
 \toprule
-{\scriptsize\bfseries\textcolor{jetgray}{JANELA HISTÓRICA}} & {\scriptsize\bfseries\textcolor{jetgray}{EXP. AGRO (2026)}} & {\scriptsize\bfseries\textcolor{jetgray}{VOLUME EMBARCADO}} & {\scriptsize\bfseries\textcolor{jetgray}{SALDO CADEIA AGRO}} \\[2pt]
-{\large\bfseries\textcolor{jetnavy}{1997–2026}} & {\large\bfseries\textcolor{jetnavy}{US\$ 2.738,7 Mi}} & {\large\bfseries\textcolor{jetnavy}{5.129,1 mil t}} & {\large\bfseries\textcolor{jetgolddeep}{US\$ 2.509,0 Mi}} \\
+{\scriptsize\bfseries\textcolor{lngray}{JANELA HISTÓRICA}} & {\scriptsize\bfseries\textcolor{lngray}{EXP. AGRO (2026)}} & {\scriptsize\bfseries\textcolor{lngray}{VOLUME EMBARCADO}} & {\scriptsize\bfseries\textcolor{lngray}{SALDO CADEIA AGRO}} \\[2pt]
+{\large\bfseries\textcolor{lnnavy}{1997–2026}} & {\large\bfseries\textcolor{lnnavy}{US\$ 2.738,7 Mi}} & {\large\bfseries\textcolor{lnnavy}{5.129,1 mil t}} & {\large\bfseries\textcolor{lngolddeep}{US\$ 2.509,0 Mi}} \\
 \bottomrule
 \end{tabularx}\vspace{4pt}
 
@@ -105,9 +105,9 @@ No acumulado de 2026, foram embarcadas \textbf{5.129,1 mil toneladas} de produto
 \textbf{Série / Indicador} & \textbf{N} & \textbf{Mínimo} & \textbf{Média} & \textbf{Mediana} & \textbf{Desv.Pad.} & \textbf{CV} & \textbf{Máximo} & \textbf{Último} \\
 \midrule
  Exportações do Agronegócio (US\$ Mi FOB) & 30 & 2,8 (2001) & 868,7 & 558,2 & 978,4 & 112,6\% & 3.058,7 (2022) & \textbf{2.738,7} \\
-\rowcolor{jetrow} Volume Exportado Agro (Mil toneladas) & 30 & 8,1 (2001) & 1.771,5 & 817,7 & 1.892,7 & 106,8\% & 5.859,0 (2023) & \textbf{5.129,1} \\
+\rowcolor{lnrow} Volume Exportado Agro (Mil toneladas) & 30 & 8,1 (2001) & 1.771,5 & 817,7 & 1.892,7 & 106,8\% & 5.859,0 (2023) & \textbf{5.129,1} \\
  Importações de Agro e Insumos (US\$ Mi FOB) & 30 & 1,1 (2002) & 59,4 & 44,0 & 66,0 & 111,2\% & 265,2 (2022) & \textbf{229,6} \\
-\rowcolor{jetrow} Saldo Comercial da Cadeia Agro (US\$ Mi) & 30 & -15,9 (1999) & 809,3 & 505,9 & 924,0 & 114,2\% & 2.899,5 (2023) & \textbf{2.509,0} \\
+\rowcolor{lnrow} Saldo Comercial da Cadeia Agro (US\$ Mi) & 30 & -15,9 (1999) & 809,3 & 505,9 & 924,0 & 114,2\% & 2.899,5 (2023) & \textbf{2.509,0} \\
 \bottomrule
 \end{tabularx}
 }
@@ -140,17 +140,17 @@ No acumulado de 2026, foram embarcadas \textbf{5.129,1 mil toneladas} de produto
 \textbf{Ano} & \textbf{Exp. Agro (US\$ Mi)} & \textbf{Volume (mil t)} & \textbf{Imp. Insumos/Agro} & \textbf{Saldo (US\$ Mi)} & \textbf{Var. Exp.} \\
 \midrule
 1997 & 5,4 & 10,9 & 4,3 & 1,1 & — \\
-\rowcolor{jetrow} 2004 & 116,3 & 373,7 & 12,5 & 103,8 & +155,5\% \\
+\rowcolor{lnrow} 2004 & 116,3 & 373,7 & 12,5 & 103,8 & +155,5\% \\
 2011 & 484,4 & 741,8 & 54,3 & 430,1 & +41,0\% \\
-\rowcolor{jetrow} 2017 & 950,1 & 2.407,2 & 62,5 & 887,6 & +50,3\% \\
+\rowcolor{lnrow} 2017 & 950,1 & 2.407,2 & 62,5 & 887,6 & +50,3\% \\
 2018 & 1.202,4 & 2.772,1 & 84,8 & 1.117,6 & +26,6\% \\
-\rowcolor{jetrow} 2019 & 1.107,3 & 2.857,2 & 94,4 & 1.012,8 & -7,9\% \\
+\rowcolor{lnrow} 2019 & 1.107,3 & 2.857,2 & 94,4 & 1.012,8 & -7,9\% \\
 2020 & 1.366,5 & 3.443,0 & 61,2 & 1.305,3 & +23,4\% \\
-\rowcolor{jetrow} 2021 & 1.840,0 & 3.704,0 & 124,2 & 1.715,8 & +34,6\% \\
+\rowcolor{lnrow} 2021 & 1.840,0 & 3.704,0 & 124,2 & 1.715,8 & +34,6\% \\
 2022 & 3.058,7 & 5.196,3 & 265,2 & 2.793,4 & +66,2\% \\
-\rowcolor{jetrow} 2023 & 2.978,4 & 5.859,0 & 78,9 & 2.899,5 & -2,6\% \\
+\rowcolor{lnrow} 2023 & 2.978,4 & 5.859,0 & 78,9 & 2.899,5 & -2,6\% \\
 2024 & 2.370,4 & 4.673,2 & 32,8 & 2.337,6 & -20,4\% \\
-\rowcolor{jetrow} 2025 & 2.600,1 & 5.317,5 & 187,5 & 2.412,6 & +9,7\% \\
+\rowcolor{lnrow} 2025 & 2.600,1 & 5.317,5 & 187,5 & 2.412,6 & +9,7\% \\
 2026 & 2.738,7 & 5.129,1 & 229,6 & 2.509,0 & +5,3\% \\
 \bottomrule
 \end{tabularx}
@@ -167,25 +167,25 @@ No acumulado de 2026, foram embarcadas \textbf{5.129,1 mil toneladas} de produto
 \textbf{Pos.} & \textbf{Município} & \textbf{Exportações (US\$ Mi)} & \textbf{Volume (mil t)} & \textbf{Part. UF} \\
 \midrule
 1º & Porto Nacional & 583,09 & 1.537,9 & 22,69\% \\
-\rowcolor{jetrow} 2º & Santa Rosa do Tocantins & 290,68 & 706,7 & 11,31\% \\
+\rowcolor{lnrow} 2º & Santa Rosa do Tocantins & 290,68 & 706,7 & 11,31\% \\
 3º & Araguaína & 216,64 & 36,4 & 8,43\% \\
-\rowcolor{jetrow} 4º & Campos Lindos & 211,58 & 537,5 & 8,23\% \\
+\rowcolor{lnrow} 4º & Campos Lindos & 211,58 & 537,5 & 8,23\% \\
 5º & Alvorada & 175,17 & 399,0 & 6,82\% \\
-\rowcolor{jetrow} 6º & Palmas & 167,93 & 415,5 & 6,53\% \\
+\rowcolor{lnrow} 6º & Palmas & 167,93 & 415,5 & 6,53\% \\
 7º & Gurupi & 160,30 & 25,8 & 6,24\% \\
-\rowcolor{jetrow} 8º & Paraíso do Tocantins & 153,50 & 26,8 & 5,97\% \\
+\rowcolor{lnrow} 8º & Paraíso do Tocantins & 153,50 & 26,8 & 5,97\% \\
 9º & Cariri do Tocantins & 115,32 & 267,8 & 4,49\% \\
-\rowcolor{jetrow} 10º & Guaraí & 112,63 & 275,1 & 4,38\% \\
+\rowcolor{lnrow} 10º & Guaraí & 112,63 & 275,1 & 4,38\% \\
 11º & Lagoa da Confusão & 84,86 & 99,7 & 3,30\% \\
-\rowcolor{jetrow} 12º & Palmeirante & 63,76 & 176,6 & 2,48\% \\
+\rowcolor{lnrow} 12º & Palmeirante & 63,76 & 176,6 & 2,48\% \\
 \bottomrule
 \end{tabularx}
 }
 
 
 \vspace{8pt}
-{\color{jetline}\hrule height 0.5pt}
+{\color{lnline}\hrule height 0.5pt}
 \vspace{4pt}
-{\scriptsize\textcolor{jetgray}{\textbf{Nota Metodológica:} Este relatório compõe o repositório aberto de dados brutos e séries históricas do Jornal Econômico do Tocantins (JET). Todos os indicadores, medidas de tendência central, dispersão e taxas de variação são calculados de forma integralmente automatizada e estritamente descritiva a partir dos registros oficiais divulgados por MDIC — Secretaria de Comércio Exterior (Comex Stat), sem projeções subjetivas ou inferências normativas.}}
+{\scriptsize\textcolor{lngray}{\textbf{Nota Metodológica:} Este relatório compõe o repositório aberto de dados brutos e séries históricas do Lastro Norte. Todos os indicadores, medidas de tendência central, dispersão e taxas de variação são calculados de forma integralmente automatizada e estritamente descritiva a partir dos registros oficiais divulgados por MDIC — Secretaria de Comércio Exterior (Comex Stat), sem projeções subjetivas ou inferências normativas.}}
 
 \end{document}

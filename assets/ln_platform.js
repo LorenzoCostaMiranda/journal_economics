@@ -1,15 +1,15 @@
 /* ==============================================================================
-   JORNAL ECONÔMICO DO TOCANTINS (JET) — PLATAFORMA DO LEITOR & TELEMETRIA
+   LASTRO NORTE — PLATAFORMA DO LEITOR & TELEMETRIA
    1. Cadastro/Login Opcional sem senha (Feed + Boletins FLASH e ZOOM)
    2. Telemetria leve e anônima de tráfego, tempo ativo real e downloads
    ============================================================================== */
 (function (global) {
   "use strict";
 
-  const READER_KEY = "jet_reader_profile_v1";
-  const DISMISS_KEY = "jet_reader_dismissed_v1";
-  const VISITOR_KEY = "jet_visitor_id_v1";
-  const SESSION_KEY = "jet_session_id_v1";
+  const READER_KEY = "ln_reader_profile_v1";
+  const DISMISS_KEY = "ln_reader_dismissed_v1";
+  const VISITOR_KEY = "ln_visitor_id_v1";
+  const SESSION_KEY = "ln_session_id_v1";
 
   function cfg() {
     return Object.assign(
@@ -19,7 +19,7 @@
         siteBaseUrl: "https://lorenzocostamiranda.github.io/journal_economics",
         enableTelemetryInLocalhost: false
       },
-      global.JET_PLATFORM_CONFIG || {}
+      global.LN_PLATFORM_CONFIG || {}
     );
   }
 
@@ -70,10 +70,10 @@
     try {
       if (profile && profile.email && profile.status !== "unsubscribed") {
         localStorage.setItem(READER_KEY, JSON.stringify(profile));
-        document.body.classList.add("jet-is-subscriber");
+        document.body.classList.add("ln-is-subscriber");
       } else {
         localStorage.removeItem(READER_KEY);
-        document.body.classList.remove("jet-is-subscriber");
+        document.body.classList.remove("ln-is-subscriber");
       }
     } catch (_) {}
     syncAccountButtons();
@@ -123,7 +123,7 @@
 
   function detectSectionKey(pageKey) {
     if (pageKey === "index") {
-      const attr = document.body.getAttribute("data-jet-view");
+      const attr = document.body.getAttribute("data-ln-view");
       if (attr === "database") return "banco-de-dados";
       if (attr === "painel") {
         const act = document.querySelector(".navbar-nav .nav-link.active");
@@ -327,12 +327,12 @@
       try {
         new MutationObserver(function () {
           trackPageView();
-        }).observe(document.body, { attributes: true, attributeFilter: ["data-jet-view"] });
+        }).observe(document.body, { attributes: true, attributeFilter: ["data-ln-view"] });
       } catch (_) {}
     }
 
     // Rastreio de cada matéria aberta no Feed
-    window.addEventListener("jet:post-change", function (ev) {
+    window.addEventListener("ln:post-change", function (ev) {
       const d = (ev && ev.detail) || {};
       trackPageView({
         pageKey: "news",
@@ -366,7 +366,7 @@
       }, true);
     }, true);
 
-    // Registro inicial (em news.html, o evento jet:post-change dispara na sequência caso já tenha post)
+    // Registro inicial (em news.html, o evento ln:post-change dispara na sequência caso já tenha post)
     const pk = detectPageKey();
     if (pk !== "news") {
       setTimeout(function () { trackPageView(); }, 350);
@@ -383,7 +383,7 @@
   function createAccountButtonHtml(reader) {
     if (reader && reader.email) {
       const label = reader.name ? esc(reader.name.split(/\s+/)[0]) : "Minha Conta";
-      return `<span class="jet-account-dot" aria-hidden="true"></span><span>${label}</span>`;
+      return `<span class="ln-account-dot" aria-hidden="true"></span><span>${label}</span>`;
     }
     return `
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -395,7 +395,7 @@
 
   function syncAccountButtons() {
     const reader = loadReader();
-    document.querySelectorAll(".jet-account-btn").forEach(function (btn) {
+    document.querySelectorAll(".ln-account-btn").forEach(function (btn) {
       btn.classList.toggle("is-subscribed", Boolean(reader && reader.email));
       btn.innerHTML = createAccountButtonHtml(reader);
       btn.title = reader && reader.email
@@ -408,22 +408,22 @@
     const reader = loadReader();
 
     // Barra principal de navegação (index, agro, boletins e barra mobile do Feed)
-    document.querySelectorAll(".jet-eco-nav").forEach(function (nav) {
-      if (nav.querySelector(".jet-account-btn")) return;
+    document.querySelectorAll(".ln-eco-nav").forEach(function (nav) {
+      if (nav.querySelector(".ln-account-btn")) return;
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "jet-account-btn" + (reader && reader.email ? " is-subscribed" : "");
+      btn.className = "ln-account-btn" + (reader && reader.email ? " is-subscribed" : "");
       btn.innerHTML = createAccountButtonHtml(reader);
       btn.addEventListener("click", function () { openAuthModal(); });
       nav.appendChild(btn);
     });
 
     // Menu lateral direito do Feed desktop
-    const rightNav = document.querySelector(".jet-right-portal-nav");
-    if (rightNav && !rightNav.querySelector(".jet-account-btn")) {
+    const rightNav = document.querySelector(".ln-right-portal-nav");
+    if (rightNav && !rightNav.querySelector(".ln-account-btn")) {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "jet-account-btn" + (reader && reader.email ? " is-subscribed" : "");
+      btn.className = "ln-account-btn" + (reader && reader.email ? " is-subscribed" : "");
       btn.innerHTML = createAccountButtonHtml(reader);
       btn.addEventListener("click", function () { openAuthModal(); });
       rightNav.appendChild(btn);
@@ -480,43 +480,43 @@
   }
 
   function ensureAuthModal() {
-    let backdrop = document.getElementById("jet-auth-backdrop");
+    let backdrop = document.getElementById("ln-auth-backdrop");
     if (backdrop) return backdrop;
 
     backdrop = document.createElement("div");
-    backdrop.id = "jet-auth-backdrop";
-    backdrop.className = "jet-auth-backdrop";
+    backdrop.id = "ln-auth-backdrop";
+    backdrop.className = "ln-auth-backdrop";
     backdrop.setAttribute("role", "dialog");
     backdrop.setAttribute("aria-modal", "true");
-    backdrop.setAttribute("aria-labelledby", "jet-auth-title");
+    backdrop.setAttribute("aria-labelledby", "ln-auth-title");
 
     backdrop.innerHTML = `
-      <div class="jet-auth-modal">
-        <button type="button" class="jet-auth-close" aria-label="Fechar janela">✕</button>
-        <span class="jet-auth-kicker">Acesso Opcional do Leitor • Sem Senha</span>
-        <h2 id="jet-auth-title">Receba o JET no seu e-mail</h2>
-        <p class="jet-auth-lead">Informe seu e-mail uma única vez para receber automaticamente novas matérias e boletins executivos. A leitura no portal continua 100% aberta e gratuita.</p>
+      <div class="ln-auth-modal">
+        <button type="button" class="ln-auth-close" aria-label="Fechar janela">✕</button>
+        <span class="ln-auth-kicker">Acesso Opcional do Leitor • Sem Senha</span>
+        <h2 id="ln-auth-title">Receba o Lastro Norte no seu e-mail</h2>
+        <p class="ln-auth-lead">Informe seu e-mail uma única vez para receber automaticamente novas matérias e boletins executivos. A leitura no portal continua 100% aberta e gratuita.</p>
 
-        <form id="jet-auth-form" novalidate>
-          <div class="jet-auth-field">
-            <label for="jet-auth-email">E-mail *</label>
-            <input type="email" id="jet-auth-email" required placeholder="seu@email.com.br" autocomplete="email" />
+        <form id="ln-auth-form" novalidate>
+          <div class="ln-auth-field">
+            <label for="ln-auth-email">E-mail *</label>
+            <input type="email" id="ln-auth-email" required placeholder="seu@email.com.br" autocomplete="email" />
           </div>
-          <div class="jet-auth-field">
-            <label for="jet-auth-name">Como prefere ser chamado(a)? (opcional)</label>
-            <input type="text" id="jet-auth-name" placeholder="Seu nome" autocomplete="name" />
+          <div class="ln-auth-field">
+            <label for="ln-auth-name">Como prefere ser chamado(a)? (opcional)</label>
+            <input type="text" id="ln-auth-name" placeholder="Seu nome" autocomplete="name" />
           </div>
 
-          <div class="jet-auth-checks">
-            <label class="jet-auth-check-item">
-              <input type="checkbox" id="jet-auth-pref-feed" checked />
+          <div class="ln-auth-checks">
+            <label class="ln-auth-check-item">
+              <input type="checkbox" id="ln-auth-pref-feed" checked />
               <span>
                 <strong>Matérias do Feed Analítico</strong>
                 <small>Envio automático quando publicarmos novas análises no Feed.</small>
               </span>
             </label>
-            <label class="jet-auth-check-item">
-              <input type="checkbox" id="jet-auth-pref-bol" checked />
+            <label class="ln-auth-check-item">
+              <input type="checkbox" id="ln-auth-pref-bol" checked />
               <span>
                 <strong>Boletins Executivos (FLASH e ZOOM)</strong>
                 <small>Novas edições de conjuntura e radiografia estrutural em PDF.</small>
@@ -524,13 +524,13 @@
             </label>
           </div>
 
-          <button type="submit" class="jet-auth-submit" id="jet-auth-submit">Salvar e receber por e-mail</button>
-          <div class="jet-auth-status" id="jet-auth-status"></div>
+          <button type="submit" class="ln-auth-submit" id="ln-auth-submit">Salvar e receber por e-mail</button>
+          <div class="ln-auth-status" id="ln-auth-status"></div>
         </form>
 
-        <div class="jet-auth-foot">
+        <div class="ln-auth-foot">
           <span>Sem spam. Cancele com 1 clique em qualquer e-mail.</span>
-          <button type="button" class="jet-auth-link-btn" id="jet-auth-signout" style="display:none;">Usar outro e-mail</button>
+          <button type="button" class="ln-auth-link-btn" id="ln-auth-signout" style="display:none;">Usar outro e-mail</button>
         </div>
       </div>
     `;
@@ -538,7 +538,7 @@
     document.body.appendChild(backdrop);
 
     const close = function () { backdrop.classList.remove("open"); };
-    backdrop.querySelector(".jet-auth-close").addEventListener("click", close);
+    backdrop.querySelector(".ln-auth-close").addEventListener("click", close);
     backdrop.addEventListener("click", function (ev) {
       if (ev.target === backdrop) close();
     });
@@ -546,36 +546,36 @@
       if (ev.key === "Escape" && backdrop.classList.contains("open")) close();
     });
 
-    const form = backdrop.querySelector("#jet-auth-form");
-    const statusBox = backdrop.querySelector("#jet-auth-status");
-    const submitBtn = backdrop.querySelector("#jet-auth-submit");
-    const signOutBtn = backdrop.querySelector("#jet-auth-signout");
+    const form = backdrop.querySelector("#ln-auth-form");
+    const statusBox = backdrop.querySelector("#ln-auth-status");
+    const submitBtn = backdrop.querySelector("#ln-auth-submit");
+    const signOutBtn = backdrop.querySelector("#ln-auth-signout");
 
     signOutBtn.addEventListener("click", function () {
       saveReader(null);
-      backdrop.querySelector("#jet-auth-email").value = "";
-      backdrop.querySelector("#jet-auth-name").value = "";
-      backdrop.querySelector("#jet-auth-pref-feed").checked = true;
-      backdrop.querySelector("#jet-auth-pref-bol").checked = true;
-      statusBox.className = "jet-auth-status";
+      backdrop.querySelector("#ln-auth-email").value = "";
+      backdrop.querySelector("#ln-auth-name").value = "";
+      backdrop.querySelector("#ln-auth-pref-feed").checked = true;
+      backdrop.querySelector("#ln-auth-pref-bol").checked = true;
+      statusBox.className = "ln-auth-status";
       statusBox.textContent = "";
       signOutBtn.style.display = "none";
-      backdrop.querySelector("#jet-auth-title").textContent = "Receba o JET no seu e-mail";
+      backdrop.querySelector("#ln-auth-title").textContent = "Receba o Lastro Norte no seu e-mail";
       submitBtn.textContent = "Salvar e receber por e-mail";
     });
 
     form.addEventListener("submit", async function (ev) {
       ev.preventDefault();
-      statusBox.className = "jet-auth-status";
+      statusBox.className = "ln-auth-status";
       submitBtn.disabled = true;
       const origTxt = submitBtn.textContent;
       submitBtn.textContent = "Salvando...";
 
       const res = await submitSubscription({
-        email: backdrop.querySelector("#jet-auth-email").value,
-        name: backdrop.querySelector("#jet-auth-name").value,
-        pref_feed: backdrop.querySelector("#jet-auth-pref-feed").checked,
-        pref_boletins_free: backdrop.querySelector("#jet-auth-pref-bol").checked,
+        email: backdrop.querySelector("#ln-auth-email").value,
+        name: backdrop.querySelector("#ln-auth-name").value,
+        pref_feed: backdrop.querySelector("#ln-auth-pref-feed").checked,
+        pref_boletins_free: backdrop.querySelector("#ln-auth-pref-bol").checked,
         source_page: "modal_" + detectPageKey()
       });
 
@@ -583,12 +583,12 @@
       submitBtn.textContent = origTxt;
 
       if (!res.ok) {
-        statusBox.className = "jet-auth-status err";
+        statusBox.className = "ln-auth-status err";
         statusBox.textContent = res.error;
         return;
       }
 
-      statusBox.className = "jet-auth-status ok";
+      statusBox.className = "ln-auth-status ok";
       statusBox.textContent = res.remote
         ? (res.already_existed
             ? "Preferências atualizadas! Você seguirá recebendo nossos envios por e-mail."
@@ -604,16 +604,16 @@
   function openAuthModal() {
     const backdrop = ensureAuthModal();
     const reader = loadReader();
-    const emailEl = backdrop.querySelector("#jet-auth-email");
-    const nameEl = backdrop.querySelector("#jet-auth-name");
-    const feedEl = backdrop.querySelector("#jet-auth-pref-feed");
-    const bolEl = backdrop.querySelector("#jet-auth-pref-bol");
-    const titleEl = backdrop.querySelector("#jet-auth-title");
-    const submitBtn = backdrop.querySelector("#jet-auth-submit");
-    const signOutBtn = backdrop.querySelector("#jet-auth-signout");
-    const statusBox = backdrop.querySelector("#jet-auth-status");
+    const emailEl = backdrop.querySelector("#ln-auth-email");
+    const nameEl = backdrop.querySelector("#ln-auth-name");
+    const feedEl = backdrop.querySelector("#ln-auth-pref-feed");
+    const bolEl = backdrop.querySelector("#ln-auth-pref-bol");
+    const titleEl = backdrop.querySelector("#ln-auth-title");
+    const submitBtn = backdrop.querySelector("#ln-auth-submit");
+    const signOutBtn = backdrop.querySelector("#ln-auth-signout");
+    const statusBox = backdrop.querySelector("#ln-auth-status");
 
-    statusBox.className = "jet-auth-status";
+    statusBox.className = "ln-auth-status";
     statusBox.textContent = "";
 
     if (reader && reader.email) {
@@ -625,7 +625,7 @@
       submitBtn.textContent = "Atualizar preferências";
       signOutBtn.style.display = "inline";
     } else {
-      titleEl.textContent = "Receba o JET no seu e-mail";
+      titleEl.textContent = "Receba o Lastro Norte no seu e-mail";
       emailEl.value = "";
       nameEl.value = "";
       feedEl.checked = true;
@@ -640,29 +640,29 @@
 
   function renderInlineCard(mountId, opts) {
     const mount = document.getElementById(mountId);
-    if (!mount || mount.dataset.jetMounted === "1") return;
-    mount.dataset.jetMounted = "1";
+    if (!mount || mount.dataset.lnMounted === "1") return;
+    mount.dataset.lnMounted = "1";
     const o = opts || {};
 
     mount.innerHTML = `
-      <aside class="jet-inline-sub-card ${o.compact ? "compact" : ""}" aria-label="Receber conteúdos do JET por e-mail">
-        <div class="jet-inline-sub-row">
-          <div class="jet-inline-sub-copy">
-            <span class="jet-inline-sub-kicker">${esc(o.kicker || "Edição por E-mail · Opcional")}</span>
+      <aside class="ln-inline-sub-card ${o.compact ? "compact" : ""}" aria-label="Receber conteúdos do Lastro Norte por e-mail">
+        <div class="ln-inline-sub-row">
+          <div class="ln-inline-sub-copy">
+            <span class="ln-inline-sub-kicker">${esc(o.kicker || "Edição por E-mail · Opcional")}</span>
             <h3>${esc(o.title || "Receba nossas análises sem precisar voltar ao site todo dia")}</h3>
             <p>${esc(o.desc || "Informe seu e-mail uma única vez para receber automaticamente novas matérias do Feed e os boletins executivos FLASH e ZOOM.")}</p>
           </div>
-          <form class="jet-inline-sub-form" novalidate>
-            <div class="jet-inline-input-group">
+          <form class="ln-inline-sub-form" novalidate>
+            <div class="ln-inline-input-group">
               <input type="email" required placeholder="seu@email.com.br" aria-label="Seu melhor e-mail" />
-              <button type="submit" class="jet-inline-submit">Quero receber</button>
+              <button type="submit" class="ln-inline-submit">Quero receber</button>
             </div>
-            <div class="jet-inline-prefs">
+            <div class="ln-inline-prefs">
               <label><input type="checkbox" name="pref_feed" ${o.defaultFeed !== false ? "checked" : ""} /> Feed</label>
               <label><input type="checkbox" name="pref_bol" ${o.defaultBol !== false ? "checked" : ""} /> Boletins FLASH &amp; ZOOM</label>
-              <span class="jet-inline-note">Grátis · Cancele quando quiser</span>
+              <span class="ln-inline-note">Grátis · Cancele quando quiser</span>
             </div>
-            <div class="jet-inline-feedback"></div>
+            <div class="ln-inline-feedback"></div>
           </form>
         </div>
       </aside>
@@ -672,8 +672,8 @@
     const emailIn = mount.querySelector("input[type='email']");
     const feedIn = mount.querySelector("input[name='pref_feed']");
     const bolIn = mount.querySelector("input[name='pref_bol']");
-    const submitBtn = mount.querySelector(".jet-inline-submit");
-    const fb = mount.querySelector(".jet-inline-feedback");
+    const submitBtn = mount.querySelector(".ln-inline-submit");
+    const fb = mount.querySelector(".ln-inline-feedback");
 
     form.addEventListener("submit", async function (ev) {
       ev.preventDefault();
@@ -706,21 +706,21 @@
   }
 
   function injectInlineBoxes() {
-    renderInlineCard("jet-inline-sub-feed", {
+    renderInlineCard("ln-inline-sub-feed", {
       kicker: "Newsletter Editorial · Gratuita",
       title: "Receba as próximas análises do Feed direto no seu e-mail",
       desc: "Deixe seu e-mail uma vez e não se preocupe em perder novas notas conjunturais nem os boletins FLASH e ZOOM.",
       source: "inline_feed"
     });
 
-    renderInlineCard("jet-inline-sub-boletins", {
+    renderInlineCard("ln-inline-sub-boletins", {
       kicker: "Alerta de Novas Edições · FLASH & ZOOM",
       title: "Seja avisado quando sair um novo Boletim FLASH ou ZOOM",
       desc: "Enviamos automaticamente o aviso e o link da nova edição em PDF para sua caixa de entrada.",
       source: "inline_boletins"
     });
 
-    renderInlineCard("jet-inline-sub-home", {
+    renderInlineCard("ln-inline-sub-home", {
       kicker: "Assinatura Opcional · Sem Senha",
       title: "Acompanhe a economia do Tocantins direto no seu e-mail",
       desc: "Cadastro rápido e sem senha: receba novas publicações do Feed Analítico e os boletins executivos gratuitos FLASH e ZOOM.",
@@ -738,11 +738,11 @@
   function init() {
     const reader = loadReader();
     if (reader && reader.email) {
-      document.body.classList.add("jet-is-subscriber");
+      document.body.classList.add("ln-is-subscriber");
     }
     try {
       if (sessionStorage.getItem(DISMISS_KEY) === "1") {
-        document.body.classList.add("jet-sub-dismissed");
+        document.body.classList.add("ln-sub-dismissed");
       }
     } catch (_) {}
 
@@ -760,7 +760,7 @@
     init();
   }
 
-  global.JETPlatform = {
+  global.LNPlatform = {
     openAccountModal: openAuthModal,
     trackPageView: trackPageView,
     getReaderProfile: loadReader

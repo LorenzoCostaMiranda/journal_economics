@@ -1,5 +1,5 @@
 /* ==============================================================================
-   JET FEED STUDIO — ESTILOS DO AMBIENTE PRIVADO DE CRIAÇÃO E GERENCIAMENTO
+   LASTRO NORTE STUDIO — ESTILOS DO AMBIENTE PRIVADO DE CRIAÇÃO E GERENCIAMENTO
    ============================================================================== */
 
 :root {
@@ -493,7 +493,7 @@ html, body {
   background: rgba(255, 255, 255, 0.7);
   border-radius: 4px;
 }
-.jet-ed-rich { min-height: 54px; padding: 4px; }
+.ln-ed-rich { min-height: 54px; padding: 4px; }
 
 /* Alças de Redimensionamento Visual (Altura & Largura) */
 .st-resize-h {

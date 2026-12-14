@@ -1,5 +1,5 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — ORQUESTRADOR MESTRE DE ATUALIZAÇÃO
+# LASTRO NORTE — ORQUESTRADOR MESTRE DE ATUALIZAÇÃO
 # Script: scripts/atualizar_sistema_completo.R
 # Objetivo:
 #   Executar em sequência única, limpa, organizada e tolerante a falhas todas as
@@ -15,7 +15,7 @@ if (dir.exists("D:/Journal")) {
 }
 
 cat("======================================================================\n")
-cat(" JORNAL ECONÔMICO DO TOCANTINS (JET) — ATUALIZAÇÃO MESTRA DO SISTEMA\n")
+cat(" LASTRO NORTE — ATUALIZAÇÃO MESTRA DO SISTEMA\n")
 cat(" Data/Hora de Início:", format(Sys.time(), "%d/%m/%Y %H:%M:%S"), "\n")
 cat("======================================================================\n\n")
 
@@ -31,8 +31,8 @@ executar_etapa_segura <- function(num_etapa, nome_etapa, script_path) {
       env_etapa$executar_publicacao_banco_agro()
     } else if (exists("consolidar_painel_agro", envir = env_etapa, inherits = FALSE)) {
       env_etapa$consolidar_painel_agro()
-    } else if (exists("atualizar_ipar_jet", envir = env_etapa, inherits = FALSE)) {
-      env_etapa$atualizar_ipar_jet()
+    } else if (exists("atualizar_ipar_ln", envir = env_etapa, inherits = FALSE)) {
+      env_etapa$atualizar_ipar_ln()
     }
     TRUE
   }, error = function(e) {
@@ -61,10 +61,10 @@ executar_etapa_segura("3/6", "Consolidação do Painel Agropecuário e Registro 
 executar_etapa_segura("4/6", "Geração do Arquivo Fonte do Painel Agropecuário (agro.qmd)", "scripts/gerar_painel_agro_qmd.R")
 
 # 5. Compilação dos 3 Boletins Analíticos 16:9 (FLASH, ZOOM e FORECAST) para a aba Boletins
-executar_etapa_segura("5/6", "Compilação dos Boletins FLASH, ZOOM e FORECAST em PDF Widescreen 16:9", "scripts/compilar_boletins_jet.R")
+executar_etapa_segura("5/6", "Compilação dos Boletins FLASH, ZOOM e FORECAST em PDF Widescreen 16:9", "scripts/compilar_boletins_ln.R")
 
 # 6. Compilação do Feed Editorial (10 layouts em revista web) e da estante dedicada de Boletins
-executar_etapa_segura("6/6", "Compilação do Feed Editorial (news.qmd), Boletins (boletins.qmd) e Catálogo de Layouts", "scripts/compilar_feed_jet.R")
+executar_etapa_segura("6/6", "Compilação do Feed Editorial (news.qmd), Boletins (boletins.qmd) e Catálogo de Layouts", "scripts/compilar_feed_ln.R")
 
 cat("======================================================================\n")
 cat(" PIPELINE DE DADOS, FEED E BOLETINS FINALIZADO COM SUCESSO!\n")

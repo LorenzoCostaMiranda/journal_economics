@@ -1,5 +1,5 @@
 /* ==============================================================================
-   JORNAL ECONÔMICO DO TOCANTINS (JET) — ACELERADOR DE RENDERIZAÇÃO & NAVEGAÇÃO
+   LASTRO NORTE — ACELERADOR DE RENDERIZAÇÃO & NAVEGAÇÃO
    1. Lazy Rendering de HTMLWidgets / Plotly (renderiza só a aba visível)
    2. Resize cirúrgico por aba sem disparar window.dispatchEvent(new Event("resize"))
    3. Prefetch inteligente no hover/touch para navegação instantânea entre páginas
@@ -12,7 +12,7 @@
 
   function isElementRenderableNow(el) {
     if (!el) return false;
-    const view = document.body ? document.body.getAttribute("data-jet-view") : null;
+    const view = document.body ? document.body.getAttribute("data-ln-view") : null;
     if ((view === "landing" || view === "database") && el.closest(".dashboard-page, #quarto-dashboard-content")) {
       return false;
     }
@@ -30,7 +30,7 @@
     origStaticRender = hw.staticRender.bind(hw);
     hookInstalled = true;
 
-    hw.staticRender = function jetLazyStaticRender(scopeEl) {
+    hw.staticRender = function lnLazyStaticRender(scopeEl) {
       const allWidgets = Array.from(document.querySelectorAll(".html-widget"));
       if (!allWidgets.length) return origStaticRender();
 
@@ -42,11 +42,11 @@
           : isElementRenderableNow(el);
         if (!allowNow) {
           el.classList.add("html-widget-static-bound");
-          el.dataset.jetDeferred = "1";
+          el.dataset.lnDeferred = "1";
           deferredEls.push(el);
         } else {
-          delete el.dataset.jetDeferred;
-          el.dataset.jetHydrated = "1";
+          delete el.dataset.lnDeferred;
+          el.dataset.lnHydrated = "1";
         }
       });
 
@@ -54,7 +54,7 @@
         return origStaticRender();
       } finally {
         deferredEls.forEach(function (el) {
-          if (el.dataset.jetDeferred === "1") {
+          if (el.dataset.lnDeferred === "1") {
             el.classList.remove("html-widget-static-bound");
           }
         });
@@ -85,7 +85,7 @@
     // Registra largura inicial renderizada para evitar resizes redundantes depois
     pending.forEach(function (el) {
       if (el.classList.contains("html-widget-static-bound") && el.clientWidth > 0) {
-        el.dataset.jetLastW = String(el.clientWidth);
+        el.dataset.lnLastW = String(el.clientWidth);
       }
     });
 
@@ -102,10 +102,10 @@
       if (el.closest(".tab-pane:not(.active)")) return;
       const curW = el.clientWidth;
       if (curW <= 0) return;
-      const lastW = parseInt(el.dataset.jetLastW || "0", 10);
+      const lastW = parseInt(el.dataset.lnLastW || "0", 10);
       if (!force && lastW > 0 && Math.abs(curW - lastW) <= 2) return;
 
-      el.dataset.jetLastW = String(curW);
+      el.dataset.lnLastW = String(curW);
       try {
         global.Plotly.Plots.resize(el);
         resized += 1;
@@ -147,7 +147,7 @@
         : (ev.target && ev.target.parentElement ? ev.target.parentElement : null);
       const a = targetEl ? targetEl.closest("a[href]") : null;
       if (!a) return;
-      if (!a.closest(".jet-eco-nav, .jet-right-portal-nav, .jet-pillars-grid, .jet-right-nav-card")) return;
+      if (!a.closest(".ln-eco-nav, .ln-right-portal-nav, .ln-pillars-grid, .ln-right-nav-card")) return;
       prefetchUrl(a.getAttribute("href"));
     };
     document.addEventListener("pointerenter", onIntent, true);
@@ -156,8 +156,8 @@
 
   function markRenderedPlotWidths() {
     document.querySelectorAll(".plotly.html-widget.html-widget-static-bound").forEach(function (el) {
-      if (el.clientWidth > 0 && !el.dataset.jetLastW) {
-        el.dataset.jetLastW = String(el.clientWidth);
+      if (el.clientWidth > 0 && !el.dataset.lnLastW) {
+        el.dataset.lnLastW = String(el.clientWidth);
       }
     });
   }
@@ -184,7 +184,7 @@
     }, 120);
   });
 
-  global.JETPerf = {
+  global.LNPerf = {
     hydratePane: hydratePane,
     resizeVisiblePlots: resizeVisiblePlots,
     prefetchUrl: prefetchUrl

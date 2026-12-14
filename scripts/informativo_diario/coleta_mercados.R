@@ -1,5 +1,5 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — COLETOR PARALELO DE MERCADOS
+# LASTRO NORTE — COLETOR PARALELO DE MERCADOS
 # Fontes 100% gratuitas: AwesomeAPI (câmbio), Yahoo Finance (agro, bolsas, B3,
 # energia, metais e cripto) e Banco Central do Brasil SGS (juros & inflação).
 # ==============================================================================
@@ -16,7 +16,7 @@ fetch_multi_urls <- function(urls_named, timeout_sec = 14) {
         followlocation = TRUE,
         timeout = timeout_sec,
         ssl_verifypeer = FALSE,
-        useragent = "Mozilla/5.0 (compatible; JET-InformativoDiario/1.0)",
+        useragent = "Mozilla/5.0 (compatible; LN-InformativoDiario/1.0)",
         httpheader = c("Accept: application/json", "Cache-Control: no-cache")
       )
       curl::curl_fetch_multi(

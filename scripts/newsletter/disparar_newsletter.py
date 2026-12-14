@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — MOTOR DE NEWSLETTER AUTOMÁTICA (PYTHON 3)
+# LASTRO NORTE — MOTOR DE NEWSLETTER AUTOMÁTICA (PYTHON 3)
 # Zero dependências externas (apenas biblioteca padrão): arranca em < 1s no CI!
 #   1. Novas matérias publicadas no Feed (feed/publicacoes.json)
 #   2. Novos Boletins gratuitos FLASH_*.pdf e ZOOM_*.pdf (NUNCA envia FORECAST)
@@ -76,9 +76,9 @@ def extrair_resumo_post(post: dict[str, Any], max_chars: int = 340) -> str:
     if not txt:
         titulo = strip_html(post.get("titulo"))
         if titulo:
-            txt = f"Confira na íntegra a nova publicação no Jornal Econômico do Tocantins: {titulo}."
+            txt = f"Confira na íntegra a nova publicação no Lastro Norte: {titulo}."
         else:
-            txt = "Confira a nova publicação disponível no Feed Analítico do Jornal Econômico do Tocantins (JET)."
+            txt = "Confira a nova publicação disponível no Feed Analítico do Lastro Norte."
 
     if len(txt) > max_chars:
         corte = txt[:max_chars]
@@ -146,9 +146,9 @@ def montar_html_email(
         'style="max-width:610px;background-color:#ffffff;border-radius:10px;border:1px solid #cbd5e1;overflow:hidden;">'
         '<tr><td style="background-color:#0f2537;padding:18px 28px;border-bottom:3px solid #c89b3c;">'
         '<span style="display:inline-block;padding:3px 8px;border:1px solid #c89b3c;border-radius:4px;'
-        'color:#c89b3c;font-family:Georgia,serif;font-weight:700;font-size:12px;letter-spacing:0.6px;margin-right:8px;">JET</span>'
+        'color:#c89b3c;font-family:Georgia,serif;font-weight:700;font-size:12px;letter-spacing:0.6px;margin-right:8px;">LN</span>'
         '<span style="color:#ffffff;font-family:Georgia,serif;font-size:16px;font-weight:700;vertical-align:middle;">'
-        "Jornal Econômico do Tocantins</span>"
+        "Lastro Norte</span>"
         "</td></tr>"
         '<tr><td style="padding:24px 28px 12px 28px;">'
         f'<p style="margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#9a6c11;">{esc_html(kicker)}</p>'
@@ -167,7 +167,7 @@ def montar_html_email(
         "</td></tr>"
         '<tr><td style="background-color:#f8fafc;padding:16px 28px;border-top:1px solid #e2e8f0;font-size:12px;line-height:1.55;color:#64748b;">'
         "Você recebeu este e-mail porque optou por acompanhar as publicações do "
-        "<strong>Jornal Econômico do Tocantins (JET)</strong>.<br>"
+        "<strong>Lastro Norte</strong>.<br>"
         f'<a href="{esc_html(pref_url)}" style="color:#0f2537;font-weight:700;text-decoration:underline;">'
         "Gerenciar preferências ou cancelar inscrição com 1 clique</a>"
         "</td></tr>"
@@ -258,7 +258,7 @@ def atualizar_dispatch(content_key: str, total: int, ok_n: int, fail_n: int) -> 
 def buscar_assinantes(filtro_coluna: str | None = None, email_teste: str = "") -> list[dict[str, Any]]:
     et = (email_teste or "").strip().lower()
     if et:
-        return [{"email": et, "name": "Teste JET", "manage_token": "00000000-0000-0000-0000-000000000000"}]
+        return [{"email": et, "name": "Teste Lastro Norte", "manage_token": "00000000-0000-0000-0000-000000000000"}]
     q = "subscribers?status=eq.active&select=id,email,name,manage_token,pref_feed,pref_boletins_free,welcome_sent_at&limit=1000"
     if filtro_coluna:
         q += f"&{filtro_coluna}=eq.true"
@@ -322,11 +322,11 @@ def processar_boas_vindas(site_url: str, dry_run: bool, sender_email: str, sende
             parts.append("Matérias do Feed Analítico")
         if rec.get("pref_boletins_free"):
             parts.append("Boletins Executivos FLASH e ZOOM")
-        prefs_txt = " e ".join(parts) if parts else "Atualizações JET"
+        prefs_txt = " e ".join(parts) if parts else "Atualizações Lastro Norte"
 
         body_html = montar_html_email(
             kicker="Assinatura Confirmada",
-            titulo="Bem-vindo(a) às edições por e-mail do JET",
+            titulo="Bem-vindo(a) às edições por e-mail do Lastro Norte",
             subtitulo=f"Você receberá automaticamente: {prefs_txt}.",
             corpo_texto=(
                 "Seu endereço foi cadastrado com sucesso. Sempre que uma nova análise for publicada no Feed ou sair um "
@@ -344,7 +344,7 @@ def processar_boas_vindas(site_url: str, dry_run: bool, sender_email: str, sende
             resp = brevo_send_email(
                 rec["email"],
                 rec.get("name") or "",
-                "Bem-vindo(a) ao Jornal Econômico do Tocantins (JET)",
+                "Bem-vindo(a) ao Lastro Norte",
                 body_html,
                 sender_email,
                 sender_name,
@@ -405,8 +405,8 @@ def processar_feed(
     alvos = [novos[0]] if (email_teste or "").strip() else list(reversed(novos))
     for p in alvos:
         ckey = f"feed:{p['id']}"
-        titulo = str(p.get("titulo") or "Nova publicação no Feed JET")
-        assunto = f"JET Feed · {titulo}"
+        titulo = str(p.get("titulo") or "Nova publicação no Feed Lastro Norte")
+        assunto = f"Lastro Norte Feed · {titulo}"
 
         if not dry_run and not (email_teste or "").strip():
             # Reserva atômica impede reenvio se outra execução paralela pegou este mesmo post
@@ -427,7 +427,7 @@ def processar_feed(
             return {
                 "subject": assunto,
                 "html": montar_html_email(
-                    kicker=f"Feed Analítico JET · {p.get('tema') or 'Economia Regional'}",
+                    kicker=f"Feed Analítico Lastro Norte · {p.get('tema') or 'Economia Regional'}",
                     titulo=titulo,
                     subtitulo=str(p.get("subtitulo") or ""),
                     corpo_texto=resumo,
@@ -499,7 +499,7 @@ def processar_boletins(
             else "Relatório estrutural completo em PDF Widescreen 16:9 integrando PAM, PPM, PEVS, Comex Anual, RAIS/CAGED e CNPJ Rural."
         )
         hoje_br = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime("%d/%m/%Y")
-        assunto = f"JET · {serie} Atualizado ({hoje_br})"
+        assunto = f"Lastro Norte · {serie} Atualizado ({hoje_br})"
         cta_url = f"{site_url}/boletins.html?utm_source=newsletter"
 
         if not dry_run and not (email_teste or "").strip():
@@ -511,11 +511,11 @@ def processar_boletins(
             return {
                 "subject": assunto,
                 "html": montar_html_email(
-                    kicker=f"Estante Oficial JET · {serie}",
+                    kicker=f"Estante Oficial Lastro Norte · {serie}",
                     titulo=titulo,
                     subtitulo=subtitulo,
                     corpo_texto=(
-                        "A nova edição já está disponível na estante de Boletins Executivos do Jornal Econômico do Tocantins "
+                        "A nova edição já está disponível na estante de Boletins Executivos do Lastro Norte "
                         "para leitura no navegador ou download direto em PDF."
                     ),
                     cta_label="Ler ou Baixar Boletim (PDF) →",
@@ -536,12 +536,12 @@ def main_newsletter() -> None:
     supa_key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
     brevo_key = os.environ.get("BREVO_API_KEY", "").strip()
     sender_mail = os.environ.get("BREVO_SENDER_EMAIL", "").strip()
-    sender_name = os.environ.get("BREVO_SENDER_NAME", "").strip() or "Jornal Econômico do Tocantins (JET)"
-    site_url = (os.environ.get("JET_SITE_URL", "").strip() or "https://lorenzocostamiranda.github.io/journal_economics").rstrip("/")
-    modo = (os.environ.get("JET_NL_MODO", "").strip() or "auto").lower()
-    dry_run = (os.environ.get("JET_NL_DRY_RUN", "").strip() or "false").lower() == "true"
-    email_teste = os.environ.get("JET_NL_EMAIL_TESTE", "").strip()
-    evt_name = os.environ.get("JET_NL_EVENT_NAME", "").strip().lower()
+    sender_name = os.environ.get("BREVO_SENDER_NAME", "").strip() or "Lastro Norte"
+    site_url = (os.environ.get("LN_SITE_URL", "").strip() or "https://lorenzocostamiranda.github.io/journal_economics").rstrip("/")
+    modo = (os.environ.get("LN_NL_MODO", "").strip() or "auto").lower()
+    dry_run = (os.environ.get("LN_NL_DRY_RUN", "").strip() or "false").lower() == "true"
+    email_teste = os.environ.get("LN_NL_EMAIL_TESTE", "").strip()
+    evt_name = os.environ.get("LN_NL_EVENT_NAME", "").strip().lower()
 
     print(f"[NL] Iniciando motor Python: modo='{modo}', evento='{evt_name}', dry_run={dry_run}")
 

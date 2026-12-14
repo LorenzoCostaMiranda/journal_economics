@@ -1,5 +1,5 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — PUBLICADOR DO BANCO DE DADOS AGRO
+# LASTRO NORTE — PUBLICADOR DO BANCO DE DADOS AGRO
 # Script: scripts/gerar_publicacoes_banco_agro.R
 # Objetivo:
 #   A partir dos 8 arquivos .rds históricos em 'banco_dados/rds/', gerar de
@@ -10,7 +10,7 @@
 #     2. Um relatório PDF (.pdf) em LaTeX ('banco_dados/pdf/') com arquitetura
 #        visual fixa e comentários objetivos de ESTATÍSTICA DESCRITIVA;
 #     3. O catálogo mestre 'dados/catalogo_banco_agro.rds' e '.json' com tamanhos,
-#        cobertura temporal e links diretos para o módulo Banco de Dados do JET.
+#        cobertura temporal e links diretos para o módulo Banco de Dados do Lastro Norte.
 # ==============================================================================
 
 .libPaths(c("C:/Users/Lorenzo Costa/AppData/Local/R/win-library/4.4", .libPaths()))
@@ -171,7 +171,7 @@ salvar_fig_barras <- function(df_b, col_cat, col_val, titulo, subtitulo, xlab_tx
 # Construtor Excel enxuto e padronizado (openxlsx)
 # ------------------------------------------------------------------------------
 gerar_excel_padronizado <- function(meta, dic, desc_df, abas_dados, caminho_xlsx) {
-  wb <- createWorkbook(creator = "Jornal Econômico do Tocantins (JET)")
+  wb <- createWorkbook(creator = "Lastro Norte")
   modifyBaseFont(wb, fontSize = 10, fontName = "Calibri")
 
   st_hdr <- createStyle(fontColour = "#FFFFFF", fgFill = "#0F2537", halign = "left",
@@ -262,8 +262,8 @@ gerar_kpis_tex <- function(k1_rot, k1_val, k2_rot, k2_val, k3_rot, k3_val, k4_ro
   sprintf(
     "\\noindent\\begin{tabularx}{\\textwidth}{@{}*{4}{>{\\raggedright\\arraybackslash}X}@{}}
 \\toprule
-{\\scriptsize\\bfseries\\textcolor{jetgray}{%s}} & {\\scriptsize\\bfseries\\textcolor{jetgray}{%s}} & {\\scriptsize\\bfseries\\textcolor{jetgray}{%s}} & {\\scriptsize\\bfseries\\textcolor{jetgray}{%s}} \\\\[2pt]
-{\\large\\bfseries\\textcolor{jetnavy}{%s}} & {\\large\\bfseries\\textcolor{jetnavy}{%s}} & {\\large\\bfseries\\textcolor{jetnavy}{%s}} & {\\large\\bfseries\\textcolor{jetgolddeep}{%s}} \\\\
+{\\scriptsize\\bfseries\\textcolor{lngray}{%s}} & {\\scriptsize\\bfseries\\textcolor{lngray}{%s}} & {\\scriptsize\\bfseries\\textcolor{lngray}{%s}} & {\\scriptsize\\bfseries\\textcolor{lngray}{%s}} \\\\[2pt]
+{\\large\\bfseries\\textcolor{lnnavy}{%s}} & {\\large\\bfseries\\textcolor{lnnavy}{%s}} & {\\large\\bfseries\\textcolor{lnnavy}{%s}} & {\\large\\bfseries\\textcolor{lngolddeep}{%s}} \\\\
 \\bottomrule
 \\end{tabularx}\\vspace{4pt}",
     esc_tex(toupper(k1_rot)), esc_tex(toupper(k2_rot)), esc_tex(toupper(k3_rot)), esc_tex(toupper(k4_rot)),
@@ -276,7 +276,7 @@ gerar_tabela_estatisticas_tex <- function(desc_df) {
   for (i in seq_len(nrow(desc_df))) {
     r <- desc_df[i, ]
     d <- r$Decimais
-    bg <- if (i %% 2 == 0) "\\rowcolor{jetrow}" else ""
+    bg <- if (i %% 2 == 0) "\\rowcolor{lnrow}" else ""
     linhas[i] <- sprintf(
       "%s %s & %s & %s (%s) & %s & %s & %s & %s\\%% & %s (%s) & \\textbf{%s} \\\\",
       bg,
@@ -304,7 +304,7 @@ gerar_tabela_generica_tex <- function(df_in, col_align, nomes_cab, max_linhas = 
   linhas <- character(nrow(d))
   for (i in seq_len(nrow(d))) {
     vals <- vapply(seq_len(ncol(d)), function(j) esc_tex(d[i, j]), "")
-    bg <- if (i %% 2 == 0) "\\rowcolor{jetrow} " else ""
+    bg <- if (i %% 2 == 0) "\\rowcolor{lnrow} " else ""
     linhas[i] <- paste0(bg, paste(vals, collapse = " & "), " \\\\")
   }
   cab <- paste(sprintf("\\textbf{%s}", esc_tex(nomes_cab)), collapse = " & ")

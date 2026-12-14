@@ -1,15 +1,15 @@
-# Guia Rápido da Equipe — JET Feed Studio (Ambiente Privado)
+# Guia Rápido da Equipe — Lastro Norte Studio (Ambiente Privado)
 
-O **JET Feed Studio** é o ambiente exclusivo da equipe do Jornal Econômico do Tocantins para criar, diagramar, salvar rascunhos, editar, excluir e publicar matérias no Feed oficial (`news.html`) — **100% visual e sem escrever código ou arquivos `.txt`**.
+O **Lastro Norte Studio** é o ambiente exclusivo da equipe do Lastro Norte para criar, diagramar, salvar rascunhos, editar, excluir e publicar matérias no Feed oficial (`news.html`) — **100% visual e sem escrever código ou arquivos `.txt`**.
 
 Tudo fica centralizado na pasta única `D:\Journal\` (o Studio fica em `D:\Journal\studio\`, oculto dos menus públicos do site).
 
 ---
 
-## 1. Como Abrir o JET Feed Studio
+## 1. Como Abrir o Lastro Norte Studio
 
 ### Forma A — No Computador da Redação (1 Clique — Sem Token)
-1. Abra a pasta `D:\Journal\` e dê um duplo clique em **`Abrir_JET_Feed_Studio.bat`**.
+1. Abra a pasta `D:\Journal\` e dê um duplo clique em **`Abrir_Lastro_Norte_Studio.bat`**.
 2. O navegador abrirá automaticamente em `http://127.0.0.1:4321/studio/` já conectado diretamente às bases oficiais em `D:\Journal\feed\`.
 3. **Não precisa de token** no modo local: ao clicar em **Publicar no Site Oficial**, ele grava `publicacoes.json`, salva as imagens em `feed/imagens/` e realiza o envio automático (`git push`) para atualizar o site público.
 

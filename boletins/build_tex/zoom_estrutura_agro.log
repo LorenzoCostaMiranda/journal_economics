@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.29)  25 NOV 2026 22:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.29)  13 DEC 2026 21:16
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1016,8 +1016,8 @@ Package rerunfilecheck Info: File `zoom_estrutura_agro.out' has not changed.
  ) 
 Here is how much of TeX's memory you used:
  21890 strings out of 467392
- 418851 string characters out of 5415721
- 822019 words of memory out of 5000000
+ 418843 string characters out of 5415721
+ 821993 words of memory out of 5000000
  50853 multiletter control sequences out of 15000+600000
  710403 words of font info for 111 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -1028,7 +1028,7 @@ X/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Program Files/MiKTeX/fonts/type1
 /urw/helvetic/uhvb8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/helvetic/uhvr
 8a.pfb>
 Output written on D:\Journal\boletins\build_tex\zoom_estrutura_agro.pdf (22 pag
-es, 256070 bytes).
+es, 255612 bytes).
 PDF statistics:
  446 PDF objects out of 1000 (max. 8388607)
  23 named destinations out of 1000 (max. 500000)

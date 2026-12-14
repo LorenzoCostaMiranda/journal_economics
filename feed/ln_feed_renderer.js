@@ -1,6 +1,6 @@
 /* ==============================================================================
-   JORNAL ECONÔMICO DO TOCANTINS (JET) — RENDERIZADOR UNIVERSAL DE FEEDS (JS)
-   Compartilhado entre o Site Público (news.html) e o JET Feed Studio
+   LASTRO NORTE — RENDERIZADOR UNIVERSAL DE FEEDS (JS)
+   Compartilhado entre o Site Público (news.html) e o Lastro Norte Studio
    Suporta os 11 Layouts (01–10 Revista + 11 Padrão Jornal) e Blocos Livres 12-Col
    ============================================================================== */
 
@@ -20,13 +20,13 @@
   ];
 
   const AUTHORS_PRESETS = [
-    { nome: "Lorenzo Costa", cargo: "Economista / Analista de Dados JET" },
-    { nome: "Tarcisio Iago", cargo: "Economista JET" },
-    { nome: "Gustavo Guimarães", cargo: "Graduado em Direito / Análise Institucional JET" },
-    { nome: "Lorenzo Costa & Tarcisio Iago", cargo: "Economistas JET" },
-    { nome: "Lorenzo Costa & Gustavo Guimarães", cargo: "Economia & Análise Institucional JET" },
-    { nome: "Gustavo Guimarães & Tarcisio Iago", cargo: "Análise Institucional & Economia JET" },
-    { nome: "Equipe Econômica JET", cargo: "Jornal Econômico do Tocantins" }
+    { nome: "Lorenzo Costa", cargo: "Economista / Analista de Dados Lastro Norte" },
+    { nome: "Tarcisio Iago", cargo: "Economista Lastro Norte" },
+    { nome: "Gustavo Guimarães", cargo: "Graduado em Direito / Análise Institucional Lastro Norte" },
+    { nome: "Lorenzo Costa & Tarcisio Iago", cargo: "Economistas Lastro Norte" },
+    { nome: "Lorenzo Costa & Gustavo Guimarães", cargo: "Economia & Análise Institucional Lastro Norte" },
+    { nome: "Gustavo Guimarães & Tarcisio Iago", cargo: "Análise Institucional & Economia Lastro Norte" },
+    { nome: "Equipe Econômica Lastro Norte", cargo: "Lastro Norte" }
   ];
 
   let uidCounter = 1;
@@ -326,7 +326,7 @@
       data_iso: new Date().toISOString().slice(0, 10),
       data_extenso: formatDatePt(new Date().toISOString().slice(0, 10)),
       autor: "",
-      cargo_autor: "Economista JET",
+      cargo_autor: "Economista Lastro Norte",
       titulo: "",
       subtitulo: "",
       capa_url: "",
@@ -390,8 +390,8 @@
   const chartInstances = new Map();
 
   // Plugin leve do Chart.js para exibir sempre rótulos numéricos sobre barras/pontos
-  const jetValueLabelsPlugin = {
-    id: "jetValueLabels",
+  const lnValueLabelsPlugin = {
+    id: "lnValueLabels",
     afterDatasetsDraw(chart) {
       const ctx = chart.ctx;
       const chartType = chart.config.type;
@@ -485,7 +485,7 @@
           }
         }
       },
-      plugins: [jetValueLabelsPlugin]
+      plugins: [lnValueLabelsPlugin]
     });
     chartInstances.set(canvasEl, instance);
   }
@@ -498,23 +498,23 @@
     switch (blk.tipo) {
       case "texto": {
         const html = sanitizeRichHtml(d.html || "");
-        const leadCls = blk.isLead ? " jet-is-lead" : "";
+        const leadCls = blk.isLead ? " ln-is-lead" : "";
         if (editable) {
-          return `<div class="jet-blk-texto${leadCls} jet-ed-rich" contenteditable="true" data-field="html" data-placeholder="Digite os parágrafos da análise econômica aqui (selecione o texto para formatar)...">${html}</div>`;
+          return `<div class="ln-blk-texto${leadCls} ln-ed-rich" contenteditable="true" data-field="html" data-placeholder="Digite os parágrafos da análise econômica aqui (selecione o texto para formatar)...">${html}</div>`;
         }
-        return `<div class="jet-blk-texto${leadCls}">${html || "<p></p>"}</div>`;
+        return `<div class="ln-blk-texto${leadCls}">${html || "<p></p>"}</div>`;
       }
 
       case "intertitulo": {
         if (editable) {
           return `
-            <div class="jet-blk-intertitulo">
-              <h3 contenteditable="true" class="jet-ed-inline" data-field="titulo" data-placeholder="Digite o intertítulo da seção...">${escHtml(d.titulo || "")}</h3>
-              ${d.subtitulo !== undefined ? `<p contenteditable="true" class="jet-ed-inline" data-field="subtitulo" data-placeholder="Subtítulo opcional da seção...">${escHtml(d.subtitulo || "")}</p>` : ""}
+            <div class="ln-blk-intertitulo">
+              <h3 contenteditable="true" class="ln-ed-inline" data-field="titulo" data-placeholder="Digite o intertítulo da seção...">${escHtml(d.titulo || "")}</h3>
+              ${d.subtitulo !== undefined ? `<p contenteditable="true" class="ln-ed-inline" data-field="subtitulo" data-placeholder="Subtítulo opcional da seção...">${escHtml(d.subtitulo || "")}</p>` : ""}
             </div>`;
         }
         return `
-          <div class="jet-blk-intertitulo">
+          <div class="ln-blk-intertitulo">
             <h3>${escHtml(d.titulo || "")}</h3>
             ${d.subtitulo ? `<p>${escHtml(d.subtitulo)}</p>` : ""}
           </div>`;
@@ -527,21 +527,21 @@
         const hasOverlay = !!(d.usarOverlay && (d.overlayTitulo || editable));
         const innerImg = src
           ? `<img src="${escHtml(src)}" alt="${escHtml(d.legenda || "Imagem da matéria")}" loading="lazy" decoding="async" style="object-position:${escHtml(focusPos)};" />`
-          : `<div class="jet-blk-imagem-empty"><span>Nenhuma imagem selecionada</span><small>${editable ? "Use o botão 'Enviar Imagem do PC' no painel do bloco ou clique para escolher" : ""}</small></div>`;
+          : `<div class="ln-blk-imagem-empty"><span>Nenhuma imagem selecionada</span><small>${editable ? "Use o botão 'Enviar Imagem do PC' no painel do bloco ou clique para escolher" : ""}</small></div>`;
         const overlayHtml = hasOverlay
-          ? `<div class="jet-blk-imagem-overlay">${editable
-              ? `<h4 contenteditable="true" class="jet-ed-inline" style="pointer-events:auto;width:100%;" data-field="overlayTitulo" data-placeholder="Título sobreposto na imagem...">${escHtml(d.overlayTitulo || "")}</h4>`
+          ? `<div class="ln-blk-imagem-overlay">${editable
+              ? `<h4 contenteditable="true" class="ln-ed-inline" style="pointer-events:auto;width:100%;" data-field="overlayTitulo" data-placeholder="Título sobreposto na imagem...">${escHtml(d.overlayTitulo || "")}</h4>`
               : `<h4>${escHtml(d.overlayTitulo || "")}</h4>`
             }</div>`
           : "";
         const capHtml = editable
-          ? `<div class="jet-blk-imagem-caption"><span contenteditable="true" class="jet-ed-inline" data-field="legenda" data-placeholder="Legenda da imagem...">${escHtml(d.legenda || "")}</span> · <span contenteditable="true" class="jet-ed-inline jet-blk-imagem-fonte" data-field="fonte" data-placeholder="Foto: Crédito / Fonte">${escHtml(d.fonte || "")}</span></div>`
+          ? `<div class="ln-blk-imagem-caption"><span contenteditable="true" class="ln-ed-inline" data-field="legenda" data-placeholder="Legenda da imagem...">${escHtml(d.legenda || "")}</span> · <span contenteditable="true" class="ln-ed-inline ln-blk-imagem-fonte" data-field="fonte" data-placeholder="Foto: Crédito / Fonte">${escHtml(d.fonte || "")}</span></div>`
           : ((d.legenda || d.fonte)
-              ? `<div class="jet-blk-imagem-caption">${escHtml(d.legenda || "")}${d.legenda && d.fonte ? " — " : ""}${d.fonte ? `<span class="jet-blk-imagem-fonte">${escHtml(d.fonte)}</span>` : ""}</div>`
+              ? `<div class="ln-blk-imagem-caption">${escHtml(d.legenda || "")}${d.legenda && d.fonte ? " — " : ""}${d.fonte ? `<span class="ln-blk-imagem-fonte">${escHtml(d.fonte)}</span>` : ""}</div>`
               : "");
         return `
-          <div class="jet-blk-imagem">
-            <div class="jet-blk-imagem-frame" style="${hStyle}">${innerImg}${overlayHtml}</div>
+          <div class="ln-blk-imagem">
+            <div class="ln-blk-imagem-frame" style="${hStyle}">${innerImg}${overlayHtml}</div>
             ${capHtml}
           </div>`;
       }
@@ -551,28 +551,28 @@
         const bodyHtml = sanitizeRichHtml(d.html || "");
         if (editable) {
           return `
-            <div class="jet-blk-caixa estilo-${escHtml(est)}">
-              <h4 contenteditable="true" class="jet-ed-inline" data-field="titulo" data-placeholder="Título da caixa destacada...">${escHtml(d.titulo || "")}</h4>
-              <div class="jet-blk-caixa-body jet-ed-rich" contenteditable="true" data-field="html" data-placeholder="Escreva pontos-chave ou informações de destaque...">${bodyHtml}</div>
+            <div class="ln-blk-caixa estilo-${escHtml(est)}">
+              <h4 contenteditable="true" class="ln-ed-inline" data-field="titulo" data-placeholder="Título da caixa destacada...">${escHtml(d.titulo || "")}</h4>
+              <div class="ln-blk-caixa-body ln-ed-rich" contenteditable="true" data-field="html" data-placeholder="Escreva pontos-chave ou informações de destaque...">${bodyHtml}</div>
             </div>`;
         }
         return `
-          <div class="jet-blk-caixa estilo-${escHtml(est)}">
+          <div class="ln-blk-caixa estilo-${escHtml(est)}">
             ${d.titulo ? `<h4>${escHtml(d.titulo)}</h4>` : ""}
-            <div class="jet-blk-caixa-body">${bodyHtml}</div>
+            <div class="ln-blk-caixa-body">${bodyHtml}</div>
           </div>`;
       }
 
       case "citacao": {
         if (editable) {
           return `
-            <div class="jet-blk-citacao">
-              <blockquote contenteditable="true" class="jet-ed-inline" data-field="texto" data-placeholder="Digite uma citação ou frase de destaque...">${escHtml(d.texto || "")}</blockquote>
-              <cite contenteditable="true" class="jet-ed-inline" data-field="autor" data-placeholder="Fonte ou autor da citação (opcional)...">${escHtml(d.autor || "")}</cite>
+            <div class="ln-blk-citacao">
+              <blockquote contenteditable="true" class="ln-ed-inline" data-field="texto" data-placeholder="Digite uma citação ou frase de destaque...">${escHtml(d.texto || "")}</blockquote>
+              <cite contenteditable="true" class="ln-ed-inline" data-field="autor" data-placeholder="Fonte ou autor da citação (opcional)...">${escHtml(d.autor || "")}</cite>
             </div>`;
         }
         return `
-          <div class="jet-blk-citacao">
+          <div class="ln-blk-citacao">
             <blockquote>${escHtml(d.texto || "")}</blockquote>
             ${d.autor ? `<cite>${escHtml(d.autor)}</cite>` : ""}
           </div>`;
@@ -582,32 +582,32 @@
         const tm = d.tema || "azul";
         if (editable) {
           return `
-            <div class="jet-blk-kpi tema-${escHtml(tm)}">
-              <div class="jet-blk-kpi-val jet-ed-inline" contenteditable="true" data-field="valor" data-placeholder="0,0 Mi">${escHtml(d.valor || "")}</div>
-              <div class="jet-blk-kpi-lbl jet-ed-inline" contenteditable="true" data-field="rotulo" data-placeholder="Rótulo do indicador">${escHtml(d.rotulo || "")}</div>
-              <div class="jet-blk-kpi-delta jet-ed-inline" contenteditable="true" data-field="detalhe" data-placeholder="Variação ou contexto (opcional)">${escHtml(d.detalhe || "")}</div>
+            <div class="ln-blk-kpi tema-${escHtml(tm)}">
+              <div class="ln-blk-kpi-val ln-ed-inline" contenteditable="true" data-field="valor" data-placeholder="0,0 Mi">${escHtml(d.valor || "")}</div>
+              <div class="ln-blk-kpi-lbl ln-ed-inline" contenteditable="true" data-field="rotulo" data-placeholder="Rótulo do indicador">${escHtml(d.rotulo || "")}</div>
+              <div class="ln-blk-kpi-delta ln-ed-inline" contenteditable="true" data-field="detalhe" data-placeholder="Variação ou contexto (opcional)">${escHtml(d.detalhe || "")}</div>
             </div>`;
         }
         return `
-          <div class="jet-blk-kpi tema-${escHtml(tm)}">
-            <div class="jet-blk-kpi-val">${escHtml(d.valor || "")}</div>
-            <div class="jet-blk-kpi-lbl">${escHtml(d.rotulo || "")}</div>
-            ${d.detalhe ? `<div class="jet-blk-kpi-delta">${escHtml(d.detalhe)}</div>` : ""}
+          <div class="ln-blk-kpi tema-${escHtml(tm)}">
+            <div class="ln-blk-kpi-val">${escHtml(d.valor || "")}</div>
+            <div class="ln-blk-kpi-lbl">${escHtml(d.rotulo || "")}</div>
+            ${d.detalhe ? `<div class="ln-blk-kpi-delta">${escHtml(d.detalhe)}</div>` : ""}
           </div>`;
       }
 
       case "grafico": {
         const hBox = blk.minHeight ? `${Math.max(190, parseInt(blk.minHeight, 10) - 65)}px` : "230px";
         return `
-          <div class="jet-blk-grafico">
-            <div class="jet-blk-grafico-head">
+          <div class="ln-blk-grafico">
+            <div class="ln-blk-grafico-head">
               <h4>${escHtml(d.titulo || "Gráfico Analítico")}</h4>
-              ${d.unidade ? `<span class="jet-blk-grafico-unit">${escHtml(d.unidade)}</span>` : ""}
+              ${d.unidade ? `<span class="ln-blk-grafico-unit">${escHtml(d.unidade)}</span>` : ""}
             </div>
-            <div class="jet-blk-grafico-canvas-box" style="height:${hBox};">
+            <div class="ln-blk-grafico-canvas-box" style="height:${hBox};">
               <canvas data-chart-block="${escHtml(blk.id)}"></canvas>
             </div>
-            ${d.fonte ? `<div class="jet-blk-grafico-fonte">${escHtml(d.fonte)}</div>` : ""}
+            ${d.fonte ? `<div class="ln-blk-grafico-fonte">${escHtml(d.fonte)}</div>` : ""}
           </div>`;
       }
 
@@ -617,26 +617,26 @@
         const ths = cols.map(c => `<th>${escHtml(c)}</th>`).join("");
         const trs = rows.map(r => `<tr>${cols.map((_, ci) => `<td>${escHtml((r && r[ci]) || "")}</td>`).join("")}</tr>`).join("");
         return `
-          <div class="jet-blk-tabela">
+          <div class="ln-blk-tabela">
             ${d.titulo ? `<h4>${escHtml(d.titulo)}</h4>` : ""}
-            <div class="jet-blk-tabela-scroll">
+            <div class="ln-blk-tabela-scroll">
               <table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>
             </div>
-            ${d.fonte ? `<div class="jet-blk-tabela-fonte">${escHtml(d.fonte)}</div>` : ""}
+            ${d.fonte ? `<div class="ln-blk-tabela-fonte">${escHtml(d.fonte)}</div>` : ""}
           </div>`;
       }
 
       case "cta": {
         const txt = d.texto || "Explorar Painel Agropecuário →";
         const url = d.url || "agro.html";
-        return `<div class="jet-blk-cta-wrap"><a href="${escHtml(url)}" class="jet-mag-cta">${escHtml(txt)}</a></div>`;
+        return `<div class="ln-blk-cta-wrap"><a href="${escHtml(url)}" class="ln-mag-cta">${escHtml(txt)}</a></div>`;
       }
 
       case "divisor":
-        return `<hr class="jet-blk-divisor" />`;
+        return `<hr class="ln-blk-divisor" />`;
 
       default:
-        return `<div class="jet-blk-texto">${sanitizeRichHtml(d.html || "")}</div>`;
+        return `<div class="ln-blk-texto">${sanitizeRichHtml(d.html || "")}</div>`;
     }
   }
 
@@ -673,9 +673,9 @@
     const blocks = options.editable ? rawBlocks : rawBlocks.filter(b => !isBlockEmpty(b));
 
     const tagsHtml = tags.length > 0
-      ? `<div class="jet-mag-tags-band">
+      ? `<div class="ln-mag-tags-band">
            <h5>Assuntos Relacionados</h5>
-           <div class="jet-mag-tags-list">${tags.map(t => `<span class="jet-mag-tag-chip">${escHtml(t)}</span>`).join("")}</div>
+           <div class="ln-mag-tags-list">${tags.map(t => `<span class="ln-mag-tag-chip">${escHtml(t)}</span>`).join("")}</div>
          </div>`
       : "";
 
@@ -685,43 +685,43 @@
       if (options.renderBlockWrapper) {
         return options.renderBlockWrapper(blk, idx, span, inner);
       }
-      return `<div class="jet-blk-cell jet-col-${span}" data-block-id="${escHtml(blk.id)}">${inner}</div>`;
+      return `<div class="ln-blk-cell ln-col-${span}" data-block-id="${escHtml(blk.id)}">${inner}</div>`;
     }).join("\n");
 
     containerEl.innerHTML = `
-      <article class="jet-mag-sheet" data-layout="${escHtml(layoutId)}">
-        <div class="jet-mag-topbar">
-          <div class="jet-mag-topbar-brand">
-            <span class="jet-mag-mini-badge">JET</span>
-            <span>Jornal Econômico do Tocantins</span>
+      <article class="ln-mag-sheet" data-layout="${escHtml(layoutId)}">
+        <div class="ln-mag-topbar">
+          <div class="ln-mag-topbar-brand">
+            <span class="ln-mag-mini-badge">LN</span>
+            <span>Lastro Norte</span>
           </div>
-          <div class="jet-mag-topbar-meta">
-            <span class="jet-mag-tema-pill">${escHtml(tema)}</span>
+          <div class="ln-mag-topbar-meta">
+            <span class="ln-mag-tema-pill">${escHtml(tema)}</span>
             <span>${escHtml(dataExt)}</span>
           </div>
         </div>
-        <header class="jet-mag-core-header">
-          <h1 class="jet-mag-core-title">${escHtml(titulo)}</h1>
-          ${subtitulo ? `<p class="jet-mag-core-sub">${escHtml(subtitulo)}</p>` : ""}
-          <div class="jet-mag-core-byline">
+        <header class="ln-mag-core-header">
+          <h1 class="ln-mag-core-title">${escHtml(titulo)}</h1>
+          ${subtitulo ? `<p class="ln-mag-core-sub">${escHtml(subtitulo)}</p>` : ""}
+          <div class="ln-mag-core-byline">
             ${autor ? `<span>Por <strong>${escHtml(autor)}</strong>${cargo ? ` • ${escHtml(cargo)}` : ""}</span>` : ""}
             ${dataExt ? `<span>Publicado em ${escHtml(dataExt)}</span>` : ""}
           </div>
         </header>
-        <div class="jet-mag-blocks-wrap">
-          <div class="jet-mag-grid" data-jet-grid="true">
+        <div class="ln-mag-blocks-wrap">
+          <div class="ln-mag-grid" data-ln-grid="true">
             ${blocksHtml}
           </div>
         </div>
         ${tagsHtml}
-        <footer class="jet-mag-footer">
+        <footer class="ln-mag-footer">
           <div>
-            <strong>${escHtml(autor || "Equipe Econômica JET")}</strong>
+            <strong>${escHtml(autor || "Equipe Econômica Lastro Norte")}</strong>
             ${cargo ? ` &nbsp;·&nbsp; ${escHtml(cargo)}` : ""}
             ${dataExt ? ` &nbsp;·&nbsp; ${escHtml(dataExt)}` : ""}
           </div>
           <div>
-            <span>Jornal Econômico do Tocantins • Editoria ${escHtml(tema)}</span>
+            <span>Lastro Norte • Editoria ${escHtml(tema)}</span>
           </div>
         </footer>
       </article>
@@ -736,7 +736,7 @@
     });
   }
 
-  global.JETFeedRenderer = {
+  global.LNFeedRenderer = {
     THEMES,
     AUTHORS_PRESETS,
     LAYOUTS,

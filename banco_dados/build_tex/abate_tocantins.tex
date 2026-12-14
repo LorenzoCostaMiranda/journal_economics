@@ -17,14 +17,14 @@
 \usepackage{parskip}
 \usepackage{float}
 
-% Paleta Institucional JET
-\definecolor{jetnavy}{HTML}{0F2537}
-\definecolor{jetgold}{HTML}{C8942B}
-\definecolor{jetgolddeep}{HTML}{9A6C11}
-\definecolor{jetpaper}{HTML}{FAF8F5}
-\definecolor{jetgray}{HTML}{475569}
-\definecolor{jetline}{HTML}{CBD5E1}
-\definecolor{jetrow}{HTML}{F8FAFC}
+% Paleta Institucional Lastro Norte
+\definecolor{lnnavy}{HTML}{0F2537}
+\definecolor{lngold}{HTML}{C8942B}
+\definecolor{lngolddeep}{HTML}{9A6C11}
+\definecolor{lnpaper}{HTML}{FAF8F5}
+\definecolor{lngray}{HTML}{475569}
+\definecolor{lnline}{HTML}{CBD5E1}
+\definecolor{lnrow}{HTML}{F8FAFC}
 
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
@@ -40,19 +40,19 @@
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \headrulewidth\hfill}}
-\renewcommand{\footrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \footrulewidth\hfill}}
-\fancyhead[L]{\scriptsize\textcolor{jetgray}{\textbf{JORNAL ECONÔMICO DO TOCANTINS (JET)} $\cdot$ BANCO DE DADOS AGROPECUÁRIO}}
-\fancyhead[R]{\scriptsize\textcolor{jetnavy}{\textbf{ABATE — 1º trimestre 1997 a 2º trimestre 2026}}}
-\fancyfoot[L]{\scriptsize\textcolor{jetgray}{Fonte primária: IBGE — SIDRA (Tabelas 1092, 1093 e 1094) $\cdot$ Extração automatizada em 13/12/2026}}
-\fancyfoot[R]{\scriptsize\textcolor{jetnavy}{Página \thepage\ de \pageref{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{lnline}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{lnline}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[L]{\scriptsize\textcolor{lngray}{\textbf{LASTRO NORTE} $\cdot$ BANCO DE DADOS AGROPECUÁRIO}}
+\fancyhead[R]{\scriptsize\textcolor{lnnavy}{\textbf{ABATE — 1º trimestre 1997 a 2º trimestre 2026}}}
+\fancyfoot[L]{\scriptsize\textcolor{lngray}{Fonte primária: IBGE — SIDRA (Tabelas 1092, 1093 e 1094) $\cdot$ Extração automatizada em 13/12/2026}}
+\fancyfoot[R]{\scriptsize\textcolor{lnnavy}{Página \thepage\ de \pageref{LastPage}}}
 
 % Comando de título de seção padronizado (posições fixas em todas as edições)
 \newcommand{\secaodados}[2]{%
   \vspace{8pt}%
-  {\noindent\large\bfseries\textcolor{jetnavy}{#1.\ #2}}\par%
+  {\noindent\large\bfseries\textcolor{lnnavy}{#1.\ #2}}\par%
   \vspace{1pt}%
-  {\color{jetgold}\hrule height 1.1pt}\vspace{5pt}%
+  {\color{lngold}\hrule height 1.1pt}\vspace{5pt}%
 }
 
 \begin{document}
@@ -61,23 +61,23 @@
 % ==============================================================================
 % MASTHEAD PADRONIZADO (ARQUITETURA FIXA)
 % ==============================================================================
-{\color{jetnavy}\hrule height 2.2pt}
+{\color{lnnavy}\hrule height 2.2pt}
 \vspace{1.5pt}
-{\color{jetgold}\hrule height 0.8pt}
+{\color{lngold}\hrule height 0.8pt}
 \vspace{8pt}
 
 \noindent
 \begin{tabularx}{\textwidth}{@{}Y r@{}}
-  {\scriptsize\bfseries\textcolor{jetgolddeep}{CADERNO DE ESTATÍSTICA DESCRITIVA $\cdot$ SÉRIE HISTÓRICA INTEGRAL}} &
-  {\scriptsize\bfseries\textcolor{jetgray}{TOCANTINS (UF 17)}} \\[3pt]
-  {\LARGE\bfseries\textcolor{jetnavy}{ABATE — Pesquisa Trimestral do Abate de Animais}} &
-  {\footnotesize\textcolor{jetnavy}{\textbf{Nível Estadual (UF)}}}
+  {\scriptsize\bfseries\textcolor{lngolddeep}{CADERNO DE ESTATÍSTICA DESCRITIVA $\cdot$ SÉRIE HISTÓRICA INTEGRAL}} &
+  {\scriptsize\bfseries\textcolor{lngray}{TOCANTINS (UF 17)}} \\[3pt]
+  {\LARGE\bfseries\textcolor{lnnavy}{ABATE — Pesquisa Trimestral do Abate de Animais}} &
+  {\footnotesize\textcolor{lnnavy}{\textbf{Nível Estadual (UF)}}}
 \end{tabularx}
 
 \vspace{4pt}
-{\noindent\small\textcolor{jetgray}{Fonte: IBGE — SIDRA (Tabelas 1092, 1093 e 1094) | Periodicidade: Trimestral | Abrangência: Estadual (Tocantins — sigilo industrial de frigoríficos impede abertura municipal pelo IBGE)}}
+{\noindent\small\textcolor{lngray}{Fonte: IBGE — SIDRA (Tabelas 1092, 1093 e 1094) | Periodicidade: Trimestral | Abrangência: Estadual (Tocantins — sigilo industrial de frigoríficos impede abertura municipal pelo IBGE)}}
 \vspace{6pt}
-{\color{jetnavy}\hrule height 0.8pt}
+{\color{lnnavy}\hrule height 0.8pt}
 \vspace{8pt}
 
 % ==============================================================================
@@ -85,8 +85,8 @@
 % ==============================================================================
 \noindent\begin{tabularx}{\textwidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
 \toprule
-{\scriptsize\bfseries\textcolor{jetgray}{TRIMESTRES NA SÉRIE}} & {\scriptsize\bfseries\textcolor{jetgray}{ÚLTIMO TRIMESTRE}} & {\scriptsize\bfseries\textcolor{jetgray}{BOVINOS ABATIDOS}} & {\scriptsize\bfseries\textcolor{jetgray}{CARCAÇA BOVINA}} \\[2pt]
-{\large\bfseries\textcolor{jetnavy}{118}} & {\large\bfseries\textcolor{jetnavy}{T2/26}} & {\large\bfseries\textcolor{jetnavy}{362.539 cab.}} & {\large\bfseries\textcolor{jetgolddeep}{91.057,7 t}} \\
+{\scriptsize\bfseries\textcolor{lngray}{TRIMESTRES NA SÉRIE}} & {\scriptsize\bfseries\textcolor{lngray}{ÚLTIMO TRIMESTRE}} & {\scriptsize\bfseries\textcolor{lngray}{BOVINOS ABATIDOS}} & {\scriptsize\bfseries\textcolor{lngray}{CARCAÇA BOVINA}} \\[2pt]
+{\large\bfseries\textcolor{lnnavy}{118}} & {\large\bfseries\textcolor{lnnavy}{T2/26}} & {\large\bfseries\textcolor{lnnavy}{362.539 cab.}} & {\large\bfseries\textcolor{lngolddeep}{91.057,7 t}} \\
 \bottomrule
 \end{tabularx}\vspace{4pt}
 
@@ -105,9 +105,9 @@ No trimestre mais recente (2º trimestre 2026), foram abatidas \textbf{362.539 c
 \textbf{Série / Indicador} & \textbf{N} & \textbf{Mínimo} & \textbf{Média} & \textbf{Mediana} & \textbf{Desv.Pad.} & \textbf{CV} & \textbf{Máximo} & \textbf{Último} \\
 \midrule
  Abate Bovino — Cabeças/Trim. & 118 & 38.060 (T1/97) & 229.564 & 247.913 & 83.121 & 36,2\% & 396.694 (T3/25) & \textbf{362.539} \\
-\rowcolor{jetrow} Abate Bovino — Carcaça (Ton/Trim.) & 118 & 8.712,5 (T1/97) & 55.973,4 & 60.090,1 & 21.388,9 & 38,2\% & 103.426,1 (T3/25) & \textbf{91.057,7} \\
+\rowcolor{lnrow} Abate Bovino — Carcaça (Ton/Trim.) & 118 & 8.712,5 (T1/97) & 55.973,4 & 60.090,1 & 21.388,9 & 38,2\% & 103.426,1 (T3/25) & \textbf{91.057,7} \\
  Abate de Frangos — Cabeças/Trim. & 22 & 2.943.500 (T4/09) & 5.021.494 & 5.177.781 & 1.160.758 & 23,1\% & 6.525.231 (T3/25) & \textbf{6.478.162} \\
-\rowcolor{jetrow} Abate Suíno — Cabeças/Trim. & 6 & 555 (T4/13) & 853 & 771 & 339 & 39,8\% & 1.476 (T1/14) & \textbf{648} \\
+\rowcolor{lnrow} Abate Suíno — Cabeças/Trim. & 6 & 555 (T4/13) & 853 & 771 & 339 & 39,8\% & 1.476 (T1/14) & \textbf{648} \\
 \bottomrule
 \end{tabularx}
 }
@@ -140,19 +140,19 @@ No trimestre mais recente (2º trimestre 2026), foram abatidas \textbf{362.539 c
 \textbf{Trimestre} & \textbf{Frigoríficos} & \textbf{Bovinos (cabeças)} & \textbf{Peso Carcaça (t)} & \textbf{Var. YoY} \\
 \midrule
 1º trimestre 1997 & 5 & 38.060 & 8.712,5 & — \\
-\rowcolor{jetrow} 2º trimestre 2004 & 12 & 196.284 & 45.397,9 & +32,7\% \\
+\rowcolor{lnrow} 2º trimestre 2004 & 12 & 196.284 & 45.397,9 & +32,7\% \\
 3º trimestre 2011 & 17 & 283.651 & 67.073,9 & +17,0\% \\
-\rowcolor{jetrow} 4º trimestre 2018 & 17 & 267.276 & 67.314,2 & +42,6\% \\
+\rowcolor{lnrow} 4º trimestre 2018 & 17 & 267.276 & 67.314,2 & +42,6\% \\
 1º trimestre 2024 & 18 & 323.028 & 83.124,2 & +13,9\% \\
-\rowcolor{jetrow} 2º trimestre 2024 & 18 & 347.606 & 90.535,2 & +5,4\% \\
+\rowcolor{lnrow} 2º trimestre 2024 & 18 & 347.606 & 90.535,2 & +5,4\% \\
 3º trimestre 2024 & 20 & 366.658 & 97.038,8 & +6,7\% \\
-\rowcolor{jetrow} 4º trimestre 2024 & 21 & 310.008 & 82.635,2 & -0,6\% \\
+\rowcolor{lnrow} 4º trimestre 2024 & 21 & 310.008 & 82.635,2 & -0,6\% \\
 1º trimestre 2025 & 25 & 359.584 & 90.985,6 & +9,5\% \\
-\rowcolor{jetrow} 2º trimestre 2025 & 25 & 384.684 & 97.174,3 & +7,3\% \\
+\rowcolor{lnrow} 2º trimestre 2025 & 25 & 384.684 & 97.174,3 & +7,3\% \\
 3º trimestre 2025 & 26 & 396.694 & 103.426,1 & +6,6\% \\
-\rowcolor{jetrow} 4º trimestre 2025 & 26 & 367.141 & 97.469,5 & +18,0\% \\
+\rowcolor{lnrow} 4º trimestre 2025 & 26 & 367.141 & 97.469,5 & +18,0\% \\
 1º trimestre 2026 & 27 & 375.185 & 94.309,5 & +3,7\% \\
-\rowcolor{jetrow} 2º trimestre 2026 & 27 & 362.539 & 91.057,7 & -6,3\% \\
+\rowcolor{lnrow} 2º trimestre 2026 & 27 & 362.539 & 91.057,7 & -6,3\% \\
 \bottomrule
 \end{tabularx}
 }
@@ -168,25 +168,25 @@ No trimestre mais recente (2º trimestre 2026), foram abatidas \textbf{362.539 c
 \textbf{Ano} & \textbf{Bovinos (cab.)} & \textbf{Carcaça Bov. (t)} & \textbf{Frangos (cab.)} & \textbf{Suínos (cab.)} \\
 \midrule
 2015 & 1.097.704 & 273.949,5 & 0 & 0 \\
-\rowcolor{jetrow} 2016 & 1.022.512 & 252.819,5 & 0 & 0 \\
+\rowcolor{lnrow} 2016 & 1.022.512 & 252.819,5 & 0 & 0 \\
 2017 & 980.048 & 238.984,5 & 0 & 0 \\
-\rowcolor{jetrow} 2018 & 1.066.984 & 259.158,1 & 0 & 0 \\
+\rowcolor{lnrow} 2018 & 1.066.984 & 259.158,1 & 0 & 0 \\
 2019 & 1.032.557 & 266.337,1 & 12.030.695 & 0 \\
-\rowcolor{jetrow} 2020 & 894.811 & 250.001,0 & 4.574.260 & 0 \\
+\rowcolor{lnrow} 2020 & 894.811 & 250.001,0 & 4.574.260 & 0 \\
 2021 & 949.944 & 270.221,7 & 0 & 0 \\
-\rowcolor{jetrow} 2022 & 1.103.897 & 307.399,3 & 0 & 0 \\
+\rowcolor{lnrow} 2022 & 1.103.897 & 307.399,3 & 0 & 0 \\
 2023 & 1.253.201 & 332.892,0 & 15.815.203 & 0 \\
-\rowcolor{jetrow} 2024 & 1.347.300 & 353.333,4 & 17.890.080 & 0 \\
+\rowcolor{lnrow} 2024 & 1.347.300 & 353.333,4 & 17.890.080 & 0 \\
 2025 & 1.508.103 & 389.055,5 & 25.136.568 & 1.813 \\
-\rowcolor{jetrow} 2026 & 737.724 & 185.367,2 & 12.744.372 & 1.275 \\
+\rowcolor{lnrow} 2026 & 737.724 & 185.367,2 & 12.744.372 & 1.275 \\
 \bottomrule
 \end{tabularx}
 }
 
 
 \vspace{8pt}
-{\color{jetline}\hrule height 0.5pt}
+{\color{lnline}\hrule height 0.5pt}
 \vspace{4pt}
-{\scriptsize\textcolor{jetgray}{\textbf{Nota Metodológica:} Este relatório compõe o repositório aberto de dados brutos e séries históricas do Jornal Econômico do Tocantins (JET). Todos os indicadores, medidas de tendência central, dispersão e taxas de variação são calculados de forma integralmente automatizada e estritamente descritiva a partir dos registros oficiais divulgados por IBGE — SIDRA (Tabelas 1092, 1093 e 1094), sem projeções subjetivas ou inferências normativas.}}
+{\scriptsize\textcolor{lngray}{\textbf{Nota Metodológica:} Este relatório compõe o repositório aberto de dados brutos e séries históricas do Lastro Norte. Todos os indicadores, medidas de tendência central, dispersão e taxas de variação são calculados de forma integralmente automatizada e estritamente descritiva a partir dos registros oficiais divulgados por IBGE — SIDRA (Tabelas 1092, 1093 e 1094), sem projeções subjetivas ou inferências normativas.}}
 
 \end{document}

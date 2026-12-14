@@ -1,12 +1,12 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — ARQUIVO DE REDAÇÃO: BOLETIM FORECAST
+# LASTRO NORTE — ARQUIVO DE REDAÇÃO: BOLETIM FORECAST
 # Tipo: FORECAST (Modelagem Estatística e Projeções — 15+ páginas, formato 16:9 Pezco)
 # Horizonte de Projeção: 2027 a 2030 (Cenários: Realizado, Referência, Otimista e Pessimista)
 # Variáveis projetadas: Exportações Agro, Câmbio, Soja, Milho, Arroz, Bovinos, Empresas e Emprego
 # ==============================================================================
 
 EDICAO_MES_ANO: Novembro de 2026
-AUTORES: Equipe Econômica JET — Lorenzo Costa & Tarcisio Iago
+AUTORES: Equipe Econômica Lastro Norte — Lorenzo Costa & Tarcisio Iago
 
 RESUMO_1_TITULO: Exportações da agropecuária tocantinense devem alcançar US$ 3,68 bilhões até 2030 no cenário de referência
 RESUMO_1_TEXTO: A modelagem econométrica aponta crescimento médio anual de 6,2% nos embarques externos do agronegócio estadual entre 2027 e 2030, podendo atingir US$ 4,25 bilhões no cenário otimista de preços internacionais e logística.

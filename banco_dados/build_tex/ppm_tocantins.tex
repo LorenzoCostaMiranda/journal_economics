@@ -17,14 +17,14 @@
 \usepackage{parskip}
 \usepackage{float}
 
-% Paleta Institucional JET
-\definecolor{jetnavy}{HTML}{0F2537}
-\definecolor{jetgold}{HTML}{C8942B}
-\definecolor{jetgolddeep}{HTML}{9A6C11}
-\definecolor{jetpaper}{HTML}{FAF8F5}
-\definecolor{jetgray}{HTML}{475569}
-\definecolor{jetline}{HTML}{CBD5E1}
-\definecolor{jetrow}{HTML}{F8FAFC}
+% Paleta Institucional Lastro Norte
+\definecolor{lnnavy}{HTML}{0F2537}
+\definecolor{lngold}{HTML}{C8942B}
+\definecolor{lngolddeep}{HTML}{9A6C11}
+\definecolor{lnpaper}{HTML}{FAF8F5}
+\definecolor{lngray}{HTML}{475569}
+\definecolor{lnline}{HTML}{CBD5E1}
+\definecolor{lnrow}{HTML}{F8FAFC}
 
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
@@ -40,19 +40,19 @@
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \headrulewidth\hfill}}
-\renewcommand{\footrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \footrulewidth\hfill}}
-\fancyhead[L]{\scriptsize\textcolor{jetgray}{\textbf{JORNAL ECONÔMICO DO TOCANTINS (JET)} $\cdot$ BANCO DE DADOS AGROPECUÁRIO}}
-\fancyhead[R]{\scriptsize\textcolor{jetnavy}{\textbf{PPM — 1989 a 2025}}}
-\fancyfoot[L]{\scriptsize\textcolor{jetgray}{Fonte primária: IBGE — SIDRA (Tabelas 3939, 74, 94 e 3940) $\cdot$ Extração automatizada em 13/12/2026}}
-\fancyfoot[R]{\scriptsize\textcolor{jetnavy}{Página \thepage\ de \pageref{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{lnline}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{lnline}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[L]{\scriptsize\textcolor{lngray}{\textbf{LASTRO NORTE} $\cdot$ BANCO DE DADOS AGROPECUÁRIO}}
+\fancyhead[R]{\scriptsize\textcolor{lnnavy}{\textbf{PPM — 1989 a 2025}}}
+\fancyfoot[L]{\scriptsize\textcolor{lngray}{Fonte primária: IBGE — SIDRA (Tabelas 3939, 74, 94 e 3940) $\cdot$ Extração automatizada em 13/12/2026}}
+\fancyfoot[R]{\scriptsize\textcolor{lnnavy}{Página \thepage\ de \pageref{LastPage}}}
 
 % Comando de título de seção padronizado (posições fixas em todas as edições)
 \newcommand{\secaodados}[2]{%
   \vspace{8pt}%
-  {\noindent\large\bfseries\textcolor{jetnavy}{#1.\ #2}}\par%
+  {\noindent\large\bfseries\textcolor{lnnavy}{#1.\ #2}}\par%
   \vspace{1pt}%
-  {\color{jetgold}\hrule height 1.1pt}\vspace{5pt}%
+  {\color{lngold}\hrule height 1.1pt}\vspace{5pt}%
 }
 
 \begin{document}
@@ -61,23 +61,23 @@
 % ==============================================================================
 % MASTHEAD PADRONIZADO (ARQUITETURA FIXA)
 % ==============================================================================
-{\color{jetnavy}\hrule height 2.2pt}
+{\color{lnnavy}\hrule height 2.2pt}
 \vspace{1.5pt}
-{\color{jetgold}\hrule height 0.8pt}
+{\color{lngold}\hrule height 0.8pt}
 \vspace{8pt}
 
 \noindent
 \begin{tabularx}{\textwidth}{@{}Y r@{}}
-  {\scriptsize\bfseries\textcolor{jetgolddeep}{CADERNO DE ESTATÍSTICA DESCRITIVA $\cdot$ SÉRIE HISTÓRICA INTEGRAL}} &
-  {\scriptsize\bfseries\textcolor{jetgray}{TOCANTINS (UF 17)}} \\[3pt]
-  {\LARGE\bfseries\textcolor{jetnavy}{PPM — Pesquisa da Pecuária Municipal}} &
-  {\footnotesize\textcolor{jetnavy}{\textbf{Estadual + 139 Municípios}}}
+  {\scriptsize\bfseries\textcolor{lngolddeep}{CADERNO DE ESTATÍSTICA DESCRITIVA $\cdot$ SÉRIE HISTÓRICA INTEGRAL}} &
+  {\scriptsize\bfseries\textcolor{lngray}{TOCANTINS (UF 17)}} \\[3pt]
+  {\LARGE\bfseries\textcolor{lnnavy}{PPM — Pesquisa da Pecuária Municipal}} &
+  {\footnotesize\textcolor{lnnavy}{\textbf{Estadual + 139 Municípios}}}
 \end{tabularx}
 
 \vspace{4pt}
-{\noindent\small\textcolor{jetgray}{Fonte: IBGE — SIDRA (Tabelas 3939, 74, 94 e 3940) | Periodicidade: Anual | Abrangência: Estadual (Tocantins) e Municipal (139 municípios)}}
+{\noindent\small\textcolor{lngray}{Fonte: IBGE — SIDRA (Tabelas 3939, 74, 94 e 3940) | Periodicidade: Anual | Abrangência: Estadual (Tocantins) e Municipal (139 municípios)}}
 \vspace{6pt}
-{\color{jetnavy}\hrule height 0.8pt}
+{\color{lnnavy}\hrule height 0.8pt}
 \vspace{8pt}
 
 % ==============================================================================
@@ -85,8 +85,8 @@
 % ==============================================================================
 \noindent\begin{tabularx}{\textwidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
 \toprule
-{\scriptsize\bfseries\textcolor{jetgray}{JANELA HISTÓRICA}} & {\scriptsize\bfseries\textcolor{jetgray}{REBANHO BOVINO}} & {\scriptsize\bfseries\textcolor{jetgray}{LEITE ANUAL}} & {\scriptsize\bfseries\textcolor{jetgray}{CONCENTRAÇÃO CR10}} \\[2pt]
-{\large\bfseries\textcolor{jetnavy}{1989–2025}} & {\large\bfseries\textcolor{jetnavy}{11,53 Mi cab.}} & {\large\bfseries\textcolor{jetnavy}{421,7 Mi L}} & {\large\bfseries\textcolor{jetgolddeep}{25,0\% dos mun.}} \\
+{\scriptsize\bfseries\textcolor{lngray}{JANELA HISTÓRICA}} & {\scriptsize\bfseries\textcolor{lngray}{REBANHO BOVINO}} & {\scriptsize\bfseries\textcolor{lngray}{LEITE ANUAL}} & {\scriptsize\bfseries\textcolor{lngray}{CONCENTRAÇÃO CR10}} \\[2pt]
+{\large\bfseries\textcolor{lnnavy}{1989–2025}} & {\large\bfseries\textcolor{lnnavy}{11,53 Mi cab.}} & {\large\bfseries\textcolor{lnnavy}{421,7 Mi L}} & {\large\bfseries\textcolor{lngolddeep}{25,0\% dos mun.}} \\
 \bottomrule
 \end{tabularx}\vspace{4pt}
 
@@ -105,9 +105,9 @@ Na produção anual de origem animal, o volume de leite atingiu \textbf{421,7 mi
 \textbf{Série / Indicador} & \textbf{N} & \textbf{Mínimo} & \textbf{Média} & \textbf{Mediana} & \textbf{Desv.Pad.} & \textbf{CV} & \textbf{Máximo} & \textbf{Último} \\
 \midrule
  Rebanho Bovino (Mil cabeças) & 37 & 4.189,6 (1989) & 7.468,6 & 7.760,6 & 2.028,9 & 27,2\% & 11.624,6 (2024) & \textbf{11.532,8} \\
-\rowcolor{jetrow} Vacas Ordenhadas (Mil cabeças) & 37 & 280,4 (1996) & 436,5 & 457,0 & 81,5 & 18,7\% & 548,6 (2021) & \textbf{515,9} \\
+\rowcolor{lnrow} Vacas Ordenhadas (Mil cabeças) & 37 & 280,4 (1996) & 436,5 & 457,0 & 81,5 & 18,7\% & 548,6 (2021) & \textbf{515,9} \\
  Produção de Leite (Milhões de litros) & 37 & 88,8 (1993) & 248,8 & 220,5 & 119,8 & 48,1\% & 437,6 (2021) & \textbf{421,7} \\
-\rowcolor{jetrow} Ovos de Galinha (Milhões de dúzias) & 37 & 5,08 (1989) & 17,25 & 8,29 & 17,57 & 101,8\% & 55,81 (2025) & \textbf{55,81} \\
+\rowcolor{lnrow} Ovos de Galinha (Milhões de dúzias) & 37 & 5,08 (1989) & 17,25 & 8,29 & 17,57 & 101,8\% & 55,81 (2025) & \textbf{55,81} \\
 \bottomrule
 \end{tabularx}
 }
@@ -140,17 +140,17 @@ Na produção anual de origem animal, o volume de leite atingiu \textbf{421,7 mi
 \textbf{Ano} & \textbf{Bovinos (mil cab.)} & \textbf{Vacas Ord. (mil)} & \textbf{Leite (Mi L)} & \textbf{Ovos (Mi dz)} & \textbf{Var. Bov.} \\
 \midrule
 1989 & 4.189,6 & 371,2 & 94,5 & 5,08 & — \\
-\rowcolor{jetrow} 1997 & 5.350,9 & 298,3 & 138,1 & 6,05 & +2,1\% \\
+\rowcolor{lnrow} 1997 & 5.350,9 & 298,3 & 138,1 & 6,05 & +2,1\% \\
 2006 & 7.760,6 & 467,3 & 217,3 & 6,84 & -2,5\% \\
-\rowcolor{jetrow} 2016 & 8.652,2 & 524,8 & 385,5 & 25,31 & +2,9\% \\
+\rowcolor{lnrow} 2016 & 8.652,2 & 524,8 & 385,5 & 25,31 & +2,9\% \\
 2017 & 8.738,5 & 545,4 & 430,8 & 28,60 & +1,0\% \\
-\rowcolor{jetrow} 2018 & 8.352,5 & 488,3 & 404,9 & 36,57 & -4,4\% \\
+\rowcolor{lnrow} 2018 & 8.352,5 & 488,3 & 404,9 & 36,57 & -4,4\% \\
 2019 & 8.480,7 & 494,0 & 399,3 & 40,59 & +1,5\% \\
-\rowcolor{jetrow} 2020 & 9.129,8 & 521,6 & 423,2 & 46,57 & +7,7\% \\
+\rowcolor{lnrow} 2020 & 9.129,8 & 521,6 & 423,2 & 46,57 & +7,7\% \\
 2021 & 10.161,9 & 548,6 & 437,6 & 47,54 & +11,3\% \\
-\rowcolor{jetrow} 2022 & 10.772,5 & 529,4 & 419,8 & 52,72 & +6,0\% \\
+\rowcolor{lnrow} 2022 & 10.772,5 & 529,4 & 419,8 & 52,72 & +6,0\% \\
 2023 & 11.313,3 & 521,3 & 417,3 & 53,26 & +5,0\% \\
-\rowcolor{jetrow} 2024 & 11.624,6 & 517,1 & 419,5 & 55,14 & +2,8\% \\
+\rowcolor{lnrow} 2024 & 11.624,6 & 517,1 & 419,5 & 55,14 & +2,8\% \\
 2025 & 11.532,8 & 515,9 & 421,7 & 55,81 & -0,8\% \\
 \bottomrule
 \end{tabularx}
@@ -167,25 +167,25 @@ Na produção anual de origem animal, o volume de leite atingiu \textbf{421,7 mi
 \textbf{Pos.} & \textbf{Município} & \textbf{Efetivo Bovino (cabeças)} & \textbf{Part. UF} \\
 \midrule
 1º & Araguaçu & 518.354 & 4,49\% \\
-\rowcolor{jetrow} 2º & Formoso do Araguaia & 347.661 & 3,01\% \\
+\rowcolor{lnrow} 2º & Formoso do Araguaia & 347.661 & 3,01\% \\
 3º & Araguaína & 315.022 & 2,73\% \\
-\rowcolor{jetrow} 4º & Peixe & 289.683 & 2,51\% \\
+\rowcolor{lnrow} 4º & Peixe & 289.683 & 2,51\% \\
 5º & Paranã & 275.381 & 2,39\% \\
-\rowcolor{jetrow} 6º & Arraias & 275.226 & 2,39\% \\
+\rowcolor{lnrow} 6º & Arraias & 275.226 & 2,39\% \\
 7º & Araguatins & 219.585 & 1,90\% \\
-\rowcolor{jetrow} 8º & Sandolândia & 219.246 & 1,90\% \\
+\rowcolor{lnrow} 8º & Sandolândia & 219.246 & 1,90\% \\
 9º & Pium & 211.766 & 1,84\% \\
-\rowcolor{jetrow} 10º & Dueré & 209.004 & 1,81\% \\
+\rowcolor{lnrow} 10º & Dueré & 209.004 & 1,81\% \\
 11º & Bandeirantes do Tocantins & 207.456 & 1,80\% \\
-\rowcolor{jetrow} 12º & Dois Irmãos do Tocantins & 201.067 & 1,74\% \\
+\rowcolor{lnrow} 12º & Dois Irmãos do Tocantins & 201.067 & 1,74\% \\
 \bottomrule
 \end{tabularx}
 }
 
 
 \vspace{8pt}
-{\color{jetline}\hrule height 0.5pt}
+{\color{lnline}\hrule height 0.5pt}
 \vspace{4pt}
-{\scriptsize\textcolor{jetgray}{\textbf{Nota Metodológica:} Este relatório compõe o repositório aberto de dados brutos e séries históricas do Jornal Econômico do Tocantins (JET). Todos os indicadores, medidas de tendência central, dispersão e taxas de variação são calculados de forma integralmente automatizada e estritamente descritiva a partir dos registros oficiais divulgados por IBGE — SIDRA (Tabelas 3939, 74, 94 e 3940), sem projeções subjetivas ou inferências normativas.}}
+{\scriptsize\textcolor{lngray}{\textbf{Nota Metodológica:} Este relatório compõe o repositório aberto de dados brutos e séries históricas do Lastro Norte. Todos os indicadores, medidas de tendência central, dispersão e taxas de variação são calculados de forma integralmente automatizada e estritamente descritiva a partir dos registros oficiais divulgados por IBGE — SIDRA (Tabelas 3939, 74, 94 e 3940), sem projeções subjetivas ou inferências normativas.}}
 
 \end{document}

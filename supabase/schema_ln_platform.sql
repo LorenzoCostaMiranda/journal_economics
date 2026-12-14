@@ -1,5 +1,5 @@
 -- ==============================================================================
--- JORNAL ECONÔMICO DO TOCANTINS (JET) — SCHEMA SUPABASE POSTGRESQL
+-- LASTRO NORTE — SCHEMA SUPABASE POSTGRESQL
 -- Plataforma de Leitores (Newsletter Opcional), Telemetria & Painel Analytics
 --
 -- Como instalar (execução única e idempotente):
@@ -113,7 +113,7 @@ REVOKE ALL ON public.admin_settings FROM anon, authenticated;
 -- 2. FUNÇÕES AUXILIARES INTERNAS (PRIVADAS)
 -- ------------------------------------------------------------------------------
 
-CREATE OR REPLACE FUNCTION public._jet_is_valid_admin_token(p_token text)
+CREATE OR REPLACE FUNCTION public._ln_is_valid_admin_token(p_token text)
 RETURNS boolean
 LANGUAGE plpgsql
 SECURITY DEFINER
@@ -140,7 +140,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public._jet_is_valid_admin_token(text) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public._ln_is_valid_admin_token(text) FROM PUBLIC, anon, authenticated;
 
 -- ------------------------------------------------------------------------------
 -- 3. RPCs PÚBLICAS (ESCRITA SEGURA PARA O PORTAL & AUTOGESTÃO DO LEITOR)
@@ -439,7 +439,7 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 BEGIN
-  RETURN jsonb_build_object('ok', public._jet_is_valid_admin_token(p_admin_token));
+  RETURN jsonb_build_object('ok', public._ln_is_valid_admin_token(p_admin_token));
 END;
 $$;
 
@@ -487,7 +487,7 @@ DECLARE
   v_referrers jsonb;
   v_dispatches jsonb;
 BEGIN
-  IF NOT public._jet_is_valid_admin_token(p_admin_token) THEN
+  IF NOT public._ln_is_valid_admin_token(p_admin_token) THEN
     RETURN jsonb_build_object('ok', false, 'error', 'Token administrativo inválido ou não configurado.');
   END IF;
 
@@ -754,7 +754,7 @@ AS $$
 DECLARE
   v_rows jsonb;
 BEGIN
-  IF NOT public._jet_is_valid_admin_token(p_admin_token) THEN
+  IF NOT public._ln_is_valid_admin_token(p_admin_token) THEN
     RETURN jsonb_build_object('ok', false, 'error', 'Token administrativo inválido.');
   END IF;
 

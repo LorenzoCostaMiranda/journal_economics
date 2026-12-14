@@ -17,14 +17,14 @@
 \usepackage{parskip}
 \usepackage{float}
 
-% Paleta Institucional JET
-\definecolor{jetnavy}{HTML}{0F2537}
-\definecolor{jetgold}{HTML}{C8942B}
-\definecolor{jetgolddeep}{HTML}{9A6C11}
-\definecolor{jetpaper}{HTML}{FAF8F5}
-\definecolor{jetgray}{HTML}{475569}
-\definecolor{jetline}{HTML}{CBD5E1}
-\definecolor{jetrow}{HTML}{F8FAFC}
+% Paleta Institucional Lastro Norte
+\definecolor{lnnavy}{HTML}{0F2537}
+\definecolor{lngold}{HTML}{C8942B}
+\definecolor{lngolddeep}{HTML}{9A6C11}
+\definecolor{lnpaper}{HTML}{FAF8F5}
+\definecolor{lngray}{HTML}{475569}
+\definecolor{lnline}{HTML}{CBD5E1}
+\definecolor{lnrow}{HTML}{F8FAFC}
 
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
@@ -40,19 +40,19 @@
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \headrulewidth\hfill}}
-\renewcommand{\footrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \footrulewidth\hfill}}
-\fancyhead[L]{\scriptsize\textcolor{jetgray}{\textbf{JORNAL ECONÔMICO DO TOCANTINS (JET)} $\cdot$ BANCO DE DADOS AGROPECUÁRIO}}
-\fancyhead[R]{\scriptsize\textcolor{jetnavy}{\textbf{PAM — 1989 a 2025}}}
-\fancyfoot[L]{\scriptsize\textcolor{jetgray}{Fonte primária: IBGE — Sistema IBGE de Recuperação Automática (SIDRA, Tabela 5457) $\cdot$ Extração automatizada em 13/12/2026}}
-\fancyfoot[R]{\scriptsize\textcolor{jetnavy}{Página \thepage\ de \pageref{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{lnline}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{lnline}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[L]{\scriptsize\textcolor{lngray}{\textbf{LASTRO NORTE} $\cdot$ BANCO DE DADOS AGROPECUÁRIO}}
+\fancyhead[R]{\scriptsize\textcolor{lnnavy}{\textbf{PAM — 1989 a 2025}}}
+\fancyfoot[L]{\scriptsize\textcolor{lngray}{Fonte primária: IBGE — Sistema IBGE de Recuperação Automática (SIDRA, Tabela 5457) $\cdot$ Extração automatizada em 13/12/2026}}
+\fancyfoot[R]{\scriptsize\textcolor{lnnavy}{Página \thepage\ de \pageref{LastPage}}}
 
 % Comando de título de seção padronizado (posições fixas em todas as edições)
 \newcommand{\secaodados}[2]{%
   \vspace{8pt}%
-  {\noindent\large\bfseries\textcolor{jetnavy}{#1.\ #2}}\par%
+  {\noindent\large\bfseries\textcolor{lnnavy}{#1.\ #2}}\par%
   \vspace{1pt}%
-  {\color{jetgold}\hrule height 1.1pt}\vspace{5pt}%
+  {\color{lngold}\hrule height 1.1pt}\vspace{5pt}%
 }
 
 \begin{document}
@@ -61,23 +61,23 @@
 % ==============================================================================
 % MASTHEAD PADRONIZADO (ARQUITETURA FIXA)
 % ==============================================================================
-{\color{jetnavy}\hrule height 2.2pt}
+{\color{lnnavy}\hrule height 2.2pt}
 \vspace{1.5pt}
-{\color{jetgold}\hrule height 0.8pt}
+{\color{lngold}\hrule height 0.8pt}
 \vspace{8pt}
 
 \noindent
 \begin{tabularx}{\textwidth}{@{}Y r@{}}
-  {\scriptsize\bfseries\textcolor{jetgolddeep}{CADERNO DE ESTATÍSTICA DESCRITIVA $\cdot$ SÉRIE HISTÓRICA INTEGRAL}} &
-  {\scriptsize\bfseries\textcolor{jetgray}{TOCANTINS (UF 17)}} \\[3pt]
-  {\LARGE\bfseries\textcolor{jetnavy}{PAM — Produção Agrícola Municipal}} &
-  {\footnotesize\textcolor{jetnavy}{\textbf{Estadual + 139 Municípios}}}
+  {\scriptsize\bfseries\textcolor{lngolddeep}{CADERNO DE ESTATÍSTICA DESCRITIVA $\cdot$ SÉRIE HISTÓRICA INTEGRAL}} &
+  {\scriptsize\bfseries\textcolor{lngray}{TOCANTINS (UF 17)}} \\[3pt]
+  {\LARGE\bfseries\textcolor{lnnavy}{PAM — Produção Agrícola Municipal}} &
+  {\footnotesize\textcolor{lnnavy}{\textbf{Estadual + 139 Municípios}}}
 \end{tabularx}
 
 \vspace{4pt}
-{\noindent\small\textcolor{jetgray}{Fonte: IBGE — Sistema IBGE de Recuperação Automática (SIDRA, Tabela 5457) | Periodicidade: Anual | Abrangência: Estadual (Tocantins) e Municipal (139 municípios)}}
+{\noindent\small\textcolor{lngray}{Fonte: IBGE — Sistema IBGE de Recuperação Automática (SIDRA, Tabela 5457) | Periodicidade: Anual | Abrangência: Estadual (Tocantins) e Municipal (139 municípios)}}
 \vspace{6pt}
-{\color{jetnavy}\hrule height 0.8pt}
+{\color{lnnavy}\hrule height 0.8pt}
 \vspace{8pt}
 
 % ==============================================================================
@@ -85,8 +85,8 @@
 % ==============================================================================
 \noindent\begin{tabularx}{\textwidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
 \toprule
-{\scriptsize\bfseries\textcolor{jetgray}{JANELA HISTÓRICA}} & {\scriptsize\bfseries\textcolor{jetgray}{ÁREA COLHIDA RECENTE}} & {\scriptsize\bfseries\textcolor{jetgray}{VOLUME PRODUZIDO}} & {\scriptsize\bfseries\textcolor{jetgray}{VALOR DA PRODUÇÃO}} \\[2pt]
-{\large\bfseries\textcolor{jetnavy}{1989–2025}} & {\large\bfseries\textcolor{jetnavy}{2.420,8 mil ha}} & {\large\bfseries\textcolor{jetnavy}{13.333,0 mil t}} & {\large\bfseries\textcolor{jetgolddeep}{R\$ 15.076,0 Mi}} \\
+{\scriptsize\bfseries\textcolor{lngray}{JANELA HISTÓRICA}} & {\scriptsize\bfseries\textcolor{lngray}{ÁREA COLHIDA RECENTE}} & {\scriptsize\bfseries\textcolor{lngray}{VOLUME PRODUZIDO}} & {\scriptsize\bfseries\textcolor{lngray}{VALOR DA PRODUÇÃO}} \\[2pt]
+{\large\bfseries\textcolor{lnnavy}{1989–2025}} & {\large\bfseries\textcolor{lnnavy}{2.420,8 mil ha}} & {\large\bfseries\textcolor{lnnavy}{13.333,0 mil t}} & {\large\bfseries\textcolor{lngolddeep}{R\$ 15.076,0 Mi}} \\
 \bottomrule
 \end{tabularx}\vspace{4pt}
 
@@ -105,9 +105,9 @@ No ano de referência mais recente (2025), o volume físico somado das lavouras 
 \textbf{Série / Indicador} & \textbf{N} & \textbf{Mínimo} & \textbf{Média} & \textbf{Mediana} & \textbf{Desv.Pad.} & \textbf{CV} & \textbf{Máximo} & \textbf{Último} \\
 \midrule
  Área Colhida Total (Mil ha) & 37 & 222,5 (1996) & 832,8 & 613,4 & 626,3 & 75,2\% & 2.420,8 (2025) & \textbf{2.420,8} \\
-\rowcolor{jetrow} Área Plantada Total (Mil ha) & 37 & 223,5 (1996) & 840,4 & 619,6 & 623,4 & 74,2\% & 2.421,3 (2025) & \textbf{2.421,3} \\
+\rowcolor{lnrow} Área Plantada Total (Mil ha) & 37 & 223,5 (1996) & 840,4 & 619,6 & 623,4 & 74,2\% & 2.421,3 (2025) & \textbf{2.421,3} \\
  Produção Física Agregada (Mil t) & 37 & 523,2 (1996) & 4.078,2 & 2.250,4 & 3.650,9 & 89,5\% & 13.333,0 (2025) & \textbf{13.333,0} \\
-\rowcolor{jetrow} Valor Nominal pós-Real 1995+ (R\$ Mi) & 31 & 81,2 (1996) & 3.744,4 & 1.273,1 & 5.041,4 & 134,6\% & 15.159,4 (2022) & \textbf{15.076,0} \\
+\rowcolor{lnrow} Valor Nominal pós-Real 1995+ (R\$ Mi) & 31 & 81,2 (1996) & 3.744,4 & 1.273,1 & 5.041,4 & 134,6\% & 15.159,4 (2022) & \textbf{15.076,0} \\
 \bottomrule
 \end{tabularx}
 }
@@ -140,17 +140,17 @@ No ano de referência mais recente (2025), o volume físico somado das lavouras 
 \textbf{Ano} & \textbf{Área Plant. (mil ha)} & \textbf{Área Colh. (mil ha)} & \textbf{Produção (mil t)} & \textbf{Valor (R\$ Mi)} & \textbf{Var. Área} \\
 \midrule
 1989 & 593,6 & 584,5 & 1.346,9 & 433,1 & — \\
-\rowcolor{jetrow} 1997 & 257,9 & 222,8 & 767,2 & 107,7 & +0,1\% \\
+\rowcolor{lnrow} 1997 & 257,9 & 222,8 & 767,2 & 107,7 & +0,1\% \\
 2006 & 603,7 & 589,8 & 1.960,6 & 581,8 & -14,4\% \\
-\rowcolor{jetrow} 2016 & 1.232,5 & 1.200,1 & 6.563,7 & 3.325,3 & -0,3\% \\
+\rowcolor{lnrow} 2016 & 1.232,5 & 1.200,1 & 6.563,7 & 3.325,3 & -0,3\% \\
 2017 & 1.282,5 & 1.282,5 & 7.511,1 & 3.716,6 & +6,9\% \\
-\rowcolor{jetrow} 2018 & 1.361,4 & 1.361,4 & 7.913,4 & 4.289,7 & +6,2\% \\
+\rowcolor{lnrow} 2018 & 1.361,4 & 1.361,4 & 7.913,4 & 4.289,7 & +6,2\% \\
 2019 & 1.427,2 & 1.426,9 & 8.143,7 & 4.766,8 & +4,8\% \\
-\rowcolor{jetrow} 2020 & 1.545,0 & 1.544,7 & 8.191,6 & 8.179,5 & +8,3\% \\
+\rowcolor{lnrow} 2020 & 1.545,0 & 1.544,7 & 8.191,6 & 8.179,5 & +8,3\% \\
 2021 & 1.736,4 & 1.734,4 & 8.559,6 & 13.456,8 & +12,3\% \\
-\rowcolor{jetrow} 2022 & 1.885,2 & 1.873,3 & 9.533,4 & 15.159,4 & +8,0\% \\
+\rowcolor{lnrow} 2022 & 1.885,2 & 1.873,3 & 9.533,4 & 15.159,4 & +8,0\% \\
 2023 & 2.152,3 & 2.151,8 & 11.127,0 & 15.008,9 & +14,9\% \\
-\rowcolor{jetrow} 2024 & 2.201,7 & 2.195,1 & 10.886,2 & 12.819,3 & +2,0\% \\
+\rowcolor{lnrow} 2024 & 2.201,7 & 2.195,1 & 10.886,2 & 12.819,3 & +2,0\% \\
 2025 & 2.421,3 & 2.420,8 & 13.333,0 & 15.076,0 & +10,3\% \\
 \bottomrule
 \end{tabularx}
@@ -167,25 +167,25 @@ No ano de referência mais recente (2025), o volume físico somado das lavouras 
 \textbf{Pos.} & \textbf{Município} & \textbf{Área Colhida (ha)} & \textbf{Valor (R\$ Mi)} & \textbf{Part. UF} \\
 \midrule
 1º & Campos Lindos & 126.010 & 760,84 & 5,05\% \\
-\rowcolor{jetrow} 2º & Pedro Afonso & 92.367 & 720,73 & 4,78\% \\
+\rowcolor{lnrow} 2º & Pedro Afonso & 92.367 & 720,73 & 4,78\% \\
 3º & Porto Nacional & 127.196 & 698,02 & 4,63\% \\
-\rowcolor{jetrow} 4º & Lagoa da Confusão & 96.501 & 602,15 & 3,99\% \\
+\rowcolor{lnrow} 4º & Lagoa da Confusão & 96.501 & 602,15 & 3,99\% \\
 5º & Caseara & 80.236 & 589,69 & 3,91\% \\
-\rowcolor{jetrow} 6º & Araguacema & 65.202 & 496,85 & 3,30\% \\
+\rowcolor{lnrow} 6º & Araguacema & 65.202 & 496,85 & 3,30\% \\
 7º & Marianópolis do Tocantins & 63.831 & 465,87 & 3,09\% \\
-\rowcolor{jetrow} 8º & Monte do Carmo & 92.848 & 461,67 & 3,06\% \\
+\rowcolor{lnrow} 8º & Monte do Carmo & 92.848 & 461,67 & 3,06\% \\
 9º & Mateiros & 74.927 & 422,58 & 2,80\% \\
-\rowcolor{jetrow} 10º & Pium & 79.407 & 419,91 & 2,79\% \\
+\rowcolor{lnrow} 10º & Pium & 79.407 & 419,91 & 2,79\% \\
 11º & Peixe & 62.082 & 366,91 & 2,43\% \\
-\rowcolor{jetrow} 12º & Santa Rosa do Tocantins & 66.961 & 337,10 & 2,24\% \\
+\rowcolor{lnrow} 12º & Santa Rosa do Tocantins & 66.961 & 337,10 & 2,24\% \\
 \bottomrule
 \end{tabularx}
 }
 
 
 \vspace{8pt}
-{\color{jetline}\hrule height 0.5pt}
+{\color{lnline}\hrule height 0.5pt}
 \vspace{4pt}
-{\scriptsize\textcolor{jetgray}{\textbf{Nota Metodológica:} Este relatório compõe o repositório aberto de dados brutos e séries históricas do Jornal Econômico do Tocantins (JET). Todos os indicadores, medidas de tendência central, dispersão e taxas de variação são calculados de forma integralmente automatizada e estritamente descritiva a partir dos registros oficiais divulgados por IBGE — Sistema IBGE de Recuperação Automática (SIDRA, Tabela 5457), sem projeções subjetivas ou inferências normativas.}}
+{\scriptsize\textcolor{lngray}{\textbf{Nota Metodológica:} Este relatório compõe o repositório aberto de dados brutos e séries históricas do Lastro Norte. Todos os indicadores, medidas de tendência central, dispersão e taxas de variação são calculados de forma integralmente automatizada e estritamente descritiva a partir dos registros oficiais divulgados por IBGE — Sistema IBGE de Recuperação Automática (SIDRA, Tabela 5457), sem projeções subjetivas ou inferências normativas.}}
 
 \end{document}

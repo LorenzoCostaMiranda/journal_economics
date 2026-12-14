@@ -1,4 +1,4 @@
-name: Newsletter Automatica JET (Feed + Boletins FLASH e ZOOM via Brevo)
+name: Newsletter Automatica Lastro Norte (Feed + Boletins FLASH e ZOOM via Brevo)
 
 on:
   # 1. Envia automaticamente quando uma nova materia for publicada no Studio (feed/publicacoes.json)
@@ -34,7 +34,7 @@ on:
 
 # Fila sequencial: garante que publicacoes simultaneas nao compitam entre si nem cancelem envios
 concurrency:
-  group: jet-newsletter-dispatch
+  group: ln-newsletter-dispatch
   cancel-in-progress: false
 
 permissions:
@@ -57,9 +57,9 @@ jobs:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           BREVO_SENDER_EMAIL: ${{ secrets.BREVO_SENDER_EMAIL }}
           BREVO_SENDER_NAME: ${{ secrets.BREVO_SENDER_NAME }}
-          JET_SITE_URL: "https://lorenzocostamiranda.github.io/journal_economics"
-          JET_NL_MODO: ${{ github.event.inputs.modo }}
-          JET_NL_DRY_RUN: ${{ github.event.inputs.dry_run }}
-          JET_NL_EMAIL_TESTE: ${{ github.event.inputs.email_teste }}
-          JET_NL_EVENT_NAME: ${{ github.event_name }}
+          LN_SITE_URL: "https://lorenzocostamiranda.github.io/journal_economics"
+          LN_NL_MODO: ${{ github.event.inputs.modo }}
+          LN_NL_DRY_RUN: ${{ github.event.inputs.dry_run }}
+          LN_NL_EMAIL_TESTE: ${{ github.event.inputs.email_teste }}
+          LN_NL_EVENT_NAME: ${{ github.event_name }}
         run: python3 scripts/newsletter/disparar_newsletter.py

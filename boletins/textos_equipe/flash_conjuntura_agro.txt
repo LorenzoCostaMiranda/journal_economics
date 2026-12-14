@@ -1,12 +1,12 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — ARQUIVO DE REDAÇÃO: BOLETIM FLASH
+# LASTRO NORTE — ARQUIVO DE REDAÇÃO: BOLETIM FLASH
 # Tipo: FLASH (Conjuntura de Curto Prazo — até 10 páginas, formato 16:9 Pezco)
 # Pesquisas cobertas: CONAB, LSPA, ABATE, PTL, POG (Tabela 915) e Comex Stat
 # Como editar: Altere apenas o texto após os dois-pontos (:). Mantenha as chaves.
 # ==============================================================================
 
 EDICAO_MES_ANO: Novembro de 2026
-AUTORES: Equipe Econômica JET — Lorenzo Costa & Tarcisio Iago
+AUTORES: Equipe Econômica Lastro Norte — Lorenzo Costa & Tarcisio Iago
 
 RESUMO_1_TITULO: Safra recorde de grãos consolida patamar acima de 9,2 milhões de toneladas
 RESUMO_1_TEXTO: O acompanhamento da CONAB e do LSPA/IBGE confirma expansão simultânea de área plantada (2,40 milhões de hectares) e produtividade física nas lavouras de soja e milho 2ª safra no Tocantins.

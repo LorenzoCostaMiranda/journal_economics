@@ -16,7 +16,7 @@ Não precisa aprovar nada com a Meta/Facebook! Funciona **exatamente como conect
 
 1. Acesse [green-api.com](https://green-api.com/) e crie uma conta gratuita.
 2. No painel, clique em **Create instance** e escolha o plano **Developer (Free)**.
-3. Clique em **Scan QR** e conecte com o WhatsApp que **já é membro** do grupo da equipe JET.
+3. Clique em **Scan QR** e conecte com o WhatsApp que **já é membro** do grupo da equipe Lastro Norte.
 4. Na tela da instância, copie:
    - **`apiUrl`** *(se for diferente de `https://api.green-api.com`, ex.: `https://7105.api.greenapi.com`, salve também como Secret `GREEN_API_URL`)*
    - **`idInstance`** (ex.: `7103xxxxxx`)
@@ -45,7 +45,7 @@ No seu repositório do GitHub:
 
 > **Nota:** É normal aparecer `"This workflow has no runs yet"` antes da primeira execução!
 
-1. No GitHub, abra a aba **Actions → Informativo Diario JET (10h e 17h BRT - WhatsApp)**.
+1. No GitHub, abra a aba **Actions → Informativo Diario Lastro Norte (10h e 17h BRT - WhatsApp)**.
 2. No canto superior direito, clique no botão verde **`Run workflow`** (ao lado dos três pontinhos `...`).
 3. Na janelinha que abrir:
    - Marque **`forcar_envio`** (caixinha marcada ✅ se estiver testando no fim de semana ou fora de hora)
@@ -71,7 +71,7 @@ O GitHub Actions já possui um agendamento nativo (`10h` e `17h` Seg–Sex), mas
    - **Headers:**
      - `Authorization: Bearer SEU_TOKEN_AQUI`
      - `Accept: application/vnd.github+json`
-     - `User-Agent: cron-job-jet`
+     - `User-Agent: cron-job-ln`
    - **Request Body:** `{"ref":"main"}`
 
 > Mesmo que o `cron-job.org` e o agendamento nativo do GitHub disparem próximos, a **trava anti-duplicação** garante que cada turno (`YYYY-MM-DD_10h` / `YYYY-MM-DD_17h`) seja enviado **apenas uma vez**.

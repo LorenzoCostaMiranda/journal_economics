@@ -1,5 +1,5 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — CONSOLIDADOR DO PAINEL AGROPECUÁRIO
+# LASTRO NORTE — CONSOLIDADOR DO PAINEL AGROPECUÁRIO
 # Script: scripts/extrair_painel_agro_dados.R
 # Objetivo:
 #   Extrair incrementalmente e consolidar em 'dados/painel_agro_dados.rds' e
@@ -12,7 +12,7 @@
 #     5. Demografia Empresarial Agropecuária (CNAE Seção A — Receita Federal / SERPRO)
 #     6. Mercados e Cotações Agropecuárias Internacionais & Câmbio (CBOT/CME/ICE + CNY/USD)
 #     7. Focos de Queimadas (INPE BDQueimadas) & Clima/Tempo nos Polos Agrícolas (Open-Meteo)
-#     8. Indicadores Próprios JET (ICEX-Agro & Balanço Hídrico Safra)
+#     8. Indicadores Próprios Lastro Norte (ICEX-Agro & Balanço Hídrico Safra)
 #     9. Malha Geográfica Oficial (139 Municípios IBGE) para Mapas Coropléticos
 # ==============================================================================
 
@@ -843,7 +843,7 @@ consolidar_painel_agro <- function() {
   }
   setorder(base_mapas, Municipio)
 
-  # Indicador Próprio Demonstrativo (IDAT / ICEX-Agro JET: Índice de Receita Exportadora Agro em R$, Base 100 = 2019)
+  # Indicador Próprio Demonstrativo (IDAT / ICEX-Agro Lastro Norte: Índice de Receita Exportadora Agro em R$, Base 100 = 2019)
   cx_e <- as.data.table(comex$estadual)[Fluxo == "Exportação" & Categoria_Agro == "Produto do Agronegócio" & Ano >= 2015]
   ind_proprio_anual <- cx_e[, .(
     Exp_USD_Mi = sum(Valor_FOB_USD, na.rm = TRUE) / 1e6,
@@ -865,7 +865,7 @@ consolidar_painel_agro <- function() {
     tryCatch({
       env_ipar <- new.env(parent = globalenv())
       sys.source("scripts/atualizar_ipar_to.R", envir = env_ipar)
-      env_ipar$atualizar_ipar_jet()
+      env_ipar$atualizar_ipar_ln()
     }, error = function(e) NULL)
   } else {
     NULL

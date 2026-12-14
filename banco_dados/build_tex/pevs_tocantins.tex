@@ -17,14 +17,14 @@
 \usepackage{parskip}
 \usepackage{float}
 
-% Paleta Institucional JET
-\definecolor{jetnavy}{HTML}{0F2537}
-\definecolor{jetgold}{HTML}{C8942B}
-\definecolor{jetgolddeep}{HTML}{9A6C11}
-\definecolor{jetpaper}{HTML}{FAF8F5}
-\definecolor{jetgray}{HTML}{475569}
-\definecolor{jetline}{HTML}{CBD5E1}
-\definecolor{jetrow}{HTML}{F8FAFC}
+% Paleta Institucional Lastro Norte
+\definecolor{lnnavy}{HTML}{0F2537}
+\definecolor{lngold}{HTML}{C8942B}
+\definecolor{lngolddeep}{HTML}{9A6C11}
+\definecolor{lnpaper}{HTML}{FAF8F5}
+\definecolor{lngray}{HTML}{475569}
+\definecolor{lnline}{HTML}{CBD5E1}
+\definecolor{lnrow}{HTML}{F8FAFC}
 
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
@@ -40,19 +40,19 @@
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \headrulewidth\hfill}}
-\renewcommand{\footrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \footrulewidth\hfill}}
-\fancyhead[L]{\scriptsize\textcolor{jetgray}{\textbf{JORNAL ECONÔMICO DO TOCANTINS (JET)} $\cdot$ BANCO DE DADOS AGROPECUÁRIO}}
-\fancyhead[R]{\scriptsize\textcolor{jetnavy}{\textbf{PEVS — 1989 a 2025}}}
-\fancyfoot[L]{\scriptsize\textcolor{jetgray}{Fonte primária: IBGE — SIDRA (Tabelas 289, 291 e 5930) $\cdot$ Extração automatizada em 13/12/2026}}
-\fancyfoot[R]{\scriptsize\textcolor{jetnavy}{Página \thepage\ de \pageref{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{lnline}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{lnline}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[L]{\scriptsize\textcolor{lngray}{\textbf{LASTRO NORTE} $\cdot$ BANCO DE DADOS AGROPECUÁRIO}}
+\fancyhead[R]{\scriptsize\textcolor{lnnavy}{\textbf{PEVS — 1989 a 2025}}}
+\fancyfoot[L]{\scriptsize\textcolor{lngray}{Fonte primária: IBGE — SIDRA (Tabelas 289, 291 e 5930) $\cdot$ Extração automatizada em 13/12/2026}}
+\fancyfoot[R]{\scriptsize\textcolor{lnnavy}{Página \thepage\ de \pageref{LastPage}}}
 
 % Comando de título de seção padronizado (posições fixas em todas as edições)
 \newcommand{\secaodados}[2]{%
   \vspace{8pt}%
-  {\noindent\large\bfseries\textcolor{jetnavy}{#1.\ #2}}\par%
+  {\noindent\large\bfseries\textcolor{lnnavy}{#1.\ #2}}\par%
   \vspace{1pt}%
-  {\color{jetgold}\hrule height 1.1pt}\vspace{5pt}%
+  {\color{lngold}\hrule height 1.1pt}\vspace{5pt}%
 }
 
 \begin{document}
@@ -61,23 +61,23 @@
 % ==============================================================================
 % MASTHEAD PADRONIZADO (ARQUITETURA FIXA)
 % ==============================================================================
-{\color{jetnavy}\hrule height 2.2pt}
+{\color{lnnavy}\hrule height 2.2pt}
 \vspace{1.5pt}
-{\color{jetgold}\hrule height 0.8pt}
+{\color{lngold}\hrule height 0.8pt}
 \vspace{8pt}
 
 \noindent
 \begin{tabularx}{\textwidth}{@{}Y r@{}}
-  {\scriptsize\bfseries\textcolor{jetgolddeep}{CADERNO DE ESTATÍSTICA DESCRITIVA $\cdot$ SÉRIE HISTÓRICA INTEGRAL}} &
-  {\scriptsize\bfseries\textcolor{jetgray}{TOCANTINS (UF 17)}} \\[3pt]
-  {\LARGE\bfseries\textcolor{jetnavy}{PEVS — Produção da Extração Vegetal e da Silvicultura}} &
-  {\footnotesize\textcolor{jetnavy}{\textbf{Estadual + 139 Municípios}}}
+  {\scriptsize\bfseries\textcolor{lngolddeep}{CADERNO DE ESTATÍSTICA DESCRITIVA $\cdot$ SÉRIE HISTÓRICA INTEGRAL}} &
+  {\scriptsize\bfseries\textcolor{lngray}{TOCANTINS (UF 17)}} \\[3pt]
+  {\LARGE\bfseries\textcolor{lnnavy}{PEVS — Produção da Extração Vegetal e da Silvicultura}} &
+  {\footnotesize\textcolor{lnnavy}{\textbf{Estadual + 139 Municípios}}}
 \end{tabularx}
 
 \vspace{4pt}
-{\noindent\small\textcolor{jetgray}{Fonte: IBGE — SIDRA (Tabelas 289, 291 e 5930) | Periodicidade: Anual | Abrangência: Estadual (Tocantins) e Municipal (139 municípios)}}
+{\noindent\small\textcolor{lngray}{Fonte: IBGE — SIDRA (Tabelas 289, 291 e 5930) | Periodicidade: Anual | Abrangência: Estadual (Tocantins) e Municipal (139 municípios)}}
 \vspace{6pt}
-{\color{jetnavy}\hrule height 0.8pt}
+{\color{lnnavy}\hrule height 0.8pt}
 \vspace{8pt}
 
 % ==============================================================================
@@ -85,8 +85,8 @@
 % ==============================================================================
 \noindent\begin{tabularx}{\textwidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
 \toprule
-{\scriptsize\bfseries\textcolor{jetgray}{JANELA HISTÓRICA}} & {\scriptsize\bfseries\textcolor{jetgray}{VALOR TOTAL PEVS}} & {\scriptsize\bfseries\textcolor{jetgray}{SILVICULTURA}} & {\scriptsize\bfseries\textcolor{jetgray}{ÁREA PLANTADA}} \\[2pt]
-{\large\bfseries\textcolor{jetnavy}{1989–2025}} & {\large\bfseries\textcolor{jetnavy}{R\$ 110,6 Mi}} & {\large\bfseries\textcolor{jetnavy}{R\$ 61,6 Mi}} & {\large\bfseries\textcolor{jetgolddeep}{70,3 mil ha}} \\
+{\scriptsize\bfseries\textcolor{lngray}{JANELA HISTÓRICA}} & {\scriptsize\bfseries\textcolor{lngray}{VALOR TOTAL PEVS}} & {\scriptsize\bfseries\textcolor{lngray}{SILVICULTURA}} & {\scriptsize\bfseries\textcolor{lngray}{ÁREA PLANTADA}} \\[2pt]
+{\large\bfseries\textcolor{lnnavy}{1989–2025}} & {\large\bfseries\textcolor{lnnavy}{R\$ 110,6 Mi}} & {\large\bfseries\textcolor{lnnavy}{R\$ 61,6 Mi}} & {\large\bfseries\textcolor{lngolddeep}{70,3 mil ha}} \\
 \bottomrule
 \end{tabularx}\vspace{4pt}
 
@@ -105,9 +105,9 @@ Na distribuição espacial de 2025 (121 municípios com valor positivo), os 5 ma
 \textbf{Série / Indicador} & \textbf{N} & \textbf{Mínimo} & \textbf{Média} & \textbf{Mediana} & \textbf{Desv.Pad.} & \textbf{CV} & \textbf{Máximo} & \textbf{Último} \\
 \midrule
  Valor Total PEVS pós-Real 1995+ (R\$ Mi) & 31 & 6,00 (1998) & 119,55 & 30,95 & 331,53 & 277,3\% & 1.868,25 (2024) & \textbf{110,61} \\
-\rowcolor{jetrow} Valor da Silvicultura 1995+ (R\$ Mi) & 31 & 0,00 (1995) & 85,05 & 0,00 & 324,78 & 381,9\% & 1.809,46 (2024) & \textbf{61,62} \\
+\rowcolor{lnrow} Valor da Silvicultura 1995+ (R\$ Mi) & 31 & 0,00 (1995) & 85,05 & 0,00 & 324,78 & 381,9\% & 1.809,46 (2024) & \textbf{61,62} \\
  Valor da Extração Vegetal 1995+ (R\$ Mi) & 31 & 6,00 (1998) & 34,50 & 30,41 & 25,27 & 73,2\% & 97,90 (2014) & \textbf{48,99} \\
-\rowcolor{jetrow} Área de Florestas Plantadas (Mil ha) & 13 & 70,3 (2025) & 122,6 & 131,5 & 27,3 & 22,3\% & 153,1 (2017) & \textbf{70,3} \\
+\rowcolor{lnrow} Área de Florestas Plantadas (Mil ha) & 13 & 70,3 (2025) & 122,6 & 131,5 & 27,3 & 22,3\% & 153,1 (2017) & \textbf{70,3} \\
 \bottomrule
 \end{tabularx}
 }
@@ -140,17 +140,17 @@ Na distribuição espacial de 2025 (121 municípios com valor positivo), os 5 ma
 \textbf{Ano} & \textbf{Silvic. (R\$ Mi)} & \textbf{Extrat. (R\$ Mi)} & \textbf{Total (R\$ Mi)} & \textbf{Área (mil ha)} & \textbf{Var. \%} \\
 \midrule
 1989 & 0,00 & 167,55 & 167,55 & — & — \\
-\rowcolor{jetrow} 1997 & 0,00 & 6,12 & 6,12 & — & -16,9\% \\
+\rowcolor{lnrow} 1997 & 0,00 & 6,12 & 6,12 & — & -16,9\% \\
 2006 & 0,00 & 23,43 & 23,43 & — & +8,0\% \\
-\rowcolor{jetrow} 2016 & 0,49 & 64,47 & 64,96 & 143,4 & -31,1\% \\
+\rowcolor{lnrow} 2016 & 0,49 & 64,47 & 64,96 & 143,4 & -31,1\% \\
 2017 & 218,05 & 64,76 & 282,81 & 153,1 & +335,4\% \\
-\rowcolor{jetrow} 2018 & 107,12 & 35,91 & 143,03 & 152,1 & -49,4\% \\
+\rowcolor{lnrow} 2018 & 107,12 & 35,91 & 143,03 & 152,1 & -49,4\% \\
 2019 & 184,83 & 27,45 & 212,28 & 139,3 & +48,4\% \\
-\rowcolor{jetrow} 2020 & 23,86 & 60,30 & 84,17 & 131,5 & -60,3\% \\
+\rowcolor{lnrow} 2020 & 23,86 & 60,30 & 84,17 & 131,5 & -60,3\% \\
 2021 & 65,22 & 58,94 & 124,15 & 122,3 & +47,5\% \\
-\rowcolor{jetrow} 2022 & 50,31 & 40,59 & 90,91 & 114,8 & -26,8\% \\
+\rowcolor{lnrow} 2022 & 50,31 & 40,59 & 90,91 & 114,8 & -26,8\% \\
 2023 & 101,18 & 68,07 & 169,25 & 103,6 & +86,2\% \\
-\rowcolor{jetrow} 2024 & 1.809,46 & 58,80 & 1.868,25 & 74,5 & +1.003,9\% \\
+\rowcolor{lnrow} 2024 & 1.809,46 & 58,80 & 1.868,25 & 74,5 & +1.003,9\% \\
 2025 & 61,62 & 48,99 & 110,61 & 70,3 & -94,1\% \\
 \bottomrule
 \end{tabularx}
@@ -167,25 +167,25 @@ Na distribuição espacial de 2025 (121 municípios com valor positivo), os 5 ma
 \textbf{Pos.} & \textbf{Município} & \textbf{Valor PEVS (R\$ Mi)} & \textbf{Part. UF} \\
 \midrule
 1º & São Miguel do Tocantins & 15,54 & 14,00\% \\
-\rowcolor{jetrow} 2º & Crixás do Tocantins & 13,91 & 12,53\% \\
+\rowcolor{lnrow} 2º & Crixás do Tocantins & 13,91 & 12,53\% \\
 3º & Peixe & 9,20 & 8,29\% \\
-\rowcolor{jetrow} 4º & Dueré & 7,28 & 6,56\% \\
+\rowcolor{lnrow} 4º & Dueré & 7,28 & 6,56\% \\
 5º & Tocantinópolis & 5,89 & 5,31\% \\
-\rowcolor{jetrow} 6º & Aliança do Tocantins & 5,33 & 4,80\% \\
+\rowcolor{lnrow} 6º & Aliança do Tocantins & 5,33 & 4,80\% \\
 7º & Novo Acordo & 4,96 & 4,46\% \\
-\rowcolor{jetrow} 8º & Jaú do Tocantins & 4,80 & 4,32\% \\
+\rowcolor{lnrow} 8º & Jaú do Tocantins & 4,80 & 4,32\% \\
 9º & Goiatins & 3,35 & 3,01\% \\
-\rowcolor{jetrow} 10º & Miracema do Tocantins & 2,93 & 2,64\% \\
+\rowcolor{lnrow} 10º & Miracema do Tocantins & 2,93 & 2,64\% \\
 11º & Formoso do Araguaia & 2,43 & 2,19\% \\
-\rowcolor{jetrow} 12º & Brejinho de Nazaré & 1,73 & 1,55\% \\
+\rowcolor{lnrow} 12º & Brejinho de Nazaré & 1,73 & 1,55\% \\
 \bottomrule
 \end{tabularx}
 }
 
 
 \vspace{8pt}
-{\color{jetline}\hrule height 0.5pt}
+{\color{lnline}\hrule height 0.5pt}
 \vspace{4pt}
-{\scriptsize\textcolor{jetgray}{\textbf{Nota Metodológica:} Este relatório compõe o repositório aberto de dados brutos e séries históricas do Jornal Econômico do Tocantins (JET). Todos os indicadores, medidas de tendência central, dispersão e taxas de variação são calculados de forma integralmente automatizada e estritamente descritiva a partir dos registros oficiais divulgados por IBGE — SIDRA (Tabelas 289, 291 e 5930), sem projeções subjetivas ou inferências normativas.}}
+{\scriptsize\textcolor{lngray}{\textbf{Nota Metodológica:} Este relatório compõe o repositório aberto de dados brutos e séries históricas do Lastro Norte. Todos os indicadores, medidas de tendência central, dispersão e taxas de variação são calculados de forma integralmente automatizada e estritamente descritiva a partir dos registros oficiais divulgados por IBGE — SIDRA (Tabelas 289, 291 e 5930), sem projeções subjetivas ou inferências normativas.}}
 
 \end{document}

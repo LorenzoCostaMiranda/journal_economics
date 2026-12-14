@@ -17,14 +17,14 @@
 \usepackage{parskip}
 \usepackage{float}
 
-% Paleta Institucional JET
-\definecolor{jetnavy}{HTML}{0F2537}
-\definecolor{jetgold}{HTML}{C8942B}
-\definecolor{jetgolddeep}{HTML}{9A6C11}
-\definecolor{jetpaper}{HTML}{FAF8F5}
-\definecolor{jetgray}{HTML}{475569}
-\definecolor{jetline}{HTML}{CBD5E1}
-\definecolor{jetrow}{HTML}{F8FAFC}
+% Paleta Institucional Lastro Norte
+\definecolor{lnnavy}{HTML}{0F2537}
+\definecolor{lngold}{HTML}{C8942B}
+\definecolor{lngolddeep}{HTML}{9A6C11}
+\definecolor{lnpaper}{HTML}{FAF8F5}
+\definecolor{lngray}{HTML}{475569}
+\definecolor{lnline}{HTML}{CBD5E1}
+\definecolor{lnrow}{HTML}{F8FAFC}
 
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
@@ -40,19 +40,19 @@
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \headrulewidth\hfill}}
-\renewcommand{\footrule}{\hbox to\headwidth{\color{jetline}\leaders\hrule height \footrulewidth\hfill}}
-\fancyhead[L]{\scriptsize\textcolor{jetgray}{\textbf{JORNAL ECONÔMICO DO TOCANTINS (JET)} $\cdot$ BANCO DE DADOS AGROPECUÁRIO}}
-\fancyhead[R]{\scriptsize\textcolor{jetnavy}{\textbf{PTL — 1º trimestre 1997 a 2º trimestre 2026}}}
-\fancyfoot[L]{\scriptsize\textcolor{jetgray}{Fonte primária: IBGE — SIDRA (Tabela 1086) $\cdot$ Extração automatizada em 13/12/2026}}
-\fancyfoot[R]{\scriptsize\textcolor{jetnavy}{Página \thepage\ de \pageref{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{lnline}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{lnline}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[L]{\scriptsize\textcolor{lngray}{\textbf{LASTRO NORTE} $\cdot$ BANCO DE DADOS AGROPECUÁRIO}}
+\fancyhead[R]{\scriptsize\textcolor{lnnavy}{\textbf{PTL — 1º trimestre 1997 a 2º trimestre 2026}}}
+\fancyfoot[L]{\scriptsize\textcolor{lngray}{Fonte primária: IBGE — SIDRA (Tabela 1086) $\cdot$ Extração automatizada em 13/12/2026}}
+\fancyfoot[R]{\scriptsize\textcolor{lnnavy}{Página \thepage\ de \pageref{LastPage}}}
 
 % Comando de título de seção padronizado (posições fixas em todas as edições)
 \newcommand{\secaodados}[2]{%
   \vspace{8pt}%
-  {\noindent\large\bfseries\textcolor{jetnavy}{#1.\ #2}}\par%
+  {\noindent\large\bfseries\textcolor{lnnavy}{#1.\ #2}}\par%
   \vspace{1pt}%
-  {\color{jetgold}\hrule height 1.1pt}\vspace{5pt}%
+  {\color{lngold}\hrule height 1.1pt}\vspace{5pt}%
 }
 
 \begin{document}
@@ -61,23 +61,23 @@
 % ==============================================================================
 % MASTHEAD PADRONIZADO (ARQUITETURA FIXA)
 % ==============================================================================
-{\color{jetnavy}\hrule height 2.2pt}
+{\color{lnnavy}\hrule height 2.2pt}
 \vspace{1.5pt}
-{\color{jetgold}\hrule height 0.8pt}
+{\color{lngold}\hrule height 0.8pt}
 \vspace{8pt}
 
 \noindent
 \begin{tabularx}{\textwidth}{@{}Y r@{}}
-  {\scriptsize\bfseries\textcolor{jetgolddeep}{CADERNO DE ESTATÍSTICA DESCRITIVA $\cdot$ SÉRIE HISTÓRICA INTEGRAL}} &
-  {\scriptsize\bfseries\textcolor{jetgray}{TOCANTINS (UF 17)}} \\[3pt]
-  {\LARGE\bfseries\textcolor{jetnavy}{PTL — Pesquisa Trimestral do Leite}} &
-  {\footnotesize\textcolor{jetnavy}{\textbf{Nível Estadual (UF)}}}
+  {\scriptsize\bfseries\textcolor{lngolddeep}{CADERNO DE ESTATÍSTICA DESCRITIVA $\cdot$ SÉRIE HISTÓRICA INTEGRAL}} &
+  {\scriptsize\bfseries\textcolor{lngray}{TOCANTINS (UF 17)}} \\[3pt]
+  {\LARGE\bfseries\textcolor{lnnavy}{PTL — Pesquisa Trimestral do Leite}} &
+  {\footnotesize\textcolor{lnnavy}{\textbf{Nível Estadual (UF)}}}
 \end{tabularx}
 
 \vspace{4pt}
-{\noindent\small\textcolor{jetgray}{Fonte: IBGE — SIDRA (Tabela 1086) | Periodicidade: Trimestral | Abrangência: Estadual (Tocantins — sigilo estatístico industrial impede divulgação municipal pelo IBGE)}}
+{\noindent\small\textcolor{lngray}{Fonte: IBGE — SIDRA (Tabela 1086) | Periodicidade: Trimestral | Abrangência: Estadual (Tocantins — sigilo estatístico industrial impede divulgação municipal pelo IBGE)}}
 \vspace{6pt}
-{\color{jetnavy}\hrule height 0.8pt}
+{\color{lnnavy}\hrule height 0.8pt}
 \vspace{8pt}
 
 % ==============================================================================
@@ -85,8 +85,8 @@
 % ==============================================================================
 \noindent\begin{tabularx}{\textwidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
 \toprule
-{\scriptsize\bfseries\textcolor{jetgray}{TRIMESTRES NA SÉRIE}} & {\scriptsize\bfseries\textcolor{jetgray}{ÚLTIMO TRIMESTRE}} & {\scriptsize\bfseries\textcolor{jetgray}{LEITE ADQUIRIDO}} & {\scriptsize\bfseries\textcolor{jetgray}{LATICÍNIOS ATIVOS}} \\[2pt]
-{\large\bfseries\textcolor{jetnavy}{118}} & {\large\bfseries\textcolor{jetnavy}{T2/26}} & {\large\bfseries\textcolor{jetnavy}{23.238,0 mil L}} & {\large\bfseries\textcolor{jetgolddeep}{45 unid.}} \\
+{\scriptsize\bfseries\textcolor{lngray}{TRIMESTRES NA SÉRIE}} & {\scriptsize\bfseries\textcolor{lngray}{ÚLTIMO TRIMESTRE}} & {\scriptsize\bfseries\textcolor{lngray}{LEITE ADQUIRIDO}} & {\scriptsize\bfseries\textcolor{lngray}{LATICÍNIOS ATIVOS}} \\[2pt]
+{\large\bfseries\textcolor{lnnavy}{118}} & {\large\bfseries\textcolor{lnnavy}{T2/26}} & {\large\bfseries\textcolor{lnnavy}{23.238,0 mil L}} & {\large\bfseries\textcolor{lngolddeep}{45 unid.}} \\
 \bottomrule
 \end{tabularx}\vspace{4pt}
 
@@ -105,7 +105,7 @@ No trimestre mais recente (2º trimestre 2026), foram adquiridos \textbf{23.238,
 \textbf{Série / Indicador} & \textbf{N} & \textbf{Mínimo} & \textbf{Média} & \textbf{Mediana} & \textbf{Desv.Pad.} & \textbf{CV} & \textbf{Máximo} & \textbf{Último} \\
 \midrule
  Leite Cru Adquirido Trimestral (Mil L) & 118 & 2.577,0 (T1/97) & 24.830,5 & 27.334,5 & 9.318,4 & 37,5\% & 37.843,0 (T1/20) & \textbf{23.238,0} \\
-\rowcolor{jetrow} Leite Industrializado Trimestral (Mil L) & 118 & 2.570,0 (T1/97) & 24.772,5 & 27.334,5 & 9.334,0 & 37,7\% & 37.843,0 (T1/20) & \textbf{23.238,0} \\
+\rowcolor{lnrow} Leite Industrializado Trimestral (Mil L) & 118 & 2.570,0 (T1/97) & 24.772,5 & 27.334,5 & 9.334,0 & 37,7\% & 37.843,0 (T1/20) & \textbf{23.238,0} \\
  Estabelecimentos Informantes (Unid.) & 118 & 9 (T2/97) & 27 & 30 & 8 & 28,8\% & 45 (T1/26) & \textbf{45} \\
 \bottomrule
 \end{tabularx}
@@ -139,19 +139,19 @@ No trimestre mais recente (2º trimestre 2026), foram adquiridos \textbf{23.238,
 \textbf{Trimestre} & \textbf{Informantes} & \textbf{Leite Adquirido (mil L)} & \textbf{Industrializado (mil L)} & \textbf{Var. YoY} \\
 \midrule
 1º trimestre 1997 & 10 & 2.577,0 & 2.570,0 & — \\
-\rowcolor{jetrow} 2º trimestre 2004 & 29 & 17.765,0 & 17.761,0 & -8,6\% \\
+\rowcolor{lnrow} 2º trimestre 2004 & 29 & 17.765,0 & 17.761,0 & -8,6\% \\
 3º trimestre 2011 & 30 & 26.558,0 & 26.469,0 & -5,4\% \\
-\rowcolor{jetrow} 4º trimestre 2018 & 26 & 31.932,0 & 31.932,0 & +5,7\% \\
+\rowcolor{lnrow} 4º trimestre 2018 & 26 & 31.932,0 & 31.932,0 & +5,7\% \\
 1º trimestre 2024 & 36 & 33.280,0 & 33.222,0 & +9,6\% \\
-\rowcolor{jetrow} 2º trimestre 2024 & 36 & 30.565,0 & 30.565,0 & +8,7\% \\
+\rowcolor{lnrow} 2º trimestre 2024 & 36 & 30.565,0 & 30.565,0 & +8,7\% \\
 3º trimestre 2024 & 35 & 25.155,0 & 25.155,0 & +14,7\% \\
-\rowcolor{jetrow} 4º trimestre 2024 & 36 & 31.196,0 & 31.195,0 & +1,7\% \\
+\rowcolor{lnrow} 4º trimestre 2024 & 36 & 31.196,0 & 31.195,0 & +1,7\% \\
 1º trimestre 2025 & 43 & 33.931,0 & 33.893,0 & +2,0\% \\
-\rowcolor{jetrow} 2º trimestre 2025 & 42 & 32.868,0 & 32.868,0 & +7,5\% \\
+\rowcolor{lnrow} 2º trimestre 2025 & 42 & 32.868,0 & 32.868,0 & +7,5\% \\
 3º trimestre 2025 & 42 & 25.405,0 & 25.405,0 & +1,0\% \\
-\rowcolor{jetrow} 4º trimestre 2025 & 44 & 28.022,0 & 28.022,0 & -10,2\% \\
+\rowcolor{lnrow} 4º trimestre 2025 & 44 & 28.022,0 & 28.022,0 & -10,2\% \\
 1º trimestre 2026 & 45 & 27.317,0 & 27.316,0 & -19,5\% \\
-\rowcolor{jetrow} 2º trimestre 2026 & 45 & 23.238,0 & 23.238,0 & -29,3\% \\
+\rowcolor{lnrow} 2º trimestre 2026 & 45 & 23.238,0 & 23.238,0 & -29,3\% \\
 \bottomrule
 \end{tabularx}
 }
@@ -167,25 +167,25 @@ No trimestre mais recente (2º trimestre 2026), foram adquiridos \textbf{23.238,
 \textbf{Ano} & \textbf{Trim. Apurados} & \textbf{Informantes (méd.)} & \textbf{Adquirido (mil L)} & \textbf{Industrializado (mil L)} \\
 \midrule
 2015 & 4 & 31,5 & 109.053,0 & 109.677,0 \\
-\rowcolor{jetrow} 2016 & 4 & 32,8 & 124.648,0 & 124.620,0 \\
+\rowcolor{lnrow} 2016 & 4 & 32,8 & 124.648,0 & 124.620,0 \\
 2017 & 4 & 33,0 & 131.060,0 & 131.049,0 \\
-\rowcolor{jetrow} 2018 & 4 & 28,0 & 118.904,0 & 118.878,0 \\
+\rowcolor{lnrow} 2018 & 4 & 28,0 & 118.904,0 & 118.878,0 \\
 2019 & 4 & 27,5 & 132.237,0 & 132.237,0 \\
-\rowcolor{jetrow} 2020 & 4 & 28,0 & 130.689,0 & 130.689,0 \\
+\rowcolor{lnrow} 2020 & 4 & 28,0 & 130.689,0 & 130.689,0 \\
 2021 & 4 & 28,2 & 128.975,0 & 128.375,0 \\
-\rowcolor{jetrow} 2022 & 4 & 29,5 & 114.811,0 & 114.436,0 \\
+\rowcolor{lnrow} 2022 & 4 & 29,5 & 114.811,0 & 114.436,0 \\
 2023 & 4 & 29,8 & 111.089,0 & 109.906,0 \\
-\rowcolor{jetrow} 2024 & 4 & 35,8 & 120.196,0 & 120.137,0 \\
+\rowcolor{lnrow} 2024 & 4 & 35,8 & 120.196,0 & 120.137,0 \\
 2025 & 4 & 42,8 & 120.226,0 & 120.188,0 \\
-\rowcolor{jetrow} 2026 & 2 & 45,0 & 50.555,0 & 50.554,0 \\
+\rowcolor{lnrow} 2026 & 2 & 45,0 & 50.555,0 & 50.554,0 \\
 \bottomrule
 \end{tabularx}
 }
 
 
 \vspace{8pt}
-{\color{jetline}\hrule height 0.5pt}
+{\color{lnline}\hrule height 0.5pt}
 \vspace{4pt}
-{\scriptsize\textcolor{jetgray}{\textbf{Nota Metodológica:} Este relatório compõe o repositório aberto de dados brutos e séries históricas do Jornal Econômico do Tocantins (JET). Todos os indicadores, medidas de tendência central, dispersão e taxas de variação são calculados de forma integralmente automatizada e estritamente descritiva a partir dos registros oficiais divulgados por IBGE — SIDRA (Tabela 1086), sem projeções subjetivas ou inferências normativas.}}
+{\scriptsize\textcolor{lngray}{\textbf{Nota Metodológica:} Este relatório compõe o repositório aberto de dados brutos e séries históricas do Lastro Norte. Todos os indicadores, medidas de tendência central, dispersão e taxas de variação são calculados de forma integralmente automatizada e estritamente descritiva a partir dos registros oficiais divulgados por IBGE — SIDRA (Tabela 1086), sem projeções subjetivas ou inferências normativas.}}
 
 \end{document}

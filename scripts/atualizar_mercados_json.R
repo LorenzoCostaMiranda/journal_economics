@@ -1,5 +1,5 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — FINANÇAS NACIONAIS (PAINEL TOCANTINS)
+# LASTRO NORTE — FINANÇAS NACIONAIS (PAINEL TOCANTINS)
 # Script: scripts/atualizar_mercados_json.R
 # Objetivo:
 #   Coletar cotações reais, indicadores de juros e inflação, câmbios (Dólar,
@@ -26,7 +26,7 @@ fetch_json_safe <- function(url, timeout_sec = 12) {
       followlocation = TRUE,
       timeout = timeout_sec,
       ssl_verifypeer = FALSE,
-      useragent = "Mozilla/5.0 (compatible; JET-FinancasNacionais/2.0)"
+      useragent = "Mozilla/5.0 (compatible; LN-FinancasNacionais/2.0)"
     )
     res <- curl::curl_fetch_memory(url, handle = h)
     if (res$status_code >= 200 && res$status_code < 300) {

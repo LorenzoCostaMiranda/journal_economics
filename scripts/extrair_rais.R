@@ -1,5 +1,5 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS
+# LASTRO NORTE
 # Script: scripts/extrair_rais.R
 # Objetivo:
 #   1. Consultar automaticamente o repositório oficial de Microdados da RAIS

@@ -1,10 +1,10 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — NÚCLEO DE INTELIGÊNCIA AGROPECUÁRIA
+# LASTRO NORTE — NÚCLEO DE INTELIGÊNCIA AGROPECUÁRIA
 # Script: scripts/extrair_banco_pesquisas_agro.R
 # Objetivo:
 #   Extrair de forma INCREMENTAL (desde o 1º ano disponível para o Tocantins
 #   até o período mais recente divulgado) todas as 8 pesquisas oficiais do
-#   Banco de Dados Agropecuário do JET, armazenando em .rds compactado ("xz")
+#   Banco de Dados Agropecuário do Lastro Norte, armazenando em .rds compactado ("xz")
 #   em 'banco_dados/rds/<pesquisa>_tocantins.rds':
 #     1. PAM        — Produção Agrícola Municipal (IBGE SIDRA 5457: UF + Mun, 1989+)
 #     2. PPM        — Pesquisa da Pecuária Municipal (IBGE SIDRA 3939, 74, 94, 3940: UF + Mun, 1989+)
@@ -44,7 +44,7 @@ http_get_utf8 <- function(url, timeout_sec = 45, retries = 3) {
         followlocation = TRUE,
         timeout = timeout_sec,
         ssl_verifypeer = FALSE,
-        useragent = "Mozilla/5.0 (JET-Agro-Pipeline/2.0)"
+        useragent = "Mozilla/5.0 (LN-Agro-Pipeline/2.0)"
       )
       r <- curl::curl_fetch_memory(url, handle = h)
       if (r$status_code >= 200 && r$status_code < 300 && length(r$content) > 0) {
@@ -107,7 +107,7 @@ fetch_sidra_lote_paralelo <- function(urls_api, pool_conns = 4, manter_zeros = F
       u <- full_urls[k]
       idx_local <- as.character(k)
       h <- curl::new_handle(followlocation = TRUE, timeout = 90, ssl_verifypeer = FALSE,
-                            useragent = "Mozilla/5.0 (JET-Agro-Pipeline/2.0)")
+                            useragent = "Mozilla/5.0 (LN-Agro-Pipeline/2.0)")
       curl::curl_fetch_multi(
         u,
         done = (function(key) {
@@ -1002,7 +1002,7 @@ post_comex_mdic <- function(body_list, endpoint = "https://api-comexstat.mdic.go
     Sys.sleep(pause_sec)
     res <- tryCatch({
       h <- curl::new_handle(ssl_verifypeer = FALSE, timeout = 90,
-                            useragent = "Mozilla/5.0 (JET-Agro-Comex/2.0)")
+                            useragent = "Mozilla/5.0 (LN-Agro-Comex/2.0)")
       curl::handle_setheaders(h, "Content-Type" = "application/json", "Accept" = "application/json")
       curl::handle_setopt(h, postfields = jsonlite::toJSON(body_list, auto_unbox = TRUE))
       r <- curl::curl_fetch_memory(endpoint, handle = h)
@@ -1198,7 +1198,7 @@ extrair_comex_agro_historico <- function(forcar = FALSE) {
 # ==============================================================================
 executar_extracao_banco_agro <- function(forcar = FALSE) {
   cat("======================================================================\n")
-  cat(" EXTRATOR INCREMENTAL — ACERVO HISTÓRICO DAS 9 PESQUISAS AGRO (JET)\n")
+  cat(" EXTRATOR INCREMENTAL — ACERVO HISTÓRICO DAS 9 PESQUISAS AGRO (Lastro Norte)\n")
   cat("======================================================================\n")
   res <- list(
     pam        = extrair_pam_historico(forcar),

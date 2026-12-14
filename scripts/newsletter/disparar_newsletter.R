@@ -1,5 +1,5 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS (JET) — MOTOR DE NEWSLETTER AUTOMÁTICA (BREVO)
+# LASTRO NORTE — MOTOR DE NEWSLETTER AUTOMÁTICA (BREVO)
 # Envia e-mails editoriais automáticos para assinantes ativos na Supabase:
 #   1. Novas matérias publicadas no Feed (feed/publicacoes.json)
 #   2. Novos Boletins gratuitos FLASH_*.pdf e ZOOM_*.pdf (NUNCA envia FORECAST)
@@ -81,7 +81,7 @@ extrair_resumo_post <- function(post, max_chars = 340L) {
   if (!nzchar(txt)) txt <- nl_strip_html(post$subtitulo)
   if (!nzchar(txt)) {
     tit <- nl_strip_html(post$titulo)
-    txt <- if (nzchar(tit)) paste0("Confira na íntegra a nova publicação no Jornal Econômico do Tocantins: ", tit, ".") else "Confira a nova publicação no Feed Analítico do JET."
+    txt <- if (nzchar(tit)) paste0("Confira na íntegra a nova publicação no Lastro Norte: ", tit, ".") else "Confira a nova publicação no Feed Analítico do Lastro Norte."
   }
   if (nchar(txt) > max_chars) {
     corte <- substr(txt, 1L, max_chars)
@@ -126,8 +126,8 @@ montar_html_email <- function(kicker, titulo, subtitulo, corpo_texto, cta_label,
     '<tr><td align="center">',
     '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:610px;background-color:#ffffff;border-radius:10px;border:1px solid #cbd5e1;overflow:hidden;">',
     '<tr><td style="background-color:#0f2537;padding:18px 28px;border-bottom:3px solid #c89b3c;">',
-    '<span style="display:inline-block;padding:3px 8px;border:1px solid #c89b3c;border-radius:4px;color:#c89b3c;font-family:Georgia,serif;font-weight:700;font-size:12px;letter-spacing:0.6px;margin-right:8px;">JET</span>',
-    '<span style="color:#ffffff;font-family:Georgia,serif;font-size:16px;font-weight:700;vertical-align:middle;">Jornal Econômico do Tocantins</span>',
+    '<span style="display:inline-block;padding:3px 8px;border:1px solid #c89b3c;border-radius:4px;color:#c89b3c;font-family:Georgia,serif;font-weight:700;font-size:12px;letter-spacing:0.6px;margin-right:8px;">LN</span>',
+    '<span style="color:#ffffff;font-family:Georgia,serif;font-size:16px;font-weight:700;vertical-align:middle;">Lastro Norte</span>',
     '</td></tr>',
     '<tr><td style="padding:24px 28px 12px 28px;">',
     sprintf('<p style="margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#9a6c11;">%s</p>', nl_esc_html(kicker)),
@@ -145,7 +145,7 @@ montar_html_email <- function(kicker, titulo, subtitulo, corpo_texto, cta_label,
     ),
     '</td></tr>',
     '<tr><td style="background-color:#f8fafc;padding:16px 28px;border-top:1px solid #e2e8f0;font-size:12px;line-height:1.55;color:#64748b;">',
-    'Você recebeu este e-mail porque optou por acompanhar as publicações do <strong>Jornal Econômico do Tocantins (JET)</strong>.<br>',
+    'Você recebeu este e-mail porque optou por acompanhar as publicações do <strong>Lastro Norte</strong>.<br>',
     sprintf('<a href="%s" style="color:#0f2537;font-weight:700;text-decoration:underline;">Gerenciar preferências ou cancelar inscrição com 1 clique</a>', nl_esc_html(pref_url)),
     '</td></tr>',
     '</table></td></tr></table></body></html>'
@@ -224,7 +224,7 @@ buscar_assinantes <- function(filtro_coluna = NULL, email_teste = "") {
   if (nzchar(et)) {
     return(list(list(
       email = et,
-      name = "Teste JET",
+      name = "Teste Lastro Norte",
       manage_token = "00000000-0000-0000-0000-000000000000"
     )))
   }
@@ -279,8 +279,8 @@ processar_boas_vindas <- function(site_url, dry_run, sender_email, sender_name, 
     )
     html <- montar_html_email(
       kicker = "Assinatura Confirmada",
-      titulo = "Bem-vindo(a) às edições por e-mail do JET",
-      subtitulo = paste0("Você receberá automaticamente: ", if (nzchar(prefs_txt)) prefs_txt else "Atualizações JET", "."),
+      titulo = "Bem-vindo(a) às edições por e-mail do Lastro Norte",
+      subtitulo = paste0("Você receberá automaticamente: ", if (nzchar(prefs_txt)) prefs_txt else "Atualizações Lastro Norte", "."),
       corpo_texto = "Seu endereço foi cadastrado com sucesso. Sempre que uma nova análise for publicada no Feed ou sair um novo boletim FLASH/ZOOM em PDF, enviaremos um resumo direto para sua caixa de entrada — sem necessidade de senha ou checagem diária.",
       cta_label = "Explorar o Feed Analítico →",
       cta_url = paste0(site_url, "/news.html?utm_source=welcome"),
@@ -290,7 +290,7 @@ processar_boas_vindas <- function(site_url, dry_run, sender_email, sender_name, 
     if (dry_run) {
       cat(sprintf("[DRY-RUN WELCOME] Enviaria boas-vindas para %s\n", rec$email))
     } else {
-      resp <- brevo_send_email(rec$email, rec$name, "Bem-vindo(a) ao Jornal Econômico do Tocantins (JET)", html, sender_email, sender_name, api_key)
+      resp <- brevo_send_email(rec$email, rec$name, "Bem-vindo(a) ao Lastro Norte", html, sender_email, sender_name, api_key)
       if (resp$ok) {
         supa_request("PATCH", paste0("subscribers?id=eq.", rec$id), body = list(welcome_sent_at = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")))
       }
@@ -350,14 +350,14 @@ processar_feed <- function(site_url, dry_run, email_teste, baseline_only, sender
     img_url <- montar_url_imagem_publica(p$capa_url, site_url)
     cta_url <- sprintf("%s/news.html?utm_source=newsletter#artigo-%s", site_url, p$id)
     meta_txt <- paste(c(p$data_extenso %||% p$data_iso, if (!is.null(p$autor) && nzchar(p$autor)) paste("Por", p$autor) else NULL), collapse = " · ")
-    assunto <- sprintf("JET Feed · %s", p$titulo)
+    assunto <- sprintf("Lastro Norte Feed · %s", p$titulo)
 
     res <- disparar_para_lista(destinatarios, function(rec) {
       pref_url <- sprintf("%s/preferencias.html?token=%s", site_url, rec$manage_token)
       list(
         subject = assunto,
         html = montar_html_email(
-          kicker = paste0("Feed Analítico JET · ", p$tema %||% "Economia Regional"),
+          kicker = paste0("Feed Analítico Lastro Norte · ", p$tema %||% "Economia Regional"),
           titulo = p$titulo,
           subtitulo = p$subtitulo %||% "",
           corpo_texto = resumo,
@@ -424,7 +424,7 @@ processar_boletins <- function(site_url, dry_run, email_teste, baseline_only, se
     } else {
       "Relatório estrutural completo em PDF Widescreen 16:9 integrando PAM, PPM, PEVS, Comex Anual, RAIS/CAGED e CNPJ Rural."
     }
-    assunto <- sprintf("JET · %s Atualizado (%s)", serie, format(Sys.Date(), "%d/%m/%Y"))
+    assunto <- sprintf("Lastro Norte · %s Atualizado (%s)", serie, format(Sys.Date(), "%d/%m/%Y"))
     cta_url <- sprintf("%s/boletins.html?utm_source=newsletter", site_url)
 
     res <- disparar_para_lista(destinatarios, function(rec) {
@@ -432,10 +432,10 @@ processar_boletins <- function(site_url, dry_run, email_teste, baseline_only, se
       list(
         subject = assunto,
         html = montar_html_email(
-          kicker = paste0("Estante Oficial JET · ", serie),
+          kicker = paste0("Estante Oficial Lastro Norte · ", serie),
           titulo = titulo,
           subtitulo = subtitulo,
-          corpo_texto = "A nova edição já está disponível na estante de Boletins Executivos do Jornal Econômico do Tocantins para leitura no navegador ou download direto em PDF.",
+          corpo_texto = "A nova edição já está disponível na estante de Boletins Executivos do Lastro Norte para leitura no navegador ou download direto em PDF.",
           cta_label = "Ler ou Baixar Boletim (PDF) →",
           cta_url = cta_url,
           pref_url = pref_url,
@@ -458,12 +458,12 @@ main_newsletter <- function() {
   supa_key    <- trimws(Sys.getenv("SUPABASE_SERVICE_ROLE_KEY", ""))
   brevo_key   <- trimws(Sys.getenv("BREVO_API_KEY", ""))
   sender_mail <- trimws(Sys.getenv("BREVO_SENDER_EMAIL", ""))
-  sender_name <- trimws(Sys.getenv("BREVO_SENDER_NAME", "")) %||% "Jornal Econômico do Tocantins (JET)"
-  site_url    <- sub("/+$", "", trimws(Sys.getenv("JET_SITE_URL", "")) %||% "https://lorenzocostamiranda.github.io/journal_economics")
-  modo        <- tolower(trimws(Sys.getenv("JET_NL_MODO", "")) %||% "auto")
-  dry_run     <- identical(tolower(trimws(Sys.getenv("JET_NL_DRY_RUN", "")) %||% "false"), "true")
-  email_teste <- trimws(Sys.getenv("JET_NL_EMAIL_TESTE", ""))
-  evt_name    <- tolower(trimws(Sys.getenv("JET_NL_EVENT_NAME", "")))
+  sender_name <- trimws(Sys.getenv("BREVO_SENDER_NAME", "")) %||% "Lastro Norte"
+  site_url    <- sub("/+$", "", trimws(Sys.getenv("LN_SITE_URL", "")) %||% "https://lorenzocostamiranda.github.io/journal_economics")
+  modo        <- tolower(trimws(Sys.getenv("LN_NL_MODO", "")) %||% "auto")
+  dry_run     <- identical(tolower(trimws(Sys.getenv("LN_NL_DRY_RUN", "")) %||% "false"), "true")
+  email_teste <- trimws(Sys.getenv("LN_NL_EMAIL_TESTE", ""))
+  evt_name    <- tolower(trimws(Sys.getenv("LN_NL_EVENT_NAME", "")))
 
   cat(sprintf("[NL] Iniciando motor: modo='%s', evento='%s', dry_run=%s\n", modo, evt_name, dry_run))
 
@@ -490,6 +490,6 @@ main_newsletter <- function() {
   }
 }
 
-if (!identical(Sys.getenv("JET_NL_TESTING"), "true")) {
+if (!identical(Sys.getenv("LN_NL_TESTING"), "true")) {
   main_newsletter()
 }

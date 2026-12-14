@@ -1,5 +1,5 @@
 # ==============================================================================
-# JORNAL ECONÔMICO DO TOCANTINS
+# LASTRO NORTE
 # Script: scripts/extrair_novo_caged.R
 # Objetivo:
 #   1. Consultar automaticamente o repositório oficial de Microdados do Novo CAGED

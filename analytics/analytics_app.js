@@ -1,12 +1,12 @@
 /* ==============================================================================
-   JET ANALYTICS & AUDIÊNCIA — MÓDULO INTEGRADO AO JET FEED STUDIO
+   LASTRO NORTE ANALYTICS & AUDIÊNCIA — MÓDULO INTEGRADO AO LASTRO NORTE STUDIO
    Compartilha automaticamente o token único salvo no Studio quando configurado,
    ou aceita token próprio / Modo Demonstração dentro da aba 3.
    ============================================================================== */
 (function (global) {
   "use strict";
 
-  const STORAGE_KEY = "jet_analytics_auth_v1";
+  const STORAGE_KEY = "ln_analytics_auth_v1";
 
   let state = {
     granularity: "day",
@@ -37,10 +37,10 @@
   // Reaproveita automaticamente o token já informado no Studio (acesso com 1 token único)
   function getStudioToken() {
     try {
-      if (global.JETStudioStorage && typeof global.JETStudioStorage.getConfig === "function") {
-        return (global.JETStudioStorage.getConfig().token || "").trim();
+      if (global.LNStudioStorage && typeof global.LNStudioStorage.getConfig === "function") {
+        return (global.LNStudioStorage.getConfig().token || "").trim();
       }
-      const raw = localStorage.getItem("jet_feed_studio_config_v1");
+      const raw = localStorage.getItem("ln_feed_studio_config_v1");
       if (raw) return (JSON.parse(raw).token || "").trim();
     } catch (_) {}
     return "";
@@ -48,7 +48,7 @@
 
   function resolveBackendConfig() {
     const stored = getStoredAuth();
-    const pub = global.JET_PLATFORM_CONFIG || {};
+    const pub = global.LN_PLATFORM_CONFIG || {};
     const studioTok = getStudioToken();
     return {
       supabaseUrl: (stored.supabaseUrl || pub.supabaseUrl || "").trim().replace(/\/+$/, ""),
@@ -225,9 +225,9 @@
         { source_label: "instagram.com", views: 380, visitors: 295 }
       ],
       dispatches: [
-        { content_type: "feed", subject: "JET Feed · Sucessão Soja-Milho 2ª Safra Eleva Produção do Tocantins", recipients_count: 482, sent_ok: 480, sent_fail: 2, sent_at: "2026-11-30T14:22:00Z" },
-        { content_type: "boletim_flash", subject: "JET · Boletim FLASH Atualizado (28/11/2026)", recipients_count: 438, sent_ok: 437, sent_fail: 1, sent_at: "2026-11-28T18:05:00Z" },
-        { content_type: "boletim_zoom", subject: "JET · Boletim ZOOM Atualizado (24/11/2026)", recipients_count: 421, sent_ok: 421, sent_fail: 0, sent_at: "2026-11-24T15:10:00Z" }
+        { content_type: "feed", subject: "Lastro Norte Feed · Sucessão Soja-Milho 2ª Safra Eleva Produção do Tocantins", recipients_count: 482, sent_ok: 480, sent_fail: 2, sent_at: "2026-11-30T14:22:00Z" },
+        { content_type: "boletim_flash", subject: "Lastro Norte · Boletim FLASH Atualizado (28/11/2026)", recipients_count: 438, sent_ok: 437, sent_fail: 1, sent_at: "2026-11-28T18:05:00Z" },
+        { content_type: "boletim_zoom", subject: "Lastro Norte · Boletim ZOOM Atualizado (24/11/2026)", recipients_count: 421, sent_ok: 421, sent_fail: 0, sent_at: "2026-11-24T15:10:00Z" }
       ]
     };
   }
@@ -548,7 +548,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "assinantes_jet_" + new Date().toISOString().slice(0, 10) + ".csv";
+      a.download = "assinantes_lastro_norte_" + new Date().toISOString().slice(0, 10) + ".csv";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -660,7 +660,7 @@
     }
   }
 
-  global.JETAnalyticsPanel = {
+  global.LNAnalyticsPanel = {
     init: initPanel,
     onTabActivated: onTabActivated,
     refresh: loadLiveDashboard

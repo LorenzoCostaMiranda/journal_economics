@@ -1,5 +1,5 @@
 # ==============================================================================
-# JET FEED STUDIO — SERVIDOR LOCAL UNIFICADO DA REDAÇÃO (R httpuv + GIT SYNC)
+# LASTRO NORTE STUDIO — SERVIDOR LOCAL UNIFICADO DA REDAÇÃO (R httpuv + GIT SYNC)
 # Porta padrão: http://127.0.0.1:4321/studio/
 # Diretório único do projeto: D:/Journal
 # ==============================================================================
@@ -93,8 +93,8 @@ executar_git_sync <- function(msg) {
   add_st  <- attr(add_out, "status") %||% 0L
 
   # Usa arquivo temporário UTF-8 (-F) porque system2 no Windows não escapa aspas/espaços em -m
-  msg_clean <- trimws(as.character(msg %||% "feat(feed): atualizacao via JET Feed Studio"))
-  if (!nzchar(msg_clean)) msg_clean <- "feat(feed): atualizacao via JET Feed Studio"
+  msg_clean <- trimws(as.character(msg %||% "feat(feed): atualizacao via Lastro Norte Studio"))
+  if (!nzchar(msg_clean)) msg_clean <- "feat(feed): atualizacao via Lastro Norte Studio"
   tmp_msg <- tempfile(fileext = ".txt")
   on.exit(unlink(tmp_msg), add = TRUE)
   writeBin(charToRaw(enc2utf8(msg_clean)), tmp_msg)
@@ -104,12 +104,12 @@ executar_git_sync <- function(msg) {
   c_out <- character(0)
   if (!identical(as.integer(diff_st), 0L)) {
     # R no Windows define HOME=Documents e o git perde ~/.gitconfig; injeta identidade local segura no commit
-    c_out <- system2("git", c("-c", shQuote("user.name=JET Feed Studio"), "-c", shQuote("user.email=redacao@jet.local"), "commit", "-F", shQuote(tmp_msg)), stdout = TRUE, stderr = TRUE)
+    c_out <- system2("git", c("-c", shQuote("user.name=Lastro Norte Studio"), "-c", shQuote("user.email=redacao@lastro-norte.local"), "commit", "-F", shQuote(tmp_msg)), stdout = TRUE, stderr = TRUE)
     c_st <- attr(c_out, "status") %||% 0L
     commit_ok <- identical(as.integer(c_st), 0L)
   }
 
-  rb_out <- system2("git", c("-c", shQuote("user.name=JET Feed Studio"), "-c", shQuote("user.email=redacao@jet.local"), "pull", "--rebase", "--autostash", "origin", "main"), stdout = TRUE, stderr = TRUE)
+  rb_out <- system2("git", c("-c", shQuote("user.name=Lastro Norte Studio"), "-c", shQuote("user.email=redacao@lastro-norte.local"), "pull", "--rebase", "--autostash", "origin", "main"), stdout = TRUE, stderr = TRUE)
   rb_st  <- attr(rb_out, "status") %||% 0L
 
   p_out <- system2("git", c("push", "origin", "main"), stdout = TRUE, stderr = TRUE)
@@ -193,7 +193,7 @@ app <- list(
         gravar_json_seguro(PUB_JSON, payload$publicacoes %||% list())
         git_res <- NULL
         if (isTRUE(payload$gitPush)) {
-          git_res <- executar_git_sync(payload$commitMsg %||% "feat(feed): publica materia via JET Feed Studio")
+          git_res <- executar_git_sync(payload$commitMsg %||% "feat(feed): publica materia via Lastro Norte Studio")
         }
         json_resp(list(ok = TRUE, pushed = isTRUE(payload$gitPush), git = git_res))
       }, error = function(e) json_resp(list(ok = FALSE, error = conditionMessage(e)), 500L))
@@ -220,7 +220,7 @@ args_cmd <- commandArgs(trailingOnly = TRUE)
 port_num <- if (length(args_cmd) >= 1 && grepl("^[0-9]+$", args_cmd[1])) as.integer(args_cmd[1]) else 4321L
 
 cat("======================================================================\n")
-cat(" JET FEED STUDIO — SERVIDOR LOCAL UNIFICADO INICIADO (D:/Journal)\n")
+cat(" LASTRO NORTE STUDIO — SERVIDOR LOCAL UNIFICADO INICIADO (D:/Journal)\n")
 cat(sprintf(" Studio Privado: http://127.0.0.1:%d/studio/\n", port_num))
 cat(sprintf(" Site Público:   http://127.0.0.1:%d/news.html\n", port_num))
 cat(" Pressione Ctrl+C nesta janela apenas quando terminar de publicar.\n")

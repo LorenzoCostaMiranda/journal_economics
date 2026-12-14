@@ -1,15 +1,15 @@
 # ==============================================================================
-# TESTES UNITÁRIOS — MOTOR DE NEWSLETTER AUTOMÁTICA JET (BREVO)
+# TESTES UNITÁRIOS — MOTOR DE NEWSLETTER AUTOMÁTICA LASTRO NORTE (BREVO)
 # ==============================================================================
 
-Sys.setenv(JET_NL_TESTING = "true")
+Sys.setenv(LN_NL_TESTING = "true")
 source("scripts/newsletter/disparar_newsletter.R", encoding = "UTF-8")
 
 assert_true <- function(cond, msg) {
   if (!isTRUE(cond)) stop(paste("FALHA NO TESTE:", msg), call. = FALSE)
 }
 
-cat("=== RODANDO TESTES UNITÁRIOS DE NEWSLETTER JET ===\n")
+cat("=== RODANDO TESTES UNITÁRIOS DE NEWSLETTER Lastro Norte ===\n")
 
 # 1. Regra de negócio: NUNCA incluir FORECAST nos boletins gratuitos (apenas FLASH e ZOOM)
 pdfs_teste <- c(
@@ -44,7 +44,7 @@ if (file.exists("feed/publicacoes.json")) {
 
 # 3. Construção de HTML de e-mail com escaping + link LGPD + imagem pública
 html <- montar_html_email(
-  kicker = "Feed Analítico JET",
+  kicker = "Feed Analítico Lastro Norte",
   titulo = "Safra <Recorde> & Exportações \"TO\"",
   subtitulo = "Subtítulo analítico",
   corpo_texto = "Corpo resumido da matéria.",
@@ -52,7 +52,7 @@ html <- montar_html_email(
   cta_url = "https://lorenzocostamiranda.github.io/journal_economics/news.html#artigo-1",
   pref_url = "https://lorenzocostamiranda.github.io/journal_economics/preferencias.html?token=abc-123",
   img_url = montar_url_imagem_publica("feed/imagens/soja_colheita_to.jpg", "https://lorenzocostamiranda.github.io/journal_economics"),
-  meta_info = "30 de Novembro de 2026 · Por Equipe JET",
+  meta_info = "30 de Novembro de 2026 · Por Equipe Lastro Norte",
   nome_leitor = "Maria <Teste>"
 )
 assert_true(grepl("Safra &lt;Recorde&gt; &amp; Exportações &quot;TO&quot;", html, fixed = TRUE), "Título deve escapar HTML corretamente.")
@@ -63,8 +63,8 @@ cat("[OK] Geração e segurança do template HTML editorial\n")
 
 # 4. Fallback de variáveis vazias (ex.: GitHub Actions push/schedule onde inputs.modo vem "")
 modo_vazio <- tolower(trimws("")) %||% "auto"
-sender_vazio <- trimws("") %||% "Jornal Econômico do Tocantins (JET)"
-assert_true(identical(modo_vazio, "auto"), "JET_NL_MODO vazio deve assumir 'auto'.")
+sender_vazio <- trimws("") %||% "Lastro Norte"
+assert_true(identical(modo_vazio, "auto"), "LN_NL_MODO vazio deve assumir 'auto'.")
 assert_true(nzchar(sender_vazio), "BREVO_SENDER_NAME vazio deve assumir nome padrão.")
 cat("[OK] Fallback de variáveis de ambiente vazias no GitHub Actions\n")
 

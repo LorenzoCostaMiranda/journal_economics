@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>JET Feed Studio — Ambiente Privado de Redação &amp; CMS</title>
+  <title>Lastro Norte Studio — Ambiente Privado de Redação &amp; CMS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;0,6..72,800;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-  <link rel="stylesheet" href="../feed/jet_feed_styles.css" />
+  <link rel="stylesheet" href="../feed/ln_feed_styles.css" />
   <link rel="stylesheet" href="studio.css" />
   <link rel="stylesheet" href="../analytics/analytics.css" />
 </head>
@@ -16,9 +16,9 @@
   <!-- BARRA SUPERIOR DO STUDIO -->
   <header class="st-topbar">
     <div class="st-brand">
-      <span class="st-monogram">JET</span>
+      <span class="st-monogram">LN</span>
       <div class="st-brand-txt">
-        <strong>JET Feed Studio</strong>
+        <strong>Lastro Norte Studio</strong>
         <span>Redação Visual &amp; Gerenciador Editorial (Uso Interno)</span>
       </div>
     </div>
@@ -66,8 +66,8 @@
       <div class="st-wb-group">
         <span style="font-size:0.69rem;color:#64748b;font-weight:700;margin-right:3px;">Cor:</span>
         <button type="button" class="st-color-dot" data-color="#1e293b" style="background:#1e293b;" title="Cinza Escuro Padrão"></button>
-        <button type="button" class="st-color-dot" data-color="#0f2537" style="background:#0f2537;" title="Azul-Marinho JET"></button>
-        <button type="button" class="st-color-dot" data-color="#9a6c11" style="background:#9a6c11;" title="Dourado JET"></button>
+        <button type="button" class="st-color-dot" data-color="#0f2537" style="background:#0f2537;" title="Azul-Marinho Lastro Norte"></button>
+        <button type="button" class="st-color-dot" data-color="#9a6c11" style="background:#9a6c11;" title="Dourado Lastro Norte"></button>
         <button type="button" class="st-color-dot" data-color="#15803d" style="background:#15803d;" title="Verde Alta"></button>
         <button type="button" class="st-color-dot" data-color="#b91c1c" style="background:#b91c1c;" title="Vermelho Baixa"></button>
       </div>
@@ -146,7 +146,7 @@
             </div>
             <div class="st-fg" style="grid-column: span 2;">
               <label for="core-cargo">Cargo / Crédito</label>
-              <input type="text" id="core-cargo" class="st-input" placeholder="Economista JET" />
+              <input type="text" id="core-cargo" class="st-input" placeholder="Economista Lastro Norte" />
             </div>
 
             <div class="st-fg st-hidden" id="core-autor-custom-wrap" style="grid-column: span 12;">
@@ -296,7 +296,7 @@
 
     <div class="an-lock-wrap" id="an-lock-wrap">
       <div class="an-lock-card">
-        <span class="an-kicker">Acesso Protegido da Equipe JET</span>
+        <span class="an-kicker">Acesso Protegido da Equipe Lastro Norte</span>
         <h3>Desbloquear Métricas &amp; Base de E-mails</h3>
         <p class="an-modal-desc">Informe o <strong>Token da Equipe</strong> (se já informou no acesso do Studio online e configurou o mesmo hash na Supabase, ele será aproveitado automaticamente). Enquanto ainda não conecta a Supabase, use o Modo Demonstração abaixo.</p>
 
@@ -307,7 +307,7 @@
           </label>
 
           <details class="an-adv-details">
-            <summary>Configuração da Supabase (preenchido automaticamente se definido em jet_platform_config.js)</summary>
+            <summary>Configuração da Supabase (preenchido automaticamente se definido em ln_platform_config.js)</summary>
             <label class="an-field" style="margin-top:10px;">
               <span>Supabase Project URL</span>
               <input type="url" id="in-supa-url" placeholder="https://xxxxx.supabase.co" />
@@ -514,11 +514,11 @@
   <div class="st-modal-backdrop" id="modal-auth">
     <div class="st-modal" style="max-width:540px;">
       <div class="st-modal-head">
-        <h3>Acesso Restrito — JET Feed Studio</h3>
+        <h3>Acesso Restrito — Lastro Norte Studio</h3>
       </div>
       <div class="st-modal-body" style="display:flex;flex-direction:column;gap:12px;">
         <p style="margin:0;font-size:0.84rem;color:#475569;line-height:1.5;">
-          Ambiente exclusivo da equipe editorial para criação e publicação de feeds no site oficial do <strong>Jornal Econômico do Tocantins</strong>.
+          Ambiente exclusivo da equipe editorial para criação e publicação de feeds no site oficial do <strong>Lastro Norte</strong>.
         </p>
         <div id="auth-local-banner" class="st-hidden" style="background:#dcfce7;border:1px solid #86efac;color:#166534;padding:10px 12px;border-radius:6px;font-size:0.82rem;font-weight:600;">
           Servidor Local da Redação detectado em <code>127.0.0.1</code> — pronto para criar, salvar rascunhos e publicar direto em <code>D:/Journal</code>.
@@ -651,7 +651,7 @@
   <div class="st-modal-backdrop st-hidden" id="modal-gallery">
     <div class="st-modal" style="max-width:820px;">
       <div class="st-modal-head">
-        <h3>Selecionar Imagem (Computador ou Acervo JET)</h3>
+        <h3>Selecionar Imagem (Computador ou Acervo Lastro Norte)</h3>
         <button type="button" class="st-btn st-btn-ghost st-btn-sm" id="btn-close-gallery">Fechar ✕</button>
       </div>
       <div class="st-modal-body" style="display:flex;flex-direction:column;gap:14px;">
@@ -686,8 +686,8 @@
   <input type="file" id="hidden-block-img-input" accept="image/*" class="st-hidden" />
   <div id="st-toast-box"></div>
 
-  <script src="../feed/jet_feed_renderer.js"></script>
-  <script src="../assets/jet_platform_config.js"></script>
+  <script src="../feed/ln_feed_renderer.js"></script>
+  <script src="../assets/ln_platform_config.js"></script>
   <script src="studio_storage.js"></script>
   <script src="../analytics/analytics_app.js"></script>
   <script src="studio_app.js"></script>

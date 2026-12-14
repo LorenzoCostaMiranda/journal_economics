@@ -4,7 +4,7 @@ DATA_ISO: 2026-11-26
 EDITORIA: PECUÁRIA, LEITE & AVICULTURA • PPM / ABATE / PTL / POG
 PESQUISA: Pecuária & Proteína
 AUTOR: Tarcisio Iago & Lorenzo Costa
-CARGO_AUTOR: Economistas JET
+CARGO_AUTOR: Economistas Lastro Norte
 TITULO: Rebanho Bovino Atinge 11,53 Milhões de Cabeças e Cadeia de Proteína Integra Carne, Leite e Ovos
 SUBTITULO: Dados combinados da PPM, Abate Frigorífico, Leite Industrial (PTL) e Ovos Comerciais (POG) revelam maior conversão de grãos em proteína animal dentro do Estado.
 IMAGEM_PRINCIPAL: feed/imagens/pecuaria_bovinos_to.jpg
