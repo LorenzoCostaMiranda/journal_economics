@@ -31,9 +31,11 @@ assert_true(eh_dia_util_semana(feriado_natal), "Feriado em dia de semana deve ro
 assert_true(!eh_dia_util_semana(sab), "Sabado nao deve rodar")
 assert_true(!eh_dia_util_semana(dom), "Domingo nao deve rodar")
 
-# 2. Detecção de turno e chaves anti-duplicação
-assert_eq(detectar_turno(as.POSIXct("2026-12-07 10:02:00", tz = "America/Sao_Paulo")), "manha", "Turno manha 10h")
-assert_eq(detectar_turno(as.POSIXct("2026-12-07 17:01:00", tz = "America/Sao_Paulo")), "tarde", "Turno tarde 17h")
+# 2. Detecção de turno único diário (06h40) e overrides legados
+assert_eq(detectar_turno(as.POSIXct("2026-12-07 06:40:00", tz = "America/Sao_Paulo")), "diario", "Turno diario padrao")
+assert_eq(detectar_turno(as.POSIXct("2026-12-07 10:02:00", tz = "America/Sao_Paulo"), "manha"), "manha", "Override manha")
+assert_eq(detectar_turno(as.POSIXct("2026-12-07 17:01:00", tz = "America/Sao_Paulo"), "tarde"), "tarde", "Override tarde")
+assert_eq(chave_edicao_brt(seg, "diario"), "2026-12-07_06h40", "Chave edicao diaria 06h40")
 assert_eq(chave_edicao_brt(seg, "manha"), "2026-12-07_10h", "Chave edicao manha")
 assert_eq(chave_edicao_brt(seg, "tarde"), "2026-12-07_17h", "Chave edicao tarde")
 
@@ -66,9 +68,13 @@ dados_mock <- list(
                igpm_mes = 1.24, igpm_12m = 6.33, igpm_ref = "nov/26")
 )
 
-msg_manha <- formatar_mensagem_informativo(dados_mock, estado_17h, 1L, seg, "manha")
-msg_tarde <- formatar_mensagem_informativo(dados_mock, estado_17h, 2L, as.POSIXct("2026-12-07 17:00:00", tz = "America/Sao_Paulo"), "tarde")
+msg_diario <- formatar_mensagem_informativo(dados_mock, estado_17h, 1L, as.POSIXct("2026-12-16 06:40:00", tz = "America/Sao_Paulo"), "diario")
+msg_manha  <- formatar_mensagem_informativo(dados_mock, estado_17h, 1L, seg, "manha")
+msg_tarde  <- formatar_mensagem_informativo(dados_mock, estado_17h, 2L, as.POSIXct("2026-12-07 17:00:00", tz = "America/Sao_Paulo"), "tarde")
 
+assert_true(grepl("Bom dia!", msg_diario, fixed = TRUE), "Mensagem diaria 06h40 tem Bom dia!")
+assert_true(grepl("edição do dia anterior", msg_diario, fixed = TRUE), "Mensagem diaria compara vs dia anterior")
+assert_true(grepl("Edição das 06h40", msg_diario, fixed = TRUE), "Rodape marca Edicao das 06h40")
 assert_true(grepl("Bom dia!", msg_manha, fixed = TRUE), "Mensagem manha tem Bom dia!")
 assert_true(grepl("Boa tarde!", msg_tarde, fixed = TRUE), "Mensagem tarde tem Boa tarde!")
 assert_true(grepl("INFORMATIVO DIÁRIO LASTRO NORTE Nº 001", msg_manha, fixed = TRUE), "Numero do diario destacado 001")

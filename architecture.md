@@ -36,7 +36,7 @@ flowchart TB
         STUDIO["studio/ + analytics/<br/>(Token único Equipe + GitHub PAT)"]
         SUPA["Supabase PostgreSQL (RLS)<br/>subscribers · page_events · download_events · email_dispatches"]
         BREVO["Brevo REST API<br/>(scripts/newsletter/disparar_newsletter.py)"]
-        TG["Canal/Bot Telegram<br/>(10h & 17h BRT)"]
+        TG["Canal/Bot Telegram<br/>(06h40 BRT · 1x/dia)"]
     end
 
     API & MKT & MAN --> R_ETL
@@ -137,7 +137,7 @@ flowchart TB
 | :--- | :--- | :--- |
 | **`atualizar_cotacoes_rapido.yml`** | Seg–Sex `10h15, 13h, 16h30, 18h15 BRT` + manual | Atualiza cotações JSON em ~15s (`atualizar_mercados_json.R`, `extrair_painel_agro_dados.R --only-mercados`). |
 | **`atualizar_portal.yml`** | Diário `10h, 14h, 18h BRT` + push em `.qmd`/scripts + manual | Roda pipeline R completo, renderiza Quarto (`index`, `agro`, `news`, `boletins`), otimiza `shared_libs/` e publica no GitHub Pages. |
-| **`informativo_diario.yml`** | Seg–Sex `10h & 17h BRT` (+ `cron-job.org` / manual) | Gera e envia o informativo diário no Telegram com referências mensais nos índices macro (ex.: `out/26`). |
+| **`informativo_diario.yml`** | Seg–Sex `06h40 BRT` (`40 9 * * 1-5` UTC + `cron-job.org` / manual) | Gera e envia o informativo diário 1×/dia no Telegram com variações diárias e referências mensais nos índices macro (ex.: `out/26`). |
 | **`newsletter_dispatch.yml`** | Push em `feed/publicacoes.json` ou `boletins/publicados/{FLASH,ZOOM}_*.pdf` + 3×/dia (`welcome`) | Envia e-mails via Brevo respeitando preferências e anti-duplicação (`email_dispatches`). Usa fila `concurrency` para não perder publicações simultâneas. |
 
 **Secrets configurados no GitHub (`Settings → Secrets and variables → Actions`):**

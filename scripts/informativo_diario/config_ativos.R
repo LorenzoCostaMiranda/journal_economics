@@ -88,16 +88,14 @@ eh_dia_util_semana <- function(ts_brt = NULL) {
 detectar_turno <- function(ts_brt = NULL, override = NULL) {
   if (!is.null(override) && nzchar(override)) {
     ov <- tolower(trimws(override))
-    if (ov %in% c("manha", "tarde")) return(ov)
+    if (ov %in% c("diario", "manha", "tarde")) return(ov)
   }
-  if (is.null(ts_brt)) ts_brt <- as.POSIXlt(Sys.time(), tz = "America/Sao_Paulo")
-  lt <- as.POSIXlt(ts_brt, tz = "America/Sao_Paulo")
-  if (lt$hour < 14L) "manha" else "tarde"
+  "diario"
 }
 
 chave_edicao_brt <- function(ts_brt, turno) {
   lt <- as.POSIXlt(ts_brt, tz = "America/Sao_Paulo")
-  hora_tag <- if (turno == "manha") "10h" else "17h"
+  hora_tag <- if (turno == "manha") "10h" else if (turno == "tarde") "17h" else "06h40"
   paste0(format(lt, "%Y-%m-%d"), "_", hora_tag)
 }
 
@@ -175,9 +173,15 @@ formatar_mensagem_informativo <- function(dados, estado_anterior, numero_edicao,
   lt <- as.POSIXlt(ts_brt, tz = "America/Sao_Paulo")
   data_str <- format(lt, "%d/%m/%Y")
   dia_sem  <- dia_semana_pt(lt$wday)
-  saudacao <- if (turno == "manha") "\u2600\ufe0f *Bom dia!*" else "\U0001f306 *Boa tarde!*"
-  ref_txt  <- if (turno == "manha") "edi\u00e7\u00e3o das 17h anteriores" else "edi\u00e7\u00e3o das 10h de hoje"
-  hora_lbl <- if (turno == "manha") "10h00" else "17h00"
+  saudacao <- if (turno == "tarde") "\U0001f306 *Boa tarde!*" else "\u2600\ufe0f *Bom dia!*"
+  ref_txt  <- if (turno == "manha") {
+    "edi\u00e7\u00e3o das 17h anteriores"
+  } else if (turno == "tarde") {
+    "edi\u00e7\u00e3o das 10h de hoje"
+  } else {
+    "edi\u00e7\u00e3o do dia anterior"
+  }
+  hora_lbl <- if (turno == "manha") "10h00" else if (turno == "tarde") "17h00" else "06h40"
   num_fmt  <- sprintf("%03d", as.integer(numero_edicao))
 
   linhas <- c(

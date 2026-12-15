@@ -1,11 +1,11 @@
-name: Informativo Diario Lastro Norte (10h e 17h BRT - Telegram)
+name: Informativo Diario Lastro Norte (06h40 BRT - Telegram)
 
 on:
   # Disparo exato via cron-job.org ou execucao manual pela equipe
   workflow_dispatch:
     inputs:
       turno:
-        description: "Turno forcado (vazio = automatico 10h/17h BRT)"
+        description: "Modo forcado (vazio = diario automatico 06h40 BRT)"
         required: false
         default: ""
       dry_run:
@@ -18,9 +18,9 @@ on:
         type: boolean
         required: false
         default: false
-  # Plano B automatico em dias uteis (Seg-Sex): 10h00 e 17h00 BRT = 13:00 e 20:00 UTC
+  # Plano B automatico em dias uteis (Seg-Sex): 06h40 BRT = 09h40 UTC
   schedule:
-    - cron: '0 13,20 * * 1-5'
+    - cron: '40 9 * * 1-5'
 
 permissions:
   contents: write

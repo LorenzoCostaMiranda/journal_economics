@@ -49,7 +49,7 @@ Fotos da equipe em `assets/autores/`.
   - Studio de publicação e Painel Analytics **unificados em `/studio/`** atrás de **um único Token da Equipe** (sem múltiplos logins).
   - Telemetria e métricas **100% reais** (Supabase) — **zero dados simulados/fictícios** inflando números.
   - Navegação rápida entre abas (`assets/ln_perf.js`, `shared_libs/`).
-  - No Informativo Telegram (`10h` e `17h BRT`), índices como IPCA, INPC, IGP-M devem exibir **mês de referência** (ex.: `out/26`), e atenção à defasagem de cotações D-1 do Yahoo Finance quando aplicável.
+  - No Informativo Telegram (**1×/dia às `06h40` BRT**, seg–sex, variações sempre diárias vs. edição anterior; contador reiniciado para Nº 001 em 16/12/2026), índices como IPCA, INPC, IGP-M devem exibir **mês de referência** (ex.: `out/26`), e atenção à defasagem de cotações D-1 do Yahoo Finance quando aplicável.
   - Documentos internos compartilhados com equipe sem logo provisório quando solicitado (como feito no fluxograma do bot).
 
 ### O que EVITAR terminantemente (NÃO)
@@ -70,7 +70,7 @@ Fotos da equipe em `assets/autores/`.
 | **Feed + 11 Layouts** | `feed/publicacoes.json`, `feed/rascunhos.json`, `feed/ln_feed_renderer.js`, `feed/ln_feed_styles.css`, `feed/imagens/` | Motor WYSIWYG compartilhado entre `news.html` e `/studio/`. |
 | **Studio & Analytics Unificados** | `studio/index.html`, `studio/studio_app.js`, `studio/studio_storage.js`, `analytics/analytics_app.js`, `Abrir_Lastro_Norte_Studio.bat` | Local (`127.0.0.1:4321`, sem token) ou Online (`/studio/`, usa PAT + hash SHA-256 em `admin_settings`). |
 | **Newsletter Brevo + Supabase** | `supabase/schema_ln_platform.sql`, `scripts/newsletter/disparar_newsletter.py`, `.github/workflows/newsletter_dispatch.yml` | Dispara ao publicar feed ou boletins gratuitos FLASH/ZOOM (ignora FORECAST pago). Fila sequencial (`concurrency`) evita perda em envios simultâneos. |
-| **Bot Telegram Diário** | `scripts/informativo_diario/` (`coleta_mercados.R`, `config_ativos.R`, `gerar_informativo.R`, `enviar_canais.R`), `.github/workflows/informativo_diario.yml` | Roda 10h e 17h BRT (seg–sex). Possui `Gerar_Informativo_Local.bat` para teste dry-run local. |
+| **Bot Telegram Diário** | `scripts/informativo_diario/` (`coleta_mercados.R`, `config_ativos.R`, `gerar_informativo.R`, `enviar_canais.R`), `.github/workflows/informativo_diario.yml` | Roda 1×/dia às `06h40` BRT (seg–sex). Possui `Gerar_Informativo_Local.bat` para teste dry-run local. |
 | **Boletins Atuais (Prod `16:9`)** | `scripts/compilar_boletins_ln.R`, `boletins/publicados/`, `boletins/textos_equipe/` | Pipeline R + LaTeX atual em produção na aba `Boletins`. |
 | **Novo Design Boletins (30 Layouts + ForecasTO)** | `boletins/design_system/`, `boletins/catalogo_30_layouts.html`, `boletins/prototipos/`, `scripts/compilar_boletim_design.R`, `scripts/gerar_blur_assets_seguros.R` | **Fase criativa recém-concluída:** HTML/CSS 9:16 + SVG + Edge Headless + PNGs borrados `magick` + 5 PDFs protótipo. |
 

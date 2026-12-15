@@ -44,17 +44,17 @@ No repositório `journal_economics` no GitHub:
 
 ## Passo 4 — Testar agora com 1 clique
 
-1. Vá em **Actions → Informativo Diario Lastro Norte (10h e 17h BRT - Telegram)**.
+1. Vá em **Actions → Informativo Diario Lastro Norte (06h40 BRT - Telegram)**.
 2. No canto direito superior, clique no botão verde **`Run workflow`**.
 3. **Se estiver testando num sábado, domingo ou fora de hora, MARQUE a caixinha `forcar_envio`** ✅ (deixe `dry_run` desmarcado ⬜) e clique em **`Run workflow`**.
 4. Em ~20 segundos o **Informativo Diário Nº 001** cai no grupo do Telegram!
 
 ---
 
-## Passo 5 — Horários Cravados às 10h00 e 17h00 (cron-job.org, Grátis)
+## Passo 5 — Horário Cravado às 06h40 (cron-job.org, Grátis)
 
-Para garantir disparo pontual às 10h00 e 17h00 BRT (Seg–Sex):
+Para garantir disparo pontual **1 vez ao dia às 06h40 BRT** (Seg–Sex):
 1. Crie uma conta grátis em [cron-job.org](https://cron-job.org/).
-2. Configure **2 cronjobs** (`America/Sao_Paulo`, Seg–Sex às `10:00` e `17:00`) fazendo `POST` para:
+2. Configure **1 cronjob** (`America/Sao_Paulo`, Seg–Sex às `06:40`) fazendo `POST` para:
    `https://api.github.com/repos/LorenzoCostaMiranda/journal_economics/actions/workflows/informativo_diario.yml/dispatches`
    com Header `Authorization: Bearer SEU_TOKEN_GITHUB` (`Actions: Read & Write`) e Body `{"ref":"main"}`.
