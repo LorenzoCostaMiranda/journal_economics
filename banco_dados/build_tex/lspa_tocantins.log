@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.14)  15 DEC 2026 01:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.15)  15 DEC 2026 22:48
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -278,8 +278,8 @@ File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
 Package babel Info: Main language set to 'brazil'.
 
-Overfull \hbox (0.90656pt too wide) in paragraph at lines 94--95
-\T1/phv/m/n/10 pan-hadas para o To-cantins desde setem-bro 2006 até out-ubro 2026 (3.705 reg-istros). Con-siderando o fechamento
+Overfull \hbox (11.05672pt too wide) in paragraph at lines 94--95
+\T1/phv/m/n/10 pan-hadas para o To-cantins desde setem-bro 2006 até novem-bro 2026 (3.725 reg-istros). Con-siderando o fechamento
  []
 
 
@@ -339,13 +339,13 @@ L3 programming layer <2026-12-02>
 Here is how much of TeX's memory you used:
  5362 strings out of 468869
  91530 string characters out of 5452075
- 548348 words of memory out of 5000000
+ 548385 words of memory out of 5000000
  34587 multiletter control sequences out of 15000+600000
  660070 words of font info for 68 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  57i,12n,65p,547b,377s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </home/runner/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></home/runner/.TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></home/runner/.TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb>
-Output written on banco_dados/build_tex/lspa_tocantins.pdf (2 pages, 52151 bytes).
+Output written on banco_dados/build_tex/lspa_tocantins.pdf (2 pages, 52173 bytes).
 PDF statistics:
  44 PDF objects out of 1000 (max. 8388607)
  29 compressed objects within 1 object stream
