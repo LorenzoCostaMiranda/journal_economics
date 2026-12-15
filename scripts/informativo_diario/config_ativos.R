@@ -214,17 +214,7 @@ formatar_mensagem_informativo <- function(dados, estado_anterior, numero_edicao,
     }
   }
 
-  # 3. Câmbio América do Sul
-  linhas <- c(linhas, "", "\U0001f30e *C\u00c2MBIO \u2014 AM\u00c9RICA DO SUL*")
-  for (item in CATALOGO_MOEDAS_LATAM) {
-    q <- dados$ativos[[item$key]]
-    if (!is.null(q) && !is.na(q$valor)) {
-      delta <- calcular_variacao_edicao(q$valor, item$key, estado_anterior, q$fallback_pct)
-      linhas <- c(linhas, renderizar_linha_cotacao(item$emoji, item$label, paste0("R$ ", fmt_br_num(q$valor, item$casas)), delta))
-    }
-  }
-
-  # 4. Bolsas & Top 5 B3
+  # 3. Bolsas & Top 5 B3
   linhas <- c(linhas, "", "\U0001f4c8 *BOLSAS & TOP 5 B3*")
   for (item in CATALOGO_BOLSAS) {
     q <- dados$ativos[[item$key]]

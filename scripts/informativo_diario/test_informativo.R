@@ -81,6 +81,7 @@ assert_true(grepl("INFORMATIVO DIÁRIO LASTRO NORTE Nº 001", msg_manha, fixed =
 assert_true(grepl("Lastro Norte_", msg_tarde, fixed = TRUE), "Rodape da mensagem assinado como Lastro Norte")
 assert_true(grepl("Arroz Casca (sc 50kg): *R$ 123,60* (\U0001f7e2 +3,00%)", msg_manha, fixed = TRUE), "Arroz com variacao calculada vs edicao anterior")
 assert_true(!grepl("http://|https://|\\.html", msg_manha), "Zero links do site na mensagem pre-lancamento")
+assert_true(!grepl("AMÉRICA DO SUL", msg_diario, fixed = TRUE), "Subtitulo Cambio America do Sul removido da mensagem")
 
 pos_agro  <- regexpr("AGRONEGÓCIO", msg_manha, fixed = TRUE)[1]
 pos_juros <- regexpr("JUROS & INFLAÇÃO", msg_manha, fixed = TRUE)[1]

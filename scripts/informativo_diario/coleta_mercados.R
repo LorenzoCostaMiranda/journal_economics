@@ -110,8 +110,9 @@ ler_numero_cache_texto <- function(txt) {
 }
 
 coletar_mercados_completos <- function(estado_anterior = NULL) {
+  awesome_fx_url <- "https://economia.awesomeapi.com.br/last/USD-BRL,USD-BRLT,EUR-BRL,GBP-BRL,CNY-BRL,JPY-BRL"
   urls <- list(
-    awesome_fx = "https://economia.awesomeapi.com.br/last/USD-BRL,USD-BRLT,EUR-BRL,GBP-BRL,CNY-BRL,JPY-BRL,ARS-BRL,PYG-BRL,CLP-BRL,UYU-BRL,COP-BRL,PEN-BRL,BOB-BRL",
+    awesome_fx = awesome_fx_url,
     bcb_selic  = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/2?formato=json",
     bcb_cdi    = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/2?formato=json",
     bcb_ipca_m = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados/ultimos/2?formato=json",
@@ -175,7 +176,7 @@ coletar_mercados_completos <- function(estado_anterior = NULL) {
     if (!is.na(prev_val) && prev_val > 0) list(valor = prev_val, fallback_pct = 0.0) else NULL
   }
 
-  for (sp in c(CATALOGO_MOEDAS_PRINCIPAIS, CATALOGO_MOEDAS_LATAM)) {
+  for (sp in CATALOGO_MOEDAS_PRINCIPAIS) {
     q <- extrair_moeda(sp)
     if (!is.null(q)) ativos[[sp$key]] <- q
   }
