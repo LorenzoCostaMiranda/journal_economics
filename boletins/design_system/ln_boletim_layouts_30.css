@@ -1,0 +1,284 @@
+/* ==============================================================================
+   LASTRO NORTE — ESTILOS ESPECÍFICOS DOS 30 LAYOUTS (F01-F10, Z01-Z10, FC01-FC10)
+   Diferenciação visual real para cada boletim alternar entre edições
+   ============================================================================== */
+
+/* F02: Capa Full-Bleed Fotográfica */
+.lnb-cover-fullphoto {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+  padding: 28px 28px 54px 28px;
+  background-color: #0b3948;
+  overflow: hidden;
+}
+.lnb-cover-fullphoto-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+}
+.lnb-cover-fullphoto-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9,25,38,0.78) 0%, rgba(11,57,72,0.52) 45%, rgba(9,25,38,0.95) 100%);
+}
+.lnb-cover-fullphoto > *:not(.lnb-cover-fullphoto-bg):not(.lnb-cover-fullphoto-scrim) {
+  position: relative;
+  z-index: 2;
+}
+
+/* F03: Barra Termômetro Setorial */
+.lnb-thermo-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #dfd9cc;
+}
+.lnb-thermo-item {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #faf8f5;
+  border-left: 3.5px solid var(--lnb-green);
+}
+.lnb-thermo-item.warn { border-left-color: var(--lnb-gold); }
+.lnb-thermo-item.down { border-left-color: var(--lnb-red); }
+.lnb-thermo-item small { display: block; font-size: 8.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; }
+.lnb-thermo-item strong { display: block; font-family: var(--lnb-serif); font-size: 16px; color: var(--lnb-navy); margin-top: 2px; }
+
+/* F04 & FC10: Placar Executivo High-Contrast */
+.lnb-scorecard-hero {
+  background: linear-gradient(135deg, #091926 0%, #0f2d44 100%);
+  border: 1px solid rgba(229, 179, 76, 0.35);
+  border-radius: 16px;
+  padding: 20px;
+  color: #ffffff;
+}
+
+/* F05: Caderno de Bolso em Cards Arredondados */
+.lnb-pocket-card {
+  background: #ffffff;
+  border: 1px solid #e2ddd0;
+  border-top: 3.5px solid var(--serie-dark-bg);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+/* F06: Dupla Vitrine (Foto + KPI lado a lado) */
+.lnb-showcase-pair {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* F07: Radar Espresso (Sumário Numerado na Capa) */
+.lnb-radar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lnb-radar-row {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.lnb-page:not(.lnb-page--dark) .lnb-radar-row {
+  background: #ffffff;
+  border-color: #e2ddd0;
+}
+.lnb-radar-idx {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--lnb-gold);
+  color: #091926;
+  font-weight: 800;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* F09: Citação Editorial em Newsreader */
+.lnb-quote-card {
+  background: #ffffff;
+  border: 1px solid #e2ddd0;
+  border-left: 5px solid var(--lnb-gold);
+  border-radius: 0 14px 14px 0;
+  padding: 16px 18px;
+  font-family: var(--lnb-serif);
+  font-style: italic;
+  font-size: 16.5px;
+  line-height: 1.38;
+  color: var(--lnb-navy);
+}
+
+/* F10 / FC07: Estilo Suíço / Economist Minimalista */
+.lnb-swiss-rule {
+  height: 2px;
+  background: var(--lnb-navy);
+  width: 100%;
+  position: relative;
+}
+.lnb-swiss-rule::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 88px;
+  height: 2px;
+  background: var(--lnb-gold);
+}
+
+/* Z03: Cadeia Produtiva em Etapas */
+.lnb-chain-flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.lnb-chain-step {
+  background: #ffffff;
+  border: 1px solid #dfd9cc;
+  border-radius: 11px;
+  padding: 10px 9px;
+  text-align: center;
+  position: relative;
+}
+.lnb-chain-step small { display: block; font-size: 8px; font-weight: 800; letter-spacing: 0.09em; color: var(--lnb-gold-deep); text-transform: uppercase; }
+.lnb-chain-step strong { display: block; font-family: var(--lnb-serif); font-size: 14px; color: var(--lnb-navy); margin: 3px 0; }
+.lnb-chain-step span { display: block; font-size: 9.5px; color: #5b6b7d; line-height: 1.25; }
+
+/* Z04: Contraste Lado a Lado */
+.lnb-compare-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.lnb-compare-col {
+  border-radius: 13px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+}
+.lnb-page:not(.lnb-page--dark) .lnb-compare-col {
+  background: #ffffff;
+  border-color: #dfd9cc;
+}
+
+/* Z07: Navegação de Capítulos no Topo */
+.lnb-tabs-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  padding: 10px 28px 8px 28px;
+  background: #efeae0;
+  border-bottom: 1px solid #dbd4c5;
+}
+.lnb-tab-chip {
+  font-size: 8.2px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 4px 5px;
+  border-radius: 6px;
+  color: #64748b;
+  background: rgba(255, 255, 255, 0.55);
+}
+.lnb-tab-chip.active {
+  background: var(--lnb-navy);
+  color: var(--lnb-gold-bright);
+}
+
+/* FC03: Barras de Sensibilidade */
+.lnb-sens-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 56px;
+  gap: 10px;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.lnb-sens-track {
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10);
+  overflow: hidden;
+  position: relative;
+}
+.lnb-sens-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--lnb-cyan-deep), var(--lnb-gold-bright));
+}
+
+/* FC04: Linha do Tempo 2026 -> 2030 */
+.lnb-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-left: 2.5px solid var(--lnb-gold-bright);
+  padding-left: 14px;
+  margin-left: 6px;
+}
+.lnb-timeline-node {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 9px 12px;
+  position: relative;
+}
+.lnb-timeline-node::before {
+  content: "";
+  position: absolute;
+  left: -20.5px;
+  top: 13px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lnb-gold-bright);
+  border: 2px solid var(--lnb-navy-deep);
+}
+
+/* Contracapa / CTA Final (Igual ao estilo página 13 do guia) */
+.lnb-backcover-strip {
+  background: #f4f1ea;
+  padding: 18px 28px;
+  border-bottom: 1px solid #e2ddd0;
+}
+.lnb-backcover-body {
+  flex: 1 1 auto;
+  background: var(--serie-dark-bg);
+  color: #ffffff;
+  padding: 22px 28px 50px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.lnb-value-prop {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.lnb-value-num {
+  font-family: var(--lnb-serif);
+  font-size: 20px;
+  font-weight: 800;
+  color: rgba(229, 179, 76, 0.65);
+  line-height: 1.05;
+}

@@ -1,0 +1,132 @@
+/* ==============================================================================
+   LASTRO NORTE — DESIGN SYSTEM EDITORIAL DOS BOLETINS (TOKENS & PÁGINA)
+   Escala exata 9:16 Editorial (540px × 960px = 405pt × 720pt = 5.625in × 10in)
+   ============================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  /* Paleta Institucional Lastro Norte */
+  --lnb-navy: #0f2537;
+  --lnb-navy-deep: #091926;
+  --lnb-teal: #0b3948;
+  --lnb-slate: #334155;
+  --lnb-muted: #5b6b7d;
+  --lnb-paper: #faf8f5;
+  --lnb-cream: #f1ede4;
+  --lnb-sand: #e8e2d5;
+  --lnb-surface: #ffffff;
+  --lnb-rule: #d6d0c4;
+  --lnb-rule-dark: rgba(255, 255, 255, 0.14);
+
+  /* Acentos */
+  --lnb-gold: #c8942b;
+  --lnb-gold-bright: #e5b34c;
+  --lnb-gold-deep: #9a6c11;
+  --lnb-cyan: #22d3ee;
+  --lnb-cyan-deep: #0e7490;
+  --lnb-green: #2e8b57;
+  --lnb-red: #c24135;
+
+  /* Família tipográfica oficial */
+  --lnb-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --lnb-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Sotaque padrão (substituído por data-serie) */
+  --serie-dark-bg: #0f2537;
+  --serie-dark-card: #16324a;
+  --serie-accent: #c8942b;
+  --serie-accent-soft: #f6ead2;
+  --serie-ink-on-dark: #f8fafc;
+}
+
+/* Sotaque Série FLASH — Conjuntura Ágil (Petróleo + Dourado) */
+[data-serie="FLASH"] {
+  --serie-dark-bg: #0b3948;
+  --serie-dark-card: #11495b;
+  --serie-accent: #c8942b;
+  --serie-accent-soft: #f6ead2;
+}
+
+/* Sotaque Série ZOOM — Radiografia Estrutural (Marinho + Areia + Terracota/Dourado) */
+[data-serie="ZOOM"] {
+  --serie-dark-bg: #0f2537;
+  --serie-dark-card: #183650;
+  --serie-accent: #c8942b;
+  --serie-accent-soft: #efe9dc;
+}
+
+/* Sotaque Série FORECAST / ForecasTO — Noite Executiva + Dourado Metálico + Ciano Estatístico */
+[data-serie="FORECAST"] {
+  --serie-dark-bg: #091926;
+  --serie-dark-card: #10283d;
+  --serie-accent: #e5b34c;
+  --serie-accent-soft: #e0f2fe;
+}
+
+@page {
+  size: 5.625in 10in;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--lnb-sans);
+  color: var(--lnb-navy);
+  background: #e5e2db;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media print {
+  html, body {
+    background: transparent !important;
+  }
+  a, a[href] {
+    text-decoration: none !important;
+  }
+  a[href]::after {
+    content: none !important;
+  }
+}
+
+/* Folha Editorial Padrão (540 × 960 px = 405 × 720 pt) */
+.lnb-page {
+  width: 540px;
+  height: 960px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--lnb-paper);
+  color: var(--lnb-navy);
+  page-break-after: always;
+  break-after: page;
+}
+
+.lnb-page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.lnb-page--dark {
+  background: var(--serie-dark-bg);
+  color: #ffffff;
+}
+
+.lnb-page--sand {
+  background: #f3efe6;
+  color: var(--lnb-navy);
+}
+
+.lnb-page--white {
+  background: #ffffff;
+  color: var(--lnb-navy);
+}

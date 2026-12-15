@@ -1,0 +1,1804 @@
+/* ==============================================================================
+   LASTRO NORTE — MOTOR EDITORIAL DOS 30 LAYOUTS & PRODUTOS (FLASH, ZOOM, FORECAST)
+   Compartilhado entre o Catálogo Interativo Web e o Compilador PDF (Edge Headless)
+   ============================================================================== */
+
+(function (global) {
+  "use strict";
+
+  const DEFAULT_SUB_URL = "https://lorenzocostamiranda.github.io/journal_economics/assinantes.html";
+
+  function esc(str) {
+    if (str === null || str === undefined) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // Catálogo oficial dos 30 layouts (10 FLASH + 10 ZOOM + 10 FORECAST)
+  const CATALOG_30 = [
+    // --- SÉRIE FLASH (F01 - F10) ---
+    { id: "F01", serie: "FLASH", nome: "Pulso Editorial (Guia)", sub: "Faixa creme superior + hero escuro + sumário 2×2 e dupla conversão no final.", tag: "Padrão Referência", coverType: "guide", accentBar: "#c8942b" },
+    { id: "F02", serie: "FLASH", nome: "Manchete Fotográfica Full-Bleed", sub: "Capa fotográfica de página inteira com gradiente escuro e pílulas de KPI.", tag: "Alto Impacto Visual", coverType: "fullphoto", accentBar: "#0b3948" },
+    { id: "F03", serie: "FLASH", nome: "Termômetro de Conjuntura", sub: "Painel-termômetro no topo indicando alta, estabilidade ou pressão por cadeia.", tag: "Leitura em 5s", coverType: "thermo", accentBar: "#2e8b57" },
+    { id: "F04", serie: "FLASH", nome: "Placar Executivo (Dark Hero)", sub: "Contraste alternado claro/escuro com números gigantes dourados por capítulo.", tag: "Foco em Métricas", coverType: "scorecard", accentBar: "#e5b34c" },
+    { id: "F05", serie: "FLASH", nome: "Caderno de Bolso em Cards", sub: "Módulos arredondados com selo setorial, micrográfico e tradução prática.", tag: "Mobile-First", coverType: "pocket", accentBar: "#0f2537" },
+    { id: "F06", serie: "FLASH", nome: "Dupla Vitrine (Foto + Dado)", sub: "Cada abertura une fotografia do campo tocantinense ao número-herói.", tag: "Equilíbrio Visual", coverType: "showcase", accentBar: "#c8942b" },
+    { id: "F07", serie: "FLASH", nome: "Radar Espresso (Capa-Índice)", sub: "Sumário numerado já na capa + divisórias finas e síntese direta em pontos.", tag: "Velocidade Máxima", coverType: "radar", accentBar: "#9a6c11" },
+    { id: "F08", serie: "FLASH", nome: "Foco em Infográfico Central", sub: "Páginas ancoradas em grandes gráficos anotados com legendas diretas.", tag: "Visual Storytelling", coverType: "infographic", accentBar: "#0e7490" },
+    { id: "F09", serie: "FLASH", nome: "Mesa de Redação (Editorial)", sub: "Voz destacada dos analistas com citações em Newsreader e gancho orgânico.", tag: "Autoridade & Cliques", coverType: "editorial", accentBar: "#c8942b" },
+    { id: "F10", serie: "FLASH", nome: "Briefing Executivo Minimalista", sub: "Estética suíça com papel quente, filetes precisos e tipografia espaçada.", tag: "Perfil Corporativo", coverType: "swiss", accentBar: "#0f2537" },
+
+    // --- SÉRIE ZOOM (Z01 - Z10) ---
+    { id: "Z01", serie: "ZOOM", nome: "Dossiê Territorial (Atlas TO)", sub: "Silhueta estilizada do Tocantins + capítulos regionais + 3 ganchos borrados.", tag: "Geografia & Dados", coverType: "atlas", accentBar: "#0f2537" },
+    { id: "Z02", serie: "ZOOM", nome: "Revista de Especialista (Guia Longo)", sub: "Evolução do formato referência para 16–22 págs com ritmo escuro/claro constante.", tag: "Padrão Dossiê", coverType: "guide", accentBar: "#c8942b" },
+    { id: "Z03", serie: "ZOOM", nome: "Anatomia da Cadeia Produtiva", sub: "Fluxo visual Do Campo ao Porto mostrando valor agregado por elo produtivo.", tag: "Didático & Leigo", coverType: "chain", accentBar: "#9a6c11" },
+    { id: "Z04", serie: "ZOOM", nome: "Contraste Regional (Lado a Lado)", sub: "Comparação visual direta entre polos, safras e décadas sem tabelas densas.", tag: "Comparativo", coverType: "compare", accentBar: "#0b3948" },
+    { id: "Z05", serie: "ZOOM", nome: "Monografia Fotográfica de Campo", sub: "Capítulos abertos por fotografia ampla e tese humana antes dos números.", tag: "Narrativa Forte", coverType: "fullphoto", accentBar: "#0f2537" },
+    { id: "Z06", serie: "ZOOM", nome: "Grandes Números & Micro-Histórias", sub: "Páginas escuras de impacto estadual alternadas com casos municipais reais.", tag: "Macro + Micro", coverType: "scorecard", accentBar: "#e5b34c" },
+    { id: "Z07", serie: "ZOOM", nome: "Caderno com Abas de Navegação", sub: "Trilha superior contínua situando o leitor entre os capítulos do estudo.", tag: "Orientação Clara", coverType: "tabs", accentBar: "#0f2537" },
+    { id: "Z08", serie: "ZOOM", nome: "Infográfico de Profundidade", sub: "Gráficos anotados com balões explicativos e caixa 'Como ler esta conta'.", tag: "Zero Esforço", coverType: "infographic", accentBar: "#0e7490" },
+    { id: "Z09", serie: "ZOOM", nome: "Relatório de Mesa Executiva", sub: "Cada capítulo inicia com 'Resumo em 1 minuto' seguido pela evidência visual.", tag: "Duas Velocidades", coverType: "radar", accentBar: "#c8942b" },
+    { id: "Z10", serie: "ZOOM", nome: "Edição Colecionável Premium", sub: "Manchetes amplas em Newsreader, muito respiro e checklist estratégico final.", tag: "Edição Anual", coverType: "swiss", accentBar: "#9a6c11" },
+
+    // --- SÉRIE FORECAST / ForecasTO (FC01 - FC10) — 100% ASSINANTES (ZERO BORRÕES) ---
+    { id: "FC01", serie: "FORECAST", nome: "Console ForecasTO (Fan Chart Hero)", sub: "Noite executiva + cones probabilísticos 50%/80%/95% estilo Bank of England.", tag: "Padrão ForecasTO", coverType: "forecasto", accentBar: "#22d3ee" },
+    { id: "FC02", serie: "FORECAST", nome: "Tríade de Cenários", sub: "Cartões Base, Otimista e Pessimista com premissas prontas para viabilidade.", tag: "Crédito & Projetos", coverType: "triad", accentBar: "#e5b34c" },
+    { id: "FC03", serie: "FORECAST", nome: "Bússola de Risco & Sensibilidade", sub: "Ranking de fatores que movem a projeção (câmbio, CBOT, frete, clima).", tag: "Gestão de Risco", coverType: "compass", accentBar: "#22d3ee" },
+    { id: "FC04", serie: "FORECAST", nome: "Linha do Tempo 2026 → 2030", sub: "Marcos anuais cronológicos destacando saltos produtivos e pontos de virada.", tag: "Planejamento", coverType: "timeline", accentBar: "#e5b34c" },
+    { id: "FC05", serie: "FORECAST", nome: "Dossiê de Crédito & Financiamento", sub: "Cada projeção traz painel 'Implicação para Bancos, Cooperativas e Margem'.", tag: "Analistas de Crédito", coverType: "credit", accentBar: "#22d3ee" },
+    { id: "FC06", serie: "FORECAST", nome: "Painel Comparativo de Cadeias", sub: "Grade limpa comparando crescimento projetado entre soja, milho, arroz e boi.", tag: "Alocação de Portfólio", coverType: "matrix", accentBar: "#0e7490" },
+    { id: "FC07", serie: "FORECAST", nome: "Caderno Econométrico Limpo", sub: "Estética clara estilo The Economist com linhas precisas e premissas diretas.", tag: "Rigor Leve", coverType: "swiss", accentBar: "#0f2537" },
+    { id: "FC08", serie: "FORECAST", nome: "Radar de Inflexão (CAGR)", sub: "Contraste nítido entre histórico realizado e taxa composta projetada ForecasTO.", tag: "Tendências", coverType: "infographic", accentBar: "#22d3ee" },
+    { id: "FC09", serie: "FORECAST", nome: "One-Pager por Ativo/Variável", sub: "1 página autossuficiente por série: tese + fan chart + 3 cenários + veredito.", tag: "Compartilhável", coverType: "scorecard", accentBar: "#e5b34c" },
+    { id: "FC10", serie: "FORECAST", nome: "Edição Anual Dark Luxury", sub: "Abertura de alto luxo com matriz executiva consolidada de todo o ForecasTO.", tag: "Produto Âncora", coverType: "darklux", accentBar: "#e5b34c" }
+  ];
+
+  // Fotos reais do repositório (feed/imagens/)
+  const PHOTOS = {
+    soja: "soja_colheita_to.jpg",
+    gado: "pecuaria_bovinos_to.jpg",
+    silvi: "silvicultura_eucalipto_to.jpg",
+    porto: "exportacao_porto_graos.jpg",
+    logistica: "logistica_graos_to.jpg",
+    proteina: "leite_ovos_proteina_to.jpg",
+    comex: "containers_comex_agro.jpg",
+    emprego: "emprego_agro_tecnologia.jpg",
+    empresas: "empresas_agro_gestao.jpg",
+    cerrado: "cerrado_extrativismo_to.jpg"
+  };
+
+  function photoUrl(key, opts) {
+    const fn = PHOTOS[key] || key;
+    const base = (opts && opts.imgPrefix) ? opts.imgPrefix : "../feed/imagens/";
+    return base + fn;
+  }
+
+  function blurUrl(name, opts) {
+    const base = (opts && opts.blurPrefix) ? opts.blurPrefix : "design_system/blur_assets/";
+    return base + name;
+  }
+
+  function subLink(opts, serie, layoutId, recurso) {
+    const base = (opts && opts.subUrl) ? opts.subUrl : DEFAULT_SUB_URL;
+    const sep = base.indexOf("?") >= 0 ? "&" : "?";
+    return `${base}${sep}origem=${encodeURIComponent(serie)}&layout=${encodeURIComponent(layoutId)}&recurso=${encodeURIComponent(recurso)}`;
+  }
+
+  // Ícones SVG minimalistas (linha fina)
+  function svgIcon(kind, color) {
+    const c = color || "#e5b34c";
+    const icons = {
+      clock: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+      grain: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M12 22V9"/><path d="M12 13c-4 0-7-3-7-7 4 0 7 3 7 7z"/><path d="M12 10c4 0 7-3 7-7-4 0-7 3-7 7z"/></svg>`,
+      chart: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M3 19h18"/><path d="M6 15l4-5 4 3 5-7"/></svg>`,
+      lock: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#e5b34c" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
+      globe: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`,
+      shield: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/></svg>`,
+      map: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14M15 6v14"/></svg>`
+    };
+    return icons[kind] || icons.chart;
+  }
+
+  // Silhueta estilizada do Tocantins (SVG minimalista com 4 polos produtivos)
+  function svgTocantinsMap() {
+    return `
+    <svg viewBox="0 0 220 270" width="100%" height="185" style="display:block;">
+      <defs>
+        <linearGradient id="toFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#173d59"/>
+          <stop offset="100%" stop-color="#0b2436"/>
+        </linearGradient>
+      </defs>
+      <path d="M98 14 L126 24 L138 56 L154 78 L168 118 L156 154 L148 192 L134 226 L108 248 L76 238 L62 204 L70 156 L58 112 L72 68 L84 36 Z"
+            fill="url(#toFill)" stroke="#c8942b" stroke-width="2.2"/>
+      <!-- Eixos Ferrovia / Br-153 -->
+      <path d="M108 24 Q104 128 112 238" fill="none" stroke="rgba(34,211,238,0.45)" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <!-- Polos -->
+      <circle cx="130" cy="68" r="6" fill="#e5b34c"/><text x="140" y="71" fill="#f8fafc" font-size="9.5" font-weight="700">Campos Lindos</text>
+      <circle cx="122" cy="116" r="5" fill="#22d3ee"/><text x="131" y="119" fill="#cbd5e1" font-size="9" font-weight="600">Pedro Afonso</text>
+      <circle cx="105" cy="142" r="6.5" fill="#e5b34c" stroke="#fff" stroke-width="1.5"/><text x="20" y="145" fill="#e5b34c" font-size="9.5" font-weight="800">Palmas / Porto</text>
+      <circle cx="104" cy="202" r="5" fill="#22d3ee"/><text x="26" y="205" fill="#cbd5e1" font-size="9" font-weight="600">Gurupi / Formoso</text>
+    </svg>`;
+  }
+
+  // Gráfico SVG de Barras Verticais (estilo card escuro do guia: 1 barra dourada destaque + outras contornadas)
+  function svgDarkBarChart(bars, opts) {
+    const h = (opts && opts.height) || 152;
+    const w = 235;
+    const maxV = Math.max.apply(null, bars.map(b => b.val)) * 1.24;
+    const bw = 42;
+    const gap = (w - bars.length * bw) / (bars.length + 1);
+    let inner = "";
+    bars.forEach((b, i) => {
+      const x = gap + i * (bw + gap);
+      const bh = Math.max(12, Math.round((b.val / maxV) * (h - 46)));
+      const y = h - 24 - bh;
+      const fill = b.win ? "#e5b34c" : "rgba(255,255,255,0.08)";
+      const stroke = b.win ? "#e5b34c" : "rgba(255,255,255,0.42)";
+      const tcol = b.win ? "#e5b34c" : "#e2e8f0";
+      inner += `
+        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${bh}" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/>
+        <text x="${(x + bw / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" fill="${tcol}" font-size="11" font-weight="800">${esc(b.lbl)}</text>
+        <text x="${(x + bw / 2).toFixed(1)}" y="${h - 7}" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9.5" font-weight="700">${esc(b.cat)}</text>
+      `;
+    });
+    return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" style="display:block;">${inner}</svg>`;
+  }
+
+  // Gráfico SVG de Barras Horizontais Limpas (ranking municipal / cadeia)
+  function svgHBarChart(items, dark) {
+    const rowH = 29;
+    const h = items.length * rowH + 8;
+    const w = 440;
+    const maxV = Math.max.apply(null, items.map(x => x.val)) * 1.05;
+    const labelW = 148;
+    const barMaxW = 210;
+    let out = "";
+    items.forEach((it, i) => {
+      const y = i * rowH + 6;
+      const bw = Math.max(8, (it.val / maxV) * barMaxW);
+      const cBar = it.highlight ? "#c8942b" : (dark ? "#22d3ee" : "#0f2537");
+      const cTxt = dark ? "#f8fafc" : "#0f2537";
+      const cSub = dark ? "#e5b34c" : "#0f2537";
+      out += `
+        <text x="0" y="${y + 13}" fill="${cTxt}" font-size="10.5" font-weight="700">${esc(it.label)}</text>
+        <rect x="${labelW}" y="${y + 2}" width="${bw.toFixed(1)}" height="14" rx="4" fill="${cBar}"/>
+        <text x="${(labelW + bw + 8).toFixed(1)}" y="${y + 13}" fill="${cSub}" font-size="10.5" font-weight="800">${esc(it.txt)}</text>
+      `;
+    });
+    return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" style="display:block;">${out}</svg>`;
+  }
+
+  // Gráfico SVG de Linha Limpa (com área suave + ponto final destacado)
+  function svgLineChart(pts, dark) {
+    const w = 440, h = 135;
+    const padL = 24, padR = 48, padT = 24, padB = 22;
+    const vals = pts.map(p => p.val);
+    const minV = Math.min.apply(null, vals) * 0.92;
+    const maxV = Math.max.apply(null, vals) * 1.08;
+    const span = Math.max(maxV - minV, 1);
+    const coords = pts.map((p, i) => {
+      const x = padL + (i / Math.max(1, pts.length - 1)) * (w - padL - padR);
+      const y = h - padB - ((p.val - minV) / span) * (h - padT - padB);
+      return { x, y, lbl: p.lbl, cat: p.cat };
+    });
+    const lineD = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
+    const areaD = `${lineD} L${coords[coords.length - 1].x.toFixed(1)} ${h - padB} L${coords[0].x.toFixed(1)} ${h - padB} Z`;
+    const stroke = dark ? "#22d3ee" : "#0b3948";
+    const fillArea = dark ? "rgba(34,211,238,0.14)" : "rgba(11,57,72,0.10)";
+    const textCol = dark ? "#cbd5e1" : "#475569";
+    const last = coords[coords.length - 1];
+    const first = coords[0];
+    let ticks = "";
+    coords.forEach((c, idx) => {
+      if (idx === 0 || idx === coords.length - 1 || idx === Math.floor(coords.length / 2)) {
+        ticks += `<text x="${c.x.toFixed(1)}" y="${h - 4}" text-anchor="middle" fill="${textCol}" font-size="9" font-weight="700">${esc(c.cat)}</text>`;
+      }
+      ticks += `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="2.8" fill="${stroke}"/>`;
+    });
+    return `
+      <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" style="display:block;">
+        <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="${dark ? "rgba(255,255,255,0.2)" : "#cbd5e1"}" stroke-width="1"/>
+        <path d="${areaD}" fill="${fillArea}"/>
+        <path d="${lineD}" fill="none" stroke="${stroke}" stroke-width="2.6" stroke-linecap="round"/>
+        ${ticks}
+        <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="5" fill="#e5b34c" stroke="#091926" stroke-width="1.5"/>
+        <text x="${last.x.toFixed(1)}" y="${(last.y - 9).toFixed(1)}" text-anchor="middle" fill="${dark ? "#e5b34c" : "#0f2537"}" font-size="11" font-weight="800">${esc(last.lbl)}</text>
+        <text x="${first.x.toFixed(1)}" y="${(first.y - 10).toFixed(1)}" text-anchor="start" fill="${textCol}" font-size="9.5" font-weight="700">${esc(first.lbl)}</text>
+      </svg>`;
+  }
+
+  // Metade HISTÓRICA para o módulo ForecasTO (usada quando modo = FREE, sem futuros no DOM!)
+  function svgForecastoHistOnly(histPts) {
+    const w = 225, h = 132;
+    const padL = 14, padR = 14, padT = 22, padB = 22;
+    const vals = histPts.map(p => p.val);
+    const minV = Math.min.apply(null, vals) * 0.88;
+    const maxV = Math.max.apply(null, vals) * 1.15;
+    const span = Math.max(maxV - minV, 1);
+    const coords = histPts.map((p, i) => {
+      const x = padL + (i / Math.max(1, histPts.length - 1)) * (w - padL - padR);
+      const y = h - padB - ((p.val - minV) / span) * (h - padT - padB);
+      return { x, y, lbl: p.lbl, cat: p.cat };
+    });
+    const lineD = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
+    const areaD = `${lineD} L${coords[coords.length - 1].x.toFixed(1)} ${h - padB} L${coords[0].x.toFixed(1)} ${h - padB} Z`;
+    const last = coords[coords.length - 1];
+    let dots = "";
+    coords.forEach((c, i) => {
+      dots += `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="2.8" fill="#22d3ee"/>`;
+      if (i === 0 || i === coords.length - 1) {
+        dots += `<text x="${c.x.toFixed(1)}" y="${h - 4}" text-anchor="middle" fill="#94a3b8" font-size="8.8" font-weight="700">${esc(c.cat)}</text>`;
+      }
+    });
+    return `
+      <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" style="display:block;">
+        <text x="${padL}" y="11" fill="#94a3b8" font-size="8" font-weight="800" letter-spacing="0.8">HISTÓRICO REALIZADO</text>
+        <path d="${areaD}" fill="rgba(34,211,238,0.14)"/>
+        <path d="${lineD}" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+        ${dots}
+        <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="4.5" fill="#e5b34c"/>
+        <text x="${(last.x - 4).toFixed(1)}" y="${(last.y - 8).toFixed(1)}" text-anchor="end" fill="#e5b34c" font-size="9.5" font-weight="800">${esc(last.lbl)}</text>
+      </svg>`;
+  }
+
+  // Fan Chart ForecasTO Completo (Bank of England / Economist Style — usado no modo FULL e no FORECAST!)
+  function svgForecastoFanChart(histPts, futPts, opts) {
+    const w = (opts && opts.width) || 460;
+    const h = (opts && opts.height) || 175;
+    const padL = 18, padR = 54, padT = 24, padB = 24;
+    const allVals = []
+      .concat(histPts.map(p => p.val))
+      .concat(futPts.map(p => p.hi95))
+      .concat(futPts.map(p => p.lo95));
+    const minV = Math.min.apply(null, allVals) * 0.90;
+    const maxV = Math.max.apply(null, allVals) * 1.10;
+    const span = Math.max(maxV - minV, 1);
+    const totalN = histPts.length + futPts.length;
+    const toX = idx => padL + (idx / Math.max(1, totalN - 1)) * (w - padL - padR);
+    const toY = val => h - padB - ((val - minV) / span) * (h - padT - padB);
+
+    const hCoords = histPts.map((p, i) => ({ x: toX(i), y: toY(p.val), cat: p.cat, lbl: p.lbl }));
+    const pivot = hCoords[hCoords.length - 1];
+    const fCoords = futPts.map((p, i) => {
+      const idx = histPts.length + i;
+      return {
+        x: toX(idx),
+        yMid: toY(p.base),
+        yHi95: toY(p.hi95),
+        yLo95: toY(p.lo95),
+        yHi50: toY(p.hi50),
+        yLo50: toY(p.lo50),
+        cat: p.cat,
+        lblBase: p.lblBase,
+        lblOpt: p.lblOpt,
+        lblPess: p.lblPess
+      };
+    });
+
+    const fan95Top = [pivot].concat(fCoords.map(c => ({ x: c.x, y: c.yHi95 })));
+    const fan95Bot = [pivot].concat(fCoords.map(c => ({ x: c.x, y: c.yLo95 }))).reverse();
+    const fan50Top = [pivot].concat(fCoords.map(c => ({ x: c.x, y: c.yHi50 })));
+    const fan50Bot = [pivot].concat(fCoords.map(c => ({ x: c.x, y: c.yLo50 }))).reverse();
+
+    const poly95 = fan95Top.concat(fan95Bot).map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ") + " Z";
+    const poly50 = fan50Top.concat(fan50Bot).map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ") + " Z";
+    const histD = hCoords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
+    const futD = [pivot].concat(fCoords.map(c => ({ x: c.x, y: c.yMid }))).map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
+
+    const lastF = fCoords[fCoords.length - 1];
+    const lightBg = opts && opts.light;
+    const textCol = lightBg ? "#475569" : "#94a3b8";
+    const gridCol = lightBg ? "#e2e8f0" : "rgba(255,255,255,0.10)";
+    const histCol = lightBg ? "#0f2537" : "#f8fafc";
+
+    let xLabels = "";
+    hCoords.forEach((c, i) => {
+      if (i === 0 || i === hCoords.length - 1) {
+        xLabels += `<text x="${c.x.toFixed(1)}" y="${h - 5}" text-anchor="middle" fill="${textCol}" font-size="8.5" font-weight="700">${esc(c.cat)}</text>`;
+      }
+    });
+    fCoords.forEach((c, i) => {
+      if (i === fCoords.length - 1 || i === Math.floor(fCoords.length / 2)) {
+        xLabels += `<text x="${c.x.toFixed(1)}" y="${h - 5}" text-anchor="middle" fill="${lightBg ? "#0e7490" : "#22d3ee"}" font-size="8.5" font-weight="800">${esc(c.cat)}</text>`;
+      }
+    });
+
+    return `
+      <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" style="display:block;">
+        <line x1="${padL}" y1="${padT + 20}" x2="${w - padR}" y2="${padT + 20}" stroke="${gridCol}" stroke-dasharray="3 3"/>
+        <line x1="${padL}" y1="${h * 0.52}" x2="${w - padR}" y2="${h * 0.52}" stroke="${gridCol}" stroke-dasharray="3 3"/>
+        <line x1="${pivot.x.toFixed(1)}" y1="${padT - 6}" x2="${pivot.x.toFixed(1)}" y2="${h - padB}" stroke="#e5b34c" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="${(pivot.x + 5).toFixed(1)}" y="${padT + 4}" fill="#e5b34c" font-size="7.8" font-weight="800" letter-spacing="0.6">HORIZONTE ForecasTO →</text>
+        <path d="${poly95}" fill="rgba(14, 165, 233, 0.16)"/>
+        <path d="${poly50}" fill="rgba(14, 165, 233, 0.34)"/>
+        <path d="${histD}" fill="none" stroke="${histCol}" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="${futD}" fill="none" stroke="#e5b34c" stroke-width="2.8" stroke-dasharray="5 3" stroke-linecap="round"/>
+        <circle cx="${pivot.x.toFixed(1)}" cy="${pivot.y.toFixed(1)}" r="4" fill="${histCol}"/>
+        <circle cx="${lastF.x.toFixed(1)}" cy="${lastF.yMid.toFixed(1)}" r="5" fill="#e5b34c"/>
+        <text x="${(lastF.x + 6).toFixed(1)}" y="${(lastF.yHi95 + 4).toFixed(1)}" fill="#4ade80" font-size="8.8" font-weight="800">${esc(lastF.lblOpt || "")}</text>
+        <text x="${(lastF.x + 6).toFixed(1)}" y="${(lastF.yMid + 3).toFixed(1)}" fill="${lightBg ? "#9a6c11" : "#e5b34c"}" font-size="10.5" font-weight="800">${esc(lastF.lblBase)}</text>
+        <text x="${(lastF.x + 6).toFixed(1)}" y="${(lastF.yLo95 + 3).toFixed(1)}" fill="#f87171" font-size="8.8" font-weight="800">${esc(lastF.lblPess || "")}</text>
+        ${xLabels}
+      </svg>`;
+  }
+
+  // Rodapé padrão
+  function renderFooter(serie, pageNum, totalPages) {
+    return `
+      <footer class="lnb-footer">
+        <span class="lnb-footer-brand"><span class="lnb-footer-dot"></span>Lastro Norte · ${esc(serie)}</span>
+        <span class="lnb-page-num">${pageNum}</span>
+      </footer>`;
+  }
+
+  // ============================================================================
+  // COMPONENTE 1: COMENTÁRIO DO ANALISTA (CRÍTICO: ZERO DADOS SECRETOS EM MODE FREE)
+  // ============================================================================
+  function renderAnalystBox(cfg, opts) {
+    const mode = (opts && opts.mode) || "free";
+    const dark = !!cfg.dark;
+    const isFree = (mode === "free");
+    const link = subLink(opts, cfg.serie || "FLASH", cfg.layoutId || "F01", "comentario_analista");
+
+    if (!isFree) {
+      return `
+        <div class="lnb-analyst-box">
+          <div class="lnb-analyst-head">
+            <span class="lnb-analyst-kicker">COMENTÁRIO DO ANALISTA · LIBERADO</span>
+            <span class="lnb-analyst-who">${esc(cfg.who || "Equipe Econômica Lastro Norte")}</span>
+          </div>
+          <p class="lnb-analyst-visible" style="margin-bottom:0;">
+            ${esc(cfg.hook)} <strong>${esc(cfg.secretFull || "")}</strong>
+          </p>
+        </div>`;
+    }
+
+    const blurImg = blurUrl(dark ? "blur_analyst_dark.png" : "blur_analyst_light.png", opts);
+    return `
+      <a href="${esc(link)}" target="_blank" rel="noopener" class="lnb-gate-link">
+        <div class="lnb-analyst-box">
+          <div class="lnb-analyst-head">
+            <span class="lnb-analyst-kicker">COMENTÁRIO DO ANALISTA</span>
+            <span class="lnb-analyst-who">${esc(cfg.who || "Equipe Lastro Norte")}</span>
+          </div>
+          <p class="lnb-analyst-visible">${esc(cfg.hook)}</p>
+          <div class="lnb-blur-zone">
+            <img src="${esc(blurImg)}" alt="Conteúdo exclusivo para assinantes" class="lnb-blur-raster" />
+            <span class="lnb-lock-pill lnb-lock-overlay">${svgIcon("lock")} Exclusivo para assinantes</span>
+          </div>
+        </div>
+      </a>`;
+  }
+
+  // ============================================================================
+  // COMPONENTE 2: PREVISÃO ESTATÍSTICA — ForecasTO (ZERO FUTURO EM MODE FREE)
+  // ============================================================================
+  function renderForecastoBox(cfg, opts) {
+    const mode = (opts && opts.mode) || "free";
+    const isFree = (mode === "free");
+    const link = subLink(opts, cfg.serie || "FLASH", cfg.layoutId || "F01", "forecasto");
+
+    if (!isFree) {
+      return `
+        <div class="lnb-forecasto-box">
+          <div class="lnb-forecasto-head">
+            <span class="lnb-forecasto-brand"><span>PREVISÃO ESTATÍSTICA ·</span> <b>ForecasTO</b></span>
+            <span class="lnb-forecasto-tag">Assinante Desbloqueado · ${esc(cfg.horizon || "2027–2030")}</span>
+          </div>
+          <h4 class="lnb-forecasto-title">${esc(cfg.title)}</h4>
+          ${svgForecastoFanChart(cfg.hist, cfg.future, { height: 158 })}
+          <div class="lnb-forecasto-sub">
+            <span>${esc(cfg.explain || "Cenário Base (amarelo) + bandas probabilísticas de 50% e 95%.")}</span>
+            <strong style="color:#4ade80;white-space:nowrap;">✓ Série Completa</strong>
+          </div>
+        </div>`;
+    }
+
+    const blurCone = blurUrl(cfg.blurType === "bars" ? "blur_forecasto_bars.png" : "blur_forecasto_cone.png", opts);
+    return `
+      <a href="${esc(link)}" target="_blank" rel="noopener" class="lnb-gate-link">
+        <div class="lnb-forecasto-box">
+          <div class="lnb-forecasto-head">
+            <span class="lnb-forecasto-brand"><span>PREVISÃO ESTATÍSTICA ·</span> <b>ForecasTO</b></span>
+            <span class="lnb-forecasto-tag">Projeção Restrita</span>
+          </div>
+          <h4 class="lnb-forecasto-title">${esc(cfg.title)}</h4>
+          <div class="lnb-forecasto-split">
+            <div class="lnb-forecasto-hist">
+              ${svgForecastoHistOnly(cfg.hist)}
+            </div>
+            <div class="lnb-forecasto-future">
+              <img src="${esc(blurCone)}" alt="Projeção ForecasTO exclusiva para assinantes" style="width:100%;height:126px;object-fit:cover;border-radius:6px;display:block;" />
+              <span class="lnb-lock-pill lnb-lock-overlay lnb-lock-overlay--center">${svgIcon("lock")} Exclusivo para assinantes</span>
+            </div>
+          </div>
+          <div class="lnb-forecasto-sub">
+            <span>${esc(cfg.explain || "Toque para liberar projeções ForecasTO e bandas de confiança.")}</span>
+            <strong style="color:#e5b34c;white-space:nowrap;">Abrir ForecasTO →</strong>
+          </div>
+        </div>
+      </a>`;
+  }
+
+  // ============================================================================
+  // COMPONENTE 3: TABELA COM LINHAS BORRADAS INLINE (PARA ZOOM / RANKINGS)
+  // ============================================================================
+  function renderRestrictedRanking(cfg, opts) {
+    const mode = (opts && opts.mode) || "free";
+    const isFree = (mode === "free");
+    const link = subLink(opts, cfg.serie || "ZOOM", cfg.layoutId || "Z02", "ranking_forecasto");
+
+    let rowsHtml = cfg.visibleRows.map(r => `
+      <tr>
+        <td>${esc(r.pos)}</td>
+        <td>${esc(r.name)}</td>
+        <td class="num">${esc(r.val)}</td>
+        <td class="num" style="color:var(--lnb-gold-deep);font-weight:800;">${esc(r.share)}</td>
+      </tr>`).join("");
+
+    if (!isFree && cfg.secretRows) {
+      rowsHtml += cfg.secretRows.map(r => `
+        <tr style="background:rgba(200,148,43,0.08);">
+          <td>${esc(r.pos)}</td>
+          <td><strong>${esc(r.name)}</strong></td>
+          <td class="num">${esc(r.val)}</td>
+          <td class="num" style="color:#0e7490;font-weight:800;">${esc(r.share)}</td>
+        </tr>`).join("");
+      return `
+        <div class="lnb-light-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="lnb-kicker">${esc(cfg.kicker)}</span>
+            <span style="font-size:9px;font-weight:800;color:#0e7490;">ASSINANTE LIBERADO</span>
+          </div>
+          <table class="lnb-mini-table">
+            <thead><tr><th>#</th><th>Município / Eixo</th><th class="num">${esc(cfg.colVal)}</th><th class="num">${esc(cfg.colShare)}</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>`;
+    }
+
+    return `
+      <a href="${esc(link)}" target="_blank" rel="noopener" class="lnb-gate-link">
+        <div class="lnb-light-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="lnb-kicker">${esc(cfg.kicker)}</span>
+            <span style="font-size:9px;font-weight:800;color:#9a6c11;">PRÉVIA ABERTA</span>
+          </div>
+          <table class="lnb-mini-table">
+            <thead><tr><th>#</th><th>Município / Eixo</th><th class="num">${esc(cfg.colVal)}</th><th class="num">${esc(cfg.colShare)}</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+          <div class="lnb-blur-zone" style="margin-top:4px;">
+            <img src="${esc(blurUrl("blur_table_rows.png", opts))}" alt="Ranking completo para assinantes" class="lnb-blur-raster" />
+            <span class="lnb-lock-pill lnb-lock-overlay lnb-lock-overlay--center">${svgIcon("lock")} Exclusivo para assinantes</span>
+          </div>
+        </div>
+      </a>`;
+  }
+
+  // ============================================================================
+  // CAPAS DIVERSIFICADAS (7 ARQUITETURAS VISUAIS PARA COBRIR TODOS OS 30 LAYOUTS)
+  // ============================================================================
+  function renderCover(cfg, layoutMeta, opts) {
+    const serie = layoutMeta.serie;
+    const totalPages = cfg.totalPages || 9;
+    const brandPill = `
+      <div class="lnb-badge-brand">
+        <span class="lnb-monogram">LN</span>
+        <div>
+          <div style="font-family:var(--lnb-serif);font-size:13px;font-weight:800;line-height:1.05;">Lastro Norte</div>
+          <div style="font-size:8px;letter-spacing:0.11em;text-transform:uppercase;opacity:0.74;font-weight:700;">Inteligência Agropecuária &amp; Econômica</div>
+        </div>
+      </div>`;
+
+    // Estilo 1: Guia Referência (Faixa Creme Superior + Hero Escuro embaixo)
+    if (layoutMeta.coverType === "guide" || layoutMeta.coverType === "tabs" || layoutMeta.coverType === "chain") {
+      return `
+      <section class="lnb-page" data-serie="${serie}" data-layout="${layoutMeta.id}">
+        <div class="lnb-cover-teaser">
+          <span class="lnb-kicker">${esc(cfg.teaserTag || "BOLETIM " + serie + " · TOCANTINS")}</span>
+          <p class="lnb-cover-hook">${esc(cfg.hookQuestion)}</p>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="lnb-btn-pill">${esc(cfg.ctaText || "Leia nesta edição →")}</span>
+            <span style="font-size:10.5px;color:#64748b;font-weight:600;">${esc(cfg.readTime || "Leitura de 5 min")}</span>
+          </div>
+        </div>
+        <div class="lnb-cover-hero">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            ${brandPill}
+            <span class="lnb-badge-edicao">${esc(cfg.edicao || "EDIÇÃO 01 · 2026")}</span>
+          </div>
+          <div style="margin:auto 0;">
+            <span style="display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:0.14em;color:#e5b34c;text-transform:uppercase;margin-bottom:8px;">LAYOUT ${layoutMeta.id} · ${esc(layoutMeta.nome)}</span>
+            <h1 class="lnb-h1" style="font-size:38px;color:#ffffff;margin-bottom:12px;">${esc(cfg.title)}</h1>
+            <p class="lnb-lead" style="color:rgba(255,255,255,0.82);max-width:440px;">${esc(cfg.subtitle)}</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="lnb-cover-focus-box">
+              <small>${esc(cfg.focusKicker || "DESTAQUE DA EDIÇÃO")}</small>
+              <strong>${esc(cfg.focusHeadline)}</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:rgba(255,255,255,0.72);font-weight:600;">
+              <span>${esc(cfg.dateStr || "Novembro de 2026 · Palmas — TO")}</span>
+              <span>${totalPages} lâminas</span>
+            </div>
+          </div>
+        </div>
+        ${renderFooter(serie, 1, totalPages)}
+      </section>`;
+    }
+
+    // Estilo 2: Full-Bleed Fotográfica
+    if (layoutMeta.coverType === "fullphoto") {
+      return `
+      <section class="lnb-page lnb-page--dark" data-serie="${serie}" data-layout="${layoutMeta.id}">
+        <div class="lnb-cover-fullphoto">
+          <img src="${esc(photoUrl(cfg.photo || "soja", opts))}" alt="" class="lnb-cover-fullphoto-bg" />
+          <div class="lnb-cover-fullphoto-scrim"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            ${brandPill}
+            <span class="lnb-badge-edicao">${esc(cfg.edicao || serie + " · 2026")}</span>
+          </div>
+          <div style="margin-top:auto;">
+            <span class="lnb-chapter-pill" style="margin-bottom:12px;">${esc(layoutMeta.id)} · ${esc(layoutMeta.nome)}</span>
+            <h1 class="lnb-h1" style="font-size:36px;color:#fff;margin-bottom:12px;">${esc(cfg.title)}</h1>
+            <p class="lnb-lead" style="color:rgba(255,255,255,0.88);margin-bottom:18px;">${esc(cfg.subtitle)}</p>
+            <div class="lnb-grid-3">
+              ${(cfg.coverKpis || [
+                { k: "Safra TO", v: "9,23 mi t" },
+                { k: "Rebanho", v: "11,5 mi cab" },
+                { k: "Exportação", v: "95,2% agro" }
+              ]).map(x => `
+                <div style="background:rgba(9,25,38,0.72);border:1px solid rgba(229,179,76,0.4);border-radius:10px;padding:9px 10px;">
+                  <div style="font-size:8.5px;text-transform:uppercase;letter-spacing:0.09em;color:#e5b34c;font-weight:800;">${esc(x.k)}</div>
+                  <div style="font-family:var(--lnb-serif);font-size:17px;font-weight:800;color:#fff;margin-top:2px;">${esc(x.v)}</div>
+                </div>`).join("")}
+            </div>
+          </div>
+        </div>
+        ${renderFooter(serie, 1, totalPages)}
+      </section>`;
+    }
+
+    // Estilo 3: ForecasTO / Noite Executiva / Dark Luxury
+    if (layoutMeta.coverType === "forecasto" || layoutMeta.coverType === "darklux" || layoutMeta.coverType === "triad" || layoutMeta.coverType === "credit" || layoutMeta.coverType === "compass" || layoutMeta.coverType === "timeline" || layoutMeta.coverType === "matrix") {
+      return `
+      <section class="lnb-page lnb-page--dark" data-serie="${serie}" data-layout="${layoutMeta.id}">
+        <div class="lnb-inner" style="justify-content:space-between;background:radial-gradient(circle at 88% 12%, rgba(34,211,238,0.16), transparent 46%), radial-gradient(circle at 15% 85%, rgba(229,179,76,0.14), transparent 45%);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            ${brandPill}
+            <span class="lnb-chapter-pill" style="background:rgba(34,211,238,0.15);color:#22d3ee;border-color:rgba(34,211,238,0.4);">🔒 ASSINANTES · ForecasTO</span>
+          </div>
+          <div>
+            <span class="lnb-kicker" style="color:#22d3ee;">PRODUTO PREDITIVO EXCLUSIVO · LAYOUT ${layoutMeta.id}</span>
+            <h1 class="lnb-h1" style="font-size:37px;color:#ffffff;margin:8px 0 10px 0;">${esc(cfg.title)}</h1>
+            <p class="lnb-lead" style="color:rgba(241,245,249,0.86);">${esc(cfg.subtitle)}</p>
+          </div>
+          <div class="lnb-dark-card lnb-dark-card--soft" style="border-color:rgba(34,211,238,0.30);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span style="font-size:9px;font-weight:800;letter-spacing:0.12em;color:#e5b34c;text-transform:uppercase;">Horizonte 2027–2030 · Prévia da Modelagem</span>
+              <span style="font-size:9px;color:#22d3ee;font-weight:700;">Bandas 50% / 95%</span>
+            </div>
+            ${svgForecastoFanChart(
+              [{ cat: "2023", val: 2.35, lbl: "2,35" }, { cat: "2024", val: 2.68, lbl: "2,68" }, { cat: "2025", val: 2.91, lbl: "2,91" }, { cat: "2026", val: 3.12, lbl: "3,12" }],
+              [
+                { cat: "2027", base: 3.28, hi50: 3.40, lo50: 3.16, hi95: 3.55, lo95: 3.01, lblBase: "3,28" },
+                { cat: "2028", base: 3.43, hi50: 3.60, lo50: 3.25, hi95: 3.82, lo95: 3.02, lblBase: "3,43" },
+                { cat: "2029", base: 3.56, hi50: 3.79, lo50: 3.32, hi95: 4.04, lo95: 3.05, lblBase: "3,56" },
+                { cat: "2030", base: 3.68, hi50: 3.96, lo50: 3.39, hi95: 4.25, lo95: 3.08, lblBase: "3,68 bi", lblOpt: "4,25", lblPess: "3,08" }
+              ],
+              { height: 152 }
+            )}
+          </div>
+          <div class="lnb-grid-3">
+            <div class="lnb-scenario-card lnb-scenario-card--pess"><small>Pessimista</small><strong style="color:#f87171;">US$ 3,08 bi</strong><span>Choque clima / frete</span></div>
+            <div class="lnb-scenario-card lnb-scenario-card--base"><small>Referência</small><strong style="color:#e5b34c;">US$ 3,68 bi</strong><span>+6,2% a.a. até 2030</span></div>
+            <div class="lnb-scenario-card lnb-scenario-card--opt"><small>Otimista</small><strong style="color:#4ade80;">US$ 4,25 bi</strong><span>Demanda + câmbio</span></div>
+          </div>
+        </div>
+        ${renderFooter("FORECAST · ForecasTO", 1, totalPages)}
+      </section>`;
+    }
+
+    // Estilo 4: Atlas Map (ZOOM)
+    if (layoutMeta.coverType === "atlas") {
+      return `
+      <section class="lnb-page lnb-page--dark" data-serie="${serie}" data-layout="${layoutMeta.id}">
+        <div class="lnb-inner" style="justify-content:space-between;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            ${brandPill}
+            <span class="lnb-badge-edicao">${esc(layoutMeta.id)} · ATLAS TO</span>
+          </div>
+          <div>
+            <span class="lnb-kicker">139 MUNICÍPIOS · RADIOGRAFIA ESTRUTURAL</span>
+            <h1 class="lnb-h1" style="font-size:34px;color:#fff;margin:8px 0;">${esc(cfg.title)}</h1>
+            <p class="lnb-lead" style="color:rgba(255,255,255,0.82);">${esc(cfg.subtitle)}</p>
+          </div>
+          <div class="lnb-dark-card lnb-dark-card--soft" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:10px;align-items:center;">
+            ${svgTocantinsMap()}
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div><div class="lnb-kpi-big" style="font-size:28px;">15,07 bi</div><div class="lnb-kpi-unit">Valor Bruto PAM (R$)</div></div>
+              <div><div class="lnb-kpi-big" style="font-size:28px;color:#22d3ee;">11,53 mi</div><div class="lnb-kpi-unit">Cabeças Bovinas (PPM)</div></div>
+              <div><div class="lnb-kpi-big" style="font-size:28px;color:#fff;">139</div><div class="lnb-kpi-unit">Municípios Mapeados</div></div>
+            </div>
+          </div>
+          <div class="lnb-explain-box"><strong>O que muda neste ZOOM:</strong> Em vez de tabelas brutas, você percorre os 4 eixos produtivos do Estado com leitura leve e direta.</div>
+        </div>
+        ${renderFooter(serie, 1, totalPages)}
+      </section>`;
+    }
+
+    // Estilo 5: Swiss / Minimalist / Radar / Thermo / Scorecard / Showcase / Pocket
+    return `
+    <section class="lnb-page" data-serie="${serie}" data-layout="${layoutMeta.id}">
+      <div class="lnb-inner" style="justify-content:space-between;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          ${brandPill}
+          <span class="lnb-chapter-pill">${esc(layoutMeta.id)} · ${esc(serie)}</span>
+        </div>
+        <div>
+          <div class="lnb-swiss-rule" style="margin-bottom:14px;"></div>
+          <span class="lnb-kicker">${esc(layoutMeta.nome)} · ${esc(layoutMeta.tag)}</span>
+          <h1 class="lnb-h1" style="font-size:35px;color:var(--lnb-navy);margin:8px 0 10px 0;">${esc(cfg.title)}</h1>
+          <p class="lnb-lead">${esc(cfg.subtitle)}</p>
+        </div>
+        ${layoutMeta.coverType === "thermo" ? `
+          <div class="lnb-thermo-bar">
+            <div class="lnb-thermo-item"><small>Lavouras</small><strong>▲ +8,4%</strong></div>
+            <div class="lnb-thermo-item warn"><small>Bovinos</small><strong>● Estável</strong></div>
+            <div class="lnb-thermo-item"><small>Comex Agro</small><strong>▲ 95,2%</strong></div>
+          </div>` : ""}
+        <div class="lnb-radar-list">
+          ${(cfg.tocItems || [
+            { n: "01", t: "Safra recorde e ganho de produtividade por hectare", p: "pág. 3" },
+            { n: "02", t: "Frigoríficos, laticínios e avicultura de postura", p: "pág. 5" },
+            { n: "03", t: "Comentário do Analista + Previsão ForecasTO", p: "pág. 7" }
+          ]).map(it => `
+            <div class="lnb-radar-row">
+              <span class="lnb-radar-idx">${esc(it.n)}</span>
+              <span style="font-size:12px;font-weight:700;color:var(--lnb-navy);">${esc(it.t)}</span>
+              <span style="font-size:10px;font-weight:800;color:#64748b;">${esc(it.p)}</span>
+            </div>`).join("")}
+        </div>
+        <div class="lnb-photo-wrap" style="height:190px;">
+          <img src="${esc(photoUrl(cfg.photo || "logistica", opts))}" alt="" class="lnb-photo" />
+        </div>
+      </div>
+      ${renderFooter(serie, 1, totalPages)}
+    </section>`;
+  }
+
+  // Contracapa Institucional Padrão (conversão + compartilhamento)
+  function renderBackCover(cfg, opts) {
+    const mode = (opts && opts.mode) || "free";
+    const isFree = (mode === "free");
+    const link = subLink(opts, cfg.serie, cfg.layoutId || "F01", "contracapa");
+    return `
+    <section class="lnb-page" data-serie="${cfg.serie}" data-layout="${cfg.layoutId || ""}">
+      <div class="lnb-backcover-strip">
+        <span class="lnb-kicker">${esc(cfg.nextKicker || "NA PRÓXIMA EDIÇÃO")}</span>
+        <p style="font-family:var(--lnb-serif);font-size:16px;font-weight:700;margin:4px 0 0 0;color:var(--lnb-navy);">${esc(cfg.nextText)}</p>
+      </div>
+      <div class="lnb-backcover-body">
+        <div>
+          <span class="lnb-kicker" style="color:#e5b34c;">ASSINATURA LASTRO NORTE + ForecasTO</span>
+          <h2 class="lnb-h2" style="color:#fff;font-size:27px;margin:6px 0 18px 0;">Dados de hoje para decidir a safra e o crédito de amanhã.</h2>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="lnb-value-prop"><span class="lnb-value-num">01</span><div><strong style="display:block;font-size:13.5px;">Leitura rápida sem excesso de ruído</strong><span style="font-size:11.5px;color:rgba(255,255,255,0.74);">Gráficos limpos, mapas municipais e explicações claras de quanto muda na margem e no frete.</span></div></div>
+            <div class="lnb-value-prop"><span class="lnb-value-num">02</span><div><strong style="display:block;font-size:13.5px;">Comentários completos dos analistas</strong><span style="font-size:11.5px;color:rgba(255,255,255,0.74);">Leitura de risco e interpretação de bastidores econômicos sem cortes ou borrões.</span></div></div>
+            <div class="lnb-value-prop"><span class="lnb-value-num">03</span><div><strong style="display:block;font-size:13.5px;">Previsões estatísticas ForecasTO</strong><span style="font-size:11.5px;color:rgba(255,255,255,0.74);">Cones de probabilidade 50%/95% e cenários 2027–2030 desenhados para projetistas e crédito rural.</span></div></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="${esc(link)}" target="_blank" rel="noopener" class="lnb-gate-link" style="background:#f4f1ea;color:#0f2537 !important;padding:16px;border-radius:14px;text-align:center;">
+            <strong style="display:block;font-family:var(--lnb-serif);font-size:18px;margin-bottom:4px;">${isFree ? "Desbloquear Comentários & ForecasTO" : "Você está na Edição Completa de Assinante"}</strong>
+            <span style="display:block;font-size:11px;color:#475569;margin-bottom:10px;">${isFree ? "Toque para conhecer o ambiente de assinantes Lastro Norte" : "Acesse também todas as séries históricas em Excel/RDS no portal"}</span>
+            <span class="lnb-btn-pill lnb-btn-pill--gold" style="padding:8px 18px;font-size:11.5px;">${isFree ? "🔒 Acessar área de assinantes →" : "Ir ao Portal Lastro Norte →"}</span>
+          </a>
+          <div style="font-size:9px;color:rgba(255,255,255,0.52);line-height:1.4;text-align:center;">
+            Protótipo de Design Editorial Lastro Norte · Valores e projeções ilustrativos nesta etapa criativa · Fontes base: CONAB, IBGE (PAM/PPM/PEVS/LSPA/ABATE/PTL/POG), Comex Stat, RAIS/CAGED.
+          </div>
+        </div>
+      </div>
+      ${renderFooter(cfg.serie, cfg.totalPages, cfg.totalPages)}
+    </section>`;
+  }
+
+  // ============================================================================
+  // PROTÓTIPOS COMPLETOS DE PRODUÇÃO CRIATIVA (FLASH 9p · ZOOM 18p · FORECAST 14p)
+  // ============================================================================
+
+  function buildFlashPrototypeHtml(layoutId, opts) {
+    const meta = CATALOG_30.find(x => x.id === (layoutId || "F01")) || CATALOG_30[0];
+    const total = 9;
+    const p = [];
+
+    // Pág 1: Capa
+    p.push(renderCover({
+      edicao: "FLASH · EDIÇÃO PROTÓTIPO 01",
+      teaserTag: "CONJUNTURA AGROPECUÁRIA · TOCANTINS",
+      hookQuestion: "O Tocantins já colhe 9,23 mi de toneladas — mas onde o frete e a armazenagem apertam sua margem em 2027?",
+      ctaText: "Abrir síntese executiva →",
+      readTime: "Leitura de 4 min · 9 lâminas",
+      title: "Safra Recorde, Proteína Firme e Pressão Logística",
+      subtitle: "Um retrato direto das pesquisas mensais e trimestrais (CONAB, LSPA, Abate, Leite, Ovos e Comex) sem tabelas pesadas.",
+      focusKicker: "EIXO EM DESTAQUE",
+      focusHeadline: "Soja + Milho 2ª Safra sustentam 95% das exportações",
+      dateStr: "Novembro de 2026 · Palmas — TO",
+      photo: "soja",
+      totalPages: total
+    }, meta, opts));
+
+    // Pág 2: Sumário Visual 2x2 (igual pág 2 do guia)
+    p.push(`
+    <section class="lnb-page" data-serie="FLASH" data-layout="${meta.id}">
+      <div class="lnb-inner">
+        <div class="lnb-section-banner" style="background:var(--lnb-gold);color:#091926;">
+          <div>
+            <small style="display:block;font-size:9px;font-weight:800;letter-spacing:0.12em;">NA EDIÇÃO DE HOJE</small>
+            <h2 style="color:#091926;">O agro do Estado em 4 blocos visuais</h2>
+          </div>
+          ${svgIcon("clock", "#091926")}
+        </div>
+        <p class="lnb-lead">Selecionamos o que realmente mexeu no campo, nos frigoríficos e na balança comercial tocantinense neste ciclo — já traduzido para decisão rápida.</p>
+        <div class="lnb-grid-2" style="flex:1 1 auto;align-content:start;">
+          <div class="lnb-cream-card">
+            ${svgIcon("grain", "#9a6c11")}
+            <h3 class="lnb-h3" style="margin:8px 0 4px 0;">Grãos no topo histórico</h3>
+            <p class="lnb-body" style="font-size:11.5px;">CONAB confirma <span class="lnb-gold-txt">9,23 mi t</span> com avanço simultâneo de área e produtividade no cerrado.</p>
+          </div>
+          <div class="lnb-cream-card">
+            ${svgIcon("shield", "#0b3948")}
+            <h3 class="lnb-h3" style="margin:8px 0 4px 0;">Proteína com ritmo firme</h3>
+            <p class="lnb-body" style="font-size:11.5px;">Abate bovino inspecionado e leite industrial estabilizam a oferta regional no 2º semestre.</p>
+          </div>
+          <div class="lnb-cream-card">
+            ${svgIcon("globe", "#0b3948")}
+            <h3 class="lnb-h3" style="margin:8px 0 4px 0;">Superávit de divisas</h3>
+            <p class="lnb-body" style="font-size:11.5px;">Complexo soja e carne respondem por <span class="lnb-gold-txt">95,2%</span> da pauta exportadora estadual.</p>
+          </div>
+          <div class="lnb-cream-card">
+            ${svgIcon("chart", "#9a6c11")}
+            <h3 class="lnb-h3" style="margin:8px 0 4px 0;">Gatilho ForecasTO</h3>
+            <p class="lnb-body" style="font-size:11.5px;">No final do boletim: leitura do analista + projeção estatística de preços e embarques.</p>
+          </div>
+        </div>
+        <div class="lnb-explain-box"><strong>Sem esforço cognitivo:</strong> se quiser baixar as planilhas completas em Excel ou RDS, elas continuam organizadas na aba <em>Banco de Dados</em> do portal.</div>
+      </div>
+      ${renderFooter("FLASH", 2, total)}
+    </section>`);
+
+    // Pág 3: Card Escuro Hero + Barras Verticais (Grãos)
+    p.push(`
+    <section class="lnb-page" data-serie="FLASH" data-layout="${meta.id}">
+      <div class="lnb-inner">
+        <div class="lnb-section-banner">
+          <div><small style="display:block;font-size:8.5px;color:#e5b34c;font-weight:800;letter-spacing:0.12em;">BLOCO 01 · LAVOURAS (CONAB / LSPA)</small><h2>O mercado em 1 minuto</h2></div>
+          ${svgIcon("grain", "#e5b34c")}
+        </div>
+        <div class="lnb-dark-card">
+          <div class="lnb-hero-split">
+            <div>
+              <p class="lnb-kpi-big">9,23 mi</p>
+              <div class="lnb-kpi-unit">toneladas de grãos (2025/26)</div>
+              <p class="lnb-kpi-sub">Mais que o dobro do volume registrado dez safras atrás no Estado.</p>
+            </div>
+            <div>
+              ${svgDarkBarChart([
+                { cat: "21/22", val: 6.4, lbl: "6,4 mi", win: false },
+                { cat: "23/24", val: 7.9, lbl: "7,9 mi", win: false },
+                { cat: "25/26", val: 9.23, lbl: "9,23 mi", win: true }
+              ])}
+            </div>
+          </div>
+        </div>
+        <h3 class="lnb-h2" style="font-size:20px;">Soja lidera com 5,08 milhões de toneladas e milho 2ª safra consolida rotação</h3>
+        <p class="lnb-body">O ganho de escala vem da conversão de pastagens degradadas (<span class="lnb-gold-txt">2,40 milhões de hectares</span> semeados) aliada a pacotes tecnológicos de ciclo curto. Isso libera a janela da safrinha de milho (2,33 mi t) com menos risco climático.</p>
+        <div class="lnb-explain-box"><strong>Na prática:</strong> mais milho disponível no Estado reduz o custo da ração local e melhora a competitividade do confinamento bovino e da avicultura no próprio Tocantins.</div>
+      </div>
+      ${renderFooter("FLASH", 3, total)}
+    </section>`);
+
+    // Pág 4: Foto + Narrativa Proteína Animal (Pecuária & Abate)
+    p.push(`
+    <section class="lnb-page" data-serie="FLASH" data-layout="${meta.id}">
+      <div class="lnb-inner">
+        <span class="lnb-kicker">BLOCO 02 · PECUÁRIA &amp; FRIGORÍFICOS</span>
+        <h2 class="lnb-h2">Integração lavoura-pecuária segura o abate bovino na entressafra</h2>
+        <div class="lnb-photo-wrap" style="height:215px;">
+          <img src="${esc(photoUrl("gado", opts))}" alt="Bovinocultura Tocantins" class="lnb-photo" />
+        </div>
+        <div class="lnb-photo-credit"><span>Rebanho estadual acima de 11,5 milhões de cabeças</span><span>FONTE: IBGE / ABATE TRIMESTRAL</span></div>
+        <p class="lnb-lead">Os frigoríficos sob inspeção sanitária mantiveram ritmo constante de abate ao longo dos últimos trimestres, evitando os vales agudos de oferta típicos do período seco.</p>
+        <div class="lnb-grid-2">
+          <div class="lnb-light-card">
+            <span class="lnb-kicker">LEITE CRU (PTL)</span>
+            <strong style="display:block;font-family:var(--lnb-serif);font-size:22px;color:var(--lnb-navy);margin:4px 0;">Captação estável</strong>
+            <p class="lnb-body" style="font-size:11px;">Laticínios inspecionados mantêm demanda firme nas bacias centro-norte.</p>
+          </div>
+          <div class="lnb-light-card">
+            <span class="lnb-kicker">OVOS (POG · TAB. 915)</span>
+            <strong style="display:block;font-family:var(--lnb-serif);font-size:22px;color:var(--lnb-gold-deep);margin:4px 0;">12,1 mi dúzias/tri</strong>
+            <p class="lnb-body" style="font-size:11px;">Plantel ativo de 1,97 milhão de poedeiras amplia diversificação proteica.</p>
+          </div>
+        </div>
+      </div>
+      ${renderFooter("FLASH", 4, total)}
+    </section>`);
+
+    // Pág 5: Página Escura Comparativa ("Grandes Números de Curto Prazo")
+    p.push(`
+    <section class="lnb-page lnb-page--dark" data-serie="FLASH" data-layout="${meta.id}">
+      <div class="lnb-inner">
+        <span class="lnb-kicker">PULSO TRIMESTRAL · VISÃO CONSOLIDADA</span>
+        <h2 class="lnb-h2">Três motores sustentam a receita rural tocantinense</h2>
+        <div class="lnb-dark-card lnb-dark-card--soft">
+          <span class="lnb-kicker" style="color:#22d3ee;">COMPOSIÇÃO DA PRODUÇÃO DE GRÃOS (LSPA)</span>
+          <div style="margin-top:10px;">
+            ${svgHBarChart([
+              { label: "Soja em grão", val: 5.08, txt: "5,08 mi t", highlight: true },
+              { label: "Milho 2ª safra", val: 2.33, txt: "2,33 mi t", highlight: false },
+              { label: "Arroz em casca", val: 0.65, txt: "645 mil t", highlight: false },
+              { label: "Outras culturas", val: 1.17, txt: "1,17 mi t", highlight: false }
+            ], true)}
+          </div>
+        </div>
+        <div class="lnb-grid-2">
+          <div class="lnb-dark-card lnb-dark-card--soft">
+            <small class="lnb-kicker">EXPORTAÇÃO AGRO</small>
+            <div class="lnb-kpi-big" style="font-size:30px;margin:6px 0 2px 0;">95,2%</div>
+            <p class="lnb-kpi-sub">Fatia da agropecuária nos embarques estaduais (Comex Stat).</p>
+          </div>
+          <div class="lnb-dark-card lnb-dark-card--soft">
+            <small class="lnb-kicker" style="color:#22d3ee;">SALDO COMERCIAL</small>
+            <div class="lnb-kpi-big" style="font-size:30px;color:#22d3ee;margin:6px 0 2px 0;">Positivo</div>
+            <p class="lnb-kpi-sub">Mesmo nos meses de pico de importação de fertilizantes NPK.</p>
+          </div>
+        </div>
+        <div class="lnb-explain-box"><strong>Como ler este quadro:</strong> A pauta tocantinense ganha fôlego quando soja e carne trabalham juntas, reduzindo a dependência de um único preço internacional.</div>
+      </div>
+      ${renderFooter("FLASH", 5, total)}
+    </section>`);
+
+    // Pág 6: Logística, Portos & Escoamento (Foto + Série Temporal)
+    p.push(`
+    <section class="lnb-page" data-serie="FLASH" data-layout="${meta.id}">
+      <div class="lnb-inner">
+        <span class="lnb-kicker">BLOCO 03 · COMEX &amp; CORREDOR NORTE</span>
+        <h2 class="lnb-h2">Embarques avançam no Arco Norte, mas custo de frete volta ao radar</h2>
+        <div class="lnb-photo-wrap" style="height:175px;">
+          <img src="${esc(photoUrl("porto", opts))}" alt="Exportação portuária de grãos" class="lnb-photo" />
+        </div>
+        <div class="lnb-light-card">
+          <span class="lnb-kicker" style="margin-bottom:4px;display:block;">TRAJETÓRIA DE EXPORTAÇÃO ANUAL DO AGRO (US$ BILHÕES)</span>
+          ${svgLineChart([
+            { cat: "2021", val: 1.72, lbl: "1,72 bi" },
+            { cat: "2022", val: 2.15, lbl: "2,15 bi" },
+            { cat: "2023", val: 2.48, lbl: "2,48 bi" },
+            { cat: "2024", val: 2.74, lbl: "2,74 bi" },
+            { cat: "2025", val: 2.91, lbl: "2,91 bi" },
+            { cat: "2026*", val: 3.12, lbl: "3,12 bi" }
+          ], false)}
+        </div>
+        <p class="lnb-body">Os corredores ferroviário e rodoviário rumo a Itaqui e Barcarena elevaram a competitividade dos polos do Tocantins frente ao Centro-Oeste tradicional.</p>
+      </div>
+      ${renderFooter("FLASH", 6, total)}
+    </section>`);
+
+    // Pág 7: FINAL FLASH — MOMENTOS DE CONVERSÃO (PARTE 1: COMENTÁRIO DO ANALISTA INLINE)
+    p.push(`
+    <section class="lnb-page" data-serie="FLASH" data-layout="${meta.id}">
+      <div class="lnb-inner">
+        <span class="lnb-kicker">FECHAMENTO ANALÍTICO · SÍNTESE DE MARGEM</span>
+        <h2 class="lnb-h2">Câmbio firme segura receita, porém janela de insumos exige cautela</h2>
+        <p class="lnb-body">Com a soja consolidada acima de 5 milhões de toneladas e os frigoríficos operando próximos da capacidade regular, o foco do produtor e das instituições de crédito deixa de ser apenas volume e passa a ser <strong>relação de troca entre adubo, frete e preço futuro</strong>.</p>
+        <div class="lnb-light-card" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <small class="lnb-kicker">INSUMOS IMPORTADOS</small>
+            <strong style="display:block;font-family:var(--lnb-serif);font-size:20px;margin:3px 0;">Adubos NPK</strong>
+            <span style="font-size:11px;color:#475569;">Aceleram entrada sazonal antes do plantio da próxima janela.</span>
+          </div>
+          <div>
+            <small class="lnb-kicker">LIQUIDEZ REGIONAL</small>
+            <strong style="display:block;font-family:var(--lnb-serif);font-size:20px;color:var(--lnb-gold-deep);margin:3px 0;">Crédito Seletivo</strong>
+            <span style="font-size:11px;color:#475569;">Projetos com armazenagem própria ganham vantagem no spread.</span>
+          </div>
+        </div>
+        ${renderAnalystBox({
+          serie: "FLASH",
+          layoutId: meta.id,
+          who: "Tarcisio Iago & Lorenzo Costa",
+          hook: "Embora os embarques sigam em ritmo recorde neste fechamento, nossa leitura de custos mostra um ponto de atenção pouco visível nos números agregados: o prêmio portuário e o frete rodoviário de ponta podem comprimir...",
+          secretFull: "a margem líquida em até R$ 8,40 por saca nos municípios fora do raio ferroviário no 1º trimestre de 2027, favorecendo apenas produtores que travaram adubo e câmbio abaixo de R$ 5,45."
+        }, opts)}
+        <div class="lnb-explain-box"><strong>Por que ler o comentário completo?</strong> Economistas destrincham o risco invisível por trás da média estadual antes da tomada de crédito de custeio.</div>
+      </div>
+      ${renderFooter("FLASH", 7, total)}
+    </section>`);
+
+    // Pág 8: FINAL FLASH — MOMENTOS DE CONVERSÃO (PARTE 2: PREVISÃO ESTATÍSTICA ForecasTO)
+    p.push(`
+    <section class="lnb-page lnb-page--dark" data-serie="FLASH" data-layout="${meta.id}">
+      <div class="lnb-inner">
+        <span class="lnb-kicker" style="color:#22d3ee;">HORIZONTE PREDITIVO · MODELAGEM ForecasTO</span>
+        <h2 class="lnb-h2">Para onde caminham as exportações e o valor da safra nos próximos 4 ciclos?</h2>
+        <p class="lnb-body">Os números históricos até 2026 já são conhecidos por todo o mercado. A diferença competitiva para quem aprova financiamentos, planeja armazéns ou precifica terras está nas <strong>bandas de probabilidade do próximo ciclo</strong>.</p>
+        ${renderForecastoBox({
+          serie: "FLASH",
+          layoutId: meta.id,
+          title: "Exportações Agropecuárias do Tocantins (US$ bilhões)",
+          horizon: "2027–2030",
+          blurType: "cone",
+          hist: [
+            { cat: "2022", val: 2.15, lbl: "2,15" },
+            { cat: "2023", val: 2.48, lbl: "2,48" },
+            { cat: "2024", val: 2.74, lbl: "2,74" },
+            { cat: "2025", val: 2.91, lbl: "2,91" },
+            { cat: "2026", val: 3.12, lbl: "3,12 bi" }
+          ],
+          future: [
+            { cat: "2027", base: 3.28, hi50: 3.40, lo50: 3.16, hi95: 3.55, lo95: 3.01, lblBase: "3,28" },
+            { cat: "2028", base: 3.43, hi50: 3.60, lo50: 3.25, hi95: 3.82, lo95: 3.02, lblBase: "3,43" },
+            { cat: "2029", base: 3.56, hi50: 3.79, lo50: 3.32, hi95: 4.04, lo95: 3.05, lblBase: "3,56" },
+            { cat: "2030", base: 3.68, hi50: 3.96, lo50: 3.39, hi95: 4.25, lo95: 3.08, lblBase: "3,68 bi", lblOpt: "4,25", lblPess: "3,08" }
+          ],
+          explain: "Projeção estatística ForecasTO — inclui cenários Base, Otimista e Pessimista."
+        }, opts)}
+        <div class="lnb-dark-card lnb-dark-card--soft">
+          <strong style="display:block;font-size:12px;color:#e5b34c;margin-bottom:4px;">O que você desbloqueia no Boletim FORECAST completo:</strong>
+          <span style="font-size:11.2px;color:rgba(255,255,255,0.82);line-height:1.42;display:block;">Séries projetadas para Soja, Milho, Arroz, Bovinos, Abate, Câmbio, CNPJs e Emprego Rural prontas para comitês de crédito e projetos de viabilidade.</span>
+        </div>
+      </div>
+      ${renderFooter("FLASH", 8, total)}
+    </section>`);
+
+    // Pág 9: Contracapa
+    p.push(renderBackCover({
+      serie: "FLASH",
+      layoutId: meta.id,
+      totalPages: total,
+      nextKicker: "EM SEGUIDA NO PORTAL",
+      nextText: "Boletim ZOOM: os 139 municípios e a radiografia da PAM, PPM e PEVS."
+    }, opts));
+
+    return p.join("\n");
+  }
+
+  // ============================================================================
+  // PROTÓTIPO COMPLETO ZOOM (18 PÁGINAS · 3 MOMENTOS BORRADOS INLINE: INÍCIO, MEIO, FIM)
+  // ============================================================================
+  function buildZoomPrototypeHtml(layoutId, opts) {
+    const meta = CATALOG_30.find(x => x.id === (layoutId || "Z02")) || CATALOG_30[11];
+    const total = 18;
+    const p = [];
+
+    // Pág 1: Capa
+    p.push(renderCover({
+      edicao: "ZOOM · EDIÇÃO PROTÓTIPO 01",
+      teaserTag: "RADIOGRAFIA ESTRUTURAL · 139 MUNICÍPIOS",
+      hookQuestion: "Como o agro do Tocantins saltou para R$ 15 bi nas lavouras e 11,5 mi de cabeças no rebanho?",
+      ctaText: "Explorar radiografia estadual →",
+      readTime: "Leitura fluida de 10 min · 18 lâminas",
+      title: "Estrutura Produtiva & Interiorização do Agro Tocantinense",
+      subtitle: "Análise visual das pesquisas anuais PAM, PPM, PEVS, Comex Municipal, RAIS/CAGED e Demografia Empresarial.",
+      focusKicker: "RADIOGRAFIA TERRITORIAL",
+      focusHeadline: "Campos Lindos, Porto Nacional, Pedro Afonso e o avanço do Centro-Sul",
+      dateStr: "Novembro de 2026 · Palmas — TO",
+      photo: "cerrado",
+      totalPages: total
+    }, meta, opts));
+
+    // Pág 2: Mapa de Navegação em 4 Capítulos
+    p.push(`
+    <section class="lnb-page" data-serie="ZOOM" data-layout="${meta.id}">
+      <div class="lnb-inner">
+        <div class="lnb-section-banner"><div><small style="color:#e5b34c;font-weight:800;font-size:8.5px;letter-spacing:0.12em;">ROTEIRO DO DOSSIÊ</small><h2>Quatro lentes sobre o território</h2></div>${svgIcon("map", "#e5b34c")}</div>
+        <p class="lnb-lead">Organizamos os dados estruturais mais robustos do Estado em capítulos visuais rápidos — conectando terra, rebanho, floresta e renda formal.</p>
+        <div class="lnb-grid-2" style="flex:1 1 auto;align-content:start;">
+          <div class="lnb-light-card"><span class="lnb-kicker">CAPÍTULO 01</span><h3 class="lnb-h3" style="margin:6px 0;">Lavouras (PAM)</h3><p class="lnb-body" style="font-size:11.2px;">R$ 15,07 bi em valor bruto, ganho de rendimento por hectare e concentração municipal.</p></div>
+          <div class="lnb-light-card"><span class="lnb-kicker">CAPÍTULO 02</span><h3 class="lnb-h3" style="margin:6px 0;">Pecuária (PPM)</h3><p class="lnb-body" style="font-size:11.2px;">11,53 mi de cabeças bovinas, avanço genético e bacias leiteira e aquícola.</p></div>
+          <div class="lnb-light-card"><span class="lnb-kicker">CAPÍTULO 03</span><h3 class="lnb-h3" style="margin:6px 0;">Silvicultura (PEVS)</h3><p class="lnb-body" style="font-size:11.2px;">Eucalipto industrial e extrativismo tradicional (babaçu e pequi) somam R$ 183 mi.</p></div>
+          <div class="lnb-light-card"><span class="lnb-kicker">CAPÍTULO 04</span><h3 class="lnb-h3" style="margin:6px 0;">Trabalho &amp; CNPJs</h3><p class="lnb-body" style="font-size:11.2px;">Profissionalização das fazendas via RAIS/CAGED e abertura de empresas rurais.</p></div>
+        </div>
+        <div class="lnb-cream-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div><strong style="font-size:12px;display:block;">Acesso ForecasTO integrado</strong><span style="font-size:10.8px;color:#475569;">Ao longo desta edição você encontrará 3 insights exclusivos (Início, Meio e Fim) para assinantes.</span></div>
+          <span class="lnb-btn-pill" style="white-space:nowrap;">3 ganchos</span>
+        </div>
+      </div>
+      ${renderFooter("ZOOM", 2, total)}
+    </section>`);
+
+    // Pág 3: Visão Territorial Dark (Mapa do Tocantins + Grandes Números)
+    p.push(`
+    <section class="lnb-page lnb-page--dark" data-serie="ZOOM" data-layout="${meta.id}">
+      <div class="lnb-inner">
+        <span class="lnb-kicker">PANORAMA GERAL · O ESTADO EM PERSPECTIVA</span>
+        <h2 class="lnb-h2">A espinha dorsal da Ferrovia Norte-Sul redesenhou a geografia agrícola</h2>
+        <div class="lnb-dark-card lnb-dark-card--soft" style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:10px;align-items:center;">
+          ${svgTocantinsMap()}
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <div><span class="lnb-kicker">ÁREA COLHIDA</span><div class="lnb-kpi-big" style="font-size:28px;">2,38 mi ha</div></div>
+            <div><span class="lnb-kicker" style="color:#22d3ee;">PEVS TOTAL</span><div class="lnb-kpi-big" style="font-size:28px;color:#22d3ee;">R$ 183 mi</div></div>
+            <div><span class="lnb-kicker">EMPREGO RURAL</span><div class="lnb-kpi-big" style="font-size:28px;color:#fff;">44,8 mil</div></div>
+          </div>
+        </div>
+        <p class="lnb-body">Os dados municipais revelam um fenômeno claro: municípios antes restritos à pecuária extensiva passaram a combinar integração lavoura-pecuária com infraestrutura logística ferroviária e armazéns regionais.</p>
+      </div>
+      ${renderFooter("ZOOM", 3, total)}
+    </section>`);
+
+    // Pág 4: [MOMENTO BORRADO 1 — INÍCIO] Dinâmica Estrutural + Comentário do Analista Inline!
+    p.push(`
+    <section class="lnb-page" data-serie="ZOOM" data-layout="${meta.id}">
+      <div class="lnb-chapter-strip"><span>CAP. 01 · LAVOURAS &amp; USO DA TERRA</span><span class="lnb-chapter-pill">PAM / IBGE</span></div>
+      <div class="lnb-inner" style="padding-top:16px;">
+        <h2 class="lnb-h2">Produtividade por hectare superou o avanço horizontal da fronteira</h2>
+        <p class="lnb-body">Nos últimos cinco ciclos anuais, a expansão do valor bruto da produção agrícola tocantinense ocorreu com crescimento de rendimento físico mais rápido do que a abertura de novas áreas, sinalizando maturação agronômica.</p>
+        <div class="lnb-light-card">
+          <span class="lnb-kicker" style="display:block;margin-bottom:6px;">VALOR DA PRODUÇÃO AGRÍCOLA MUNICIPAL (R$ BILHÕES)</span>
+          ${svgLineChart([
+            { cat: "2020", val: 7.8, lbl: "7,8 bi" },
+            { cat: "2021", val: 10.6, lbl: "10,6 bi" },
+            { cat: "2022", val: 12.9, lbl: "12,9 bi" },
+            { cat: "2023", val: 13.7, lbl: "13,7 bi" },
+            { cat: "2024", val: 14.4, lbl: "14,4 bi" },
+            { cat: "2025", val: 15.07, lbl: "15,07 bi" }
+          ], false)}
+        </div>
+        ${renderAnalystBox({
+          serie: "ZOOM",
+          layoutId: meta.id,
+          who: "Lorenzo Costa · Economia Agropecuária",
+          hook: "Ao cruzar os números da PAM com o estoque de crédito fundiário, identificamos uma mudança silenciosa nos 15 principais municípios: a valorização da terra já exige um segundo ciclo produtivo por ano para...",
+          secretFull: "remunerar o capital imobilizado acima de 6,8% ao ano, o que explica a aceleração dos arrendamentos mistos e a concentração de novos armazéns em apenas três microrregiões estratégicas."
+        }, opts)}
+      </div>
+      ${renderFooter("ZOOM", 4, total)}
+    </section>`);
+
+    // Pág 5: Soja & Concentração Municipal
+    p.push(`
+    <section class="lnb-page" data-serie="ZOOM" data-layout="${meta.id}">
+      <div class="lnb-chapter-strip"><span>CAP. 01 · POLOS DE GRÃOS</span><span class="lnb-chapter-pill">TOP MUNICÍPIOS</span></div>
+      <div class="lnb-inner" style="padding-top:16px;">
+        <div class="lnb-photo-wrap" style="height:165px;"><img src="${esc(photoUrl("soja", opts))}" alt="" class="lnb-photo"/></div>
+        <h2 class="lnb-h2" style="font-size:20px;">Três municípios respondem por quase um terço da safra estadual</h2>
+        ${renderRestrictedRanking({
+          serie: "ZOOM",
+          layoutId: meta.id,
+          kicker: "RANKING MUNICIPAL DA PRODUÇÃO AGRÍCOLA (VBP)",
+          colVal: "VBP Est.",
+          colShare: "Fatia TO",
+          visibleRows: [
+            { pos: "1º", name: "Campos Lindos", val: "R$ 1,92 bi", share: "12,7%" },
+            { pos: "2º", name: "Porto Nacional", val: "R$ 1,41 bi", share: "9,4%" }
+          ],
+          secretRows: [
+            { pos: "3º", name: "Pedro Afonso", val: "R$ 1,18 bi", share: "7,8%" },
+            { pos: "4º", name: "Formoso do Araguaia", val: "R$ 0,89 bi", share: "5,9%" },
+            { pos: "5º", name: "Mateiros", val: "R$ 0,74 bi", share: "4,9%" }
+          ]
+        }, opts)}
+        <div class="lnb-explain-box"><strong>Leitura regional:</strong> Enquanto o Leste (Campos Lindos / Mateiros) lidera em escala extensiva de grãos, o Centro-Oeste destaca-se pela irrigação e integração.</div>
+      </div>
+      ${renderFooter("ZOOM", 5, total)}
+    </section>`);
+
+    // Pág 6: Arroz Irrigado & Formoso do Araguaia
+    p.push(`
+    <section class="lnb-page lnb-page--sand" data-serie="ZOOM" data-layout="${meta.id}">
+      <div class="lnb-chapter-strip"><span>CAP. 01 · IRRIGAÇÃO ESTRATÉGICA</span><span class="lnb-chapter-pill">CINTURÃO DO ARROZ</span></div>
+      <div class="lnb-inner" style="padding-top:16px;">
+        <span class="lnb-kicker">SUBIRRIGAÇÃO &amp; SEGURANÇA HÍDRICA</span>
+        <h2 class="lnb-h2">Arroz irrigado posiciona o Sudoeste como polo de alta estabilidade</h2>
+        <div class="lnb-grid-2">
+          <div class="lnb-dark-card"><span class="lnb-kicker">VOLUME ESTADUAL</span><div class="lnb-kpi-big" style="font-size:29px;margin:4px 0;">645 mil t</div><span class="lnb-kpi-sub">Referência nacional em várzeas sistematizadas</span></div>
+          <div class="lnb-light-card"><span class="lnb-kicker">DUPLA SAFRA</span><strong style="display:block;font-family:var(--lnb-serif);font-size:21px;margin:4px 0;">Arroz + Soja</strong><span class="lnb-body" style="font-size:11px;">Rotação na entressafra otimiza pivôs e canais já amortizados.</span></div>
+        </div>
+        <div class="lnb-quote-card">“A área sistematizada do Vale do Araguaia reduz o risco climático de quebra e atrai agroindústrias beneficiadoras próximas à origem.”</div>
+        <p class="lnb-body">Essa estabilidade explica por que produtores do eixo Lagoa da Confusão–Formoso apresentam menor volatilidade de inadimplência histórica no crédito rural de investimento.</p>
+      </div>
+      ${renderFooter("ZOOM", 6, total)}
+    </section>`);
+
+    // Pág 7: Cadeia de Valor (Do Campo ao Porto)
+    p.push(`
+    <section class="lnb-page" data-serie="ZOOM" data-layout="${meta.id}">
+      <div class="lnb-chapter-strip"><span>CAP. 01 · ECONOMIA DA CADEIA</span><span class="lnb-chapter-pill">VALOR ADICIONADO</span></div>
+      <div class="lnb-inner" style="padding-top:16px;">
+        <h2 class="lnb-h2">Onde fica o valor gerado pela safra tocantinense?</h2>
+        <p class="lnb-body">Nem toda riqueza gerada na porteira permanece nos municípios produtores. A presença de armazéns, esmagadoras e terminais ferroviários altera radicalmente o multiplicador de renda local.</p>
+        <div class="lnb-chain-flow">
+          <div class="lnb-chain-step"><small>Elo 01</small><strong>Campo</strong><span>Produção primária e insumos</span></div>
+          <div class="lnb-chain-step"><small>Elo 02</small><strong>Silo</strong><span>Secagem e arbitragem</span></div>
+          <div class="lnb-chain-step"><small>Elo 03</small><strong>Fábrica</strong><span>Farelo, óleo e ração</span></div>
+          <div class="lnb-chain-step"><small>Elo 04</small><strong>Ferrovia</strong><span>Escoamento ao porto</span></div>
+        </div>
+        <div class="lnb-photo-wrap" style="height:175px;"><img src="${esc(photoUrl("logistica", opts))}" alt="Logística de grãos" class="lnb-photo"/></div>
+        <div class="lnb-explain-box"><strong>Impacto municipal:</strong> Cidades com capacidade estática de armazenagem retêm o ISS dos serviços e adiam a venda da saca para os meses de melhor prêmio.</div>
+      </div>
+      ${renderFooter("ZOOM", 7, total)}
+    </section>`);
+
+    // Pág 8: Capítulo 02 — Pecuária Bovina (PPM)
+    p.push(`
+    <section class="lnb-page lnb-page--dark" data-serie="ZOOM" data-layout="${meta.id}">
+      <div class="lnb-chapter-strip"><span>CAP. 02 · PECUÁRIA MUNICIPAL (PPM)</span><span class="lnb-chapter-pill">11,53 MI CABEÇAS</span></div>
+      <div class="lnb-inner" style="padding-top:16px;">
+        <div class="lnb-hero-split">
+          <div>
+            <span class="lnb-kicker">EFETIVO BOVINO</span>
+            <p class="lnb-kpi-big" style="font-size:38px;">11,53 mi</p>
+            <div class="lnb-kpi-unit">cabeças nos 139 municípios</div>
+          </div>
+          <div>
+            ${svgDarkBarChart([
+              { cat: "2019", val: 8.9, lbl: "8,9 mi", win: false },
+              { cat: "2022", val: 10.6, lbl: "10,6 mi", win: false },
+              { cat: "2025", val: 11.53, lbl: "11,53 mi", win: true }
+            ])}
+          </div>
+        </div>
+        <div class="lnb-photo-wrap" style="height:185px;"><img src="${esc(photoUrl("gado", opts))}" alt="" class="lnb-photo"/></div>
+        <p class="lnb-body">Mais relevante que o tamanho do rebanho é a queda da idade média de abate. A suplementação estratégica e o confinamento com grãos locais aceleraram o giro de capital da fazenda.</p>
+      </div>
+      ${renderFooter("ZOOM", 8, total)}
+    </section>`);
+
+    // Pág 9: Proteína Diversificada (Leite, Suínos, Aves, Pescado)
+    p.push(`
+    <section class="lnb-page" data-serie="ZOOM" data-layout="${meta.id}">
+      <div class="lnb-chapter-strip"><span>CAP. 02 · OUTRAS CADEIAS ANIMAIS</span><span class="lnb-chapter-pill">DIVERSIFICAÇÃO</span></div>
+      <div class="lnb-inner" style="padding-top:16px;">
+        <h2 class="lnb-h2">Lácteos, avicultura e piscicultura formam o cinturão de renda contínua</h2>
+        <div class="lnb-photo-wrap" style="height:175px;"><img src="${esc(photoUrl("proteina", opts))}" alt="" class="lnb-photo"/></div>
+        <div class="lnb-light-card">
+          ${svgHBarChart([
+            { label: "Bovinos (rebanho)", val: 100, txt: "11,53 mi cab.", highlight: true },
+            { label: "Galináceos", val: 62, txt: "5,42 mi cab.", highlight: false },
+            { label: "Leite (produção)", val: 48, txt: "462 mi litros", highlight: false },
+            { label: "Suínos", val: 28, txt: "418 mil cab.", highlight: false }
+          ], false)}
+        </div>
+        <p class="lnb-body">A expansão da produção de milho e farelo dentro do Tocantins cria a base de custo para que cadeias intensivas em ração cresçam no entorno das rodovias BR-153 e TO-050.</p>
+      </div>
+      ${renderFooter("ZOOM", 9, total)}
+    </section>`);
+
+    // Pág 10: [MOMENTO BORRADO 2 — MEIO] Previsão Estatística ForecasTO inline sobre Pecuária!
+    p.push(`
+    <section class="lnb-page lnb-page--dark" data-serie="ZOOM" data-layout="${meta.id}">
+      <div class="lnb-chapter-strip"><span>CAP. 02 · CICLO PECUÁRIO &amp; TENDÊNCIA</span><span class="lnb-chapter-pill">ForecasTO INTEGRADO</span></div>
+      <div class="lnb-inner" style="padding-top:16px;">
+        <h2 class="lnb-h2">Retenção de fêmeas e giro do rebanho apontam nova fase do ciclo</h2>
+        <p class="lnb-body">Quando o preço do bezerro reage, o pecuarista retém matrizes e reduz o abate momentâneo de vacas, enxugando a oferta futura. Nossa série histórica mostra o patamar atual até 2026 — abaixo está a projeção para os próximos 4 anos.</p>
+        ${renderForecastoBox({
+          serie: "ZOOM",
+          layoutId: meta.id,
+          title: "Efetivo Bovino Projetado no Tocantins (milhões de cabeças)",
+          horizon: "2027–2030",
+          blurType: "bars",
+          hist: [
+            { cat: "2022", val: 10.6, lbl: "10,6" },
+            { cat: "2023", val: 10.9, lbl: "10,9" },
+            { cat: "2024", val: 11.2, lbl: "11,2" },
+            { cat: "2025", val: 11.4, lbl: "11,4" },
+            { cat: "2026", val: 11.53, lbl: "11,5 mi" }
+          ],
+          future: [
+            { cat: "2027", base: 11.85, hi50: 12.05, lo50: 11.65, hi95: 12.30, lo95: 11.40, lblBase: "11,9" },
+            { cat: "2028", base: 12.18, hi50: 12.42, lo50: 11.90, hi95: 12.75, lo95: 11.55, lblBase: "12,2" },
+            { cat: "2029", base: 12.50, hi50: 12.80, lo50: 12.18, hi95: 13.20, lo95: 11.78, lblBase: "12,5" },
+            { cat: "2030", base: 12.80, hi50: 13.15, lo50: 12.42, hi95: 13.65, lo95: 12.00, lblBase: "12,8 mi", lblOpt: "13,7", lblPess: "12,0" }
+          ],
+          explain: "Exclusivo assinantes: projeção de rebanho e taxa de desfrute para frigoríficos e crédito."
+        }, opts)}
+      </div>
+      ${renderFooter("ZOOM", 10, total)}
+    </section>`);
+
+    // Pág 11: Capítulo 03 — Silvicultura & Extrativismo (PEVS)
+    p.push(`
+    <section class="lnb-page" data-serie="ZOOM" data-layout="${meta.id}">
+      <div class="lnb-chapter-strip"><span>CAP. 03 · SILVICULTURA &amp; EXTRATIVISMO</span><span class="lnb-chapter-pill">PEVS / IBGE</span></div>
+      <div class="lnb-inner" style="padding-top:16px;">
+        <div class="lnb-photo-wrap" style="height:175px;"><img src="${esc(photoUrl("silvi", opts))}" alt="" class="lnb-photo"/></div>
+        <h2 class="lnb-h2">Florestas plantadas de eucalipto puxam R$ 183 milhões na PEVS</h2>
+        <p class="lnb-body">A demanda por biomassa energética (secagem de grãos e indústrias) e madeira tratada elevou os plantios comerciais no Bico do Papagaio e no Centro-Norte, convivendo com o extrativismo de babaçu e pequi.</p>
+        <div class="lnb-compare-cols">
+          <div class="lnb-compare-col"><span class="lnb-kicker">SILVICULTURA</span><strong style="display:block;font-family:var(--lnb-serif);font-size:21px;margin:4px 0;">R$ 149 mi</strong><span class="lnb-body" style="font-size:10.8px;">Madeira em tora, lenha energética e carvão vegetal de origem plantada.</span></div>
+          <div class="lnb-compare-col"><span class="lnb-kicker">EXTRATIVISMO</span><strong style="display:block;font-family:var(--lnb-serif);font-size:21px;color:var(--lnb-gold-deep);margin:4px 0;">R$ 34 mi</strong><span class="lnb-body" style="font-size:10.8px;">Amêndoa de babaçu, pequi e frutos nativos geram renda comunitária.</span></div>
+        </div>
+      </div>
+      ${renderFooter("ZOOM", 11, total)}
+    </section>`);
+
+    // Pág 12: Comércio Exterior Estrutural
+    p.push(`
+    <section class="lnb-page lnb-page--sand" data-serie="ZOOM" data-layout="${meta.id}">
+      <div class="lnb-chapter-strip"><span>CAP. 03 · INSERÇÃO GLOBAL</span><span class="lnb-chapter-pill">COMEX ANUAL</span></div>
+      <div class="lnb-inner" style="padding-top:16px;">
+        <div class="lnb-photo-wrap" style="height:170px;"><img src="${esc(photoUrl("comex", opts))}" alt="" class="lnb-photo"/></div>
+        <h2 class="lnb-h2">Complexo soja e carne bovina dominam o fluxo externo estadual</h2>
+        <div class="lnb-light-card">
+          ${svgHBarChart([
+            { label: "Soja em grão", val: 72, txt: "72,1%", highlight: true },
+            { label: "Carnes bovinas", val: 16, txt: "16,4%", highlight: false },
+            { label: "Milho & farelo", val: 6.7, txt: "6,7%", highlight: false },
+            { label: "Demais setores", val: 4.8, txt: "4,8%", highlight: false }
+          ], false)}
+        </div>
+        <div class="lnb-explain-box"><strong>Vulnerabilidade monitorada:</strong> Alta concentração em dois complexos exige atenção constante aos mercados da Ásia e Oriente Médio e à taxa de câmbio.</div>
+      </div>
+      ${renderFooter("ZOOM", 12, total)}
+    </section>`);
+
+    // Pág 13: Capítulo 04 — Mercado de Trabalho Formal (RAIS/CAGED)
+    p.push(`
+    <section class="lnb-page" data-serie="ZOOM" data-layout="${meta.id}">
+      <div class="lnb-chapter-strip"><span>CAP. 04 · TRABALHO &amp; CAPITAL HUMANO</span><span class="lnb-chapter-pill">RAIS / CAGED AGRO</span></div>
+      <div class="lnb-inner" style="padding-top:16px;">
+        <div class="lnb-photo-wrap" style="height:185px;"><img src="${esc(photoUrl("emprego", opts))}" alt="" class="lnb-photo"/></div>
+        <h2 class="lnb-h2">Mecanização troca braçal por operador qualificado com carteira assinada</h2>
+        <p class="lnb-lead">O estoque de vínculos formais na agropecuária avança com remuneração média crescente nas funções de agricultura de precisão, manutenção de frotas e gestão de confinamento.</p>
+        <div class="lnb-grid-2">
+          <div class="lnb-cream-card"><span class="lnb-kicker">ESTOQUE FORMAL</span><strong style="display:block;font-family:var(--lnb-serif);font-size:22px;">44,8 mil</strong><span style="font-size:10.5px;color:#475569;">Vínculos ativos na Seção A (CNAE)</span></div>
+          <div class="lnb-cream-card"><span class="lnb-kicker">FORMALIZAÇÃO</span><strong style="display:block;font-family:var(--lnb-serif);font-size:22px;color:var(--lnb-gold-deep);">+18,4%</strong><span style="font-size:10.5px;color:#475569;">Crescimento acumulado em 5 anos</span></div>
+        </div>
+      </div>
+      ${renderFooter("ZOOM", 13, total)}
+    </section>`);
+
+    // Pág 14: Demografia Empresarial Rural (CNPJs Agro)
+    p.push(`
+    <section class="lnb-page lnb-page--dark" data-serie="ZOOM" data-layout="${meta.id}">
+      <div class="lnb-chapter-strip"><span>CAP. 04 · EMPRESARIALIZAÇÃO DO CAMPO</span><span class="lnb-chapter-pill">CNPJs RURAIS</span></div>
+      <div class="lnb-inner" style="padding-top:16px;">
+        <div class="lnb-photo-wrap" style="height:175px;"><img src="${esc(photoUrl("empresas", opts))}" alt="" class="lnb-photo"/></div>
+        <h2 class="lnb-h2">Abertura líquida de CNPJs de serviços agropecuários dispara</h2>
+        <p class="lnb-body">Além das fazendas constituídas como pessoa jurídica para governança sucessória e acesso a crédito corporativo, crescem rapidamente empresas de drones agrícolas, assistência técnica, transporte especializado e consultoria ambiental.</p>
+        <div class="lnb-dark-card lnb-dark-card--soft" style="display:flex;justify-content:space-between;align-items:center;">
+          <div><span class="lnb-kicker" style="color:#22d3ee;">DINÂMICA EMPRESARIAL</span><strong style="display:block;font-family:var(--lnb-serif);font-size:22px;margin-top:3px;">Serviços &amp; Holdings Rurais</strong></div>
+          <span style="font-family:var(--lnb-serif);font-size:26px;font-weight:800;color:#e5b34c;">+24%</span>
+        </div>
+      </div>
+      ${renderFooter("ZOOM", 14, total)}
+    </section>`);
+
+    // Pág 15: Síntese Comparativa da Década
+    p.push(`
+    <section class="lnb-page" data-serie="ZOOM" data-layout="${meta.id}">
+      <div class="lnb-inner">
+        <span class="lnb-kicker">BALANÇO ESTRUTURAL · 2016 VS. 2026</span>
+        <h2 class="lnb-h2">Em dez anos, o Tocantins mudou de patamar produtivo</h2>
+        <div class="lnb-compare-cols">
+          <div class="lnb-compare-col">
+            <span class="lnb-kicker">HÁ UMA DÉCADA (2016)</span>
+            <p style="font-family:var(--lnb-serif);font-size:23px;font-weight:800;margin:6px 0;color:#64748b;">4,34 mi t</p>
+            <p class="lnb-body" style="font-size:11px;">Safra estadual de grãos com forte peso extensivo e logística incipiente.</p>
+          </div>
+          <div class="lnb-compare-col" style="border-color:var(--lnb-gold);background:#faf6ed;">
+            <span class="lnb-kicker">HOJE (2026)</span>
+            <p style="font-family:var(--lnb-serif);font-size:23px;font-weight:800;margin:6px 0;color:var(--lnb-navy);">9,23 mi t</p>
+            <p class="lnb-body" style="font-size:11px;">Mais de 2× a escala, com ferrovia, safrinha consolidada e 95% de pauta agroexportadora.</p>
+          </div>
+        </div>
+        <div class="lnb-light-card">
+          <span class="lnb-kicker">LIÇÃO PARA INVESTIDORES</span>
+          <p class="lnb-body" style="margin-top:5px;">Os ganhos fáceis de abertura de área já passaram; a próxima onda de rentabilidade virá de armazenagem, irrigação, genética bovina e gestão financeira profissional.</p>
+        </div>
+      </div>
+      ${renderFooter("ZOOM", 15, total)}
+    </section>`);
+
+    // Pág 16: [MOMENTO BORRADO 3 — FINAL] Combo Analista + ForecasTO no Fechamento!
+    p.push(`
+    <section class="lnb-page" data-serie="ZOOM" data-layout="${meta.id}">
+      <div class="lnb-inner" style="gap:11px;">
+        <span class="lnb-kicker">FECHAMENTO ESTRATÉGICO · PRÓXIMA DÉCADA</span>
+        <h2 class="lnb-h2" style="font-size:20px;">Onde estarão os próximos R$ 4 bilhões de valor rural até 2030?</h2>
+        ${renderAnalystBox({
+          serie: "ZOOM",
+          layoutId: meta.id,
+          who: "Tarcisio Iago · Análise Regional",
+          hook: "Ao consolidar os 139 municípios, fica claro que a fronteira não cresce mais de forma uniforme. Três microrregiões concentram a maior elasticidade de retorno para novos projetos agroindustriais...",
+          secretFull: "com destaque para o entorno imediato dos terminais ferroviários de Porto Nacional e Colinas, onde o ganho logístico compensa o preço mais alto da terra."
+        }, opts)}
+        ${renderForecastoBox({
+          serie: "ZOOM",
+          layoutId: meta.id,
+          title: "Safra Combinada (Soja + Milho + Arroz) — Tocantins (mi t)",
+          horizon: "2027–2030",
+          blurType: "cone",
+          hist: [
+            { cat: "2022", val: 6.4, lbl: "6,4" },
+            { cat: "2023", val: 7.2, lbl: "7,2" },
+            { cat: "2024", val: 7.9, lbl: "7,9" },
+            { cat: "2025", val: 8.6, lbl: "8,6" },
+            { cat: "2026", val: 9.23, lbl: "9,2 mi t" }
+          ],
+          future: [
+            { cat: "2027", base: 9.75, hi50: 10.1, lo50: 9.4, hi95: 10.6, lo95: 8.9, lblBase: "9,8" },
+            { cat: "2028", base: 10.30, hi50: 10.8, lo50: 9.8, hi95: 11.4, lo95: 9.2, lblBase: "10,3" },
+            { cat: "2029", base: 10.85, hi50: 11.4, lo50: 10.2, hi95: 12.1, lo95: 9.5, lblBase: "10,9" },
+            { cat: "2030", base: 11.40, hi50: 12.1, lo50: 10.6, hi95: 12.9, lo95: 9.8, lblBase: "11,4 mi", lblOpt: "12,9", lblPess: "9,8" }
+          ],
+          explain: "Previsão estatística ForecasTO disponível integralmente no Boletim FORECAST."
+        }, opts)}
+      </div>
+      ${renderFooter("ZOOM", 16, total)}
+    </section>`);
+
+    // Pág 17: Grandes Números + Metodologia Limpa (igual pág 12 do guia)
+    p.push(`
+    <section class="lnb-page lnb-page--dark" data-serie="ZOOM" data-layout="${meta.id}">
+      <div class="lnb-inner">
+        <span class="lnb-kicker">SÍNTESE NUMÉRICA &amp; FONTES</span>
+        <h2 class="lnb-h2">O retrato do Tocantins em 6 marcos</h2>
+        <div class="lnb-grid-2">
+          <div class="lnb-dark-card lnb-dark-card--soft"><div class="lnb-kpi-big" style="font-size:26px;">R$ 15,07 bi</div><div class="lnb-kpi-sub">Valor bruto das lavouras (PAM)</div></div>
+          <div class="lnb-dark-card lnb-dark-card--soft"><div class="lnb-kpi-big" style="font-size:26px;color:#22d3ee;">11,53 mi</div><div class="lnb-kpi-sub">Efetivo bovino estadual (PPM)</div></div>
+          <div class="lnb-dark-card lnb-dark-card--soft"><div class="lnb-kpi-big" style="font-size:26px;color:#fff;">R$ 183 mi</div><div class="lnb-kpi-sub">Silvicultura e extrativismo (PEVS)</div></div>
+          <div class="lnb-dark-card lnb-dark-card--soft"><div class="lnb-kpi-big" style="font-size:26px;">95,2%</div><div class="lnb-kpi-sub">Participação agro nas exportações</div></div>
+          <div class="lnb-dark-card lnb-dark-card--soft"><div class="lnb-kpi-big" style="font-size:26px;color:#fff;">44,8 mil</div><div class="lnb-kpi-sub">Empregos formais rurais (RAIS)</div></div>
+          <div class="lnb-dark-card lnb-dark-card--soft"><div class="lnb-kpi-big" style="font-size:26px;color:#22d3ee;">139</div><div class="lnb-kpi-sub">Municípios monitorados</div></div>
+        </div>
+        <div class="lnb-explain-box"><strong>Como lemos o território:</strong> Cruzamos exclusivamente estatísticas oficiais (IBGE, MDIC, MTE e Receita Federal), padronizando séries em reais correntes e toneladas métricas.</div>
+      </div>
+      ${renderFooter("ZOOM", 17, total)}
+    </section>`);
+
+    // Pág 18: Contracapa
+    p.push(renderBackCover({
+      serie: "ZOOM",
+      layoutId: meta.id,
+      totalPages: total,
+      nextKicker: "PRÓXIMO PASSO PARA ANALISTAS",
+      nextText: "Boletim FORECAST (ForecasTO): todas as projeções 2027–2030 abertas para assinantes."
+    }, opts));
+
+    return p.join("\n");
+  }
+
+  // ============================================================================
+  // PROTÓTIPO COMPLETO FORECAST — ForecasTO (14 PÁGINAS · 100% ASSINANTES · ZERO BORRÕES)
+  // ============================================================================
+  function buildForecastPrototypeHtml(layoutId, opts) {
+    const meta = CATALOG_30.find(x => x.id === (layoutId || "FC01")) || CATALOG_30[20];
+    const total = 14;
+    const p = [];
+
+    // Pág 1: Capa Executiva ForecasTO
+    p.push(renderCover({
+      title: "ForecasTO · Cenários & Projeções 2027–2030",
+      subtitle: "Boletim exclusivo para assinantes: todas as projeções estatísticas, bandas de incerteza (50%/80%/95%) e leitura prática para analistas de financiamento e projetistas.",
+      totalPages: total
+    }, meta, opts));
+
+    // Pág 2: Matriz Executiva Consolidada (100% aberta!)
+    p.push(`
+    <section class="lnb-page lnb-page--dark" data-serie="FORECAST" data-layout="${meta.id}">
+      <div class="lnb-inner">
+        <span class="lnb-kicker" style="color:#22d3ee;">PAINEL CONSOLIDADO · EDIÇÃO INTEGRAL ASSINANTE</span>
+        <h2 class="lnb-h2">Todas as projeções ForecasTO em uma página-chave (2026 → 2030)</h2>
+        <p class="lnb-body">Nenhum borrão, nenhuma omissão: esta edição reúne os modelos preditivos completos do Lastro Norte para apoiar pareceres de crédito, viabilidade agrícola e alocação de capital.</p>
+        <div class="lnb-dark-card lnb-dark-card--soft">
+          <table class="lnb-mini-table">
+            <thead><tr><th>Variável ForecasTO</th><th class="num">2026</th><th class="num">Base 2030</th><th class="num">Otimista</th><th class="num">Pessimista</th></tr></thead>
+            <tbody>
+              <tr><td>Exportações Agro (US$ bi)</td><td class="num">3,12</td><td class="num" style="color:#e5b34c;">3,68</td><td class="num" style="color:#4ade80;">4,25</td><td class="num" style="color:#f87171;">3,08</td></tr>
+              <tr><td>Safra de Soja (mi t)</td><td class="num">5,09</td><td class="num" style="color:#e5b34c;">6,45</td><td class="num" style="color:#4ade80;">7,20</td><td class="num" style="color:#f87171;">5,52</td></tr>
+              <tr><td>Milho 2ª Safra (mi t)</td><td class="num">2,33</td><td class="num" style="color:#e5b34c;">3,52</td><td class="num" style="color:#4ade80;">4,08</td><td class="num" style="color:#f87171;">2,84</td></tr>
+              <tr><td>Arroz em Casca (mil t)</td><td class="num">645</td><td class="num" style="color:#e5b34c;">790</td><td class="num" style="color:#4ade80;">860</td><td class="num" style="color:#f87171;">690</td></tr>
+              <tr><td>Rebanho Bovino (mi cab.)</td><td class="num">11,5</td><td class="num" style="color:#e5b34c;">12,8</td><td class="num" style="color:#4ade80;">13,7</td><td class="num" style="color:#f87171;">12,0</td></tr>
+              <tr><td>Empregos Formais (mil)</td><td class="num">44,8</td><td class="num" style="color:#e5b34c;">54,2</td><td class="num" style="color:#4ade80;">59,0</td><td class="num" style="color:#f87171;">47,5</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="lnb-explain-box"><strong>Como ler os cenários:</strong> A coluna <em>Base</em> reflete a trajetória mediana (CAGR histórico + elasticidade de preços); as faixas extremas delimitam o intervalo de 95% de confiança.</div>
+      </div>
+      ${renderFooter("FORECAST · ForecasTO", 2, total)}
+    </section>`);
+
+    // Helper para gerar páginas ricas ForecasTO (sem censura!)
+    function forecastVarPage(pageNum, numBadge, title, kicker, lead, hist, fut, scenarios, creditNote) {
+      return `
+      <section class="lnb-page ${pageNum % 2 === 1 ? "" : "lnb-page--dark"}" data-serie="FORECAST" data-layout="${meta.id}">
+        <div class="lnb-chapter-strip"><span>ForecasTO · MODELO ${numBadge}</span><span class="lnb-chapter-pill">✓ ACESSO ASSINANTE</span></div>
+        <div class="lnb-inner" style="padding-top:16px;">
+          <span class="lnb-kicker">${esc(kicker)}</span>
+          <h2 class="lnb-h2" style="font-size:20.5px;">${esc(title)}</h2>
+          <p class="lnb-body">${esc(lead)}</p>
+          <div class="lnb-dark-card ${pageNum % 2 === 0 ? "lnb-dark-card--soft" : ""}" style="padding:14px 16px;">
+            ${svgForecastoFanChart(hist, fut, { height: 162 })}
+          </div>
+          <div class="lnb-scenario-pills">
+            <div class="lnb-scenario-card lnb-scenario-card--pess" style="${pageNum % 2 === 1 ? "background:#fef2f2;color:#0f2537;border-color:#fca5a5;" : ""}"><small>Pessimista</small><strong style="color:#dc2626;">${esc(scenarios.pess.v)}</strong><span>${esc(scenarios.pess.d)}</span></div>
+            <div class="lnb-scenario-card lnb-scenario-card--base" style="${pageNum % 2 === 1 ? "background:#eff6ff;color:#0f2537;border-color:#93c5fd;" : ""}"><small>Referência</small><strong style="color:${pageNum % 2 === 1 ? "#0f2537" : "#e5b34c"};">${esc(scenarios.base.v)}</strong><span>${esc(scenarios.base.d)}</span></div>
+            <div class="lnb-scenario-card lnb-scenario-card--opt" style="${pageNum % 2 === 1 ? "background:#f0fdf4;color:#0f2537;border-color:#86efac;" : ""}"><small>Otimista</small><strong style="color:#16a34a;">${esc(scenarios.opt.v)}</strong><span>${esc(scenarios.opt.d)}</span></div>
+          </div>
+          <div class="lnb-explain-box"><strong>Implicação para Crédito &amp; Projetos:</strong> ${esc(creditNote)}</div>
+        </div>
+        ${renderFooter("FORECAST · ForecasTO", pageNum, total)}
+      </section>`;
+    }
+
+    // Páginas 3 a 10: 8 Variáveis Principais ForecasTO!
+    p.push(forecastVarPage(3, "01", "Exportações agropecuárias caminham para US$ 3,68 bilhões em 2030", "COMÉRCIO EXTERIOR · DIVISAS",
+      "A expansão do escoamento pelo Arco Norte e a consolidação da carne bovina sustentam ritmo médio de 6,2% ao ano no cenário base.",
+      [{ cat: "2023", val: 2.48, lbl: "2,48" }, { cat: "2024", val: 2.74, lbl: "2,74" }, { cat: "2025", val: 2.91, lbl: "2,91" }, { cat: "2026", val: 3.12, lbl: "3,12 bi" }],
+      [
+        { cat: "2027", base: 3.28, hi50: 3.40, lo50: 3.16, hi95: 3.55, lo95: 3.01, lblBase: "3,28" },
+        { cat: "2028", base: 3.43, hi50: 3.60, lo50: 3.25, hi95: 3.82, lo95: 3.02, lblBase: "3,43" },
+        { cat: "2029", base: 3.56, hi50: 3.79, lo50: 3.32, hi95: 4.04, lo95: 3.05, lblBase: "3,56" },
+        { cat: "2030", base: 3.68, hi50: 3.96, lo50: 3.39, hi95: 4.25, lo95: 3.08, lblBase: "3,68 bi", lblOpt: "4,25", lblPess: "3,08" }
+      ],
+      { pess: { v: "US$ 3,08 bi", d: "Queda em CBOT + dólar baixo" }, base: { v: "US$ 3,68 bi", d: "Tendência base ARIMA/ETS" }, opt: { v: "US$ 4,25 bi", d: "Prêmio portuário favorável" } },
+      "Projetos atrelados a dólar mantêm folga cambial, mas fluxos de caixa devem ser estressados ao cenário de US$ 3,08 bi para evitar alavancagem excessiva."
+    ));
+
+    p.push(forecastVarPage(4, "02", "Soja tocantinense projeta atingir 6,45 milhões de toneladas até 2030", "LAVOURAS · CARRO-CHEFE",
+      "A conversão gradual de pastagens de baixa lotação continua adicionando área limpa, acompanhada de ganho médio anual de produtividade.",
+      [{ cat: "2023", val: 4.35, lbl: "4,35" }, { cat: "2024", val: 4.65, lbl: "4,65" }, { cat: "2025", val: 4.88, lbl: "4,88" }, { cat: "2026", val: 5.09, lbl: "5,09 mi" }],
+      [
+        { cat: "2027", base: 5.42, hi50: 5.60, lo50: 5.24, hi95: 5.82, lo95: 5.02, lblBase: "5,42" },
+        { cat: "2028", base: 5.76, hi50: 6.00, lo50: 5.50, hi95: 6.28, lo95: 5.18, lblBase: "5,76" },
+        { cat: "2029", base: 6.10, hi50: 6.38, lo50: 5.78, hi95: 6.72, lo95: 5.36, lblBase: "6,10" },
+        { cat: "2030", base: 6.45, hi50: 6.80, lo50: 6.08, hi95: 7.20, lo95: 5.52, lblBase: "6,45 mi", lblOpt: "7,20", lblPess: "5,52" }
+      ],
+      { pess: { v: "5,52 mi t", d: "Veranico prolongado (El Niño)" }, base: { v: "6,45 mi t", d: "61 sc/ha médios até 2030" }, opt: { v: "7,20 mi t", d: "Adoção plena de biotecnologia" } },
+      "Para análise de investimento em armazéns, o déficit estático se agrava acima de 5,8 mi t, tornando projetos de silos de alta prioridade."
+    ));
+
+    p.push(forecastVarPage(5, "03", "Milho 2ª safra acelera mais rápido que a soja e mira 3,52 milhões de t", "ROTAÇÃO & RAÇÃO",
+      "A maior precisão de plantio após soja precoce impulsiona a safrinha e reduz o custo interno de proteína animal e etanol de milho.",
+      [{ cat: "2023", val: 1.75, lbl: "1,75" }, { cat: "2024", val: 1.96, lbl: "1,96" }, { cat: "2025", val: 2.18, lbl: "2,18" }, { cat: "2026", val: 2.33, lbl: "2,33 mi" }],
+      [
+        { cat: "2027", base: 2.62, hi50: 2.75, lo50: 2.48, hi95: 2.90, lo95: 2.30, lblBase: "2,62" },
+        { cat: "2028", base: 2.92, hi50: 3.09, lo50: 2.74, hi95: 3.30, lo95: 2.48, lblBase: "2,92" },
+        { cat: "2029", base: 3.22, hi50: 3.44, lo50: 2.98, hi95: 3.68, lo95: 2.66, lblBase: "3,22" },
+        { cat: "2030", base: 3.52, hi50: 3.78, lo50: 3.22, hi95: 4.08, lo95: 2.84, lblBase: "3,52 mi", lblOpt: "4,08", lblPess: "2,84" }
+      ],
+      { pess: { v: "2,84 mi t", d: "Atraso na janela de plantio" }, base: { v: "3,52 mi t", d: "Crescimento +10,8% a.a." }, opt: { v: "4,08 mi t", d: "Expansão agroindustrial" } },
+      "Projetistas de granjas e confinamentos podem contar com oferta estrutural crescente de milho no eixo central do Estado."
+    ));
+
+    p.push(forecastVarPage(6, "04", "Arroz irrigado mantém estabilidade estrutural em torno de 790 mil t", "VÁRZEAS SISTEMATIZADAS",
+      "Com restrição física a novas várzeas, o avanço do arroz ocorre via genética e eficiência de bombeamento no Sudoeste.",
+      [{ cat: "2023", val: 615, lbl: "615" }, { cat: "2024", val: 628, lbl: "628" }, { cat: "2025", val: 636, lbl: "636" }, { cat: "2026", val: 645, lbl: "645 mil" }],
+      [
+        { cat: "2027", base: 682, hi50: 702, lo50: 662, hi95: 725, lo95: 640, lblBase: "682" },
+        { cat: "2028", base: 718, hi50: 745, lo50: 690, hi95: 775, lo95: 658, lblBase: "718" },
+        { cat: "2029", base: 754, hi50: 786, lo50: 720, hi95: 820, lo95: 675, lblBase: "754" },
+        { cat: "2030", base: 790, hi50: 825, lo50: 748, hi95: 860, lo95: 690, lblBase: "790 mil", lblOpt: "860", lblPess: "690" }
+      ],
+      { pess: { v: "690 mil t", d: "Custo elétrico elevado" }, base: { v: "790 mil t", d: "Baixa variância produtiva" }, opt: { v: "860 mil t", d: "Reforma de canais + energia solar" } },
+      "Menor banda de incerteza entre todas as lavouras: excelente perfil de risco para garantias em operações bancárias de longo prazo."
+    ));
+
+    p.push(forecastVarPage(7, "05", "Rebanho bovino projeta 12,8 milhões de cabeças com maior taxa de desfrute", "PECUÁRIA DE CORTE",
+      "Melhoria genética e intensificação a pasto elevam simultaneamente o estoque e o peso médio de carcaça abatida.",
+      [{ cat: "2023", val: 10.9, lbl: "10,9" }, { cat: "2024", val: 11.2, lbl: "11,2" }, { cat: "2025", val: 11.4, lbl: "11,4" }, { cat: "2026", val: 11.53, lbl: "11,5 mi" }],
+      [
+        { cat: "2027", base: 11.85, hi50: 12.05, lo50: 11.65, hi95: 12.30, lo95: 11.40, lblBase: "11,9" },
+        { cat: "2028", base: 12.18, hi50: 12.42, lo50: 11.90, hi95: 12.75, lo95: 11.55, lblBase: "12,2" },
+        { cat: "2029", base: 12.50, hi50: 12.80, lo50: 12.18, hi95: 13.20, lo95: 11.78, lblBase: "12,5" },
+        { cat: "2030", base: 12.80, hi50: 13.15, lo50: 12.42, hi95: 13.65, lo95: 12.00, lblBase: "12,8 mi", lblOpt: "13,7", lblPess: "12,0" }
+      ],
+      { pess: { v: "12,0 mi cab.", d: "Descarte intenso de matrizes" }, base: { v: "12,8 mi cab.", d: "Crescimento +2,6% a.a." }, opt: { v: "13,7 mi cab.", d: "Novas plantas habilitadas China/UE" } },
+      "Projetos de pecuária intensiva em pasto adubado mostram retorno superior à expansão puramente extensiva de terras."
+    ));
+
+    p.push(forecastVarPage(8, "06", "Relação de troca Fertilizante/Soja e Câmbio para 2027–2030", "CÂMBIO & MARGEM",
+      "A trajetória projetada da taxa de câmbio mantém competitividade ao exportador, mas exige trava parcial de insumos dolarizados.",
+      [{ cat: "2023", val: 5.00, lbl: "5,00" }, { cat: "2024", val: 5.39, lbl: "5,39" }, { cat: "2025", val: 5.65, lbl: "5,65" }, { cat: "2026", val: 5.58, lbl: "R$ 5,58" }],
+      [
+        { cat: "2027", base: 5.62, hi50: 5.78, lo50: 5.45, hi95: 5.98, lo95: 5.20, lblBase: "5,62" },
+        { cat: "2028", base: 5.68, hi50: 5.88, lo50: 5.48, hi95: 6.12, lo95: 5.18, lblBase: "5,68" },
+        { cat: "2029", base: 5.74, hi50: 5.96, lo50: 5.50, hi95: 6.24, lo95: 5.15, lblBase: "5,74" },
+        { cat: "2030", base: 5.80, hi50: 6.04, lo50: 5.54, hi95: 6.35, lo95: 5.15, lblBase: "R$ 5,80", lblOpt: "6,35", lblPess: "5,15" }
+      ],
+      { pess: { v: "R$ 5,15", d: "Apreciação do Real com fluxo" }, base: { v: "R$ 5,80", d: "Trajetória suave de paridade" }, opt: { v: "R$ 6,35", d: "Prêmio de receita em R$" } },
+      "Não financie 100% em reais com receita descasada sem travar pelo menos 40% da compra de fertilizantes em janela favorável."
+    ));
+
+    p.push(forecastVarPage(9, "07", "Empregos formais e CNPJs rurais aceleram com a agroindustrialização", "EMPREGO & EMPRESAS",
+      "Formalização no campo acompanha o ganho de complexidade gerencial e abertura de prestadores tecnológicos especializados.",
+      [{ cat: "2023", val: 38.4, lbl: "38,4" }, { cat: "2024", val: 40.9, lbl: "40,9" }, { cat: "2025", val: 43.1, lbl: "43,1" }, { cat: "2026", val: 44.8, lbl: "44,8 mil" }],
+      [
+        { cat: "2027", base: 47.1, hi50: 48.2, lo50: 46.0, hi95: 49.5, lo95: 44.8, lblBase: "47,1" },
+        { cat: "2028", base: 49.4, hi50: 50.8, lo50: 48.0, hi95: 52.6, lo95: 45.6, lblBase: "49,4" },
+        { cat: "2029", base: 51.8, hi50: 53.5, lo50: 50.0, hi95: 55.8, lo95: 46.5, lblBase: "51,8" },
+        { cat: "2030", base: 54.2, hi50: 56.2, lo50: 51.8, hi95: 59.0, lo95: 47.5, lblBase: "54,2 mil", lblOpt: "59,0", lblPess: "47,5" }
+      ],
+      { pess: { v: "47,5 mil", d: "Estagnação de investimentos" }, base: { v: "54,2 mil", d: "+9,4 mil novas vagas formais" }, opt: { v: "59,0 mil", d: "Novas plantas esmagadoras" } },
+      "Escassez de mão de obra técnica é o gargalo operacional nº 1: projetos devem orçar habitação e treinamento rural."
+    ));
+
+    p.push(forecastVarPage(10, "08", "Consolidação Grãos (Soja + Milho + Arroz) ultrapassa 11,4 milhões de t", "SAFRA TOTAL PROJETADA",
+      "O volume combinado reforça o papel estratégico do Tocantins como polo de originação rápida para exportação no MATOPIBA.",
+      [{ cat: "2023", val: 7.2, lbl: "7,2" }, { cat: "2024", val: 7.9, lbl: "7,9" }, { cat: "2025", val: 8.6, lbl: "8,6" }, { cat: "2026", val: 9.23, lbl: "9,2 mi" }],
+      [
+        { cat: "2027", base: 9.75, hi50: 10.1, lo50: 9.4, hi95: 10.6, lo95: 8.9, lblBase: "9,8" },
+        { cat: "2028", base: 10.3, hi50: 10.8, lo50: 9.8, hi95: 11.4, lo95: 9.2, lblBase: "10,3" },
+        { cat: "2029", base: 10.85, hi50: 11.4, lo50: 10.2, hi95: 12.1, lo95: 9.5, lblBase: "10,9" },
+        { cat: "2030", base: 11.4, hi50: 12.1, lo50: 10.6, hi95: 12.9, lo95: 9.8, lblBase: "11,4 mi", lblOpt: "12,9", lblPess: "9,8" }
+      ],
+      { pess: { v: "9,8 mi t", d: "Choque climático severo" }, base: { v: "11,4 mi t", d: "+2,17 mi t adicionadas" }, opt: { v: "12,9 mi t", d: "Expansão plena em pastagens" } },
+      "Infraestrutura de escoamento e armazenagem precisará crescer ao menos 24% nos próximos quatro anos para acompanhar o volume."
+    ));
+
+    // Pág 11: Bússola de Sensibilidade (Fatores de Risco)
+    p.push(`
+    <section class="lnb-page lnb-page--dark" data-serie="FORECAST" data-layout="${meta.id}">
+      <div class="lnb-inner">
+        <span class="lnb-kicker" style="color:#22d3ee;">BÚSSOLA DE SENSIBILIDADE ForecasTO</span>
+        <h2 class="lnb-h2">O que mais altera nossas projeções até 2030?</h2>
+        <p class="lnb-body">Ranqueamos os cinco choques externos com maior capacidade de deslocar a receita agropecuária estadual da trajetória Base para as bordas Otimista ou Pessimista.</p>
+        <div class="lnb-dark-card lnb-dark-card--soft" style="display:flex;flex-direction:column;gap:13px;">
+          <div class="lnb-sens-row"><span>Preço CBOT Soja</span><div class="lnb-sens-track"><div class="lnb-sens-fill" style="width:92%;"></div></div><span style="text-align:right;color:#e5b34c;">Crítico</span></div>
+          <div class="lnb-sens-row"><span>Regime de Chuvas</span><div class="lnb-sens-track"><div class="lnb-sens-fill" style="width:85%;"></div></div><span style="text-align:right;color:#e5b34c;">Muito Alto</span></div>
+          <div class="lnb-sens-row"><span>Taxa de Câmbio R$/US$</span><div class="lnb-sens-track"><div class="lnb-sens-fill" style="width:76%;"></div></div><span style="text-align:right;color:#22d3ee;">Alto</span></div>
+          <div class="lnb-sens-row"><span>Frete Ferrovia/Porto</span><div class="lnb-sens-track"><div class="lnb-sens-fill" style="width:64%;"></div></div><span style="text-align:right;color:#22d3ee;">Moderado</span></div>
+          <div class="lnb-sens-row"><span>Custo Fertilizantes</span><div class="lnb-sens-track"><div class="lnb-sens-fill" style="width:58%;"></div></div><span style="text-align:right;color:#cbd5e1;">Moderado</span></div>
+        </div>
+        <div class="lnb-explain-box"><strong>Dica de stress-test:</strong> Se você estrutura um projeto de investimento de 5 a 8 anos, teste sempre a capacidade de pagamento combinando <em>Soja -12% + Real valorizado</em>.</div>
+      </div>
+      ${renderFooter("FORECAST · ForecasTO", 11, total)}
+    </section>`);
+
+    // Pág 12: Linha do Tempo Executiva 2026 -> 2030
+    p.push(`
+    <section class="lnb-page lnb-page--dark" data-serie="FORECAST" data-layout="${meta.id}">
+      <div class="lnb-inner">
+        <span class="lnb-kicker">CRONOGRAMA ESTRATÉGICO ForecasTO</span>
+        <h2 class="lnb-h2">Marcos esperados ano a ano até 2030</h2>
+        <div class="lnb-timeline" style="margin-top:6px;">
+          <div class="lnb-timeline-node"><small class="lnb-kicker" style="color:#22d3ee;">2027 · CONSOLIDAÇÃO</small><p class="lnb-body" style="font-size:11.5px;margin-top:3px;">Exportações superam US$ 3,28 bi com maior capilaridade de armazenagem regional.</p></div>
+          <div class="lnb-timeline-node"><small class="lnb-kicker" style="color:#e5b34c;">2028 · VIRADA NA SAFRINHA</small><p class="lnb-body" style="font-size:11.5px;margin-top:3px;">Milho 2ª safra aproxima-se de 3 mi t e impulsiona processamento local de proteína.</p></div>
+          <div class="lnb-timeline-node"><small class="lnb-kicker" style="color:#22d3ee;">2029 · INTEGRAÇÃO PLENA</small><p class="lnb-body" style="font-size:11.5px;margin-top:3px;">Rebanho bovino atinge 12,5 mi de cabeças com abate mais precoce.</p></div>
+          <div class="lnb-timeline-node"><small class="lnb-kicker" style="color:#4ade80;">2030 · NOVO PATAMAR</small><p class="lnb-body" style="font-size:11.5px;margin-top:3px;">Safra combinada alcança 11,4 mi t e formalização rural passa de 54 mil postos.</p></div>
+        </div>
+      </div>
+      ${renderFooter("FORECAST · ForecasTO", 12, total)}
+    </section>`);
+
+    // Pág 13: Guia de Uso para Analistas de Financiamento & Projetistas
+    p.push(`
+    <section class="lnb-page" data-serie="FORECAST" data-layout="${meta.id}">
+      <div class="lnb-inner">
+        <span class="lnb-kicker">APLICAÇÃO PRÁTICA · BANCOS, COOPERATIVAS &amp; PROJETISTAS</span>
+        <h2 class="lnb-h2">Como transformar os cenários ForecasTO em pareceres mais seguros</h2>
+        <div class="lnb-light-card">
+          <strong style="display:block;font-family:var(--lnb-serif);font-size:16px;color:var(--lnb-navy);margin-bottom:4px;">1. Para Analistas de Crédito Rural</strong>
+          <p class="lnb-body" style="font-size:11.5px;">Utilize o limite inferior da banda de 80%/95% (Cenário Pessimista) para dimensionar a folga de fluxo de caixa e evitar renegociações em anos de El Niño.</p>
+        </div>
+        <div class="lnb-light-card">
+          <strong style="display:block;font-family:var(--lnb-serif);font-size:16px;color:var(--lnb-navy);margin-bottom:4px;">2. Para Projetistas &amp; Consultorias</strong>
+          <p class="lnb-body" style="font-size:11.5px;">Apoie a taxa interna de retorno (TIR) do projeto no Cenário de Referência, fundamentando premissas de produtividade com metodologia estatística auditável.</p>
+        </div>
+        <div class="lnb-cream-card">
+          <strong style="display:block;font-family:var(--lnb-serif);font-size:16px;color:var(--lnb-gold-deep);margin-bottom:4px;">3. Nota Metodológica Resumida</strong>
+          <p class="lnb-body" style="font-size:11px;">Combinação de séries temporais ARIMA/ETS ajustadas por choques externos de commodities (CBOT/CME), câmbio real e dinâmica histórica municipal do Tocantins.</p>
+        </div>
+      </div>
+      ${renderFooter("FORECAST · ForecasTO", 13, total)}
+    </section>`);
+
+    // Pág 14: Contracapa Assinante
+    p.push(renderBackCover({
+      serie: "FORECAST",
+      layoutId: meta.id,
+      totalPages: total,
+      nextKicker: "EXCLUSIVO PARA ASSINANTES LASTRO NORTE",
+      nextText: "Atualização trimestral ForecasTO a cada nova revisão de safra e balança comercial."
+    }, Object.assign({}, opts, { mode: "full" })));
+
+    return p.join("\n");
+  }
+
+  // ============================================================================
+  // GERADOR DE LÂMINAS SIGNATURE PARA O CATÁLOGO DOS 30 LAYOUTS (4 PÁGS POR LAYOUT)
+  // Garante variação visual real entre F01..F10, Z01..Z10 e FC01..FC10!
+  // ============================================================================
+  function renderCatalogLayoutPages(layoutId, opts) {
+    const meta = CATALOG_30.find(x => x.id === layoutId);
+    if (!meta) return "";
+    const serie = meta.serie;
+    const total = 4;
+    const pages = [];
+
+    // Pág 1: Capa exclusiva de acordo com meta.coverType
+    pages.push(renderCover({
+      edicao: `${meta.id} · ${serie}`,
+      teaserTag: `${serie} · LAYOUT ${meta.id} — ${meta.nome.toUpperCase()}`,
+      hookQuestion: serie === "FLASH"
+        ? "Como condensar safra, abate e câmbio em 4 minutos sem fatigar o leitor?"
+        : "Como transformar dados dos 139 municípios em história clara e visual?",
+      ctaText: "Ver prévia da página →",
+      readTime: serie === "FLASH" ? "Edição curta (7–9 págs)" : "Dossiê (16–22 págs)",
+      title: meta.nome,
+      subtitle: meta.sub,
+      focusKicker: `PERSONALIDADE VISUAL · ${meta.tag.toUpperCase()}`,
+      focusHeadline: serie === "FORECAST"
+        ? "100% Assinantes · Cones ForecasTO completos"
+        : (serie === "ZOOM" ? "Inclui 3 ganchos borrados (Início · Meio · Fim)" : "Inclui Analista + ForecasTO borrados no final"),
+      dateStr: "Sistema Editorial Lastro Norte",
+      photo: serie === "ZOOM" ? "silvi" : "soja",
+      totalPages: total
+    }, meta, opts));
+
+    // Pág 2: Composição Visual Distinta por Arquitetura de Layout!
+    const photoKey = {
+      F02: "soja", F06: "gado", F09: "empresas",
+      Z01: "cerrado", Z03: "logistica", Z05: "silvi", Z07: "emprego",
+      FC05: "comex", FC09: "porto"
+    }[layoutId] || "logistica";
+
+    let bodyP2 = "";
+    if (meta.coverType === "thermo" || meta.coverType === "pocket") {
+      bodyP2 = `
+        <div class="lnb-thermo-bar">
+          <div class="lnb-thermo-item"><small>Soja</small><strong>▲ 5,08 mi t</strong></div>
+          <div class="lnb-thermo-item warn"><small>Arroba</small><strong>● Firme</strong></div>
+          <div class="lnb-thermo-item"><small>Export</small><strong>▲ +8,1%</strong></div>
+        </div>
+        <div class="lnb-pocket-card">
+          <span class="lnb-kicker">CARD DE BOLSO · LEITURA EM 20 SEGUNDOS</span>
+          <h3 class="lnb-h3" style="margin:5px 0;">Produção sobe sem pressionar desmatamento</h3>
+          <p class="lnb-body">Uso de pastagens degradadas eleva a eficiência do solo e reduz a volatilidade de custos.</p>
+        </div>
+        <div class="lnb-explain-box"><strong>Diferencial do layout ${meta.id}:</strong> blocos curtos, zero parágrafos longos, foco em leitura por celular.</div>`;
+    } else if (meta.coverType === "showcase" || meta.coverType === "compare") {
+      bodyP2 = `
+        <div class="lnb-showcase-pair">
+          <div class="lnb-photo-wrap" style="height:175px;"><img src="${esc(photoUrl(photoKey, opts))}" alt="" class="lnb-photo"/></div>
+          <div class="lnb-dark-card" style="display:flex;flex-direction:column;justify-content:center;">
+            <span class="lnb-kicker">DESTAQUE</span>
+            <div class="lnb-kpi-big" style="font-size:32px;margin:4px 0;">+12,4%</div>
+            <div class="lnb-kpi-sub">Crescimento anual composto nos polos exportadores</div>
+          </div>
+        </div>
+        <div class="lnb-compare-cols">
+          <div class="lnb-compare-col"><small class="lnb-kicker">POLO LESTE</small><strong>Campos Lindos</strong><p class="lnb-body" style="font-size:10.5px;">Escala graneleira extensiva</p></div>
+          <div class="lnb-compare-col"><small class="lnb-kicker">POLO CENTRO</small><strong>Porto Nacional</strong><p class="lnb-body" style="font-size:10.5px;">Hub ferroviário + armazéns</p></div>
+        </div>`;
+    } else if (meta.coverType === "chain") {
+      bodyP2 = `
+        <div class="lnb-chain-flow">
+          <div class="lnb-chain-step"><small>01</small><strong>Campo</strong><span>Grão</span></div>
+          <div class="lnb-chain-step"><small>02</small><strong>Silo</strong><span>Armazém</span></div>
+          <div class="lnb-chain-step"><small>03</small><strong>Indústria</strong><span>Farelo</span></div>
+          <div class="lnb-chain-step"><small>04</small><strong>Porto</strong><span>Divisas</span></div>
+        </div>
+        <div class="lnb-photo-wrap" style="height:190px;"><img src="${esc(photoUrl("porto", opts))}" alt="" class="lnb-photo"/></div>
+        <div class="lnb-explain-box"><strong>Fluxo visual ${meta.id}:</strong> o leitor compreende a cadeia inteira antes de olhar qualquer número detalhado.</div>`;
+    } else if (meta.coverType === "editorial") {
+      bodyP2 = `
+        <div class="lnb-quote-card">“Mais do que colher recordes, a grande mudança estrutural do Tocantins está na retenção de margem via armazenagem e proteína animal.”</div>
+        <div class="lnb-light-card">
+          <span class="lnb-kicker">LEITURA DA REDAÇÃO</span>
+          <p class="lnb-body" style="margin-top:5px;">Este layout valoriza a assinatura dos economistas do Lastro Norte e prepara organicamente o clique na caixa do Analista.</p>
+        </div>`;
+    } else if (serie === "FORECAST") {
+      bodyP2 = `
+        <div class="lnb-dark-card lnb-dark-card--soft">
+          <span class="lnb-kicker" style="color:#22d3ee;">VISUALIZAÇÃO ForecasTO (100% ABERTA)</span>
+          ${svgForecastoFanChart(
+            [{ cat: "2024", val: 4.65, lbl: "4,65" }, { cat: "2025", val: 4.88, lbl: "4,88" }, { cat: "2026", val: 5.09, lbl: "5,09" }],
+            [
+              { cat: "2027", base: 5.42, hi50: 5.60, lo50: 5.24, hi95: 5.82, lo95: 5.02, lblBase: "5,42" },
+              { cat: "2028", base: 5.76, hi50: 6.00, lo50: 5.50, hi95: 6.28, lo95: 5.18, lblBase: "5,76" },
+              { cat: "2030", base: 6.45, hi50: 6.80, lo50: 6.08, hi95: 7.20, lo95: 5.52, lblBase: "6,45 mi", lblOpt: "7,20", lblPess: "5,52" }
+            ],
+            { height: 155 }
+          )}
+        </div>
+        <div class="lnb-sens-row" style="color:var(--lnb-navy);"><span>Elasticidade CBOT</span><div class="lnb-sens-track" style="background:#cbd5e1;"><div class="lnb-sens-fill" style="width:88%;"></div></div><span>Alta</span></div>`;
+    } else {
+      bodyP2 = `
+        <div class="lnb-dark-card">
+          <div class="lnb-hero-split">
+            <div><p class="lnb-kpi-big" style="font-size:34px;">95,2%</p><div class="lnb-kpi-unit">Agro na pauta exportadora</div></div>
+            <div>${svgDarkBarChart([{ cat: "2024", val: 2.74, lbl: "2,74", win: false }, { cat: "2025", val: 2.91, lbl: "2,91", win: false }, { cat: "2026", val: 3.12, lbl: "3,12", win: true }], { height: 128 })}</div>
+          </div>
+        </div>
+        <div class="lnb-photo-wrap" style="height:175px;"><img src="${esc(photoUrl(photoKey, opts))}" alt="" class="lnb-photo"/></div>`;
+    }
+
+    const isDarkP2 = (meta.coverType === "scorecard" || meta.coverType === "darklux" || meta.coverType === "compass" || meta.coverType === "timeline");
+    pages.push(`
+    <section class="lnb-page ${isDarkP2 ? "lnb-page--dark" : ""}" data-serie="${serie}" data-layout="${meta.id}">
+      ${meta.coverType === "tabs" ? `<div class="lnb-tabs-bar"><span class="lnb-tab-chip active">01 Lavouras</span><span class="lnb-tab-chip">02 Pecuária</span><span class="lnb-tab-chip">03 PEVS</span><span class="lnb-tab-chip">04 Emprego</span></div>` : ""}
+      <div class="lnb-inner" style="${meta.coverType === "tabs" ? "padding-top:16px;" : ""}">
+        <span class="lnb-kicker">${esc(meta.id)} · LÂMINA PRINCIPAL DE CONTEÚDO</span>
+        <h2 class="lnb-h2" style="font-size:20px;">${esc(meta.nome)}</h2>
+        ${bodyP2}
+      </div>
+      ${renderFooter(serie, 2, total)}
+    </section>`);
+
+    // Pág 3: Demonstração do recurso de Assinantes específico da série!
+    if (serie === "FORECAST") {
+      pages.push(`
+      <section class="lnb-page lnb-page--dark" data-serie="FORECAST" data-layout="${meta.id}">
+        <div class="lnb-inner">
+          <span class="lnb-kicker" style="color:#22d3ee;">PRODUTO ASSINANTES · ZERO BORRÕES</span>
+          <h2 class="lnb-h2">Tríade de Cenários &amp; Aplicação para Crédito Rural</h2>
+          <div class="lnb-scenario-pills">
+            <div class="lnb-scenario-card lnb-scenario-card--pess"><small>Pessimista</small><strong style="color:#f87171;">US$ 3,08 bi</strong><span>Estresse de margem</span></div>
+            <div class="lnb-scenario-card lnb-scenario-card--base"><small>Base</small><strong style="color:#e5b34c;">US$ 3,68 bi</strong><span>Referência central</span></div>
+            <div class="lnb-scenario-card lnb-scenario-card--opt"><small>Otimista</small><strong style="color:#4ade80;">US$ 4,25 bi</strong><span>Upside de demanda</span></div>
+          </div>
+          <div class="lnb-dark-card lnb-dark-card--soft">
+            <span class="lnb-kicker">LEITURA PARA PROJETISTAS</span>
+            <p class="lnb-body" style="margin-top:6px;">No boletim FORECAST completo, todas as previsões <strong>ForecasTO</strong> vêm desbloqueadas para embasar análises de financiamento e investimentos plurianuais.</p>
+          </div>
+          <div class="lnb-explain-box"><strong>Sem censura interna:</strong> como este produto só é entregue a assinantes, não há borrões — foco integral em precisão e clareza.</div>
+        </div>
+        ${renderFooter(serie, 3, total)}
+      </section>`);
+    } else {
+      pages.push(`
+      <section class="lnb-page" data-serie="${serie}" data-layout="${meta.id}">
+        <div class="lnb-inner" style="gap:10px;">
+          <span class="lnb-kicker">${serie === "ZOOM" ? "RECURSO INLINE (INÍCIO · MEIO · FIM)" : "FECHAMENTO COM DUPLA CONVERSÃO"}</span>
+          <h2 class="lnb-h2" style="font-size:19px;">Continuidade editorial que desperta desejo de assinatura</h2>
+          ${renderAnalystBox({
+            serie: serie,
+            layoutId: meta.id,
+            who: "Lorenzo Costa & Tarcisio Iago",
+            hook: "Os números agregados mostram avanço sólido, porém os indicadores municipais revelam uma mudança de margem que exige atenção imediata...",
+            secretFull: "nos polos sem armazenagem própria, onde a compressão do frete já altera o ponto de equilíbrio da próxima safra."
+          }, opts)}
+          ${renderForecastoBox({
+            serie: serie,
+            layoutId: meta.id,
+            title: "Projeção ForecasTO vinculada ao tema da página",
+            blurType: (parseInt(meta.id.replace(/\D/g, ""), 10) % 2 === 0) ? "bars" : "cone",
+            hist: [
+              { cat: "2023", val: 2.48, lbl: "2,48" },
+              { cat: "2024", val: 2.74, lbl: "2,74" },
+              { cat: "2025", val: 2.91, lbl: "2,91" },
+              { cat: "2026", val: 3.12, lbl: "3,12 bi" }
+            ],
+            future: [
+              { cat: "2027", base: 3.28, hi50: 3.40, lo50: 3.16, hi95: 3.55, lo95: 3.01, lblBase: "3,28" },
+              { cat: "2028", base: 3.43, hi50: 3.60, lo50: 3.25, hi95: 3.82, lo95: 3.02, lblBase: "3,43" },
+              { cat: "2030", base: 3.68, hi50: 3.96, lo50: 3.39, hi95: 4.25, lo95: 3.08, lblBase: "3,68 bi", lblOpt: "4,25", lblPess: "3,08" }
+            ],
+            explain: (opts && opts.mode === "full")
+              ? "Bandas probabilísticas de 50% e 95% totalmente liberadas na edição assinante."
+              : "Clique leva diretamente à área de assinantes Lastro Norte."
+          }, opts)}
+        </div>
+        ${renderFooter(serie, 3, total)}
+      </section>`);
+    }
+
+    // Pág 4: Contracapa
+    pages.push(renderBackCover({
+      serie: serie,
+      layoutId: meta.id,
+      totalPages: total,
+      nextKicker: `LAYOUT ${meta.id} PRONTO PARA ALTERNÂNCIA`,
+      nextText: `${meta.nome} — preparado para compilar versões Gratuita e Assinante.`
+    }, opts));
+
+    return pages.join("\n");
+  }
+
+  // API Pública
+  global.LN_BOLETIM_ENGINE = {
+    CATALOG_30: CATALOG_30,
+    buildFlashPrototypeHtml: buildFlashPrototypeHtml,
+    buildZoomPrototypeHtml: buildZoomPrototypeHtml,
+    buildForecastPrototypeHtml: buildForecastPrototypeHtml,
+    renderCatalogLayoutPages: renderCatalogLayoutPages
+  };
+
+})(typeof window !== "undefined" ? window : this);

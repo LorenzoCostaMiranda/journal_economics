@@ -1,0 +1,758 @@
+/* ==============================================================================
+   LASTRO NORTE — COMPONENTES EDITORIAIS & CAIXAS BORRADAS (ForecasTO + ANALISTA)
+   Baixa carga cognitiva · Leitura fluida · Alternância claro/escuro
+   ============================================================================== */
+
+/* Padding interno útil de cada lâmina editorial */
+.lnb-inner {
+  padding: 26px 28px 54px 28px;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+
+.lnb-inner--flush {
+  padding: 0 0 52px 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Rodapé fixo da folha (discreto, igual ao guia) */
+.lnb-footer {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.lnb-page--dark .lnb-footer {
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.lnb-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lnb-footer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--serie-accent);
+  display: inline-block;
+}
+
+.lnb-page-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e9e4d9;
+  color: var(--lnb-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.lnb-page--dark .lnb-page-num {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+/* Barra de Progresso/Capítulo no topo (ZOOM e FORECAST) */
+.lnb-chapter-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 28px 10px 28px;
+  border-bottom: 1px solid rgba(15, 37, 55, 0.10);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.lnb-page--dark .lnb-chapter-strip {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.lnb-chapter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--serie-accent-soft);
+  color: var(--lnb-navy);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.lnb-page--dark .lnb-chapter-pill {
+  background: rgba(229, 179, 76, 0.18);
+  color: var(--lnb-gold-bright);
+  border: 1px solid rgba(229, 179, 76, 0.35);
+}
+
+/* Tipografia Editorial Grande e Confortável */
+.lnb-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--lnb-gold-deep);
+  margin: 0;
+}
+
+.lnb-page--dark .lnb-kicker {
+  color: var(--lnb-gold-bright);
+}
+
+.lnb-h1 {
+  font-family: var(--lnb-serif);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.07;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.lnb-h2 {
+  font-family: var(--lnb-serif);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.16;
+  margin: 0;
+  color: var(--lnb-navy);
+}
+
+.lnb-page--dark .lnb-h2 {
+  color: #ffffff;
+}
+
+.lnb-h3 {
+  font-family: var(--lnb-serif);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.22;
+  margin: 0;
+  color: var(--lnb-navy);
+}
+
+.lnb-page--dark .lnb-h3 {
+  color: #ffffff;
+}
+
+.lnb-lead {
+  font-size: 14px;
+  line-height: 1.50;
+  color: #334155;
+  margin: 0;
+}
+
+.lnb-page--dark .lnb-lead {
+  color: rgba(248, 250, 252, 0.86);
+}
+
+.lnb-body {
+  font-size: 12.6px;
+  line-height: 1.54;
+  color: #273445;
+  margin: 0;
+}
+
+.lnb-page--dark .lnb-body {
+  color: rgba(241, 245, 249, 0.85);
+}
+
+.lnb-gold-txt {
+  color: var(--lnb-gold-deep);
+  font-weight: 800;
+}
+
+.lnb-page--dark .lnb-gold-txt,
+.lnb-dark-card .lnb-gold-txt {
+  color: var(--lnb-gold-bright);
+}
+
+/* Badges e Pílulas */
+.lnb-badge-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lnb-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  background: var(--lnb-navy);
+  color: var(--lnb-gold-bright);
+  border: 1px solid var(--lnb-gold);
+  font-family: var(--lnb-serif);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.lnb-badge-edicao {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lnb-btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--lnb-navy);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lnb-btn-pill--gold {
+  background: var(--lnb-gold);
+  color: #091926;
+  font-weight: 800;
+}
+
+/* Capa Tipo Guia (Faixa Creme Superior + Hero Escuro) */
+.lnb-cover-teaser {
+  background: #f4f1ea;
+  padding: 20px 28px 18px 28px;
+  border-bottom: 1px solid #e2ddd0;
+}
+
+.lnb-cover-hook {
+  font-family: var(--lnb-serif);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--lnb-navy);
+  margin: 8px 0 12px 0;
+}
+
+.lnb-cover-hero {
+  flex: 1 1 auto;
+  background: var(--serie-dark-bg);
+  color: #ffffff;
+  padding: 24px 28px 54px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.lnb-cover-focus-box {
+  background: rgba(200, 148, 43, 0.14);
+  border: 1px solid rgba(229, 179, 76, 0.45);
+  box-shadow: inset 4px 0 0 var(--lnb-gold-bright);
+  border-radius: 10px;
+  padding: 12px 15px 12px 18px;
+}
+
+.lnb-cover-focus-box small {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lnb-gold-bright);
+  margin-bottom: 3px;
+}
+
+.lnb-cover-focus-box strong {
+  display: block;
+  font-family: var(--lnb-serif);
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* Cartões Claro / Escuro (Alternância Cognitiva) */
+.lnb-dark-card {
+  background: var(--serie-dark-bg);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.lnb-dark-card--soft {
+  background: var(--serie-dark-card);
+}
+
+.lnb-light-card {
+  background: #ffffff;
+  border: 1px solid #e2ddd0;
+  border-radius: 13px;
+  padding: 15px 17px;
+}
+
+.lnb-cream-card {
+  background: #ece8dd;
+  border: 1px solid #ddd7c8;
+  border-radius: 13px;
+  padding: 14px 16px;
+}
+
+.lnb-explain-box {
+  background: #f5f2ea;
+  border: 1px solid rgba(200, 148, 43, 0.25);
+  box-shadow: inset 3.5px 0 0 var(--lnb-gold);
+  border-radius: 10px;
+  padding: 10px 14px 10px 16px;
+  font-size: 11.4px;
+  line-height: 1.45;
+  color: #334155;
+}
+
+.lnb-page--dark .lnb-explain-box {
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.lnb-explain-box strong {
+  color: var(--lnb-navy);
+  font-weight: 800;
+}
+
+.lnb-page--dark .lnb-explain-box strong {
+  color: var(--lnb-gold-bright);
+}
+
+/* Grid 2×2 Sumário & KPI */
+.lnb-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+.lnb-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.lnb-hero-split {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.lnb-kpi-big {
+  font-family: var(--lnb-serif);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 0.98;
+  color: var(--lnb-gold-bright);
+  margin: 0;
+}
+
+.lnb-kpi-unit {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.84);
+  margin-top: 4px;
+}
+
+.lnb-kpi-sub {
+  font-size: 10.5px;
+  line-height: 1.38;
+  color: rgba(255, 255, 255, 0.68);
+  margin-top: 6px;
+}
+
+/* Imagens Editoriais */
+.lnb-photo-wrap {
+  position: relative;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #0f2537;
+}
+
+.lnb-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lnb-photo-credit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  margin-top: 5px;
+}
+
+/* Barra de Seção Escura Compacta ("O mercado em 1 minuto") */
+.lnb-section-banner {
+  background: var(--serie-dark-bg);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lnb-section-banner h2 {
+  font-family: var(--lnb-serif);
+  font-size: 21px;
+  font-weight: 800;
+  margin: 0;
+  color: #ffffff;
+}
+
+/* Tabelas Limpas (máx. 5-6 linhas, estilo revista) */
+.lnb-mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.lnb-mini-table th {
+  text-align: left;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #64748b;
+  padding: 0 6px 7px 6px;
+  border-bottom: 1.5px solid rgba(15, 37, 55, 0.14);
+}
+
+.lnb-mini-table td {
+  padding: 7px 6px;
+  border-bottom: 1px solid rgba(15, 37, 55, 0.08);
+  font-weight: 600;
+  color: var(--lnb-navy);
+}
+
+.lnb-page--dark .lnb-mini-table th {
+  color: rgba(255, 255, 255, 0.56);
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+}
+
+.lnb-page--dark .lnb-mini-table td {
+  color: #f1f5f9;
+  border-bottom-color: rgba(255, 255, 255, 0.10);
+}
+
+.lnb-mini-table td.num,
+.lnb-mini-table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==============================================================================
+   RECURSOS EXCLUSIVOS PARA ASSINANTES (INLINE, CONTINUIDADE NARRATIVA, ANTI-CÓPIA)
+   ============================================================================== */
+
+.lnb-gate-link {
+  display: block;
+  text-decoration: none !important;
+  color: inherit !important;
+  border-radius: 14px;
+}
+
+.lnb-analyst-box {
+  background: #eceae2;
+  border: 1px solid #d9d4c7;
+  box-shadow: inset 4px 0 0 var(--lnb-gold);
+  border-radius: 14px;
+  padding: 13px 16px 14px 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.lnb-page--dark .lnb-analyst-box {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(229, 179, 76, 0.35);
+}
+
+.lnb-analyst-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.lnb-analyst-kicker {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lnb-gold-deep);
+}
+
+.lnb-page--dark .lnb-analyst-kicker {
+  color: var(--lnb-gold-bright);
+}
+
+.lnb-analyst-who {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.lnb-page--dark .lnb-analyst-who {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.lnb-analyst-visible {
+  font-size: 11.8px;
+  line-height: 1.46;
+  color: #1e293b;
+  margin: 0 0 4px 0;
+  font-weight: 500;
+}
+
+.lnb-page--dark .lnb-analyst-visible {
+  color: #f8fafc;
+}
+
+.lnb-blur-zone {
+  position: relative;
+  margin-top: 2px;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.lnb-blur-raster {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Fallback CSS blur visual caso utilizado em amostra web interativa (somente com texto fictício!) */
+.lnb-blur-synthetic-txt {
+  font-size: 11.4px;
+  line-height: 1.46;
+  color: #1e293b;
+  filter: blur(4.8px);
+  opacity: 0.72;
+  user-select: none;
+  pointer-events: none;
+  margin: 0;
+}
+
+.lnb-lock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--lnb-navy);
+  color: #ffffff;
+  border: 1px solid rgba(229, 179, 76, 0.55);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 9.8px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(9, 25, 38, 0.34);
+}
+
+.lnb-lock-overlay {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 3;
+}
+
+.lnb-lock-overlay--center {
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+}
+.lnb-forecasto-future .lnb-lock-pill {
+  font-size: 8.8px;
+  padding: 5px 9px;
+}
+
+/* Caixa ForecasTO (Previsão Estatística Borrada no Free / Fan Chart Nítido no Full) */
+.lnb-forecasto-box {
+  background: #0d2234;
+  color: #ffffff;
+  border: 1px solid rgba(34, 211, 238, 0.32);
+  box-shadow: inset 0 3px 0 var(--lnb-gold-bright);
+  border-radius: 14px;
+  padding: 15px 16px 14px 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.lnb-forecasto-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.lnb-forecasto-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--lnb-cyan);
+}
+
+.lnb-forecasto-brand b {
+  color: var(--lnb-gold-bright);
+}
+
+.lnb-forecasto-tag {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #cbd5e1;
+}
+
+.lnb-forecasto-title {
+  font-family: var(--lnb-serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.24;
+  color: #ffffff;
+  margin: 0 0 8px 0;
+}
+
+.lnb-forecasto-split {
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  gap: 0;
+  align-items: stretch;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.lnb-forecasto-hist {
+  padding: 8px 6px 6px 8px;
+  border-right: 1.5px dashed rgba(229, 179, 76, 0.65);
+}
+
+.lnb-forecasto-future {
+  position: relative;
+  padding: 8px 8px 6px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 116, 144, 0.08);
+}
+
+.lnb-forecasto-sub {
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10px;
+  color: rgba(226, 232, 240, 0.78);
+}
+
+/* Badges Cenário FORECAST (Sem censura) */
+.lnb-scenario-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.lnb-scenario-card {
+  border-radius: 10px;
+  padding: 10px 11px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.lnb-scenario-card--base {
+  border-color: rgba(34, 211, 238, 0.50);
+  background: rgba(14, 116, 144, 0.18);
+}
+
+.lnb-scenario-card--opt {
+  border-color: rgba(74, 222, 128, 0.45);
+}
+
+.lnb-scenario-card--pess {
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+.lnb-scenario-card small {
+  display: block;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  opacity: 0.80;
+}
+
+.lnb-scenario-card strong {
+  display: block;
+  font-family: var(--lnb-serif);
+  font-size: 18px;
+  font-weight: 800;
+  margin: 2px 0;
+}
+
+.lnb-scenario-card span {
+  display: block;
+  font-size: 9.5px;
+  opacity: 0.80;
+  line-height: 1.3;
+}

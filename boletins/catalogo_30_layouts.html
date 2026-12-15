@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Catálogo Editorial: 30 Layouts (FLASH, ZOOM &amp; FORECAST) | Lastro Norte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design_system/ln_boletim_tokens.css" />
+<link rel="stylesheet" href="design_system/ln_boletim_components.css" />
+<link rel="stylesheet" href="design_system/ln_boletim_layouts_30.css" />
+<style>
+  body {
+    background: #eef1f5 !important;
+    color: #0f2537;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+  .gal-header {
+    background: #0f2537;
+    color: #ffffff;
+    border-bottom: 3px solid #c8942b;
+    padding: 18px 26px;
+  }
+  .gal-header-inner {
+    max-width: 1520px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .gal-header h1 {
+    font-family: "Newsreader", Georgia, serif;
+    margin: 0 0 4px 0;
+    font-size: 1.55rem;
+  }
+  .gal-header p { margin: 0; font-size: 0.85rem; color: #cbd5e1; }
+  .gal-top-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .gal-link-btn {
+    padding: 7px 13px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.24);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .gal-link-btn:hover { border-color: #e5b34c; color: #e5b34c; }
+
+  .proto-shelf {
+    max-width: 1520px;
+    width: 95vw;
+    margin: 20px auto 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid #c8942b;
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .proto-shelf-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .proto-shelf-head h2 {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 1.18rem;
+    margin: 0;
+    color: #0f2537;
+  }
+  .proto-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .proto-card {
+    background: #faf8f5;
+    border: 1px solid #dfd9cc;
+    border-radius: 8px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .proto-card small { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #9a6c11; }
+  .proto-card strong { font-size: 0.84rem; color: #0f2537; line-height: 1.25; }
+  .proto-card a {
+    display: inline-block;
+    text-align: center;
+    padding: 6px 10px;
+    border-radius: 5px;
+    background: #0f2537;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .proto-card--full a { background: #0b3948; }
+  .proto-card--fc a { background: #9a6c11; color: #091926; font-weight: 800; }
+
+  .gal-shell {
+    max-width: 1520px;
+    width: 95vw;
+    margin: 18px auto 60px auto;
+    display: grid;
+    grid-template-columns: 330px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .gal-sidebar {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px;
+    position: sticky;
+    top: 14px;
+    max-height: calc(100vh - 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .filter-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+  .flt-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f2537;
+    padding: 6px 4px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .flt-btn.active {
+    background: #0f2537;
+    color: #e5b34c;
+    border-color: #0f2537;
+  }
+  .mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 8px;
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    padding: 7px 6px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #475569;
+    cursor: pointer;
+  }
+  .mode-btn.active {
+    background: #0f2537;
+    color: #ffffff;
+  }
+  .layout-list {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-right: 4px;
+  }
+  .lay-item {
+    text-align: left;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    border-radius: 7px;
+    padding: 8px 11px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .lay-item:hover { border-color: #0f2537; background: #faf8f5; }
+  .lay-item.active {
+    background: #0f2537;
+    border-color: #0f2537;
+    box-shadow: inset 4px 0 0 #c8942b;
+  }
+  .lay-item-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #9a6c11;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .lay-item-top span:last-child { text-align: right; }
+  .lay-item.active .lay-item-top { color: #e5b34c; }
+  .lay-item strong { font-size: 0.82rem; color: #0f2537; }
+  .lay-item.active strong { color: #ffffff; }
+
+  .stage-bar {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid #c8942b;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .stage-bar h2 { font-family: "Newsreader", Georgia, serif; margin: 2px 0 4px 0; font-size: 1.32rem; color: #0f2537; }
+  .stage-bar p { margin: 0; font-size: 0.85rem; color: #475569; }
+  .spreads-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+  .sheet-frame {
+    width: 394px;
+    height: 700px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 14px 32px rgba(15, 37, 55, 0.16);
+    border: 1px solid rgba(15, 37, 55, 0.15);
+    background: #ffffff;
+    position: relative;
+  }
+  .sheet-scale {
+    width: 540px;
+    height: 960px;
+    transform: scale(0.7296);
+    transform-origin: top left;
+  }
+  .sheet-scale .lnb-page {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  @media (max-width: 1120px) {
+    .proto-grid { grid-template-columns: repeat(2, 1fr); }
+    .gal-shell { grid-template-columns: 1fr; }
+    .gal-sidebar { position: static; max-height: none; }
+  }
+  @media (max-width: 520px) {
+    .proto-grid { grid-template-columns: 1fr; }
+    .sheet-frame { width: 324px; height: 576px; }
+    .sheet-scale { transform: scale(0.60); }
+  }
+</style>
+</head>
+<body>
+
+<header class="gal-header">
+  <div class="gal-header-inner">
+    <div>
+      <h1>Sistema Editorial &amp; Catálogo dos 30 Layouts — Lastro Norte</h1>
+      <p>10 modelos <strong>FLASH</strong> + 10 modelos <strong>ZOOM</strong> + 10 modelos <strong>FORECAST (ForecasTO)</strong> · Formato Vertical 9:16 + Dupla Geração Segura</p>
+    </div>
+    <div class="gal-top-links">
+      <a href="../assinantes.html" class="gal-link-btn">Tela de Assinantes</a>
+      <a href="../boletins.html" class="gal-link-btn">Aba Boletins</a>
+      <a href="../index.html" class="gal-link-btn">Portal Lastro Norte</a>
+    </div>
+  </div>
+</header>
+
+<section class="proto-shelf">
+  <div class="proto-shelf-head">
+    <h2>Protótipos Completos Compilados em PDF (Pasta <code>boletins/prototipos/</code>)</h2>
+    <span style="font-size:0.78rem;color:#475569;font-weight:600;">Clique nas caixas borradas dentro dos PDFs Gratuitos para testar o link clicável até <code>assinantes.html</code></span>
+  </div>
+  <div class="proto-grid">
+    <div class="proto-card">
+      <div><small>FLASH · 9 págs · Público</small><strong style="display:block;margin-top:3px;">FLASH Protótipo 01 — Gratuito (Borrões no final)</strong></div>
+      <a href="prototipos/FLASH_Prototipo_01_GRATUITO.pdf" target="_blank">Abrir PDF Gratuito ↗</a>
+    </div>
+    <div class="proto-card proto-card--full">
+      <div><small>FLASH · 9 págs · Liberado</small><strong style="display:block;margin-top:3px;">FLASH Protótipo 01 — Assinante (Aberto)</strong></div>
+      <a href="prototipos/FLASH_Prototipo_01_ASSINANTE.pdf" target="_blank">Abrir PDF Assinante ↗</a>
+    </div>
+    <div class="proto-card">
+      <div><small>ZOOM · 18 págs · Público</small><strong style="display:block;margin-top:3px;">ZOOM Protótipo 01 — Gratuito (3 ganchos)</strong></div>
+      <a href="prototipos/ZOOM_Prototipo_01_GRATUITO.pdf" target="_blank">Abrir PDF Gratuito ↗</a>
+    </div>
+    <div class="proto-card proto-card--full">
+      <div><small>ZOOM · 18 págs · Liberado</small><strong style="display:block;margin-top:3px;">ZOOM Protótipo 01 — Assinante (Aberto)</strong></div>
+      <a href="prototipos/ZOOM_Prototipo_01_ASSINANTE.pdf" target="_blank">Abrir PDF Assinante ↗</a>
+    </div>
+    <div class="proto-card proto-card--fc">
+      <div><small>FORECAST · 14 págs · ForecasTO</small><strong style="display:block;margin-top:3px;">FORECAST Protótipo 01 — Só Assinantes</strong></div>
+      <a href="prototipos/FORECAST_ForecasTO_Prototipo_01_ASSINANTE.pdf" target="_blank">Abrir ForecasTO ↗</a>
+    </div>
+  </div>
+</section>
+
+<div class="gal-shell">
+  <aside class="gal-sidebar">
+    <div class="filter-row" role="tablist">
+      <button type="button" class="flt-btn active" data-serie="ALL">Todos (30)</button>
+      <button type="button" class="flt-btn" data-serie="FLASH">FLASH (10)</button>
+      <button type="button" class="flt-btn" data-serie="ZOOM">ZOOM (10)</button>
+      <button type="button" class="flt-btn" data-serie="FORECAST">FORECAST</button>
+    </div>
+
+    <div class="mode-switch" title="Alterne entre a versão pública com borrões seguros e a versão aberta de assinante">
+      <button type="button" class="mode-btn active" data-mode="free">🔒 Visão Gratuita</button>
+      <button type="button" class="mode-btn" data-mode="full">✓ Visão Assinante</button>
+    </div>
+
+    <div id="layout-list" class="layout-list"></div>
+  </aside>
+
+  <main>
+    <div id="stage-bar" class="stage-bar"></div>
+    <div id="spreads-grid" class="spreads-grid"></div>
+  </main>
+</div>
+
+<script src="design_system/ln_boletim_engine.js"></script>
+<script>
+(function() {
+  var listEl = document.getElementById("layout-list");
+  var stageBar = document.getElementById("stage-bar");
+  var spreadsGrid = document.getElementById("spreads-grid");
+  var catalog = window.LN_BOLETIM_ENGINE.CATALOG_30;
+
+  var activeSerie = "ALL";
+  var activeLayout = "F01";
+  var activeMode = "free";
+
+  function renderSidebar() {
+    var items = catalog.filter(function(x) { return activeSerie === "ALL" || x.serie === activeSerie; });
+    if (!items.some(function(x) { return x.id === activeLayout; }) && items.length) {
+      activeLayout = items[0].id;
+    }
+    listEl.innerHTML = items.map(function(x) {
+      var act = x.id === activeLayout ? " active" : "";
+      return '<button type="button" class="lay-item' + act + '" data-id="' + x.id + '">' +
+        '<div class="lay-item-top"><span>' + x.id + ' · ' + x.serie + '</span><span>' + x.tag + '</span></div>' +
+        '<strong>' + x.nome + '</strong>' +
+      '</button>';
+    }).join("");
+
+    listEl.querySelectorAll(".lay-item").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        activeLayout = this.getAttribute("data-id");
+        renderSidebar();
+        renderStage();
+      });
+    });
+  }
+
+  function renderStage() {
+    var meta = catalog.find(function(x) { return x.id === activeLayout; }) || catalog[0];
+    var isForecast = meta.serie === "FORECAST";
+    var modeLabel = isForecast
+      ? "FORECAST (100% Assinantes · Sem Borrões)"
+      : (activeMode === "free" ? "Versão Gratuita · Com Borrões Clicáveis" : "Versão Assinante · 100% Aberta");
+
+    stageBar.innerHTML =
+      '<div>' +
+        '<small style="font-size:0.70rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#9a6c11;">' +
+          meta.serie + ' · LAYOUT ' + meta.id + ' · ' + modeLabel +
+        '</small>' +
+        '<h2>' + meta.nome + '</h2>' +
+        '<p>' + meta.sub + '</p>' +
+      '</div>' +
+      '<span style="background:#0f2537;color:#e5b34c;padding:7px 13px;border-radius:999px;font-size:0.74rem;font-weight:800;white-space:nowrap;">4 Lâminas Demonstrativas</span>';
+
+    var htmlPages = window.LN_BOLETIM_ENGINE.renderCatalogLayoutPages(meta.id, {
+      mode: isForecast ? "full" : activeMode,
+      imgPrefix: "../feed/imagens/",
+      blurPrefix: "design_system/blur_assets/",
+      subUrl: "../assinantes.html"
+    });
+
+    var tmp = document.createElement("div");
+    tmp.innerHTML = htmlPages;
+    var nodes = Array.from(tmp.querySelectorAll(".lnb-page"));
+    spreadsGrid.innerHTML = "";
+    nodes.forEach(function(pg) {
+      var frame = document.createElement("div");
+      frame.className = "sheet-frame";
+      var scaler = document.createElement("div");
+      scaler.className = "sheet-scale";
+      scaler.appendChild(pg);
+      frame.appendChild(scaler);
+      spreadsGrid.appendChild(frame);
+    });
+  }
+
+  document.querySelectorAll(".flt-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll(".flt-btn").forEach(function(b) { b.classList.remove("active"); });
+      this.classList.add("active");
+      activeSerie = this.getAttribute("data-serie");
+      renderSidebar();
+      renderStage();
+    });
+  });
+
+  document.querySelectorAll(".mode-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll(".mode-btn").forEach(function(b) { b.classList.remove("active"); });
+      this.classList.add("active");
+      activeMode = this.getAttribute("data-mode");
+      renderStage();
+    });
+  });
+
+  renderSidebar();
+  renderStage();
+})();
+</script>
+</body>
+</html>
