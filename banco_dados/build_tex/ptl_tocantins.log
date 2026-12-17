@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.17)  17 DEC 2026 18:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.17)  17 DEC 2026 22:23
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -337,13 +337,13 @@ L3 programming layer <2026-12-08>
 Here is how much of TeX's memory you used:
  5363 strings out of 468857
  91462 string characters out of 5451781
- 548732 words of memory out of 5000000
+ 548751 words of memory out of 5000000
  34599 multiletter control sequences out of 15000+600000
  660695 words of font info for 70 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  57i,12n,65p,554b,414s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </home/runner/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></home/runner/.TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></home/runner/.TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb>
-Output written on banco_dados/build_tex/ptl_tocantins.pdf (2 pages, 51253 bytes).
+Output written on banco_dados/build_tex/ptl_tocantins.pdf (2 pages, 51270 bytes).
 PDF statistics:
  44 PDF objects out of 1000 (max. 8388607)
  29 compressed objects within 1 object stream
