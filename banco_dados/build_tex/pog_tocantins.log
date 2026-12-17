@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.17)  17 DEC 2026 18:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.17)  17 DEC 2026 22:23
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -281,19 +281,19 @@ LaTeX Font Info:    Trying to load font information for TS1+phv on input line 94
  (/home/runner/.TinyTeX/texmf-dist/tex/latex/psnfss/ts1phv.fd
 File: ts1phv.fd 2020/03/25 scalable font definitions for TS1/phv.
 )
-Underfull \hbox (badness 10000) in paragraph at lines 110--112
+Underfull \hbox (badness 10000) in paragraph at lines 111--113
 
  []
 
 <banco_dados/build_tex/figuras/pog_serie.pdf, id=1, 332.24126pt x 205.76875pt>
 File: banco_dados/build_tex/figuras/pog_serie.pdf Graphic file (type pdf)
 <use banco_dados/build_tex/figuras/pog_serie.pdf>
-Package pdftex.def Info: banco_dados/build_tex/figuras/pog_serie.pdf  used on input line 122.
+Package pdftex.def Info: banco_dados/build_tex/figuras/pog_serie.pdf  used on input line 123.
 (pdftex.def)             Requested size: 242.59084pt x 150.2476pt.
 <banco_dados/build_tex/figuras/pog_estrutura.pdf, id=2, 332.24126pt x 205.76875pt>
 File: banco_dados/build_tex/figuras/pog_estrutura.pdf Graphic file (type pdf)
 <use banco_dados/build_tex/figuras/pog_estrutura.pdf>
-Package pdftex.def Info: banco_dados/build_tex/figuras/pog_estrutura.pdf  used on input line 126.
+Package pdftex.def Info: banco_dados/build_tex/figuras/pog_estrutura.pdf  used on input line 127.
 (pdftex.def)             Requested size: 242.59084pt x 150.2476pt.
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -305,17 +305,17 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 [1{/home/runner/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/home/runner/.TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}
 
  <./banco_dados/build_tex/figuras/pog_serie.pdf> <./banco_dados/build_tex/figuras/pog_estrutura.pdf>]
-Underfull \hbox (badness 10000) in paragraph at lines 149--151
+Underfull \hbox (badness 10000) in paragraph at lines 155--157
 
  []
 
 
-Underfull \hbox (badness 10000) in alignment at lines 166--166
+Underfull \hbox (badness 10000) in alignment at lines 177--177
 [][][][][] 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 166--168
+Underfull \hbox (badness 10000) in paragraph at lines 177--179
 
  []
 
@@ -337,13 +337,13 @@ L3 programming layer <2026-12-08>
 Here is how much of TeX's memory you used:
  5363 strings out of 468857
  91462 string characters out of 5451781
- 538495 words of memory out of 5000000
+ 544756 words of memory out of 5000000
  34599 multiletter control sequences out of 15000+600000
  660695 words of font info for 70 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 57i,12n,65p,648b,416s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,12n,65p,647b,416s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </home/runner/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></home/runner/.TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></home/runner/.TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb>
-Output written on banco_dados/build_tex/pog_tocantins.pdf (2 pages, 49611 bytes).
+Output written on banco_dados/build_tex/pog_tocantins.pdf (2 pages, 50526 bytes).
 PDF statistics:
  44 PDF objects out of 1000 (max. 8388607)
  29 compressed objects within 1 object stream
