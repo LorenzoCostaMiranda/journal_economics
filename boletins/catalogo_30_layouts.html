@@ -75,8 +75,28 @@
   }
   .proto-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
+  }
+  .research-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .res-btn {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f2537;
+    padding: 5px 4px;
+    border-radius: 5px;
+    font-size: 0.67rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .res-btn.active {
+    background: #0b3948;
+    color: #e5b34c;
+    border-color: #0b3948;
   }
   .proto-card {
     background: #faf8f5;
@@ -282,24 +302,60 @@
   </div>
   <div class="proto-grid">
     <div class="proto-card">
-      <div><small>FLASH · 9 págs · Público</small><strong style="display:block;margin-top:3px;">FLASH Protótipo 01 — Gratuito (Borrões no final)</strong></div>
-      <a href="prototipos/FLASH_Prototipo_01_GRATUITO.pdf" target="_blank">Abrir PDF Gratuito ↗</a>
-    </div>
-    <div class="proto-card proto-card--full">
-      <div><small>FLASH · 9 págs · Liberado</small><strong style="display:block;margin-top:3px;">FLASH Protótipo 01 — Assinante (Aberto)</strong></div>
-      <a href="prototipos/FLASH_Prototipo_01_ASSINANTE.pdf" target="_blank">Abrir PDF Assinante ↗</a>
+      <div><small>LSPA · Safra Mensal + 7878</small><strong style="display:block;margin-top:3px;">FLASH LSPA (Gratuito / Assinante)</strong></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+        <a href="prototipos/FLASH_LSPA_GRATUITO.pdf" target="_blank">Gratuito ↗</a>
+        <a href="prototipos/FLASH_LSPA_ASSINANTE.pdf" target="_blank" style="background:#0b3948;">Assinante ↗</a>
+      </div>
     </div>
     <div class="proto-card">
-      <div><small>ZOOM · 18 págs · Público</small><strong style="display:block;margin-top:3px;">ZOOM Protótipo 01 — Gratuito (3 ganchos)</strong></div>
-      <a href="prototipos/ZOOM_Prototipo_01_GRATUITO.pdf" target="_blank">Abrir PDF Gratuito ↗</a>
+      <div><small>ABATE · Bovinos, Frangos &amp; Suínos</small><strong style="display:block;margin-top:3px;">FLASH ABATE (X-13 + ForecasTO)</strong></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+        <a href="prototipos/FLASH_ABATE_GRATUITO.pdf" target="_blank">Gratuito ↗</a>
+        <a href="prototipos/FLASH_ABATE_ASSINANTE.pdf" target="_blank" style="background:#0b3948;">Assinante ↗</a>
+      </div>
     </div>
-    <div class="proto-card proto-card--full">
-      <div><small>ZOOM · 18 págs · Liberado</small><strong style="display:block;margin-top:3px;">ZOOM Protótipo 01 — Assinante (Aberto)</strong></div>
-      <a href="prototipos/ZOOM_Prototipo_01_ASSINANTE.pdf" target="_blank">Abrir PDF Assinante ↗</a>
+    <div class="proto-card">
+      <div><small>PTL · Leite Cru &amp; Industrializado</small><strong style="display:block;margin-top:3px;">FLASH PTL (X-13 + ForecasTO)</strong></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+        <a href="prototipos/FLASH_PTL_GRATUITO.pdf" target="_blank">Gratuito ↗</a>
+        <a href="prototipos/FLASH_PTL_ASSINANTE.pdf" target="_blank" style="background:#0b3948;">Assinante ↗</a>
+      </div>
+    </div>
+    <div class="proto-card">
+      <div><small>POG · Tabela 7524 (Ovos)</small><strong style="display:block;margin-top:3px;">FLASH POG (X-13 + ForecasTO)</strong></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+        <a href="prototipos/FLASH_POG_GRATUITO.pdf" target="_blank">Gratuito ↗</a>
+        <a href="prototipos/FLASH_POG_ASSINANTE.pdf" target="_blank" style="background:#0b3948;">Assinante ↗</a>
+      </div>
+    </div>
+    <div class="proto-card">
+      <div><small>CONAB · Progresso &amp; Série</small><strong style="display:block;margin-top:3px;">FLASH CONAB (4 Eixos + ForecasTO)</strong></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+        <a href="prototipos/FLASH_CONAB_GRATUITO.pdf" target="_blank">Gratuito ↗</a>
+        <a href="prototipos/FLASH_CONAB_ASSINANTE.pdf" target="_blank" style="background:#0b3948;">Assinante ↗</a>
+      </div>
+    </div>
+    <div class="proto-card">
+      <div><small>Comex Stat · Geral + Agro</small><strong style="display:block;margin-top:3px;">FLASH Comex Stat (X-13 + ForecasTO)</strong></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+        <a href="prototipos/FLASH_COMEX_GRATUITO.pdf" target="_blank">Gratuito ↗</a>
+        <a href="prototipos/FLASH_COMEX_ASSINANTE.pdf" target="_blank" style="background:#0b3948;">Assinante ↗</a>
+      </div>
+    </div>
+    <div class="proto-card">
+      <div><small>CNPJs · Geral + Seção A Agro</small><strong style="display:block;margin-top:3px;">FLASH CNPJs (X-13 + ForecasTO)</strong></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+        <a href="prototipos/FLASH_CNPJ_GRATUITO.pdf" target="_blank">Gratuito ↗</a>
+        <a href="prototipos/FLASH_CNPJ_ASSINANTE.pdf" target="_blank" style="background:#0b3948;">Assinante ↗</a>
+      </div>
     </div>
     <div class="proto-card proto-card--fc">
-      <div><small>FORECAST · 14 págs · ForecasTO</small><strong style="display:block;margin-top:3px;">FORECAST Protótipo 01 — Só Assinantes</strong></div>
-      <a href="prototipos/FORECAST_ForecasTO_Prototipo_01_ASSINANTE.pdf" target="_blank">Abrir ForecasTO ↗</a>
+      <div><small>ZOOM &amp; FORECAST · Protótipos</small><strong style="display:block;margin-top:3px;">Dossiê ZOOM &amp; ForecasTO</strong></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+        <a href="prototipos/ZOOM_Prototipo_01_GRATUITO.pdf" target="_blank" style="background:#0f2537;color:#fff;">ZOOM ↗</a>
+        <a href="prototipos/FORECAST_ForecasTO_Prototipo_01_ASSINANTE.pdf" target="_blank">ForecasTO ↗</a>
+      </div>
     </div>
   </div>
 </section>
@@ -318,6 +374,19 @@
       <button type="button" class="mode-btn" data-mode="full">✓ Visão Assinante</button>
     </div>
 
+    <div id="research-box" style="border-top:1px solid #e2e8f0;padding-top:8px;">
+      <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px;">Dados Reais no FLASH (7 Pesquisas)</div>
+      <div class="research-row">
+        <button type="button" class="res-btn active" data-res="LSPA">LSPA</button>
+        <button type="button" class="res-btn" data-res="ABATE">ABATE</button>
+        <button type="button" class="res-btn" data-res="PTL">PTL</button>
+        <button type="button" class="res-btn" data-res="POG">POG</button>
+        <button type="button" class="res-btn" data-res="CONAB">CONAB</button>
+        <button type="button" class="res-btn" data-res="COMEX">COMEX</button>
+        <button type="button" class="res-btn" data-res="CNPJ">CNPJ</button>
+      </div>
+    </div>
+
     <div id="layout-list" class="layout-list"></div>
   </aside>
 
@@ -327,17 +396,21 @@
   </main>
 </div>
 
+<script src="design_system/flash_payloads_data.js"></script>
 <script src="design_system/ln_boletim_engine.js"></script>
 <script>
 (function() {
   var listEl = document.getElementById("layout-list");
   var stageBar = document.getElementById("stage-bar");
   var spreadsGrid = document.getElementById("spreads-grid");
+  var researchBox = document.getElementById("research-box");
   var catalog = window.LN_BOLETIM_ENGINE.CATALOG_30;
+  var payloads = window.LN_FLASH_PAYLOADS || {};
 
   var activeSerie = "ALL";
   var activeLayout = "F01";
   var activeMode = "free";
+  var activeResearch = "LSPA";
 
   function renderSidebar() {
     var items = catalog.filter(function(x) { return activeSerie === "ALL" || x.serie === activeSerie; });
@@ -368,26 +441,37 @@
       ? "FORECAST (100% Assinantes · Sem Borrões)"
       : (activeMode === "free" ? "Versão Gratuita · Com Borrões Clicáveis" : "Versão Assinante · 100% Aberta");
 
-    stageBar.innerHTML =
-      '<div>' +
-        '<small style="font-size:0.70rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#9a6c11;">' +
-          meta.serie + ' · LAYOUT ' + meta.id + ' · ' + modeLabel +
-        '</small>' +
-        '<h2>' + meta.nome + '</h2>' +
-        '<p>' + meta.sub + '</p>' +
-      '</div>' +
-      '<span style="background:#0f2537;color:#e5b34c;padding:7px 13px;border-radius:999px;font-size:0.74rem;font-weight:800;white-space:nowrap;">4 Lâminas Demonstrativas</span>';
+    var isFlashReal = (meta.serie === "FLASH" && payloads[activeResearch]);
+    researchBox.style.display = (meta.serie === "FLASH") ? "block" : "none";
 
-    var htmlPages = window.LN_BOLETIM_ENGINE.renderCatalogLayoutPages(meta.id, {
-      mode: isForecast ? "full" : activeMode,
-      imgPrefix: "../feed/imagens/",
-      blurPrefix: "design_system/blur_assets/",
-      subUrl: "../assinantes.html"
-    });
+    var htmlPages = isFlashReal
+      ? window.LN_BOLETIM_ENGINE.buildFlashFromPayload(payloads[activeResearch], meta.id, {
+          mode: activeMode,
+          imgPrefix: "../feed/imagens/",
+          blurPrefix: "design_system/blur_assets/",
+          subUrl: "../assinantes.html"
+        })
+      : window.LN_BOLETIM_ENGINE.renderCatalogLayoutPages(meta.id, {
+          mode: isForecast ? "full" : activeMode,
+          imgPrefix: "../feed/imagens/",
+          blurPrefix: "design_system/blur_assets/",
+          subUrl: "../assinantes.html"
+        });
 
     var tmp = document.createElement("div");
     tmp.innerHTML = htmlPages;
     var nodes = Array.from(tmp.querySelectorAll(".lnb-page"));
+
+    stageBar.innerHTML =
+      '<div>' +
+        '<small style="font-size:0.70rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#9a6c11;">' +
+          meta.serie + ' · LAYOUT ' + meta.id + (isFlashReal ? (' · ' + activeResearch) : '') + ' · ' + modeLabel +
+        '</small>' +
+        '<h2>' + meta.nome + '</h2>' +
+        '<p>' + meta.sub + '</p>' +
+      '</div>' +
+      '<span style="background:#0f2537;color:#e5b34c;padding:7px 13px;border-radius:999px;font-size:0.74rem;font-weight:800;white-space:nowrap;">' + nodes.length + ' Lâminas ' + (isFlashReal ? 'Reais' : 'Demonstrativas') + '</span>';
+
     spreadsGrid.innerHTML = "";
     nodes.forEach(function(pg) {
       var frame = document.createElement("div");
@@ -415,6 +499,15 @@
       document.querySelectorAll(".mode-btn").forEach(function(b) { b.classList.remove("active"); });
       this.classList.add("active");
       activeMode = this.getAttribute("data-mode");
+      renderStage();
+    });
+  });
+
+  document.querySelectorAll(".res-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll(".res-btn").forEach(function(b) { b.classList.remove("active"); });
+      this.classList.add("active");
+      activeResearch = this.getAttribute("data-res");
       renderStage();
     });
   });

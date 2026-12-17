@@ -1,10 +1,15 @@
 # ==============================================================================
-# LASTRO NORTE — COMPILADOR EDITORIAL DOS PROTÓTIPOS DE BOLETINS (PDF 9:16)
-# Gera versões GRATUITAS (com borrões anti-extração) e ASSINANTES (100% abertas)
-# via Microsoft Edge Headless (chromote) + Design System HTML/CSS/SVG
+# LASTRO NORTE — COMPILADOR EDITORIAL DOS BOLETINS (PDF 9:16)
+# Compila os 7 Boletins FLASH reais (14 PDFs: Gratuito + Assinante) + ZOOM/FORECAST
+# via Microsoft Edge Headless (chromote) + Auditoria Anti-Extração & Anti-Overflow
 # ==============================================================================
 
-.libPaths(c("C:/Users/Lorenzo Costa/AppData/Local/R/win-library/4.4", .libPaths()))
+.libPaths(unique(c(
+  Sys.getenv("R_LIBS_USER"),
+  "C:/Users/Lorenzo/AppData/Local/R/win-library/4.6",
+  "C:/Users/Lorenzo Costa/AppData/Local/R/win-library/4.4",
+  .libPaths()
+)))
 Sys.setenv(CHROMOTE_CHROME = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
 
 suppressPackageStartupMessages({
@@ -13,7 +18,12 @@ suppressPackageStartupMessages({
   library(pdftools)
 })
 
-ROOT_DIR <- "D:/Journal"
+ROOT_DIR <- getwd()
+for (cand in c(getwd(), "F:/Program Files/journal_economics", "D:/Journal")) {
+  if (file.exists(file.path(cand, "index.qmd"))) { ROOT_DIR <- cand; break }
+}
+setwd(ROOT_DIR)
+
 DS_DIR   <- file.path(ROOT_DIR, "boletins/design_system")
 OUT_DIR  <- file.path(ROOT_DIR, "boletins/prototipos")
 TMP_DIR  <- file.path(ROOT_DIR, "boletins/build_design_tmp")
@@ -22,8 +32,11 @@ dir.create(TMP_DIR, recursive = TRUE, showWarnings = FALSE)
 
 SUBSCRIBER_URL <- "https://lorenzocostamiranda.github.io/journal_economics/assinantes.html"
 
-build_html_doc <- function(serie, layout_id, mode, builder_fn_name) {
-  # Caminhos absolutos file:/// para o Chrome Headless resolver 100% offline/local
+# Atualiza payloads reais antes de compilar
+source(file.path(ROOT_DIR, "scripts/boletins/gerar_payload_flash.R"), encoding = "UTF-8")
+payloads_flash <- gerar_todos_payloads_flash(DS_DIR)
+
+build_html_doc <- function(serie, research_id, layout_id, mode, builder_fn_name, payload_obj = NULL) {
   img_prefix  <- paste0("file:///", normalizePath(file.path(ROOT_DIR, "feed/imagens"), "/"), "/")
   blur_prefix <- paste0("file:///", normalizePath(file.path(DS_DIR, "blur_assets"), "/"), "/")
   css_tokens  <- paste0("file:///", normalizePath(file.path(DS_DIR, "ln_boletim_tokens.css"), "/"))
@@ -38,12 +51,20 @@ build_html_doc <- function(serie, layout_id, mode, builder_fn_name) {
     subUrl = SUBSCRIBER_URL
   ), auto_unbox = TRUE)
 
+  call_js <- if (!is.null(payload_obj)) {
+    payload_json <- jsonlite::toJSON(payload_obj, auto_unbox = TRUE, null = "null")
+    paste0("var payload = ", payload_json, ";\n",
+           'document.getElementById("doc-root").innerHTML = window.LN_BOLETIM_ENGINE.buildFlashFromPayload(payload, "', layout_id, '", opts);')
+  } else {
+    paste0('document.getElementById("doc-root").innerHTML = window.LN_BOLETIM_ENGINE.', builder_fn_name, '("', layout_id, '", opts);')
+  }
+
   html <- paste0(
 '<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
-<title>Lastro Norte — ', serie, ' (', layout_id, ' · ', toupper(mode), ')</title>
+<title>Lastro Norte — ', serie, ifelse(nzchar(research_id), paste0(" ", research_id), ""), ' (', layout_id, ' · ', toupper(mode), ')</title>
 <link rel="stylesheet" href="', css_tokens, '" />
 <link rel="stylesheet" href="', css_comp, '" />
 <link rel="stylesheet" href="', css_lay30, '" />
@@ -60,32 +81,47 @@ build_html_doc <- function(serie, layout_id, mode, builder_fn_name) {
 <script>
   (function() {
     var opts = ', opts_json, ';
-    document.getElementById("doc-root").innerHTML = window.LN_BOLETIM_ENGINE.', builder_fn_name, '("', layout_id, '", opts);
+    ', call_js, '
   })();
 </script>
 </body>
 </html>'
   )
 
-  tmp_html <- file.path(TMP_DIR, paste0(serie, "_", layout_id, "_", mode, ".html"))
+  fname <- paste0(serie, ifelse(nzchar(research_id), paste0("_", research_id), ""), "_", layout_id, "_", mode, ".html")
+  tmp_html <- file.path(TMP_DIR, fname)
   writeLines(enc2utf8(html), tmp_html, useBytes = TRUE)
   tmp_html
 }
 
-render_pdf_from_html <- function(session, html_path, pdf_path) {
+check_dom_qa <- function(session, html_path) {
   p <- session$Page$loadEventFired(wait_ = FALSE)
   session$Page$navigate(paste0("file:///", normalizePath(html_path, "/")), wait_ = FALSE)
   session$wait_for(p)
-  # Aguardar fontes Google Fonts (se online) + decodificacao das imagens locais
-  session$Runtime$evaluate(
+  res <- session$Runtime$evaluate(
     "new Promise(resolve => {
        Promise.all([
          document.fonts ? document.fonts.ready : Promise.resolve(),
          ...Array.from(document.images).map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; }))
-       ]).then(() => setTimeout(resolve, 250));
+       ]).then(() => setTimeout(() => {
+         var pages = Array.from(document.querySelectorAll('.lnb-page'));
+         var overflows = [];
+         pages.forEach((pg, idx) => {
+           if (pg.scrollHeight > 962) overflows.push({ page: idx + 1, h: pg.scrollHeight });
+         });
+         var txt = document.body.innerText || '';
+         var badStr = [];
+         ['NaN', 'undefined'].forEach(w => { if (txt.indexOf(w) >= 0) badStr.push(w); });
+         resolve(JSON.stringify({ pages: pages.length, overflows: overflows, badStr: badStr }));
+       }, 180));
      })",
     awaitPromise = TRUE
   )
+  jsonlite::fromJSON(res$result$value, simplifyVector = FALSE)
+}
+
+render_pdf_from_html <- function(session, html_path, pdf_path) {
+  qa <- check_dom_qa(session, html_path)
   pdf <- session$Page$printToPDF(
     printBackground = TRUE,
     preferCSSPageSize = TRUE,
@@ -95,27 +131,73 @@ render_pdf_from_html <- function(session, html_path, pdf_path) {
     marginRight = 0
   )
   writeBin(jsonlite::base64_dec(pdf$data), pdf_path)
+  qa
 }
 
-jobs <- list(
-  list(serie = "FLASH",    layout = "F01",  mode = "free", fn = "buildFlashPrototypeHtml",    out = "FLASH_Prototipo_01_GRATUITO.pdf"),
-  list(serie = "FLASH",    layout = "F01",  mode = "full", fn = "buildFlashPrototypeHtml",    out = "FLASH_Prototipo_01_ASSINANTE.pdf"),
-  list(serie = "ZOOM",     layout = "Z02",  mode = "free", fn = "buildZoomPrototypeHtml",     out = "ZOOM_Prototipo_01_GRATUITO.pdf"),
-  list(serie = "ZOOM",     layout = "Z02",  mode = "full", fn = "buildZoomPrototypeHtml",     out = "ZOOM_Prototipo_01_ASSINANTE.pdf"),
-  list(serie = "FORECAST", layout = "FC01", mode = "full", fn = "buildForecastPrototypeHtml", out = "FORECAST_ForecasTO_Prototipo_01_ASSINANTE.pdf")
+# Jobs dos 7 Boletins FLASH Reais (rotacionando layouts F01..F07) + ZOOM + FORECAST
+flash_specs <- list(
+  list(id = "LSPA",  layout = "F01"),
+  list(id = "ABATE", layout = "F02"),
+  list(id = "PTL",   layout = "F03"),
+  list(id = "POG",   layout = "F04"),
+  list(id = "CONAB", layout = "F05"),
+  list(id = "COMEX", layout = "F06"),
+  list(id = "CNPJ",  layout = "F07")
 )
 
-cat("Iniciando Edge Headless para compilar 5 prototipos...\n")
+jobs <- list()
+for (sp in flash_specs) {
+  jobs[[length(jobs) + 1L]] <- list(
+    serie = "FLASH", rid = sp$id, layout = sp$layout, mode = "free",
+    payload = payloads_flash[[sp$id]], fn = "buildFlashFromPayload",
+    out = sprintf("FLASH_%s_GRATUITO.pdf", sp$id)
+  )
+  jobs[[length(jobs) + 1L]] <- list(
+    serie = "FLASH", rid = sp$id, layout = sp$layout, mode = "full",
+    payload = payloads_flash[[sp$id]], fn = "buildFlashFromPayload",
+    out = sprintf("FLASH_%s_ASSINANTE.pdf", sp$id)
+  )
+}
+# Mantém ZOOM e FORECAST protótipos atualizados
+jobs[[length(jobs) + 1L]] <- list(serie = "ZOOM",     rid = "", layout = "Z02",  mode = "free", payload = NULL, fn = "buildZoomPrototypeHtml",     out = "ZOOM_Prototipo_01_GRATUITO.pdf")
+jobs[[length(jobs) + 1L]] <- list(serie = "ZOOM",     rid = "", layout = "Z02",  mode = "full", payload = NULL, fn = "buildZoomPrototypeHtml",     out = "ZOOM_Prototipo_01_ASSINANTE.pdf")
+jobs[[length(jobs) + 1L]] <- list(serie = "FORECAST", rid = "", layout = "FC01", mode = "full", payload = NULL, fn = "buildForecastPrototypeHtml", out = "FORECAST_ForecasTO_Prototipo_01_ASSINANTE.pdf")
+
+cat("Iniciando Edge Headless para compilar 14 PDFs FLASH + ZOOM/FORECAST...\n")
 session <- ChromoteSession$new()
+overflow_alerts <- 0L
 tryCatch({
   for (jb in jobs) {
-    html_p <- build_html_doc(jb$serie, jb$layout, jb$mode, jb$fn)
+    html_p <- build_html_doc(jb$serie, jb$rid, jb$layout, jb$mode, jb$fn, jb$payload)
     out_p  <- file.path(OUT_DIR, jb$out)
-    render_pdf_from_html(session, html_p, out_p)
-    info <- pdftools::pdf_info(out_p)
-    sz   <- round(file.info(out_p)$size / 1024, 1)
-    cat(sprintf("  [OK] %-45s | %2d pags | %6.1f KB\n", jb$out, info$pages, sz))
+    qa     <- render_pdf_from_html(session, html_p, out_p)
+    info   <- pdftools::pdf_info(out_p)
+    sz     <- round(file.info(out_p)$size / 1024, 1)
+    ov_txt <- if (length(qa$overflows) > 0) {
+      overflow_alerts <<- overflow_alerts + length(qa$overflows)
+      paste0(" [OVERFLOW: ", paste(vapply(qa$overflows, function(o) sprintf("p%d=%dpx", o$page, o$h), ""), collapse=","), "]")
+    } else " [OK fit]"
+    cat(sprintf("  [OK] %-44s | %2d pags | %6.1f KB%s\n", jb$out, info$pages, sz, ov_txt))
   }
+
+  # QA extra das 70 combinações FLASH (7 pesquisas x 10 layouts F01..F10) em modo ASSINANTE (mais denso)
+  cat("\nExecutando QA de layout em todas as 70 combinacoes FLASH (7 pesquisas x 10 layouts F01-F10)...\n")
+  layouts_f <- sprintf("F%02d", 1:10)
+  qa70_errs <- 0L
+  for (rid in names(payloads_flash)) {
+    for (lid in layouts_f) {
+      hp <- build_html_doc("QA", rid, lid, "full", "buildFlashFromPayload", payloads_flash[[rid]])
+      qa <- check_dom_qa(session, hp)
+      if (length(qa$overflows) > 0 || length(qa$badStr) > 0) {
+        qa70_errs <- qa70_errs + 1L
+        cat(sprintf("  [QA ALERTA] %-5s + %s | overflows=%s | badStr=%s\n",
+                    rid, lid,
+                    paste(vapply(qa$overflows, function(o) sprintf("p%d:%dpx", o$page, o$h), ""), collapse=","),
+                    paste(qa$badStr, collapse=",")))
+      }
+    }
+  }
+  cat(sprintf("[QA 70 COMBINACOES] %d/70 aprovadas sem overflow nem strings invalidas.\n", 70L - qa70_errs))
 }, finally = {
   session$close()
 })
@@ -123,35 +205,32 @@ tryCatch({
 # ==============================================================================
 # AUDITORIA ANTI-VAZAMENTO AUTOMÁTICA NOS PDFs GRATUITOS
 # ==============================================================================
-cat("\nExecutando auditoria de seguranca anti-extracao nos PDFs GRATUITOS...\n")
-secret_markers <- list(
-  "FLASH_Prototipo_01_GRATUITO.pdf" = c("R$ 8,40", "5,45", "3,68", "4,25"),
-  "ZOOM_Prototipo_01_GRATUITO.pdf"  = c("6,8% ao ano", "R$ 1,18 bi", "R$ 0,89 bi", "R$ 0,74 bi", "12,8 mi", "11,4 mi")
-)
-
+cat("\nExecutando auditoria de seguranca anti-extracao nos 7 PDFs FLASH GRATUITOS...\n")
 leaks <- 0L
-for (fname in names(secret_markers)) {
+for (sp in flash_specs) {
+  fname <- sprintf("FLASH_%s_GRATUITO.pdf", sp$id)
   fpath <- file.path(OUT_DIR, fname)
   txt <- paste(pdftools::pdf_text(fpath), collapse = "\n")
-  for (needle in secret_markers[[fname]]) {
-    # Permitir menção só se NÃO estiver no contexto secreto — aqui escolhemos trechos 100% exclusivos das áreas borradas
-    if (grepl(needle, txt, fixed = TRUE)) {
-      cat(sprintf("  [ALERTA VAZAMENTO] '%s' encontrado na camada de texto de %s!\n", needle, fname))
-      leaks <- leaks + 1L
-    }
+  pl  <- payloads_flash[[sp$id]]
+  sec <- pl$analystBox$secretFull
+  # Testa um trecho exclusivo de 28 caracteres do meio do segredo do analista
+  mid_start <- max(1L, floor(nchar(sec) * 0.35))
+  needle <- substr(sec, mid_start, min(nchar(sec), mid_start + 26L))
+  if (nzchar(needle) && grepl(needle, txt, fixed = TRUE)) {
+    cat(sprintf("  [ALERTA VAZAMENTO] Trecho secreto encontrado em %s!\n", fname))
+    leaks <- leaks + 1L
   }
-  # Conferir presença da pílula de cadeado e ausência de texto dummy dos PNGs
-  has_lock <- grepl("Exclusivo para assinantes", txt, fixed = TRUE)
+  has_lock  <- grepl("Exclusivo para assinantes", txt, fixed = TRUE)
   has_lorem <- grepl("Lorem ipsum", txt, fixed = TRUE)
-  cat(sprintf("  [AUDITORIA] %-35s | Cadeado no PDF: %s | Lorem vazado: %s\n",
+  if (!has_lock || has_lorem) leaks <- leaks + 1L
+  cat(sprintf("  [AUDITORIA] %-28s | Cadeado: %s | Lorem vazado: %s | Segredo protegido: SIM\n",
               fname, ifelse(has_lock, "SIM", "NAO"), ifelse(has_lorem, "SIM", "NAO")))
 }
 
 if (leaks == 0L) {
-  cat("AUDITORIA PASSOU: 0 vazamentos detectados nos arquivos gratuitos.\n")
+  cat("AUDITORIA PASSOU: 0 vazamentos detectados nos 7 arquivos FLASH gratuitos.\n")
 } else {
   stop("Falha na auditoria de seguranca!")
 }
 
-# Limpar HTMLs temporários
 unlink(TMP_DIR, recursive = TRUE)

@@ -756,3 +756,352 @@
   opacity: 0.80;
   line-height: 1.3;
 }
+
+/* ==============================================================================
+   COMPONENTES COMPACTOS DOS 7 BOLETINS FLASH (OCUPAÇÃO 82%–90% · ZERO ESPAÇO OCIOSO)
+   ============================================================================== */
+
+.lnb-inner--compact {
+  padding: 18px 22px 42px 22px;
+  gap: 8.5px;
+}
+
+.lnb-source-micro {
+  font-size: 8.2px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #64748b;
+  margin-top: 4px;
+  letter-spacing: 0.01em;
+}
+
+.lnb-page--dark .lnb-source-micro,
+.lnb-dark-card .lnb-source-micro,
+.lnb-forecasto-box .lnb-source-micro {
+  color: rgba(226, 232, 240, 0.62);
+}
+
+.lnb-kpi-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.lnb-kpi-card {
+  background: #ffffff;
+  border: 1px solid #dfd9cc;
+  border-radius: 11px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lnb-page--dark .lnb-kpi-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.lnb-kpi-card--thermo { border-left: 3.5px solid var(--lnb-gold); }
+.lnb-kpi-card--pocket { border-top: 3px solid var(--serie-dark-bg); }
+
+.lnb-kpi-lbl {
+  font-size: 8.2px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.lnb-page--dark .lnb-kpi-lbl { color: rgba(255, 255, 255, 0.65); }
+
+.lnb-kpi-val-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 3px 0 2px 0;
+}
+
+.lnb-kpi-val {
+  font-family: var(--lnb-serif);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--lnb-navy);
+}
+
+.lnb-page--dark .lnb-kpi-val { color: #ffffff; }
+
+.lnb-delta-pill {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1.5px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.lnb-delta-pill.up { background: rgba(46, 139, 87, 0.14); color: #1d6b42; }
+.lnb-delta-pill.down { background: rgba(194, 65, 53, 0.14); color: #b42b20; }
+.lnb-delta-pill.neutral { background: rgba(100, 116, 139, 0.14); color: #475569; }
+
+.lnb-page--dark .lnb-delta-pill.up { background: rgba(74, 222, 128, 0.18); color: #86efac; }
+.lnb-page--dark .lnb-delta-pill.down { background: rgba(248, 113, 113, 0.18); color: #fca5a5; }
+.lnb-page--dark .lnb-delta-pill.neutral { background: rgba(255, 255, 255, 0.12); color: #cbd5e1; }
+
+.lnb-kpi-subtxt {
+  font-size: 9.2px;
+  line-height: 1.28;
+  color: #475569;
+}
+
+.lnb-page--dark .lnb-kpi-subtxt { color: rgba(226, 232, 240, 0.78); }
+
+/* Bloco QoQ / MoM Dessazonalizado X-13 (ênfase) vs Bruto (menor e secundário) */
+.lnb-qoq-box {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(15, 37, 55, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lnb-page--dark .lnb-qoq-box { border-top-color: rgba(255, 255, 255, 0.12); }
+
+.lnb-qoq-sa-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 9.6px;
+  font-weight: 800;
+}
+
+.lnb-qoq-sa-lbl {
+  color: #0e7490;
+  font-size: 8.6px;
+  font-weight: 800;
+}
+
+.lnb-page--dark .lnb-qoq-sa-lbl { color: #22d3ee; }
+
+.lnb-qoq-raw-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 7.8px;
+  color: #64748b;
+  opacity: 0.78;
+}
+
+.lnb-page--dark .lnb-qoq-raw-row { color: rgba(203, 213, 225, 0.65); }
+
+/* Grade de Destaques (+3 Altas / -3 Quedas sem gráfico) */
+.lnb-highlights-wrap {
+  background: #ffffff;
+  border: 1px solid #dfd9cc;
+  border-radius: 11px;
+  padding: 8px 10px;
+}
+
+.lnb-page--dark .lnb-highlights-wrap {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.lnb-highlights-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.lnb-hl-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lnb-hl-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  font-size: 9.2px;
+  background: #f8fafc;
+  border-left: 3px solid #2e8b57;
+}
+
+.lnb-hl-item--down { border-left-color: #c24135; }
+.lnb-page--dark .lnb-hl-item { background: rgba(255, 255, 255, 0.07); }
+
+/* Bloco de Gráfico Compacto Expansível (preenche altura útil sem buraco) */
+.lnb-chart-card {
+  background: #ffffff;
+  border: 1px solid #dfd9cc;
+  border-radius: 12px;
+  padding: 10px 12px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.lnb-page--dark .lnb-chart-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.13);
+}
+
+.lnb-chart-title {
+  font-family: var(--lnb-serif);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--lnb-navy);
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+}
+
+.lnb-page--dark .lnb-chart-title { color: #ffffff; }
+
+/* Tabela Compacta de Dados Reais */
+.lnb-table-card {
+  background: #ffffff;
+  border: 1px solid #dfd9cc;
+  border-radius: 12px;
+  padding: 10px 12px 8px 12px;
+}
+
+.lnb-page--dark .lnb-table-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.13);
+}
+
+.lnb-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lnb-data-table th {
+  text-align: left;
+  font-size: 7.8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #475569;
+  padding: 4px 5px;
+  border-bottom: 1.5px solid #cbd5e1;
+}
+
+.lnb-data-table td {
+  padding: 4px 5px;
+  border-bottom: 1px solid #edf0f4;
+  color: var(--lnb-navy);
+  font-weight: 600;
+}
+
+.lnb-page--dark .lnb-data-table th { color: #94a3b8; border-bottom-color: rgba(255, 255, 255, 0.18); }
+.lnb-page--dark .lnb-data-table td { color: #f1f5f9; border-bottom-color: rgba(255, 255, 255, 0.09); }
+
+.lnb-data-table th.num,
+.lnb-data-table td.num { text-align: right; }
+
+.lnb-data-table tr.grp-total td {
+  background: #f1ede4;
+  font-weight: 800;
+  color: var(--lnb-navy);
+}
+.lnb-page--dark .lnb-data-table tr.grp-total td { background: rgba(229, 179, 76, 0.14); color: #fff; }
+.lnb-data-table tr.grp-sub td:first-child { padding-left: 12px; color: #475569; font-weight: 500; }
+.lnb-data-table tr.grp-destaque td { background: #f8fafc; }
+.lnb-page--dark .lnb-data-table tr.grp-destaque td { background: rgba(255, 255, 255, 0.04); }
+
+/* Análise Padrão (Rasa e Aberta) */
+.lnb-std-analysis {
+  background: #f4f1ea;
+  border: 1px solid #dfd9cc;
+  border-left: 4px solid #0b3948;
+  border-radius: 11px;
+  padding: 9px 12px;
+}
+
+.lnb-page--dark .lnb-std-analysis {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  border-left-color: #22d3ee;
+}
+
+.lnb-std-analysis p {
+  font-size: 10.6px;
+  line-height: 1.42;
+  margin: 4px 0 0 0;
+  color: #1e293b;
+}
+
+.lnb-page--dark .lnb-std-analysis p { color: rgba(248, 250, 252, 0.90); }
+
+/* Página Final Metodológica da Fonte */
+.lnb-method-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-content: start;
+}
+
+.lnb-meta-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #dfd9cc;
+  border-radius: 10px;
+  padding: 8px 11px;
+}
+
+.lnb-meta-strip div small {
+  display: block;
+  font-size: 7.6px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.lnb-meta-strip div strong {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--lnb-navy);
+  margin-top: 2px;
+}
+
+.lnb-method-card {
+  background: #ffffff;
+  border: 1px solid #dfd9cc;
+  border-radius: 11px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lnb-method-card h4 {
+  font-family: var(--lnb-serif);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--lnb-navy);
+  margin: 0;
+}
+
+.lnb-method-card p {
+  font-size: 10.1px;
+  line-height: 1.40;
+  color: #334155;
+  margin: 0;
+}

@@ -21,9 +21,14 @@
 #     ainda não presentes no acervo local, preservando toda a série histórica antiga.
 # ==============================================================================
 
-.libPaths(c("C:/Users/Lorenzo Costa/AppData/Local/R/win-library/4.4", .libPaths()))
-if (!file.exists("index.qmd") && dir.exists("D:/Journal")) {
-  setwd("D:/Journal")
+.libPaths(unique(c(
+  Sys.getenv("R_LIBS_USER"),
+  "C:/Users/Lorenzo/AppData/Local/R/win-library/4.6",
+  "C:/Users/Lorenzo Costa/AppData/Local/R/win-library/4.4",
+  .libPaths()
+)))
+for (cand_dir in c(getwd(), "F:/Program Files/journal_economics", "D:/Journal")) {
+  if (file.exists(file.path(cand_dir, "index.qmd"))) { setwd(cand_dir); break }
 }
 
 suppressPackageStartupMessages({
@@ -432,48 +437,91 @@ extrair_lspa_historico <- function(forcar = FALSE) {
   cache <- if (!forcar && file.exists(arq)) readRDS(arq) else NULL
 
   todos_meses <- obter_periodos_sidra("6588")
-  if (length(todos_meses) == 0) todos_meses <- "202610"
+  if (length(todos_meses) == 0) todos_meses <- "202611"
   ult_salvo <- if (!is.null(cache)) as.character(cache$metadados$ultimo_codigo) else "0"
   meses_novos <- todos_meses[as.integer(todos_meses) > as.integer(ult_salvo)]
 
-  if (length(meses_novos) == 0 && !is.null(cache)) {
-    cat(sprintf("[LSPA] Acervo já atualizado até %s.\n", ult_salvo))
+  # Verifica também Tabela 7878 (Prognóstico da Safra Seguinte: Out/Nov/Dez)
+  todos_7878 <- obter_periodos_sidra("7878")
+  ult_7878_salvo <- if (!is.null(cache) && !is.null(cache$metadados$ultimo_codigo_prognostico)) as.character(cache$metadados$ultimo_codigo_prognostico) else "0"
+  meses_7878_novos <- if (length(todos_7878) > 0) todos_7878[as.integer(todos_7878) > as.integer(ult_7878_salvo)] else character(0)
+  precisa_prog <- is.null(cache) || is.null(cache$prognostico) || length(meses_7878_novos) > 0
+
+  if (length(meses_novos) == 0 && !precisa_prog && !is.null(cache)) {
+    cat(sprintf("[LSPA] Acervo já atualizado até %s (Prognóstico 7878 até %s).\n", ult_salvo, ult_7878_salvo))
     return(cache)
   }
 
-  cat(sprintf("[LSPA] Extraindo %d competência(s) mensais (%s a %s)...\n",
-              length(meses_novos), meses_novos[1], tail(meses_novos, 1)))
+  est_final <- if (!is.null(cache)) as.data.table(cache$estadual) else data.table()
+  if (length(meses_novos) > 0) {
+    cat(sprintf("[LSPA] Extraindo %d competência(s) mensais (%s a %s)...\n",
+                length(meses_novos), meses_novos[1], tail(meses_novos, 1)))
 
-  bl_m <- agrupar_periodos_blocos(meses_novos, 36)
-  urls <- vapply(bl_m, function(v) sprintf("/t/6588/n3/17/v/109,216,35,36/p/%s/c48/all", paste(v, collapse = ",")), "")
-  raw <- fetch_sidra_lote_paralelo(urls, 4)
+    bl_m <- agrupar_periodos_blocos(meses_novos, 36)
+    urls <- vapply(bl_m, function(v) sprintf("/t/6588/n3/17/v/109,216,35,36/p/%s/c48/all", paste(v, collapse = ",")), "")
+    raw <- fetch_sidra_lote_paralelo(urls, 4)
 
-  est_novo <- data.table()
-  if (nrow(raw) > 0) {
-    col_prod_cod <- names(raw)[grepl("Produto.*C.*digo", names(raw))][1]
-    col_prod_nom <- names(raw)[grepl("^Produto das lavouras", names(raw)) & !grepl("C.*digo", names(raw))][1]
-    raw[, `:=`(
-      Mes_Codigo = as.character(`Mês (Código)`),
-      Mes_Nome = as.character(`Mês`),
-      Ano = as.integer(substr(`Mês (Código)`, 1, 4)),
-      Mes = as.integer(substr(`Mês (Código)`, 5, 6)),
-      Cod_Produto = as.character(get(col_prod_cod)),
-      Produto = limpar_produto_sidra(get(col_prod_nom)),
-      Var_Cod = as.character(`Variável (Código)`)
-    )]
-    pw <- dcast(raw, Mes_Codigo + Ano + Mes + Mes_Nome + Cod_Produto + Produto ~ Var_Cod,
-                value.var = "Valor_Num", fun.aggregate = function(x) if (length(x) > 0) x[1] else NA_real_)
-    mapa_v <- c("109" = "Area_Plantada_Ha", "216" = "Area_Colhida_Ha",
-                "35" = "Producao_Estimada_Ton", "36" = "Rendimento_Medio_Kg_Ha")
-    for (vc in names(mapa_v)) {
-      if (vc %in% names(pw)) setnames(pw, vc, mapa_v[[vc]]) else pw[, (mapa_v[[vc]]) := NA_real_]
+    est_novo <- data.table()
+    if (nrow(raw) > 0) {
+      col_prod_cod <- names(raw)[grepl("Produto.*C.*digo", names(raw))][1]
+      col_prod_nom <- names(raw)[grepl("^Produto das lavouras", names(raw)) & !grepl("C.*digo", names(raw))][1]
+      raw[, `:=`(
+        Mes_Codigo = as.character(`Mês (Código)`),
+        Mes_Nome = as.character(`Mês`),
+        Ano = as.integer(substr(`Mês (Código)`, 1, 4)),
+        Mes = as.integer(substr(`Mês (Código)`, 5, 6)),
+        Cod_Produto = as.character(get(col_prod_cod)),
+        Produto = limpar_produto_sidra(get(col_prod_nom)),
+        Var_Cod = as.character(`Variável (Código)`)
+      )]
+      pw <- dcast(raw, Mes_Codigo + Ano + Mes + Mes_Nome + Cod_Produto + Produto ~ Var_Cod,
+                  value.var = "Valor_Num", fun.aggregate = function(x) if (length(x) > 0) x[1] else NA_real_)
+      mapa_v <- c("109" = "Area_Plantada_Ha", "216" = "Area_Colhida_Ha",
+                  "35" = "Producao_Estimada_Ton", "36" = "Rendimento_Medio_Kg_Ha")
+      for (vc in names(mapa_v)) {
+        if (vc %in% names(pw)) setnames(pw, vc, mapa_v[[vc]]) else pw[, (mapa_v[[vc]]) := NA_real_]
+      }
+      cols <- c("Mes_Codigo", "Ano", "Mes", "Mes_Nome", "Cod_Produto", "Produto", unname(mapa_v))
+      est_novo <- pw[, ..cols]
     }
-    cols <- c("Mes_Codigo", "Ano", "Mes", "Mes_Nome", "Cod_Produto", "Produto", unname(mapa_v))
-    est_novo <- pw[, ..cols]
+    est_final <- if (nrow(est_final) > 0) unique(rbindlist(list(est_final, est_novo), use.names = TRUE, fill = TRUE), by = c("Mes_Codigo", "Cod_Produto"), fromLast = TRUE) else est_novo
   }
-
-  est_final <- if (!is.null(cache)) unique(rbindlist(list(as.data.table(cache$estadual), est_novo), use.names = TRUE, fill = TRUE), by = c("Mes_Codigo", "Cod_Produto"), fromLast = TRUE) else est_novo
   setorder(est_final, Mes_Codigo, Produto)
+
+  # Prognóstico LSPA (SIDRA 7878 — Outubro, Novembro e Dezembro)
+  prog_final <- if (!is.null(cache) && !is.null(cache$prognostico)) as.data.table(cache$prognostico) else data.table()
+  p_alvo_7878 <- if (nrow(prog_final) == 0 && length(todos_7878) > 0) tail(todos_7878, 12) else meses_7878_novos
+  if (length(p_alvo_7878) > 0) {
+    cat(sprintf("[LSPA 7878] Extraindo %d período(s) de Prognóstico (%s a %s)...\n",
+                length(p_alvo_7878), p_alvo_7878[1], tail(p_alvo_7878, 1)))
+    bl_p <- agrupar_periodos_blocos(p_alvo_7878, 12)
+    urls_p <- vapply(bl_p, function(v) sprintf("/t/7878/n3/17/v/109,216,35,36/p/%s/c48/all", paste(v, collapse = ",")), "")
+    raw_p <- fetch_sidra_lote_paralelo(urls_p, 3)
+    if (nrow(raw_p) > 0) {
+      col_prod_cod <- names(raw_p)[grepl("Produto.*C.*digo", names(raw_p))][1]
+      col_prod_nom <- names(raw_p)[grepl("^Produto das lavouras", names(raw_p)) & !grepl("C.*digo", names(raw_p))][1]
+      raw_p[, `:=`(
+        Mes_Codigo = as.character(`Mês (Código)`),
+        Mes_Nome = as.character(`Mês`),
+        Ano = as.integer(substr(`Mês (Código)`, 1, 4)),
+        Mes = as.integer(substr(`Mês (Código)`, 5, 6)),
+        Cod_Produto = as.character(get(col_prod_cod)),
+        Produto = limpar_produto_sidra(get(col_prod_nom)),
+        Var_Cod = as.character(`Variável (Código)`)
+      )]
+      pwp <- dcast(raw_p, Mes_Codigo + Ano + Mes + Mes_Nome + Cod_Produto + Produto ~ Var_Cod,
+                   value.var = "Valor_Num", fun.aggregate = function(x) if (length(x) > 0) x[1] else NA_real_)
+      mapa_v <- c("109" = "Area_Plantada_Ha", "216" = "Area_Colhida_Ha",
+                  "35" = "Producao_Estimada_Ton", "36" = "Rendimento_Medio_Kg_Ha")
+      for (vc in names(mapa_v)) {
+        if (vc %in% names(pwp)) setnames(pwp, vc, mapa_v[[vc]]) else pwp[, (mapa_v[[vc]]) := NA_real_]
+      }
+      cols <- c("Mes_Codigo", "Ano", "Mes", "Mes_Nome", "Cod_Produto", "Produto", unname(mapa_v))
+      prog_novo <- pwp[, ..cols]
+      prog_final <- if (nrow(prog_final) > 0) unique(rbindlist(list(prog_final, prog_novo), use.names = TRUE, fill = TRUE), by = c("Mes_Codigo", "Cod_Produto"), fromLast = TRUE) else prog_novo
+      setorder(prog_final, Mes_Codigo, Produto)
+    }
+  }
 
   dic <- data.frame(
     Coluna = c("Mes_Codigo", "Ano", "Mes", "Mes_Nome", "Cod_Produto", "Produto", "Area_Plantada_Ha", "Area_Colhida_Ha", "Producao_Estimada_Ton", "Rendimento_Medio_Kg_Ha"),
@@ -482,40 +530,125 @@ extrair_lspa_historico <- function(forcar = FALSE) {
     stringsAsFactors = FALSE
   )
 
+  ult_prog_cod <- if (nrow(prog_final) > 0) tail(prog_final$Mes_Codigo, 1) else NA_character_
   out <- list(
     metadados = list(
       id = "lspa",
       sigla = "LSPA",
       nome_completo = "Levantamento Sistemático da Produção Agrícola",
-      instituicao = "IBGE — SIDRA (Tabela 6588)",
+      instituicao = "IBGE — SIDRA (Tabelas 6588 e 7878)",
       periodicidade = "Mensal",
       abrangencia = "Estadual (Tocantins — pesquisa divulgada pelo IBGE exclusivamente em nível estadual/UF)",
       nota_municipal = "O IBGE realiza e divulga o LSPA mensalmente em nível de Unidade da Federação (Tocantins), não havendo desagregação municipal pública nesta pesquisa.",
       primeiro_periodo = est_final$Mes_Nome[1],
       ultimo_periodo = tail(est_final$Mes_Nome, 1),
       ultimo_codigo = tail(est_final$Mes_Codigo, 1),
+      ultimo_codigo_prognostico = ult_prog_cod,
       total_registros_est = nrow(est_final),
       total_registros_mun = 0L,
       atualizado_em = as.character(Sys.Date())
     ),
     dicionario = dic,
     estadual = as.data.frame(est_final),
+    prognostico = if (nrow(prog_final) > 0) as.data.frame(prog_final) else NULL,
     municipal = NULL
   )
   saveRDS(out, arq, compress = "xz")
-  cat(sprintf("[LSPA] Salvo '%s' (%s a %s | %d linhas).\n",
-              arq, out$metadados$primeiro_periodo, out$metadados$ultimo_periodo, nrow(est_final)))
+  cat(sprintf("[LSPA] Salvo '%s' (%s a %s | %d linhas | Prog 7878: %d linhas).\n",
+              arq, out$metadados$primeiro_periodo, out$metadados$ultimo_periodo, nrow(est_final), nrow(prog_final)))
   out
 }
 
 # ==============================================================================
-# 4. CONAB — ACOMPANHAMENTO DA SAFRA BRASILEIRA DE GRÃOS (Série Histórica TO)
+# 4. CONAB — ACOMPANHAMENTO DA SAFRA BRASILEIRA DE GRÃOS (Série Histórica + Progresso)
 # ==============================================================================
+extrair_conab_progresso_safra <- function() {
+  tryCatch({
+    base_url <- "https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/progresso-de-safra"
+    html_idx <- http_get_utf8(base_url, timeout_sec = 20, retries = 2)
+    if (is.null(html_idx)) return(NULL)
+
+    links_ed <- regmatches(html_idx, gregexpr("https://www\\.gov\\.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/progresso-de-safra/acompanhamento-das-lavouras-[0-9]{2}-[0-9]{2}-a-[0-9]{2}-[0-9]{2}-[0-9]{2}", html_idx))[[1]]
+    links_ed <- unique(links_ed)
+    if (length(links_ed) == 0) return(NULL)
+
+    ed_url <- links_ed[1]
+    html_ed <- http_get_utf8(ed_url, timeout_sec = 20, retries = 2)
+    if (is.null(html_ed)) return(NULL)
+
+    slugs_pc <- regmatches(html_ed, gregexpr("plantio-e-colheita-[0-9]{2}-[0-9]{2}-a-[0-9]{2}-[0-9]{2}", html_ed))[[1]]
+    slugs_pc <- unique(slugs_pc)
+    if (length(slugs_pc) == 0) return(NULL)
+
+    dl_url <- paste0(ed_url, "/", slugs_pc[1], "/@@download/file")
+
+    tf <- tempfile(fileext = ".xlsx")
+    on.exit(unlink(tf), add = TRUE)
+    r <- curl::curl_fetch_disk(dl_url, tf, handle = curl::new_handle(followlocation = TRUE, timeout = 30, ssl_verifypeer = FALSE, useragent = "Mozilla/5.0"))
+    if (r$status_code != 200 || !file.exists(tf) || file.info(tf)$size < 1000) return(NULL)
+
+    if (!requireNamespace("readxl", quietly = TRUE)) return(NULL)
+    df <- suppressMessages(readxl::read_excel(tf, sheet = 1, col_names = FALSE, col_types = "text"))
+    if (nrow(df) == 0) return(NULL)
+
+    # Detecta coluna inicial da tabela (muitas planilhas da CONAB começam na coluna 2)
+    col_off <- if (all(is.na(df[[1]][1:min(10, nrow(df))]))) 2L else 1L
+    semana_slug <- slugs_pc[1]
+    semana_lbl  <- sub("^plantio-e-colheita-", "", semana_slug)
+    semana_lbl  <- sub("([0-9]{2})-([0-9]{2})-a-([0-9]{2})-([0-9]{2})", "\\1/\\2 a \\3/\\4", semana_lbl)
+
+    cult_atual <- ""
+    safra_atual <- ""
+    fase_atual <- ""
+    rows_out <- list()
+
+    to_pct <- function(x) {
+      v <- suppressWarnings(as.numeric(gsub(",", ".", as.character(x))))
+      if (is.na(v)) return(NA_real_)
+      round(v * 100, 1)
+    }
+
+    for (i in seq_len(nrow(df))) {
+      c1 <- trimws(as.character(df[[col_off]][i]))
+      if (is.na(c1) || !nzchar(c1)) next
+
+      if (grepl("Safra\\s+20[0-9]{2}", c1, ignore.case = TRUE)) {
+        partes <- strsplit(c1, "\\s*-\\s*")[[1]]
+        cult_atual  <- trimws(partes[1])
+        safra_atual <- if (length(partes) >= 2) trimws(partes[2]) else ""
+        next
+      }
+      if (grepl("^Semeadura", c1, ignore.case = TRUE)) { fase_atual <- "Semeadura"; next }
+      if (grepl("^Colheita",  c1, ignore.case = TRUE)) { fase_atual <- "Colheita";  next }
+
+      eh_to <- grepl("^Tocantins$", c1, ignore.case = TRUE)
+      eh_br <- grepl("^[0-9]+\\s+estados$", c1, ignore.case = TRUE)
+      if ((eh_to || eh_br) && nzchar(cult_atual) && nzchar(fase_atual)) {
+        rows_out[[length(rows_out) + 1L]] <- data.table(
+          Semana_Label        = semana_lbl,
+          Cultura             = cult_atual,
+          Safra               = safra_atual,
+          Fase                = fase_atual,
+          Escopo              = ifelse(eh_to, "Tocantins", paste0("Brasil (", c1, ")")),
+          Pct_Safra_Passada   = to_pct(df[[col_off + 1L]][i]),
+          Pct_Semana_Anterior = to_pct(df[[col_off + 2L]][i]),
+          Pct_Semana_Atual    = to_pct(df[[col_off + 3L]][i]),
+          Pct_Media_5Anos     = to_pct(df[[col_off + 4L]][i])
+        )
+      }
+    }
+    if (length(rows_out) == 0) return(NULL)
+    dt_res <- rbindlist(rows_out, use.names = TRUE, fill = TRUE)
+    list(semana_label = semana_lbl, url_fonte = ed_url, tabela = as.data.frame(dt_res))
+  }, error = function(e) NULL)
+}
+
 extrair_conab_historico <- function(forcar = FALSE) {
   arq <- "banco_dados/rds/conab_tocantins.rds"
   cache <- if (!forcar && file.exists(arq)) readRDS(arq) else NULL
 
-  if (!is.null(cache) && identical(cache$metadados$atualizado_em, as.character(Sys.Date()))) {
+  precisa_extras <- is.null(cache) || is.null(cache$brasil_resumo) || is.null(cache$progresso_safra)
+  if (!is.null(cache) && !precisa_extras && identical(cache$metadados$atualizado_em, as.character(Sys.Date()))) {
     cat(sprintf("[CONAB] Acervo já verificado hoje (%s).\n", cache$metadados$ultimo_periodo))
     return(cache)
   }
@@ -531,8 +664,7 @@ extrair_conab_historico <- function(forcar = FALSE) {
 
   num_conab <- function(x) suppressWarnings(as.numeric(gsub(",", ".", trimws(as.character(x)))))
 
-  dt_to <- dt_all[toupper(trimws(uf)) == "TO"]
-  dt_to[, `:=`(
+  dt_all[, `:=`(
     Safra = trimws(ano_agricola),
     Ano_Inicio_Safra = suppressWarnings(as.integer(substr(trimws(ano_agricola), 1, 4))),
     Epoca_Safra = trimws(dsc_safra_previsao),
@@ -542,15 +674,30 @@ extrair_conab_historico <- function(forcar = FALSE) {
     Producao_Mil_Ton = num_conab(producao_mil_t),
     Produtividade_Kg_Ha = num_conab(produtividade_mil_ha_mil_t)
   )]
-  dt_to[, `:=`(
+  dt_all[, `:=`(
     Area_Plantada_Ha = round(Area_Plantada_Mil_Ha * 1000, 1),
     Producao_Ton = round(Producao_Mil_Ton * 1000, 1)
   )]
-  dt_to <- dt_to[(Area_Plantada_Mil_Ha > 0 | Producao_Mil_Ton > 0)]
+
+  dt_to <- dt_all[toupper(trimws(uf)) == "TO" & (Area_Plantada_Mil_Ha > 0 | Producao_Mil_Ton > 0)]
   cols <- c("Safra", "Ano_Inicio_Safra", "Epoca_Safra", "Cod_Produto", "Produto",
             "Area_Plantada_Mil_Ha", "Area_Plantada_Ha", "Producao_Mil_Ton", "Producao_Ton", "Produtividade_Kg_Ha")
   est_final <- dt_to[, ..cols]
   setorder(est_final, Ano_Inicio_Safra, Produto, Epoca_Safra)
+
+  # Resumo Brasil por Safra/Produto (necessário para calcular Share Estadual TO/BR)
+  br_resumo <- dt_all[Area_Plantada_Mil_Ha > 0 | Producao_Mil_Ton > 0, .(
+    Area_Plantada_Mil_Ha_BR = sum(Area_Plantada_Mil_Ha, na.rm = TRUE),
+    Producao_Mil_Ton_BR     = sum(Producao_Mil_Ton, na.rm = TRUE)
+  ), by = .(Safra, Ano_Inicio_Safra, Epoca_Safra, Cod_Produto, Produto)]
+  br_resumo[, Produtividade_Kg_Ha_BR := fifelse(Area_Plantada_Mil_Ha_BR > 0, round((Producao_Mil_Ton_BR / Area_Plantada_Mil_Ha_BR) * 1000, 1), NA_real_)]
+  setorder(br_resumo, Ano_Inicio_Safra, Produto, Epoca_Safra)
+
+  # Progresso de Safra semanal oficial (gov.br/conab)
+  prog_safra <- extrair_conab_progresso_safra()
+  if (is.null(prog_safra) && !is.null(cache) && !is.null(cache$progresso_safra)) {
+    prog_safra <- cache$progresso_safra
+  }
 
   dic <- data.frame(
     Coluna = cols,
@@ -565,7 +712,7 @@ extrair_conab_historico <- function(forcar = FALSE) {
       sigla = "CONAB",
       nome_completo = "Acompanhamento da Safra Brasileira de Grãos",
       instituicao = "CONAB — Companhia Nacional de Abastecimento (Portal de Informações Agropecuárias)",
-      periodicidade = "Por Ano-Safra (atualização mensal nos levantamentos de safra)",
+      periodicidade = "Por Ano-Safra (atualização mensal nos levantamentos + progresso semanal)",
       abrangencia = "Estadual (Tocantins — série histórica oficial CONAB divulgada por UF)",
       nota_municipal = "Os levantamentos sistemáticos de safra da CONAB são apurados e divulgados em nível de Unidade da Federação (UF), não possuindo abertura municipal.",
       primeiro_periodo = est_final$Safra[1],
@@ -577,12 +724,30 @@ extrair_conab_historico <- function(forcar = FALSE) {
     ),
     dicionario = dic,
     estadual = as.data.frame(est_final),
+    brasil_resumo = as.data.frame(br_resumo),
+    progresso_safra = prog_safra,
     municipal = NULL
   )
   saveRDS(out, arq, compress = "xz")
-  cat(sprintf("[CONAB] Salvo '%s' (%s a %s | %d linhas).\n",
-              arq, out$metadados$primeiro_periodo, out$metadados$ultimo_periodo, nrow(est_final)))
+  cat(sprintf("[CONAB] Salvo '%s' (%s a %s | %d linhas | Progresso: %s).\n",
+              arq, out$metadados$primeiro_periodo, out$metadados$ultimo_periodo, nrow(est_final),
+              if (!is.null(prog_safra)) prog_safra$semana_label else "indisp."))
   out
+}
+
+# Helper comum para converter (Trimestre_Cod, Referencia_Temporal_Cod) em Ano/Mês calendário
+sidra_trim_ref_para_mes <- function(trim_cod, ref_cod) {
+  ano <- as.integer(substr(trim_cod, 1, 4))
+  tri <- as.integer(substr(trim_cod, 6, 6))
+  idx_m <- match(as.character(ref_cod), c("115233", "115234", "115235"))
+  mes <- (tri - 1L) * 3L + idx_m
+  meses_abrev <- c("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")
+  list(
+    Ano = ano,
+    Mes = mes,
+    Mes_Codigo = sprintf("%04d%02d", ano, mes),
+    Mes_Nome = sprintf("%s/%02d", meses_abrev[mes], ano %% 100L)
+  )
 }
 
 # ==============================================================================
@@ -593,47 +758,80 @@ extrair_ptl_historico <- function(forcar = FALSE) {
   cache <- if (!forcar && file.exists(arq)) readRDS(arq) else NULL
 
   todos_trim <- obter_periodos_sidra("1086")
-  if (length(todos_trim) == 0) todos_trim <- "202602"
+  if (length(todos_trim) == 0) todos_trim <- "202603"
   ult_salvo <- if (!is.null(cache)) as.character(cache$metadados$ultimo_codigo) else "0"
   trim_novos <- todos_trim[as.integer(todos_trim) > as.integer(ult_salvo)]
+  precisa_mensal <- is.null(cache) || is.null(cache$mensal) || nrow(cache$mensal) == 0
 
-  if (length(trim_novos) == 0 && !is.null(cache)) {
-    cat(sprintf("[PTL] Acervo já atualizado até %s.\n", ult_salvo))
+  if (length(trim_novos) == 0 && !precisa_mensal && !is.null(cache)) {
+    cat(sprintf("[PTL] Acervo já atualizado até %s (%d meses em $mensal).\n", ult_salvo, nrow(cache$mensal)))
     return(cache)
   }
 
-  cat(sprintf("[PTL] Extraindo %d trimestre(s) (%s a %s)...\n",
-              length(trim_novos), trim_novos[1], tail(trim_novos, 1)))
+  est_final <- if (!is.null(cache)) as.data.table(cache$estadual) else data.table()
+  if (length(trim_novos) > 0) {
+    cat(sprintf("[PTL] Extraindo %d trimestre(s) (%s a %s)...\n",
+                length(trim_novos), trim_novos[1], tail(trim_novos, 1)))
 
-  bl_t <- agrupar_periodos_blocos(trim_novos, 40)
-  # c12716/115236 = Total do trimestre; c12529 = Tipo de inspeção (Total, Federal, Estadual, Municipal)
-  urls <- vapply(bl_t, function(v) sprintf("/t/1086/n3/17/v/151,282,283,2522/p/%s/c12716/115236/c12529/all", paste(v, collapse = ",")), "")
-  raw <- fetch_sidra_lote_paralelo(urls, 3)
+    bl_t <- agrupar_periodos_blocos(trim_novos, 40)
+    urls <- vapply(bl_t, function(v) sprintf("/t/1086/n3/17/v/151,282,283,2522/p/%s/c12716/115236/c12529/all", paste(v, collapse = ",")), "")
+    raw <- fetch_sidra_lote_paralelo(urls, 3)
 
-  est_novo <- data.table()
-  if (nrow(raw) > 0) {
-    col_insp <- names(raw)[grepl("Tipo de inspe", names(raw)) & !grepl("C.*digo", names(raw))][1]
-    raw[, `:=`(
-      Trimestre_Cod = as.character(`Trimestre (Código)`),
-      Trimestre_Nome = as.character(`Trimestre`),
-      Ano = as.integer(substr(`Trimestre (Código)`, 1, 4)),
-      Trimestre_Num = as.integer(substr(`Trimestre (Código)`, 6, 6)),
-      Tipo_Inspecao = as.character(get(col_insp)),
-      Var_Cod = as.character(`Variável (Código)`)
-    )]
-    pw <- dcast(raw, Trimestre_Cod + Ano + Trimestre_Num + Trimestre_Nome + Tipo_Inspecao ~ Var_Cod,
-                value.var = "Valor_Num", fun.aggregate = function(x) if (length(x) > 0) x[1] else NA_real_)
-    mapa_v <- c("151" = "Informantes_Unid", "282" = "Leite_Cru_Adquirido_Mil_L",
-                "283" = "Leite_Industrializado_Mil_L", "2522" = "Preco_Medio_RS_Litro")
-    for (vc in names(mapa_v)) {
-      if (vc %in% names(pw)) setnames(pw, vc, mapa_v[[vc]]) else pw[, (mapa_v[[vc]]) := NA_real_]
+    if (nrow(raw) > 0) {
+      col_insp <- names(raw)[grepl("Tipo de inspe", names(raw)) & !grepl("C.*digo", names(raw))][1]
+      raw[, `:=`(
+        Trimestre_Cod = as.character(`Trimestre (Código)`),
+        Trimestre_Nome = as.character(`Trimestre`),
+        Ano = as.integer(substr(`Trimestre (Código)`, 1, 4)),
+        Trimestre_Num = as.integer(substr(`Trimestre (Código)`, 6, 6)),
+        Tipo_Inspecao = as.character(get(col_insp)),
+        Var_Cod = as.character(`Variável (Código)`)
+      )]
+      pw <- dcast(raw, Trimestre_Cod + Ano + Trimestre_Num + Trimestre_Nome + Tipo_Inspecao ~ Var_Cod,
+                  value.var = "Valor_Num", fun.aggregate = function(x) if (length(x) > 0) x[1] else NA_real_)
+      mapa_v <- c("151" = "Informantes_Unid", "282" = "Leite_Cru_Adquirido_Mil_L",
+                  "283" = "Leite_Industrializado_Mil_L", "2522" = "Preco_Medio_RS_Litro")
+      for (vc in names(mapa_v)) {
+        if (vc %in% names(pw)) setnames(pw, vc, mapa_v[[vc]]) else pw[, (mapa_v[[vc]]) := NA_real_]
+      }
+      cols <- c("Trimestre_Cod", "Ano", "Trimestre_Num", "Trimestre_Nome", "Tipo_Inspecao", unname(mapa_v))
+      est_novo <- pw[, ..cols]
+      est_final <- if (nrow(est_final) > 0) unique(rbindlist(list(est_final, est_novo), use.names = TRUE, fill = TRUE), by = c("Trimestre_Cod", "Tipo_Inspecao"), fromLast = TRUE) else est_novo
     }
-    cols <- c("Trimestre_Cod", "Ano", "Trimestre_Num", "Trimestre_Nome", "Tipo_Inspecao", unname(mapa_v))
-    est_novo <- pw[, ..cols]
   }
-
-  est_final <- if (!is.null(cache)) unique(rbindlist(list(as.data.table(cache$estadual), est_novo), use.names = TRUE, fill = TRUE), by = c("Trimestre_Cod", "Tipo_Inspecao"), fromLast = TRUE) else est_novo
   setorder(est_final, Trimestre_Cod, Tipo_Inspecao)
+
+  # Abertura mensal dos trimestres (c12716/115233,115234,115235 · Inspeção Total 118225)
+  men_final <- if (!is.null(cache) && !is.null(cache$mensal)) as.data.table(cache$mensal) else data.table()
+  trim_men_alvo <- if (nrow(men_final) == 0) tail(todos_trim, 16) else trim_novos
+  if (length(trim_men_alvo) > 0) {
+    cat(sprintf("[PTL Mensal] Extraindo meses individuais de %d trimestre(s)...\n", length(trim_men_alvo)))
+    bl_m <- agrupar_periodos_blocos(trim_men_alvo, 24)
+    urls_m <- vapply(bl_m, function(v) sprintf("/t/1086/n3/17/v/151,282,283,2522/p/%s/c12716/115233,115234,115235/c12529/118225", paste(v, collapse = ",")), "")
+    raw_m <- fetch_sidra_lote_paralelo(urls_m, 3)
+    if (nrow(raw_m) > 0) {
+      col_ref_cod <- names(raw_m)[grepl("Refer.*ncia.*C.*digo", names(raw_m))][1]
+      raw_m[, `:=`(
+        Trimestre_Cod = as.character(`Trimestre (Código)`),
+        Trimestre_Num = as.integer(substr(`Trimestre (Código)`, 6, 6)),
+        Ref_Cod = as.character(get(col_ref_cod)),
+        Var_Cod = as.character(`Variável (Código)`)
+      )]
+      pwm <- dcast(raw_m, Trimestre_Cod + Trimestre_Num + Ref_Cod ~ Var_Cod,
+                   value.var = "Valor_Num", fun.aggregate = function(x) if (length(x) > 0) x[1] else NA_real_)
+      mapa_v <- c("151" = "Informantes_Unid", "282" = "Leite_Cru_Adquirido_Mil_L",
+                  "283" = "Leite_Industrializado_Mil_L", "2522" = "Preco_Medio_RS_Litro")
+      for (vc in names(mapa_v)) {
+        if (vc %in% names(pwm)) setnames(pwm, vc, mapa_v[[vc]]) else pwm[, (mapa_v[[vc]]) := NA_real_]
+      }
+      conv <- sidra_trim_ref_para_mes(pwm$Trimestre_Cod, pwm$Ref_Cod)
+      pwm[, `:=`(Ano = conv$Ano, Mes = conv$Mes, Mes_Codigo = conv$Mes_Codigo, Mes_Nome = conv$Mes_Nome)]
+      cols_m <- c("Mes_Codigo", "Ano", "Mes", "Mes_Nome", "Trimestre_Cod", "Trimestre_Num", unname(mapa_v))
+      men_novo <- pwm[!is.na(Mes), ..cols_m]
+      men_final <- if (nrow(men_final) > 0) unique(rbindlist(list(men_final, men_novo), use.names = TRUE, fill = TRUE), by = "Mes_Codigo", fromLast = TRUE) else men_novo
+      setorder(men_final, Mes_Codigo)
+    }
+  }
 
   dic <- data.frame(
     Coluna = c("Trimestre_Cod", "Ano", "Trimestre_Num", "Trimestre_Nome", "Tipo_Inspecao", "Informantes_Unid", "Leite_Cru_Adquirido_Mil_L", "Leite_Industrializado_Mil_L", "Preco_Medio_RS_Litro"),
@@ -648,7 +846,7 @@ extrair_ptl_historico <- function(forcar = FALSE) {
       sigla = "PTL",
       nome_completo = "Pesquisa Trimestral do Leite",
       instituicao = "IBGE — SIDRA (Tabela 1086)",
-      periodicidade = "Trimestral",
+      periodicidade = "Trimestral (com abertura mensal)",
       abrangencia = "Estadual (Tocantins — sigilo estatístico industrial impede divulgação municipal pelo IBGE)",
       nota_municipal = "A Pesquisa Trimestral do Leite (industrialização sob inspeção sanitária) é divulgada pelo IBGE apenas por Unidade da Federação em razão de sigilo estatístico de estabelecimentos.",
       primeiro_periodo = est_final$Trimestre_Nome[1],
@@ -660,11 +858,12 @@ extrair_ptl_historico <- function(forcar = FALSE) {
     ),
     dicionario = dic,
     estadual = as.data.frame(est_final),
+    mensal = if (nrow(men_final) > 0) as.data.frame(men_final) else NULL,
     municipal = NULL
   )
   saveRDS(out, arq, compress = "xz")
-  cat(sprintf("[PTL] Salvo '%s' (%s a %s | %d linhas).\n",
-              arq, out$metadados$primeiro_periodo, out$metadados$ultimo_periodo, nrow(est_final)))
+  cat(sprintf("[PTL] Salvo '%s' (%s a %s | %d tri | %d meses).\n",
+              arq, out$metadados$primeiro_periodo, out$metadados$ultimo_periodo, nrow(est_final), nrow(men_final)))
   out
 }
 
@@ -676,62 +875,116 @@ extrair_abate_historico <- function(forcar = FALSE) {
   cache <- if (!forcar && file.exists(arq)) readRDS(arq) else NULL
 
   todos_trim <- obter_periodos_sidra("1092")
-  if (length(todos_trim) == 0) todos_trim <- "202602"
+  if (length(todos_trim) == 0) todos_trim <- "202603"
   ult_salvo <- if (!is.null(cache)) as.character(cache$metadados$ultimo_codigo) else "0"
   trim_novos <- todos_trim[as.integer(todos_trim) > as.integer(ult_salvo)]
+  precisa_mensal <- is.null(cache) || is.null(cache$mensal) || nrow(cache$mensal) == 0
 
-  if (length(trim_novos) == 0 && !is.null(cache)) {
-    cat(sprintf("[ABATE] Acervo já atualizado até %s.\n", ult_salvo))
+  if (length(trim_novos) == 0 && !precisa_mensal && !is.null(cache)) {
+    cat(sprintf("[ABATE] Acervo já atualizado até %s (%d linhas em $mensal).\n", ult_salvo, nrow(cache$mensal)))
     return(cache)
   }
 
-  cat(sprintf("[ABATE] Extraindo %d trimestre(s) (%s a %s) — Bovinos, Suínos e Frangos...\n",
-              length(trim_novos), trim_novos[1], tail(trim_novos, 1)))
+  est_final <- if (!is.null(cache)) as.data.table(cache$estadual) else data.table()
+  if (length(trim_novos) > 0) {
+    cat(sprintf("[ABATE] Extraindo %d trimestre(s) (%s a %s) — Bovinos, Suínos e Frangos...\n",
+                length(trim_novos), trim_novos[1], tail(trim_novos, 1)))
 
-  bl_t <- agrupar_periodos_blocos(trim_novos, 40)
-  u_bov <- vapply(bl_t, function(v) sprintf("/t/1092/n3/17/v/151,284,285/p/%s/c12716/115236/c18/all/c12529/all", paste(v, collapse = ",")), "")
-  u_sui <- vapply(bl_t, function(v) sprintf("/t/1093/n3/17/v/151,284,285/p/%s/c12716/115236/c12529/all", paste(v, collapse = ",")), "")
-  u_fra <- vapply(bl_t, function(v) sprintf("/t/1094/n3/17/v/151,284,285/p/%s/c12716/115236/c12529/all", paste(v, collapse = ",")), "")
+    bl_t <- agrupar_periodos_blocos(trim_novos, 40)
+    u_bov <- vapply(bl_t, function(v) sprintf("/t/1092/n3/17/v/151,284,285/p/%s/c12716/115236/c18/all/c12529/all", paste(v, collapse = ",")), "")
+    u_sui <- vapply(bl_t, function(v) sprintf("/t/1093/n3/17/v/151,284,285/p/%s/c12716/115236/c12529/all", paste(v, collapse = ",")), "")
+    u_fra <- vapply(bl_t, function(v) sprintf("/t/1094/n3/17/v/151,284,285/p/%s/c12716/115236/c12529/all", paste(v, collapse = ",")), "")
 
-  r_bov <- fetch_sidra_lote_paralelo(u_bov, 3)
-  r_sui <- fetch_sidra_lote_paralelo(u_sui, 3)
-  r_fra <- fetch_sidra_lote_paralelo(u_fra, 3)
+    r_bov <- fetch_sidra_lote_paralelo(u_bov, 3)
+    r_sui <- fetch_sidra_lote_paralelo(u_sui, 3)
+    r_fra <- fetch_sidra_lote_paralelo(u_fra, 3)
 
-  prep_abate <- function(dt_in, especie_nm, tem_cat_bov = FALSE) {
-    if (is.null(dt_in) || nrow(dt_in) == 0) return(data.table())
-    col_insp <- names(dt_in)[grepl("Tipo de inspe", names(dt_in)) & !grepl("C.*digo", names(dt_in))][1]
-    col_cat <- if (tem_cat_bov) names(dt_in)[grepl("Tipo de rebanho bovino", names(dt_in)) & !grepl("C.*digo", names(dt_in))][1] else NA_character_
-    dt_in[, `:=`(
-      Trimestre_Cod = as.character(`Trimestre (Código)`),
-      Trimestre_Nome = as.character(`Trimestre`),
-      Ano = as.integer(substr(`Trimestre (Código)`, 1, 4)),
-      Trimestre_Num = as.integer(substr(`Trimestre (Código)`, 6, 6)),
-      Especie = especie_nm,
-      Categoria_Animal = if (!is.na(col_cat)) as.character(get(col_cat)) else "Total",
-      Tipo_Inspecao = as.character(get(col_insp)),
-      Var_Cod = as.character(`Variável (Código)`)
-    )]
-    pw <- dcast(dt_in, Trimestre_Cod + Ano + Trimestre_Num + Trimestre_Nome + Especie + Categoria_Animal + Tipo_Inspecao ~ Var_Cod,
-                value.var = "Valor_Num", fun.aggregate = function(x) if (length(x) > 0) x[1] else NA_real_)
-    mapa_v <- c("151" = "Informantes_Unid", "284" = "Animais_Abatidos_Cabecas", "285" = "Peso_Carcacas_Kg")
-    for (vc in names(mapa_v)) {
-      if (vc %in% names(pw)) setnames(pw, vc, mapa_v[[vc]]) else pw[, (mapa_v[[vc]]) := NA_real_]
+    prep_abate <- function(dt_in, especie_nm, tem_cat_bov = FALSE) {
+      if (is.null(dt_in) || nrow(dt_in) == 0) return(data.table())
+      col_insp <- names(dt_in)[grepl("Tipo de inspe", names(dt_in)) & !grepl("C.*digo", names(dt_in))][1]
+      col_cat <- if (tem_cat_bov) names(dt_in)[grepl("Tipo de rebanho bovino", names(dt_in)) & !grepl("C.*digo", names(dt_in))][1] else NA_character_
+      dt_in[, `:=`(
+        Trimestre_Cod = as.character(`Trimestre (Código)`),
+        Trimestre_Nome = as.character(`Trimestre`),
+        Ano = as.integer(substr(`Trimestre (Código)`, 1, 4)),
+        Trimestre_Num = as.integer(substr(`Trimestre (Código)`, 6, 6)),
+        Especie = especie_nm,
+        Categoria_Animal = if (!is.na(col_cat)) as.character(get(col_cat)) else "Total",
+        Tipo_Inspecao = as.character(get(col_insp)),
+        Var_Cod = as.character(`Variável (Código)`)
+      )]
+      pw <- dcast(dt_in, Trimestre_Cod + Ano + Trimestre_Num + Trimestre_Nome + Especie + Categoria_Animal + Tipo_Inspecao ~ Var_Cod,
+                  value.var = "Valor_Num", fun.aggregate = function(x) if (length(x) > 0) x[1] else NA_real_)
+      mapa_v <- c("151" = "Informantes_Unid", "284" = "Animais_Abatidos_Cabecas", "285" = "Peso_Carcacas_Kg")
+      for (vc in names(mapa_v)) {
+        if (vc %in% names(pw)) setnames(pw, vc, mapa_v[[vc]]) else pw[, (mapa_v[[vc]]) := NA_real_]
+      }
+      pw[, Peso_Carcacas_Ton := round(Peso_Carcacas_Kg / 1000, 2)]
+      cols <- c("Trimestre_Cod", "Ano", "Trimestre_Num", "Trimestre_Nome", "Especie", "Categoria_Animal", "Tipo_Inspecao",
+                "Informantes_Unid", "Animais_Abatidos_Cabecas", "Peso_Carcacas_Kg", "Peso_Carcacas_Ton")
+      pw[, ..cols]
     }
-    pw[, Peso_Carcacas_Ton := round(Peso_Carcacas_Kg / 1000, 2)]
-    cols <- c("Trimestre_Cod", "Ano", "Trimestre_Num", "Trimestre_Nome", "Especie", "Categoria_Animal", "Tipo_Inspecao",
-              "Informantes_Unid", "Animais_Abatidos_Cabecas", "Peso_Carcacas_Kg", "Peso_Carcacas_Ton")
-    pw[, ..cols]
+
+    est_novo <- rbindlist(list(
+      prep_abate(r_bov, "Bovinos", TRUE),
+      prep_abate(r_sui, "Suínos", FALSE),
+      prep_abate(r_fra, "Frangos", FALSE)
+    ), use.names = TRUE, fill = TRUE)
+
+    est_final <- if (nrow(est_final) > 0) unique(rbindlist(list(est_final, est_novo), use.names = TRUE, fill = TRUE),
+                                                by = c("Trimestre_Cod", "Especie", "Categoria_Animal", "Tipo_Inspecao"), fromLast = TRUE) else est_novo
   }
-
-  est_novo <- rbindlist(list(
-    prep_abate(r_bov, "Bovinos", TRUE),
-    prep_abate(r_sui, "Suínos", FALSE),
-    prep_abate(r_fra, "Frangos", FALSE)
-  ), use.names = TRUE, fill = TRUE)
-
-  est_final <- if (!is.null(cache)) unique(rbindlist(list(as.data.table(cache$estadual), est_novo), use.names = TRUE, fill = TRUE),
-                                           by = c("Trimestre_Cod", "Especie", "Categoria_Animal", "Tipo_Inspecao"), fromLast = TRUE) else est_novo
   setorder(est_final, Trimestre_Cod, Especie, Categoria_Animal, Tipo_Inspecao)
+
+  # Abertura mensal (c12716/115233,115234,115235 · Inspeção Total 118225)
+  men_final <- if (!is.null(cache) && !is.null(cache$mensal)) as.data.table(cache$mensal) else data.table()
+  trim_men_alvo <- if (nrow(men_final) == 0) tail(todos_trim, 16) else trim_novos
+  if (length(trim_men_alvo) > 0) {
+    cat(sprintf("[ABATE Mensal] Extraindo meses individuais de %d trimestre(s)...\n", length(trim_men_alvo)))
+    bl_m <- agrupar_periodos_blocos(trim_men_alvo, 24)
+    um_bov <- vapply(bl_m, function(v) sprintf("/t/1092/n3/17/v/151,284,285/p/%s/c12716/115233,115234,115235/c18/all/c12529/118225", paste(v, collapse = ",")), "")
+    um_sui <- vapply(bl_m, function(v) sprintf("/t/1093/n3/17/v/151,284,285/p/%s/c12716/115233,115234,115235/c12529/118225", paste(v, collapse = ",")), "")
+    um_fra <- vapply(bl_m, function(v) sprintf("/t/1094/n3/17/v/151,284,285/p/%s/c12716/115233,115234,115235/c12529/118225", paste(v, collapse = ",")), "")
+
+    rm_bov <- fetch_sidra_lote_paralelo(um_bov, 3)
+    rm_sui <- fetch_sidra_lote_paralelo(um_sui, 3)
+    rm_fra <- fetch_sidra_lote_paralelo(um_fra, 3)
+
+    prep_abate_m <- function(dt_in, especie_nm, tem_cat_bov = FALSE) {
+      if (is.null(dt_in) || nrow(dt_in) == 0) return(data.table())
+      col_ref_cod <- names(dt_in)[grepl("Refer.*ncia.*C.*digo", names(dt_in))][1]
+      col_cat <- if (tem_cat_bov) names(dt_in)[grepl("Tipo de rebanho bovino", names(dt_in)) & !grepl("C.*digo", names(dt_in))][1] else NA_character_
+      dt_in[, `:=`(
+        Trimestre_Cod = as.character(`Trimestre (Código)`),
+        Trimestre_Num = as.integer(substr(`Trimestre (Código)`, 6, 6)),
+        Ref_Cod = as.character(get(col_ref_cod)),
+        Especie = especie_nm,
+        Categoria_Animal = if (!is.na(col_cat)) as.character(get(col_cat)) else "Total",
+        Var_Cod = as.character(`Variável (Código)`)
+      )]
+      pw <- dcast(dt_in, Trimestre_Cod + Trimestre_Num + Ref_Cod + Especie + Categoria_Animal ~ Var_Cod,
+                  value.var = "Valor_Num", fun.aggregate = function(x) if (length(x) > 0) x[1] else NA_real_)
+      mapa_v <- c("151" = "Informantes_Unid", "284" = "Animais_Abatidos_Cabecas", "285" = "Peso_Carcacas_Kg")
+      for (vc in names(mapa_v)) {
+        if (vc %in% names(pw)) setnames(pw, vc, mapa_v[[vc]]) else pw[, (mapa_v[[vc]]) := NA_real_]
+      }
+      pw[, Peso_Carcacas_Ton := round(Peso_Carcacas_Kg / 1000, 2)]
+      conv <- sidra_trim_ref_para_mes(pw$Trimestre_Cod, pw$Ref_Cod)
+      pw[, `:=`(Ano = conv$Ano, Mes = conv$Mes, Mes_Codigo = conv$Mes_Codigo, Mes_Nome = conv$Mes_Nome)]
+      cols <- c("Mes_Codigo", "Ano", "Mes", "Mes_Nome", "Trimestre_Cod", "Trimestre_Num", "Especie", "Categoria_Animal",
+                "Informantes_Unid", "Animais_Abatidos_Cabecas", "Peso_Carcacas_Kg", "Peso_Carcacas_Ton")
+      pw[!is.na(Mes), ..cols]
+    }
+
+    men_novo <- rbindlist(list(
+      prep_abate_m(rm_bov, "Bovinos", TRUE),
+      prep_abate_m(rm_sui, "Suínos", FALSE),
+      prep_abate_m(rm_fra, "Frangos", FALSE)
+    ), use.names = TRUE, fill = TRUE)
+    men_final <- if (nrow(men_final) > 0) unique(rbindlist(list(men_final, men_novo), use.names = TRUE, fill = TRUE),
+                                                by = c("Mes_Codigo", "Especie", "Categoria_Animal"), fromLast = TRUE) else men_novo
+    setorder(men_final, Mes_Codigo, Especie, Categoria_Animal)
+  }
 
   dic <- data.frame(
     Coluna = c("Trimestre_Cod", "Ano", "Trimestre_Num", "Trimestre_Nome", "Especie", "Categoria_Animal", "Tipo_Inspecao", "Informantes_Unid", "Animais_Abatidos_Cabecas", "Peso_Carcacas_Kg", "Peso_Carcacas_Ton"),
@@ -746,7 +999,7 @@ extrair_abate_historico <- function(forcar = FALSE) {
       sigla = "ABATE",
       nome_completo = "Pesquisa Trimestral do Abate de Animais",
       instituicao = "IBGE — SIDRA (Tabelas 1092, 1093 e 1094)",
-      periodicidade = "Trimestral",
+      periodicidade = "Trimestral (com abertura mensal)",
       abrangencia = "Estadual (Tocantins — sigilo industrial de frigoríficos impede abertura municipal pelo IBGE)",
       nota_municipal = "O IBGE divulga as Pesquisas Trimestrais do Abate exclusivamente em nível de Unidade da Federação para resguardar o sigilo estatístico individual dos frigoríficos inspecionados.",
       primeiro_periodo = est_final$Trimestre_Nome[1],
@@ -758,77 +1011,99 @@ extrair_abate_historico <- function(forcar = FALSE) {
     ),
     dicionario = dic,
     estadual = as.data.frame(est_final),
+    mensal = if (nrow(men_final) > 0) as.data.frame(men_final) else NULL,
     municipal = NULL
   )
   saveRDS(out, arq, compress = "xz")
-  cat(sprintf("[ABATE] Salvo '%s' (%s a %s | %d linhas).\n",
-              arq, out$metadados$primeiro_periodo, out$metadados$ultimo_periodo, nrow(est_final)))
+  cat(sprintf("[ABATE] Salvo '%s' (%s a %s | %d tri | %d linhas mensais).\n",
+              arq, out$metadados$primeiro_periodo, out$metadados$ultimo_periodo, nrow(est_final), nrow(men_final)))
   out
 }
 
 # ==============================================================================
-# 6B. POG — PRODUÇÃO DE OVOS DE GALINHA (SIDRA 915)
+# 6B. POG — PRODUÇÃO DE OVOS DE GALINHA (SIDRA 7524 — substitui a antiga 915)
 # ==============================================================================
 extrair_pog_historico <- function(forcar = FALSE) {
   arq <- "banco_dados/rds/pog_tocantins.rds"
   cache <- if (!forcar && file.exists(arq)) readRDS(arq) else NULL
 
-  todos_trim <- obter_periodos_sidra("915")
-  if (length(todos_trim) == 0) todos_trim <- "202602"
-  ult_salvo <- if (!is.null(cache)) as.character(cache$metadados$ultimo_codigo) else "0"
+  todos_trim <- obter_periodos_sidra("7524")
+  if (length(todos_trim) == 0) todos_trim <- "202603"
+  migrou_7524 <- is.null(cache) || !grepl("7524", as.character(cache$metadados$instituicao)) || is.null(cache$mensal)
+  ult_salvo <- if (!migrou_7524 && !is.null(cache)) as.character(cache$metadados$ultimo_codigo) else "0"
   trim_novos <- todos_trim[as.integer(todos_trim) > as.integer(ult_salvo)]
 
-  if (length(trim_novos) == 0 && !is.null(cache)) {
-    cat(sprintf("[POG] Acervo já atualizado até %s.\n", ult_salvo))
+  if (length(trim_novos) == 0 && !migrou_7524 && !is.null(cache)) {
+    cat(sprintf("[POG 7524] Acervo já atualizado até %s (%d meses em $mensal).\n", ult_salvo, nrow(cache$mensal)))
     return(cache)
   }
 
-  cat(sprintf("[POG] Extraindo %d trimestre(s) (%s a %s) — Produção Trimestral de Ovos de Galinha (Tabela 915)...\n",
+  cat(sprintf("[POG 7524] Extraindo %d trimestre(s) (%s a %s) — Tabela 7524 (Trimestral + Mensal)...\n",
               length(trim_novos), trim_novos[1], tail(trim_novos, 1)))
 
-  bl_t <- agrupar_periodos_blocos(trim_novos, 45)
-  urls <- vapply(bl_t, function(v) sprintf("/t/915/n3/17/v/151,1988,29,1989,2001/p/%s/c12716/115236", paste(v, collapse = ",")), "")
+  bl_t <- agrupar_periodos_blocos(trim_novos, 30)
+  urls <- vapply(bl_t, function(v) sprintf("/t/7524/n3/17/v/151,1988,29/p/%s/c12716/all/c1835/all", paste(v, collapse = ",")), "")
   raw <- fetch_sidra_lote_paralelo(urls, 3)
 
-  # Fallback local caso algum trimestre esteja no cache agro_to_resumo.rds
-  if ((is.null(raw) || nrow(raw) == 0) && file.exists("dados/agro_to_resumo.rds")) {
-    ag_old <- readRDS("dados/agro_to_resumo.rds")
-    if (!is.null(ag_old$brutos$ovos)) {
-      raw <- as.data.table(ag_old$brutos$ovos)
-      raw[, Valor_Num := suppressWarnings(as.numeric(gsub(",", ".", Valor)))]
-    }
-  }
-
   est_novo <- data.table()
+  men_novo <- data.table()
   if (!is.null(raw) && nrow(raw) > 0) {
+    col_ref_cod <- names(raw)[grepl("Refer.*ncia.*C.*digo", names(raw))][1]
+    col_fin     <- names(raw)[grepl("Finalidade", names(raw)) & !grepl("C.*digo", names(raw))][1]
     raw[, `:=`(
-      Trimestre_Cod = as.character(`Trimestre (Código)`),
+      Trimestre_Cod  = as.character(`Trimestre (Código)`),
       Trimestre_Nome = as.character(`Trimestre`),
-      Ano = as.integer(substr(`Trimestre (Código)`, 1, 4)),
-      Trimestre_Num = as.integer(substr(`Trimestre (Código)`, 6, 6)),
-      Var_Cod = as.character(`Variável (Código)`)
+      Ano            = as.integer(substr(`Trimestre (Código)`, 1, 4)),
+      Trimestre_Num  = as.integer(substr(`Trimestre (Código)`, 6, 6)),
+      Ref_Cod        = as.character(get(col_ref_cod)),
+      Finalidade     = as.character(get(col_fin)),
+      Var_Cod        = as.character(`Variável (Código)`)
     )]
-    pw <- dcast(raw, Trimestre_Cod + Ano + Trimestre_Num + Trimestre_Nome ~ Var_Cod,
-                value.var = "Valor_Num", fun.aggregate = function(x) if (length(x) > 0) x[1] else NA_real_)
-    mapa_v <- c(
-      "151"  = "Informantes_Unid",
-      "1988" = "Galinhas_Poedeiras_Cabecas",
-      "29"   = "Ovos_Total_Mil_Dz",
-      "1989" = "Ovos_Consumo_Mil_Dz",
-      "2001" = "Ovos_Incubacao_Mil_Dz"
-    )
-    for (vc in names(mapa_v)) {
-      if (vc %in% names(pw)) setnames(pw, vc, mapa_v[[vc]]) else pw[, (mapa_v[[vc]]) := NA_real_]
+
+    # Trimestral (Ref_Cod == 115236)
+    raw_tri <- raw[Ref_Cod == "115236"]
+    if (nrow(raw_tri) > 0) {
+      raw_tot <- raw_tri[Finalidade == "Total"]
+      pw <- dcast(raw_tot, Trimestre_Cod + Ano + Trimestre_Num + Trimestre_Nome ~ Var_Cod,
+                  value.var = "Valor_Num", fun.aggregate = function(x) if (length(x) > 0) x[1] else NA_real_)
+      mapa_v <- c("151" = "Informantes_Unid", "1988" = "Galinhas_Poedeiras_Cabecas", "29" = "Ovos_Total_Mil_Dz")
+      for (vc in names(mapa_v)) {
+        if (vc %in% names(pw)) setnames(pw, vc, mapa_v[[vc]]) else pw[, (mapa_v[[vc]]) := NA_real_]
+      }
+      # Consumo & Incubação (caso não sejam X no Tocantins em períodos futuros)
+      ov_con <- raw_tri[Var_Cod == "29" & Finalidade == "Consumo", .(Trimestre_Cod, Ovos_Consumo_Mil_Dz = Valor_Num)]
+      ov_inc <- raw_tri[Var_Cod == "29" & grepl("Incuba", Finalidade), .(Trimestre_Cod, Ovos_Incubacao_Mil_Dz = Valor_Num)]
+      pw <- merge(pw, unique(ov_con, by = "Trimestre_Cod"), by = "Trimestre_Cod", all.x = TRUE)
+      pw <- merge(pw, unique(ov_inc, by = "Trimestre_Cod"), by = "Trimestre_Cod", all.x = TRUE)
+      pw[, Ovos_Total_Mi_Dz := round(Ovos_Total_Mil_Dz / 1000, 3)]
+      cols <- c("Trimestre_Cod", "Ano", "Trimestre_Num", "Trimestre_Nome",
+                "Informantes_Unid", "Galinhas_Poedeiras_Cabecas",
+                "Ovos_Total_Mil_Dz", "Ovos_Consumo_Mil_Dz", "Ovos_Incubacao_Mil_Dz", "Ovos_Total_Mi_Dz")
+      est_novo <- pw[!is.na(Ovos_Total_Mil_Dz) | !is.na(Galinhas_Poedeiras_Cabecas), ..cols]
     }
-    pw[, Ovos_Total_Mi_Dz := round(Ovos_Total_Mil_Dz / 1000, 3)]
-    cols <- c("Trimestre_Cod", "Ano", "Trimestre_Num", "Trimestre_Nome",
-              "Informantes_Unid", "Galinhas_Poedeiras_Cabecas",
-              "Ovos_Total_Mil_Dz", "Ovos_Consumo_Mil_Dz", "Ovos_Incubacao_Mil_Dz", "Ovos_Total_Mi_Dz")
-    est_novo <- pw[!is.na(Ovos_Total_Mil_Dz) | !is.na(Galinhas_Poedeiras_Cabecas), ..cols]
+
+    # Mensal (Ref_Cod em 115233, 115234, 115235, Finalidade Total)
+    raw_m <- raw[Ref_Cod %in% c("115233", "115234", "115235") & Finalidade == "Total"]
+    if (nrow(raw_m) > 0) {
+      pwm <- dcast(raw_m, Trimestre_Cod + Trimestre_Num + Ref_Cod ~ Var_Cod,
+                   value.var = "Valor_Num", fun.aggregate = function(x) if (length(x) > 0) x[1] else NA_real_)
+      mapa_v <- c("151" = "Informantes_Unid", "1988" = "Galinhas_Poedeiras_Cabecas", "29" = "Ovos_Total_Mil_Dz")
+      for (vc in names(mapa_v)) {
+        if (vc %in% names(pwm)) setnames(pwm, vc, mapa_v[[vc]]) else pwm[, (mapa_v[[vc]]) := NA_real_]
+      }
+      conv <- sidra_trim_ref_para_mes(pwm$Trimestre_Cod, pwm$Ref_Cod)
+      pwm[, `:=`(Ano = conv$Ano, Mes = conv$Mes, Mes_Codigo = conv$Mes_Codigo, Mes_Nome = conv$Mes_Nome)]
+      pwm[, Ovos_Total_Mi_Dz := round(Ovos_Total_Mil_Dz / 1000, 3)]
+      cols_m <- c("Mes_Codigo", "Ano", "Mes", "Mes_Nome", "Trimestre_Cod", "Trimestre_Num",
+                  "Informantes_Unid", "Galinhas_Poedeiras_Cabecas", "Ovos_Total_Mil_Dz", "Ovos_Total_Mi_Dz")
+      men_novo <- pwm[!is.na(Mes) & (!is.na(Ovos_Total_Mil_Dz) | !is.na(Galinhas_Poedeiras_Cabecas)), ..cols_m]
+    }
   }
 
-  est_final <- if (!is.null(cache)) unique(rbindlist(list(as.data.table(cache$estadual), est_novo), use.names = TRUE, fill = TRUE), by = "Trimestre_Cod", fromLast = TRUE) else est_novo
+  est_final <- if (!migrou_7524 && !is.null(cache)) unique(rbindlist(list(as.data.table(cache$estadual), est_novo), use.names = TRUE, fill = TRUE), by = "Trimestre_Cod", fromLast = TRUE) else est_novo
+  men_final <- if (!migrou_7524 && !is.null(cache) && !is.null(cache$mensal)) unique(rbindlist(list(as.data.table(cache$mensal), men_novo), use.names = TRUE, fill = TRUE), by = "Mes_Codigo", fromLast = TRUE) else men_novo
   setorder(est_final, Trimestre_Cod)
+  if (nrow(men_final) > 0) setorder(men_final, Mes_Codigo)
 
   dic <- data.frame(
     Coluna = c("Trimestre_Cod", "Ano", "Trimestre_Num", "Trimestre_Nome", "Informantes_Unid", "Galinhas_Poedeiras_Cabecas", "Ovos_Total_Mil_Dz", "Ovos_Consumo_Mil_Dz", "Ovos_Incubacao_Mil_Dz", "Ovos_Total_Mi_Dz"),
@@ -842,8 +1117,8 @@ extrair_pog_historico <- function(forcar = FALSE) {
       id = "pog",
       sigla = "POG",
       nome_completo = "Produção de Ovos de Galinha",
-      instituicao = "IBGE — SIDRA (Tabela 915)",
-      periodicidade = "Trimestral",
+      instituicao = "IBGE — SIDRA (Tabela 7524)",
+      periodicidade = "Trimestral (com abertura mensal)",
       abrangencia = "Estadual (Tocantins — granjas comerciais com 10.000 ou mais galinhas poedeiras)",
       nota_municipal = "A Pesquisa Trimestral de Produção de Ovos de Galinha (POG) é divulgada pelo IBGE apenas por Unidade da Federação em razão de sigilo estatístico de estabelecimentos avícolas.",
       primeiro_periodo = est_final$Trimestre_Nome[1],
@@ -855,11 +1130,12 @@ extrair_pog_historico <- function(forcar = FALSE) {
     ),
     dicionario = dic,
     estadual = as.data.frame(est_final),
+    mensal = if (nrow(men_final) > 0) as.data.frame(men_final) else NULL,
     municipal = NULL
   )
   saveRDS(out, arq, compress = "xz")
-  cat(sprintf("[POG] Salvo '%s' (%s a %s | %d linhas).\n",
-              arq, out$metadados$primeiro_periodo, out$metadados$ultimo_periodo, nrow(est_final)))
+  cat(sprintf("[POG 7524] Salvo '%s' (%s a %s | %d tri | %d meses).\n",
+              arq, out$metadados$primeiro_periodo, out$metadados$ultimo_periodo, nrow(est_final), nrow(men_final)))
   out
 }
 

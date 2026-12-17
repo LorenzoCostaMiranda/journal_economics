@@ -390,7 +390,7 @@
             <span class="lnb-forecasto-tag">Assinante Desbloqueado · ${esc(cfg.horizon || "2027–2030")}</span>
           </div>
           <h4 class="lnb-forecasto-title">${esc(cfg.title)}</h4>
-          ${svgForecastoFanChart(cfg.hist, cfg.future, { height: 158 })}
+          ${svgForecastoFanChart(cfg.hist, cfg.future, { height: cfg.chartHeight || 158 })}
           <div class="lnb-forecasto-sub">
             <span>${esc(cfg.explain || "Cenário Base (amarelo) + bandas probabilísticas de 50% e 95%.")}</span>
             <strong style="color:#4ade80;white-space:nowrap;">✓ Série Completa</strong>
@@ -648,9 +648,11 @@
         </div>
         ${layoutMeta.coverType === "thermo" ? `
           <div class="lnb-thermo-bar">
-            <div class="lnb-thermo-item"><small>Lavouras</small><strong>▲ +8,4%</strong></div>
-            <div class="lnb-thermo-item warn"><small>Bovinos</small><strong>● Estável</strong></div>
-            <div class="lnb-thermo-item"><small>Comex Agro</small><strong>▲ 95,2%</strong></div>
+            ${(cfg.thermoItems || [
+              { k: "Lavouras", v: "▲ +8,4%", cls: "" },
+              { k: "Bovinos", v: "● Estável", cls: "warn" },
+              { k: "Comex Agro", v: "▲ 95,2%", cls: "" }
+            ]).map(ti => `<div class="lnb-thermo-item ${esc(ti.cls || "")}"><small>${esc(ti.k)}</small><strong>${esc(ti.v)}</strong></div>`).join("")}
           </div>` : ""}
         <div class="lnb-radar-list">
           ${(cfg.tocItems || [
@@ -1792,10 +1794,631 @@
     return pages.join("\n");
   }
 
+  // ============================================================================
+  // NOVOS GRÁFICOS SVG DE ALTA PRECISÃO PARA DADOS REAIS DOS 7 BOLETINS FLASH
+  // ============================================================================
+
+  // 1. LSPA: Curva Mensal Ano Vigente (sólida) vs Ano-Safra Anterior (tracejada)
+  function svgDualYearChart(serieObj, dark, heightPx) {
+    const curr = (serieObj && serieObj.curr) || [];
+    const prev = (serieObj && serieObj.prev) || [];
+    const w = 456, h = heightPx || 175;
+    const padL = 16, padR = 64, padT = 22, padB = 22;
+    const allV = curr.map(x => x.val).concat(prev.map(x => x.val)).filter(v => v !== null && v !== undefined && !isNaN(v));
+    if (allV.length === 0) return `<div style="font-size:11px;color:#64748b;padding:24px;text-align:center;">Sem série mensal disponível.</div>`;
+    let minV = Math.min.apply(null, allV), maxV = Math.max.apply(null, allV);
+    if (minV === maxV) { minV *= 0.92; maxV *= 1.08; } else { const d = (maxV - minV) * 0.16; minV = Math.max(0, minV - d); maxV += d; }
+    const span = Math.max(maxV - minV, 0.001);
+    const nSlots = Math.max(12, curr.length, prev.length);
+    const toX = mIdx => padL + (mIdx / Math.max(1, nSlots - 1)) * (w - padL - padR);
+    const toY = val => h - padB - ((val - minV) / span) * (h - padT - padB);
+
+    const prevC = prev.map(p => ({ x: toX((p.mes || 1) - 1), y: toY(p.val), lbl: p.lbl, cat: p.cat }));
+    const currC = curr.map(p => ({ x: toX((p.mes || 1) - 1), y: toY(p.val), lbl: p.lbl, cat: p.cat }));
+
+    const prevD = prevC.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
+    const currD = currC.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
+    const areaD = currC.length > 1
+      ? `${currD} L${currC[currC.length - 1].x.toFixed(1)} ${h - padB} L${currC[0].x.toFixed(1)} ${h - padB} Z`
+      : "";
+
+    const colCurr = dark ? "#22d3ee" : "#0b3948";
+    const colPrev = dark ? "rgba(255,255,255,0.42)" : "#94a3b8";
+    const colTxt  = dark ? "#cbd5e1" : "#475569";
+    const lastC = currC[currC.length - 1];
+    const lastP = prevC[prevC.length - 1];
+
+    const mLabels = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+    let xTicks = "";
+    for (let i = 0; i < 12; i++) {
+      if (i % 2 === 0 || i === 11) {
+        xTicks += `<text x="${toX(i).toFixed(1)}" y="${h - 5}" text-anchor="middle" fill="${colTxt}" font-size="8.2" font-weight="700">${mLabels[i]}</text>`;
+      }
+    }
+
+    return `
+      <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" style="display:block;">
+        <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="${dark ? "rgba(255,255,255,0.18)" : "#cbd5e1"}" stroke-width="1"/>
+        <line x1="${padL}" y1="${padT + 14}" x2="${w - padR}" y2="${padT + 14}" stroke="${dark ? "rgba(255,255,255,0.08)" : "#edf0f4"}" stroke-dasharray="3 3"/>
+        <rect x="${padL}" y="2" width="12" height="3" rx="1.5" fill="${colCurr}"/>
+        <text x="${padL + 16}" y="7" fill="${colCurr}" font-size="8.2" font-weight="800">Safra ${esc(serieObj.currYear)}</text>
+        <line x1="${padL + 78}" y1="3.5" x2="${padL + 92}" y2="3.5" stroke="${colPrev}" stroke-width="2" stroke-dasharray="3 2"/>
+        <text x="${padL + 96}" y="7" fill="${colTxt}" font-size="8.2" font-weight="700">Safra ${esc(serieObj.prevYear)} (anterior)</text>
+        ${areaD ? `<path d="${areaD}" fill="${dark ? "rgba(34,211,238,0.12)" : "rgba(11,57,72,0.08)"}"/>` : ""}
+        ${prevD ? `<path d="${prevD}" fill="none" stroke="${colPrev}" stroke-width="1.9" stroke-dasharray="4 3"/>` : ""}
+        ${currD ? `<path d="${currD}" fill="none" stroke="${colCurr}" stroke-width="2.6" stroke-linecap="round"/>` : ""}
+        ${currC.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="2.5" fill="${colCurr}"/>`).join("")}
+        ${lastP ? `<text x="${(lastP.x + 5).toFixed(1)}" y="${(lastP.y + 3).toFixed(1)}" fill="${colTxt}" font-size="8.2" font-weight="700">${esc(lastP.lbl)}</text>` : ""}
+        ${lastC ? `<circle cx="${lastC.x.toFixed(1)}" cy="${lastC.y.toFixed(1)}" r="4.5" fill="#e5b34c" stroke="#091926" stroke-width="1.3"/>
+                   <text x="${(lastC.x + 6).toFixed(1)}" y="${(lastC.y - 4).toFixed(1)}" fill="${dark ? "#e5b34c" : "#0f2537"}" font-size="9.6" font-weight="800">${esc(lastC.lbl)}</text>` : ""}
+        ${xTicks}
+      </svg>`;
+  }
+
+  // 2. Série de 8 Trimestres ou 12 Meses (com suporte opcional a 2ª série val2 e lacunas 'null')
+  function svgSeriesCleanChart(pts, dark, opts) {
+    const h = (opts && opts.height) || 175;
+    const isDual = pts.some(p => p.val2 !== undefined && p.val2 !== null);
+    const w = 456, padL = 18, padR = 56, padT = isDual ? 22 : 18, padB = 22;
+    const vals = [];
+    pts.forEach(p => {
+      if (p.val !== null && p.val !== undefined && !isNaN(p.val)) vals.push(p.val);
+      if (isDual && p.val2 !== null && p.val2 !== undefined && !isNaN(p.val2)) vals.push(p.val2);
+    });
+    if (vals.length === 0) return `<div style="font-size:10.5px;color:#64748b;padding:24px;text-align:center;">Série sob sigilo estatístico ('X') neste recorte.</div>`;
+    let minV = Math.min.apply(null, vals), maxV = Math.max.apply(null, vals);
+    if (minV === maxV) { minV *= 0.90; maxV *= 1.10; } else { const d = (maxV - minV) * 0.16; minV = Math.max(0, minV - d); maxV += d; }
+    const span = Math.max(maxV - minV, 0.001);
+    const toX = i => padL + (i / Math.max(1, pts.length - 1)) * (w - padL - padR);
+    const toY = v => h - padB - ((v - minV) / span) * (h - padT - padB);
+
+    const col1 = dark ? "#22d3ee" : "#0b3948";
+    const col2 = dark ? "rgba(229,179,76,0.75)" : "#c8942b";
+    const colTxt = dark ? "#cbd5e1" : "#475569";
+
+    // Segmentos contínuos para lidar com lacunas X (null)
+    let path1 = "", area1 = "", seg = [];
+    pts.forEach((p, i) => {
+      if (p.val !== null && p.val !== undefined && !isNaN(p.val)) {
+        seg.push({ x: toX(i), y: toY(p.val), lbl: p.lbl, cat: p.cat });
+      } else {
+        if (seg.length > 0) {
+          path1 += seg.map((c, j) => `${j === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ") + " ";
+          seg = [];
+        }
+      }
+    });
+    if (seg.length > 0) {
+      path1 += seg.map((c, j) => `${j === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
+      if (seg.length > 1 && !isDual) {
+        area1 = `${seg.map((c, j) => `${j === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ")} L${seg[seg.length - 1].x.toFixed(1)} ${h - padB} L${seg[0].x.toFixed(1)} ${h - padB} Z`;
+      }
+    }
+
+    let path2 = "";
+    if (isDual) {
+      const c2 = pts.filter(p => p.val2 !== null && p.val2 !== undefined).map((p, idx) => {
+        const realIdx = pts.indexOf(p);
+        return { x: toX(realIdx), y: toY(p.val2) };
+      });
+      path2 = c2.map((c, j) => `${j === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
+    }
+
+    let dots = "", xTicks = "";
+    let lastValid = null, firstValid = null;
+    pts.forEach((p, i) => {
+      const x = toX(i);
+      if (i === 0 || i === pts.length - 1 || i === Math.floor(pts.length / 2) || (pts.length <= 8 && i % 2 === 0)) {
+        xTicks += `<text x="${x.toFixed(1)}" y="${h - 5}" text-anchor="middle" fill="${colTxt}" font-size="8.2" font-weight="700">${esc(p.cat)}</text>`;
+      }
+      if (p.val !== null && p.val !== undefined && !isNaN(p.val)) {
+        const y = toY(p.val);
+        const ptObj = { x, y, lbl: p.lbl };
+        if (!firstValid) firstValid = ptObj;
+        lastValid = ptObj;
+        dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.7" fill="${col1}"/>`;
+      } else {
+        dots += `<text x="${x.toFixed(1)}" y="${h - padB - 6}" text-anchor="middle" fill="#94a3b8" font-size="8" font-weight="800">X</text>`;
+      }
+    });
+
+    return `
+      <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" style="display:block;">
+        <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="${dark ? "rgba(255,255,255,0.18)" : "#cbd5e1"}" stroke-width="1"/>
+        ${area1 ? `<path d="${area1}" fill="${dark ? "rgba(34,211,238,0.12)" : "rgba(11,57,72,0.09)"}"/>` : ""}
+        ${path2 ? `<path d="${path2}" fill="none" stroke="${col2}" stroke-width="2" stroke-dasharray="4 3"/>` : ""}
+        ${path1 ? `<path d="${path1}" fill="none" stroke="${col1}" stroke-width="2.6" stroke-linecap="round"/>` : ""}
+        ${dots}
+        ${firstValid ? `<text x="${firstValid.x.toFixed(1)}" y="${(firstValid.y - 8).toFixed(1)}" text-anchor="start" fill="${colTxt}" font-size="8.4" font-weight="700">${esc(firstValid.lbl)}</text>` : ""}
+        ${lastValid ? `<circle cx="${lastValid.x.toFixed(1)}" cy="${lastValid.y.toFixed(1)}" r="4.8" fill="#e5b34c" stroke="#091926" stroke-width="1.3"/>
+                       <text x="${(lastValid.x + 6).toFixed(1)}" y="${(lastValid.y + 3).toFixed(1)}" fill="${dark ? "#e5b34c" : "#0f2537"}" font-size="9.6" font-weight="800">${esc(lastValid.lbl)}</text>` : ""}
+        ${xTicks}
+      </svg>`;
+  }
+
+  // 3. CONAB: Progresso Semanal de Safra (Atual vs Safra Passada vs Média 5 Anos)
+  function svgProgressoBarras(bars, dark, heightPx) {
+    const h = heightPx || 170;
+    const w = 456, rowH = Math.floor((h - 24) / Math.max(1, bars.length));
+    const lblW = 78, barMaxW = 265;
+    const colTxt = dark ? "#f8fafc" : "#0f2537";
+    const colSub = dark ? "#cbd5e1" : "#64748b";
+    let inner = `
+      <rect x="${lblW}" y="2" width="10" height="7" rx="2" fill="#0b3948"/>
+      <text x="${lblW + 14}" y="9" fill="${colTxt}" font-size="8" font-weight="700">Atual</text>
+      <rect x="${lblW + 58}" y="2" width="10" height="7" rx="2" fill="#c8942b"/>
+      <text x="${lblW + 72}" y="9" fill="${colTxt}" font-size="8" font-weight="700">Safra Passada</text>
+      <rect x="${lblW + 148}" y="2" width="10" height="7" rx="2" fill="#94a3b8"/>
+      <text x="${lblW + 162}" y="9" fill="${colTxt}" font-size="8" font-weight="700">Média 5 anos</text>`;
+
+    bars.forEach((b, i) => {
+      const y = 22 + i * rowH;
+      const wA = Math.max(3, (b.atual / 100) * barMaxW);
+      const wP = Math.max(3, (b.pass / 100) * barMaxW);
+      const wM = Math.max(3, (b.med5 / 100) * barMaxW);
+      const desCol = b.desvio >= 0 ? "#1d6b42" : "#b42b20";
+      const desTxt = `${b.desvio > 0 ? "+" : ""}${String(b.desvio).replace(".", ",")} p.p. vs 5a`;
+      inner += `
+        <text x="0" y="${y + 18}" fill="${colTxt}" font-size="10" font-weight="800">${esc(b.label)}</text>
+        <rect x="${lblW}" y="${y + 2}" width="${wA.toFixed(1)}" height="9" rx="3" fill="${dark ? "#22d3ee" : "#0b3948"}"/>
+        <text x="${(lblW + wA + 5).toFixed(1)}" y="${y + 10}" fill="${colTxt}" font-size="8.6" font-weight="800">${String(b.atual).replace(".", ",")}%</text>
+        <rect x="${lblW}" y="${y + 14}" width="${wP.toFixed(1)}" height="7" rx="2.5" fill="#c8942b"/>
+        <rect x="${lblW}" y="${y + 23}" width="${wM.toFixed(1)}" height="7" rx="2.5" fill="#94a3b8"/>
+        <text x="${w - 2}" y="${y + 24}" text-anchor="end" fill="${desCol}" font-size="8.5" font-weight="800">${esc(desTxt)}</text>`;
+    });
+    return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" style="display:block;">${inner}</svg>`;
+  }
+
+  // 4. CONAB: Série de Produtividade + Linha de Tendência Tecnológica Linear
+  function svgTrendLineChart(pts, dark, heightPx) {
+    const h = heightPx || 170;
+    const w = 456, padL = 18, padR = 78, padT = 22, padB = 22;
+    const vals = pts.map(p => p.val).concat(pts.map(p => p.trend));
+    const minV = Math.min.apply(null, vals) * 0.90;
+    const maxV = Math.max.apply(null, vals) * 1.08;
+    const span = Math.max(maxV - minV, 1);
+    const toX = i => padL + (i / Math.max(1, pts.length - 1)) * (w - padL - padR);
+    const toY = v => h - padB - ((v - minV) / span) * (h - padT - padB);
+    const cR = pts.map((p, i) => ({ x: toX(i), y: toY(p.val), cat: p.cat, lbl: p.lbl }));
+    const cT = pts.map((p, i) => ({ x: toX(i), y: toY(p.trend) }));
+    const dR = cR.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
+    const dT = cT.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
+    const last = cR[cR.length - 1];
+    const colTxt = dark ? "#cbd5e1" : "#475569";
+    let ticks = "";
+    cR.forEach((c, i) => {
+      if (i === 0 || i === cR.length - 1 || i === Math.floor(cR.length / 2)) {
+        ticks += `<text x="${c.x.toFixed(1)}" y="${h - 5}" text-anchor="middle" fill="${colTxt}" font-size="8.2" font-weight="700">${esc(c.cat)}</text>`;
+      }
+    });
+    return `
+      <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" style="display:block;">
+        <rect x="${padL}" y="2" width="12" height="3" rx="1.5" fill="${dark ? "#22d3ee" : "#0b3948"}"/>
+        <text x="${padL + 16}" y="7" fill="${colTxt}" font-size="8" font-weight="700">Observado (kg/ha)</text>
+        <line x1="${padL + 102}" y1="3.5" x2="${padL + 116}" y2="3.5" stroke="#c8942b" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="${padL + 120}" y="7" fill="#9a6c11" font-size="8" font-weight="800">Tendência Tecnológica Linear</text>
+        <path d="${dT}" fill="none" stroke="#c8942b" stroke-width="2.1" stroke-dasharray="5 3"/>
+        <path d="${dR}" fill="none" stroke="${dark ? "#22d3ee" : "#0b3948"}" stroke-width="2.6" stroke-linecap="round"/>
+        ${cR.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="2.7" fill="${dark ? "#22d3ee" : "#0b3948"}"/>`).join("")}
+        <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="4.5" fill="#e5b34c"/>
+        <text x="${(last.x + 6).toFixed(1)}" y="${(last.y + 3).toFixed(1)}" fill="${dark ? "#e5b34c" : "#0f2537"}" font-size="9.5" font-weight="800">${esc(last.lbl)} kg/ha</text>
+        ${ticks}
+      </svg>`;
+  }
+
+  // Renderizador despachante de qualquer gráfico do FlashEditionPayload
+  function renderFlashChart(ch, dark, heightPx) {
+    let svgHtml = "";
+    if (ch.serie && ch.serie.curr) {
+      svgHtml = svgDualYearChart(ch.serie, dark, heightPx);
+    } else if (ch.tipo === "progresso" && ch.bars) {
+      svgHtml = svgProgressoBarras(ch.bars, dark, heightPx);
+    } else if (ch.tipo === "trend_line" && ch.pts) {
+      svgHtml = svgTrendLineChart(ch.pts, dark, heightPx);
+    } else if (ch.tipo === "hbar" && ch.items) {
+      svgHtml = svgHBarChart(ch.items, dark);
+    } else if (ch.pts) {
+      svgHtml = svgSeriesCleanChart(ch.pts, dark, { height: heightPx });
+    }
+    return `
+      <div class="lnb-chart-card">
+        <h3 class="lnb-chart-title">${esc(ch.titulo)}</h3>
+        <div style="flex:1 1 auto;display:flex;align-items:center;">${svgHtml}</div>
+        <div class="lnb-source-micro">${esc(ch.source || "")}</div>
+      </div>`;
+  }
+
+  // Renderizador de Tabela Compacta de Dados
+  function renderFlashTable(tbl) {
+    if (!tbl || !tbl.rows || tbl.rows.length === 0) return "";
+    const cols = tbl.cols || [];
+    const thead = `<tr>${cols.map((c, idx) => `<th class="${idx > 0 ? "num" : ""}">${esc(c)}</th>`).join("")}</tr>`;
+    const tbody = tbl.rows.map(r => {
+      const grp = r.grupo ? `grp-${r.grupo}` : "";
+      const vals = Object.keys(r).filter(k => k !== "grupo").map(k => r[k]).filter(v => v !== null && v !== undefined);
+      return `<tr class="${esc(grp)}">${vals.map((v, idx) => `<td class="${idx > 0 ? "num" : ""}">${esc(v)}</td>`).join("")}</tr>`;
+    }).join("");
+    return `
+      <div class="lnb-table-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <h3 class="lnb-chart-title" style="margin:0;">${esc(tbl.titulo)}</h3>
+        </div>
+        <table class="lnb-data-table">
+          <thead>${thead}</thead>
+          <tbody>${tbody}</tbody>
+        </table>
+        <div class="lnb-source-micro">${esc(tbl.source || "")}</div>
+      </div>`;
+  }
+
+  // Renderizador de KPI Card (com suporte a QoQ/MoM Dessazonalizado vs Bruto)
+  function renderFlashKpiCard(k, layoutMeta) {
+    const clsExtra = layoutMeta.coverType === "thermo" ? "lnb-kpi-card--thermo" : (layoutMeta.coverType === "pocket" ? "lnb-kpi-card--pocket" : "");
+    const deltaHtml = k.delta ? `<span class="lnb-delta-pill ${esc(k.deltaDir || "neutral")}">${esc(k.delta)}</span>` : "";
+    let qoqHtml = "";
+    if (k.qoqPair) {
+      const qp = k.qoqPair;
+      const saColor = qp.saDir === "up" ? "#1d6b42" : (qp.saDir === "down" ? "#b42b20" : "#64748b");
+      qoqHtml = `
+        <div class="lnb-qoq-box">
+          <div class="lnb-qoq-sa-row">
+            <span class="lnb-qoq-sa-lbl">${esc(qp.saLbl)}</span>
+            <span style="color:${saColor};">${esc(qp.saVal)}</span>
+          </div>
+          <div class="lnb-qoq-raw-row">
+            <span>Bruto (sem ajuste — não focar):</span>
+            <strong>${esc(qp.rawVal)}</strong>
+          </div>
+        </div>`;
+    }
+    return `
+      <div class="lnb-kpi-card ${clsExtra}">
+        <div>
+          <div class="lnb-kpi-lbl">${esc(k.label)}</div>
+          <div class="lnb-kpi-val-row">
+            <span class="lnb-kpi-val">${esc(k.val)}</span>
+            ${deltaHtml}
+          </div>
+          ${k.sub ? `<div class="lnb-kpi-subtxt">${esc(k.sub)}</div>` : ""}
+          ${qoqHtml}
+        </div>
+        <div class="lnb-source-micro">${esc(k.source || "")}</div>
+      </div>`;
+  }
+
+  // Renderizador da Página Final Metodológica da Fonte (4 blocos + CTA)
+  function renderFlashSourcePage(payload, meta, pageNum, totalPages, opts) {
+    const sp = payload.sourcePage || {};
+    const mode = (opts && opts.mode) || "free";
+    const isFree = (mode === "free");
+    const link = subLink(opts, "FLASH", meta.id, "fonte_final_" + payload.id);
+    return `
+    <section class="lnb-page lnb-page--sand" data-serie="FLASH" data-layout="${meta.id}">
+      <div class="lnb-inner lnb-inner--compact">
+        <div class="lnb-section-banner">
+          <div>
+            <small style="display:block;font-size:8.2px;color:#e5b34c;font-weight:800;letter-spacing:0.12em;">METODOLOGIA &amp; TRANSPARÊNCIA</small>
+            <h2 style="font-size:18px;">${esc(sp.sigla || payload.edicaoBadge)}</h2>
+          </div>
+          ${svgIcon("shield", "#e5b34c")}
+        </div>
+        <div style="font-family:var(--lnb-serif);font-size:14px;font-weight:800;color:var(--lnb-navy);">
+          ${esc(sp.nomeCompleto || payload.title)}
+        </div>
+        <div class="lnb-photo-wrap" style="height:152px;">
+          <img src="${esc(photoUrl(payload.photo || "soja", opts))}" alt="" class="lnb-photo" />
+        </div>
+        <div class="lnb-method-grid">
+          <div class="lnb-method-card">
+            <span class="lnb-kicker">01 · O QUE É</span>
+            <h4>Natureza da Pesquisa</h4>
+            <p>${esc(sp.oQueE || "")}</p>
+          </div>
+          <div class="lnb-method-card">
+            <span class="lnb-kicker">02 · PARA QUE SERVE</span>
+            <h4>Aplicação Prática</h4>
+            <p>${esc(sp.paraQueServe || "")}</p>
+          </div>
+          <div class="lnb-method-card">
+            <span class="lnb-kicker">03 · COMO É COLETADA</span>
+            <h4>Metodologia de Campo</h4>
+            <p>${esc(sp.comoColetada || "")}</p>
+          </div>
+          <div class="lnb-method-card" style="border-left:3.5px solid var(--lnb-gold);">
+            <span class="lnb-kicker">04 · DIFERENCIAL TÉCNICO</span>
+            <h4>Por que se destaca</h4>
+            <p>${esc(sp.diferencial || "")}</p>
+          </div>
+        </div>
+        <div class="lnb-meta-strip">
+          <div><small>Recorte Geográfico</small><strong>Estado do Tocantins (UF 17)</strong></div>
+          <div><small>Referência Atual</small><strong>${esc(payload.dateStr || "")}</strong></div>
+          <div><small>Curadoria &amp; Ajuste</small><strong>Lastro Norte · Inteligência</strong></div>
+        </div>
+        <a href="${esc(link)}" target="_blank" rel="noopener" class="lnb-gate-link" style="background:var(--lnb-navy);color:#fff !important;padding:12px 14px;border-radius:11px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <strong style="display:block;font-family:var(--lnb-serif);font-size:13.5px;color:#fff;">${isFree ? "Desbloquear Comentário Completo & ForecasTO" : "Edição Assinante Lastro Norte Completa"}</strong>
+            <span style="font-size:9.5px;color:rgba(255,255,255,0.75);">${isFree ? "Toque para conhecer os planos e séries históricas do Banco de Dados." : "Acesse planilhas XLSX, PDFs e séries RDS no portal Lastro Norte."}</span>
+          </div>
+          <span class="lnb-btn-pill lnb-btn-pill--gold" style="white-space:nowrap;">${isFree ? "🔒 Assinantes →" : "Portal LN →"}</span>
+        </a>
+      </div>
+      ${renderFooter("FLASH · " + payload.id, pageNum, totalPages)}
+    </section>`;
+  }
+
+  // ============================================================================
+  // MOTOR PRINCIPAL COMPACTO DOS 7 BOLETINS FLASH (10 LAYOUTS INTERCAMBIÁVEIS F01–F10)
+  // Garante 82%–90% de ocupação útil, zero cortes de dados e zero espaços vazios!
+  // ============================================================================
+  function buildFlashFromPayload(payload, layoutId, opts) {
+    const meta = CATALOG_30.find(x => x.id === (layoutId || "F01")) || CATALOG_30[0];
+    if (!payload) return buildFlashPrototypeHtml(layoutId, opts);
+
+    // Determina estilo de alternância de fundo por layout (mantendo identidade visual distinta F01..F10)
+    const darkP2 = (meta.id === "F04");
+    const darkChartsOdd = (meta.id === "F04" || meta.id === "F06" || meta.id === "F08");
+    const darkClosing = (meta.id === "F01" || meta.id === "F04" || meta.id === "F09");
+
+    // Prepara itens de capa dinâmicos a partir dos dados reais do payload
+    const coverKpis = (payload.kpis || []).slice(0, 3).map(k => ({ k: k.label, v: k.val }));
+    const tocItems = [
+      { n: "01", t: "Indicadores-chave e leitura factual do período", p: "pág. 2" },
+      { n: "02", t: (payload.charts && payload.charts[0]) ? payload.charts[0].titulo : "Trajetória histórica", p: "pág. 3" },
+      { n: "03", t: payload.forecastoBox ? "Comentário do Analista + Previsão ForecasTO" : "Prognóstico Oficial + Comentário do Analista", p: "fechamento" }
+    ];
+    const thermoItems = (payload.kpis || []).slice(0, 3).map(k => ({
+      k: k.label.split("·")[0].trim().slice(0, 16),
+      v: k.delta ? `${k.deltaDir === "down" ? "▼" : "▲"} ${k.delta}` : k.val,
+      cls: k.deltaDir === "down" ? "down" : (k.deltaDir === "neutral" ? "warn" : "")
+    }));
+
+    // Monta páginas intermediárias dinamicamente (primeiro sem totalPages, depois numera rodapés exatos!)
+    const pageFactories = [];
+
+    // --- PÁGINA 1: CAPA ---
+    pageFactories.push((tot) => renderCover({
+      edicao: payload.edicaoBadge,
+      teaserTag: payload.kicker,
+      hookQuestion: payload.hookQuestion,
+      ctaText: "Abrir síntese executiva →",
+      readTime: `${payload.readTime || "Leitura rápida"} · ${tot} lâminas`,
+      title: payload.title,
+      subtitle: payload.subtitle,
+      focusKicker: "SÍNTESE DO PERÍODO",
+      focusHeadline: payload.focusHeadline,
+      dateStr: payload.dateStr,
+      photo: payload.photo || "soja",
+      coverKpis: coverKpis,
+      tocItems: tocItems,
+      thermoItems: thermoItems,
+      totalPages: tot
+    }, meta, opts));
+
+    // --- PÁGINA 2: PAINEL DE KPIs + DESTAQUES (LSPA) + ANÁLISE PADRÃO (RASA) ---
+    pageFactories.push((tot) => {
+      const kpisHtml = (payload.kpis || []).map(k => renderFlashKpiCard(k, meta)).join("");
+      const kpiGridCls = (payload.kpis && payload.kpis.length === 3) ? "lnb-kpi-grid-2" : "lnb-kpi-grid-2";
+      // Se tiver 3 KPIs, o 3º ocupa linha inteira para zero espaço vazio!
+      const kpiCardsStyled = (payload.kpis && payload.kpis.length === 3)
+        ? (payload.kpis || []).map((k, idx) => idx === 2 ? `<div style="grid-column:1 / -1;">${renderFlashKpiCard(k, meta)}</div>` : renderFlashKpiCard(k, meta)).join("")
+        : kpisHtml;
+
+      let destaquesHtml = "";
+      if (payload.destaques) {
+        const altos = (payload.destaques.altas || []).map(a =>
+          `<div class="lnb-hl-item"><span><strong>${esc(a.nome)}</strong> · ${esc(a.val)}</span><strong style="color:#1d6b42;">${esc(a.pct)}</strong></div>`).join("");
+        const baixos = (payload.destaques.quedas || []).map(q => {
+          const neg = (q.isNeg === true) || (String(q.pct || "").indexOf("-") === 0);
+          return `<div class="lnb-hl-item" style="${neg ? "border-left-color:#c24135;" : "border-left-color:#64748b;"}"><span><strong>${esc(q.nome)}</strong> · ${esc(q.val)}</span><strong style="color:${neg ? "#b42b20" : "#475569"};">${esc(q.pct)}</strong></div>`;
+        }).join("");
+        destaquesHtml = `
+          <div class="lnb-highlights-wrap">
+            <div class="lnb-kpi-lbl">${esc(payload.destaques.kicker)}</div>
+            <div class="lnb-highlights-2col">
+              <div class="lnb-hl-col"><span style="font-size:8px;font-weight:800;color:#1d6b42;">▲ 3 MAIORES ALTAS M/M</span>${altos}</div>
+              <div class="lnb-hl-col"><span style="font-size:8px;font-weight:800;color:#b42b20;">▼ MENORES VARIAÇÕES / QUEDAS</span>${baixos}</div>
+            </div>
+            <div class="lnb-source-micro">${esc(payload.destaques.source)}</div>
+          </div>`;
+      }
+
+      // Nota técnica de dessazonalização X-13 quando houver pares QoQ/MoM
+      const firstQoq = (payload.kpis || []).find(k => k.qoqPair && k.qoqPair.x13Note);
+      const x13Banner = firstQoq
+        ? `<div class="lnb-source-micro" style="font-style:italic;margin-top:0;"><strong>Nota X-13:</strong> ${esc(firstQoq.qoqPair.x13Note)}</div>`
+        : "";
+
+      const extraP2Html = payload.destaques
+        ? `${destaquesHtml}`
+        : `<div class="lnb-photo-wrap" style="flex:1 1 auto;min-height:135px;max-height:220px;">
+             <img src="${esc(photoUrl(payload.photo || "soja", opts))}" alt="" class="lnb-photo" />
+           </div>`;
+
+      const guideBoxP2 = `
+        <div class="lnb-explain-box">
+          <strong>Na prática (${esc(payload.id)}):</strong> ${esc(payload.analystBox.explain || payload.subtitle)}
+        </div>`;
+
+      const bannerHeader = (meta.id === "F09")
+        ? `<div class="lnb-quote-card" style="padding:10px 14px;font-size:13.5px;">“${esc(payload.focusHeadline)}”</div>`
+        : (meta.id === "F10"
+            ? `<div><div class="lnb-swiss-rule" style="margin-bottom:6px;"></div><span class="lnb-kicker">${esc(payload.kicker)}</span><h2 class="lnb-h2" style="font-size:18px;">Painel Executivo &amp; Leitura Factual</h2></div>`
+            : `<div class="lnb-section-banner" style="padding:9px 14px;${meta.id === "F01" ? "background:var(--lnb-gold);color:#091926;" : ""}">
+                 <div><small style="display:block;font-size:8px;font-weight:800;letter-spacing:0.12em;${meta.id === "F01" ? "color:#091926;" : "color:#e5b34c;"}">${esc(payload.edicaoBadge)}</small>
+                 <h2 style="font-size:17px;${meta.id === "F01" ? "color:#091926;" : ""}">Indicadores do Período</h2></div>
+                 ${svgIcon("chart", meta.id === "F01" ? "#091926" : "#e5b34c")}
+               </div>`);
+
+      return `
+      <section class="lnb-page ${darkP2 ? "lnb-page--dark" : ""}" data-serie="FLASH" data-layout="${meta.id}">
+        <div class="lnb-inner lnb-inner--compact">
+          ${bannerHeader}
+          <div class="${kpiGridCls}">${kpiCardsStyled}</div>
+          ${extraP2Html}
+          <div class="lnb-std-analysis">
+            <span class="lnb-kicker">${esc(payload.analisePadrao.titulo)} · LEITURA ABERTA</span>
+            <p>${esc(payload.analisePadrao.texto)}</p>
+            <div class="lnb-source-micro">${esc(payload.analisePadrao.source)}</div>
+          </div>
+          ${guideBoxP2}
+          ${x13Banner}
+        </div>
+        ${renderFooter("FLASH · " + payload.id, 2, tot)}
+      </section>`;
+    });
+
+    // --- PÁGINAS DE GRÁFICOS & TABELA (EMPILHAMENTO COMPACTO: 2 GRÁFICOS/PÁG OU 1 GRÁFICO + TABELA!) ---
+    const charts = (payload.charts || []).slice();
+    let idxCh = 0;
+    while (idxCh < charts.length) {
+      const rem = charts.length - idxCh;
+      // Se restou apenas 1 gráfico e temos Tabela principal -> combina 1 gráfico + Tabela na mesma lâmina!
+      if (rem === 1 && payload.table) {
+        const ch = charts[idxCh];
+        const pgIdx = pageFactories.length + 1;
+        const isDk = darkChartsOdd && (pgIdx % 2 === 1);
+        pageFactories.push((tot) => `
+          <section class="lnb-page ${isDk ? "lnb-page--dark" : ""}" data-serie="FLASH" data-layout="${meta.id}">
+            <div class="lnb-inner lnb-inner--compact">
+              ${renderFlashChart(ch, isDk, 185)}
+              ${renderFlashTable(payload.table)}
+            </div>
+            ${renderFooter("FLASH · " + payload.id, pgIdx, tot)}
+          </section>`);
+        idxCh += 1;
+        payload._tableRendered = true;
+      } else if (rem >= 2) {
+        const ch1 = charts[idxCh];
+        const ch2 = charts[idxCh + 1];
+        const pgIdx = pageFactories.length + 1;
+        const isDk = darkChartsOdd && (pgIdx % 2 === 1);
+        pageFactories.push((tot) => `
+          <section class="lnb-page ${isDk ? "lnb-page--dark" : ""}" data-serie="FLASH" data-layout="${meta.id}">
+            <div class="lnb-inner lnb-inner--compact">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="lnb-kicker">${esc(payload.kicker)}</span>
+                <span class="lnb-chapter-pill">${esc(meta.id)} · SÉRIES</span>
+              </div>
+              ${renderFlashChart(ch1, isDk, 225)}
+              ${renderFlashChart(ch2, isDk, 225)}
+            </div>
+            ${renderFooter("FLASH · " + payload.id, pgIdx, tot)}
+          </section>`);
+        idxCh += 2;
+      } else {
+        // 1 gráfico restante sem tabela
+        const ch = charts[idxCh];
+        const pgIdx = pageFactories.length + 1;
+        pageFactories.push((tot) => `
+          <section class="lnb-page" data-serie="FLASH" data-layout="${meta.id}">
+            <div class="lnb-inner lnb-inner--compact">
+              ${renderFlashChart(ch, false, 300)}
+            </div>
+            ${renderFooter("FLASH · " + payload.id, pgIdx, tot)}
+          </section>`);
+        idxCh += 1;
+      }
+    }
+
+    // Se a Tabela principal ainda não foi renderizada (número par de gráficos, ex: ABATE com 4 gráficos!), coloca Tabela + Foto Contextual!
+    if (payload.table && !payload._tableRendered) {
+      const pgIdx = pageFactories.length + 1;
+      pageFactories.push((tot) => `
+        <section class="lnb-page" data-serie="FLASH" data-layout="${meta.id}">
+          <div class="lnb-inner lnb-inner--compact">
+            <div class="lnb-photo-wrap" style="height:135px;">
+              <img src="${esc(photoUrl(payload.photo || "gado", opts))}" alt="" class="lnb-photo" />
+            </div>
+            <div class="lnb-photo-credit" style="margin-top:0;"><span>${esc(payload.dateStr)}</span><span>${esc(payload.edicaoBadge)}</span></div>
+            ${renderFlashTable(payload.table)}
+          </div>
+          ${renderFooter("FLASH · " + payload.id, pgIdx, tot)}
+        </section>`);
+    }
+
+    // --- FECHAMENTO ANALÍTICO: PROGNÓSTICO (se existir em LSPA Out-Dez) + COMENTÁRIO DO ANALISTA + ForecasTO (se existir) ---
+    if (payload.prognostico) {
+      const pgIdx = pageFactories.length + 1;
+      const progTbl = {
+        titulo: payload.prognostico.titulo,
+        source: payload.prognostico.source,
+        cols: ["Lavoura", "Prognóstico (t)", "Var. vs. Safra"],
+        rows: payload.prognostico.rows.map(r => ({
+          grupo: r.grupo,
+          produto: r.produto,
+          proj: r.projTon,
+          var: r.varPct
+        }))
+      };
+      pageFactories.push((tot) => `
+        <section class="lnb-page" data-serie="FLASH" data-layout="${meta.id}">
+          <div class="lnb-inner lnb-inner--compact">
+            ${renderFlashTable(progTbl)}
+            <div class="lnb-explain-box" style="padding:7px 12px;font-size:10px;">
+              <strong>Nota Q1 (Prognóstico IBGE):</strong> ${esc(payload.prognostico.nota)}
+            </div>
+            ${renderAnalystBox({
+              serie: "FLASH",
+              layoutId: meta.id,
+              dark: false,
+              who: payload.analystBox.who,
+              hook: payload.analystBox.hook,
+              secretFull: payload.analystBox.secretFull
+            }, opts)}
+            <div class="lnb-cream-card" style="margin-top:auto;padding:11px 14px;">
+              <span class="lnb-kicker">COMO USAR ESTE BOLETIM NA DECISÃO</span>
+              <p class="lnb-body" style="font-size:10.5px;margin-top:3px;"><strong>Crédito, Cooperativas &amp; Produtores:</strong> ${esc(payload.analystBox.explain || payload.subtitle)} As séries históricas completas em Excel e RDS permanecem disponíveis na aba <em>Banco de Dados</em> do portal Lastro Norte.</p>
+            </div>
+          </div>
+          ${renderFooter("FLASH · " + payload.id, pgIdx, tot)}
+        </section>`);
+    } else {
+      // Fechamento padrão FLASH: Comentário do Analista (Pré-Análise) + ForecasTO + Guia Prático de Assinante
+      const pgIdx = pageFactories.length + 1;
+      pageFactories.push((tot) => `
+        <section class="lnb-page ${darkClosing ? "lnb-page--dark" : ""}" data-serie="FLASH" data-layout="${meta.id}">
+          <div class="lnb-inner lnb-inner--compact">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="lnb-kicker">FECHAMENTO ANALÍTICO &amp; HORIZONTE ForecasTO</span>
+              <span class="lnb-chapter-pill">${esc(meta.id)} · EXCLUSIVO</span>
+            </div>
+            ${renderAnalystBox({
+              serie: "FLASH",
+              layoutId: meta.id,
+              dark: darkClosing,
+              who: payload.analystBox.who,
+              hook: payload.analystBox.hook,
+              secretFull: payload.analystBox.secretFull
+            }, opts)}
+            ${payload.forecastoBox ? renderForecastoBox(Object.assign({}, payload.forecastoBox, {
+              serie: "FLASH",
+              layoutId: meta.id,
+              chartHeight: 220,
+              blurType: (parseInt(meta.id.replace(/\D/g, ""), 10) % 2 === 0) ? "bars" : "cone"
+            }), opts) : ""}
+            <div class="lnb-explain-box">
+              <strong>Por que acompanhar o pacote Assinante?</strong> ${esc(payload.analystBox.explain || "")} No ambiente completo, você lê a análise integral sem cortes e visualiza as bandas probabilísticas 50%/95% do ForecasTO.
+            </div>
+          </div>
+          ${renderFooter("FLASH · " + payload.id, pgIdx, tot)}
+        </section>`);
+    }
+
+    // --- PÁGINA FINAL: METODOLOGIA & DETALHES DA FONTE ---
+    const pgSourceIdx = pageFactories.length + 1;
+    pageFactories.push((tot) => renderFlashSourcePage(payload, meta, pgSourceIdx, tot, opts));
+
+    const totalPages = pageFactories.length;
+    delete payload._tableRendered;
+    return pageFactories.map(fn => fn(totalPages)).join("\n");
+  }
+
   // API Pública
   global.LN_BOLETIM_ENGINE = {
     CATALOG_30: CATALOG_30,
     buildFlashPrototypeHtml: buildFlashPrototypeHtml,
+    buildFlashFromPayload: buildFlashFromPayload,
     buildZoomPrototypeHtml: buildZoomPrototypeHtml,
     buildForecastPrototypeHtml: buildForecastPrototypeHtml,
     renderCatalogLayoutPages: renderCatalogLayoutPages
