@@ -104,7 +104,7 @@ check_dom_qa <- function(session, html_path) {
          document.fonts ? document.fonts.ready : Promise.resolve(),
          ...Array.from(document.images).map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; }))
        ]).then(() => setTimeout(() => {
-         var pages = Array.from(document.querySelectorAll('.lnb-page'));
+         var pages = Array.from(document.querySelectorAll('.lnb-page, .lne-page'));
          var overflows = [];
          pages.forEach((pg, idx) => {
            if (pg.scrollHeight > 962) overflows.push({ page: idx + 1, h: pg.scrollHeight });
@@ -130,19 +130,31 @@ render_pdf_from_html <- function(session, html_path, pdf_path) {
     marginLeft = 0,
     marginRight = 0
   )
-  writeBin(jsonlite::base64_dec(pdf$data), pdf_path)
+  bytes <- jsonlite::base64_dec(pdf$data)
+  tmp_p <- paste0(pdf_path, ".tmp")
+  ok <- FALSE
+  for (tentativa in 1:4) {
+    res <- tryCatch({
+      writeBin(bytes, tmp_p)
+      if (file.exists(pdf_path)) unlink(pdf_path)
+      if (file.rename(tmp_p, pdf_path)) TRUE else FALSE
+    }, error = function(e) FALSE, warning = function(w) FALSE)
+    if (isTRUE(res)) { ok <- TRUE; break }
+    Sys.sleep(0.5)
+  }
+  if (!ok) writeBin(bytes, pdf_path)
   qa
 }
 
-# Jobs dos 7 Boletins FLASH Reais (rotacionando layouts F01..F07) + ZOOM + FORECAST
+# Jobs dos 7 Boletins FLASH Reais (cada pesquisa com seu layout editorial permanente) + ZOOM + FORECAST
 flash_specs <- list(
-  list(id = "LSPA",  layout = "F01"),
-  list(id = "ABATE", layout = "F02"),
-  list(id = "PTL",   layout = "F03"),
-  list(id = "POG",   layout = "F04"),
-  list(id = "CONAB", layout = "F05"),
-  list(id = "COMEX", layout = "F06"),
-  list(id = "CNPJ",  layout = "F07")
+  list(id = "LSPA",  layout = "LSPA"),
+  list(id = "ABATE", layout = "ABATE"),
+  list(id = "PTL",   layout = "PTL"),
+  list(id = "POG",   layout = "POG"),
+  list(id = "CONAB", layout = "CONAB"),
+  list(id = "COMEX", layout = "COMEX"),
+  list(id = "CNPJ",  layout = "CNPJ")
 )
 
 jobs <- list()
@@ -180,24 +192,23 @@ tryCatch({
     cat(sprintf("  [OK] %-44s | %2d pags | %6.1f KB%s\n", jb$out, info$pages, sz, ov_txt))
   }
 
-  # QA extra das 70 combinações FLASH (7 pesquisas x 10 layouts F01..F10) em modo ASSINANTE (mais denso)
-  cat("\nExecutando QA de layout em todas as 70 combinacoes FLASH (7 pesquisas x 10 layouts F01-F10)...\n")
-  layouts_f <- sprintf("F%02d", 1:10)
-  qa70_errs <- 0L
-  for (rid in names(payloads_flash)) {
-    for (lid in layouts_f) {
-      hp <- build_html_doc("QA", rid, lid, "full", "buildFlashFromPayload", payloads_flash[[rid]])
+  # QA das 14 compilações permanentes FLASH (7 pesquisas x modo free e full)
+  cat("\nExecutando QA de layout nos 7 boletins FLASH permanentes (free + full = 14 checagens)...\n")
+  qa14_errs <- 0L
+  for (sp in flash_specs) {
+    for (md in c("free", "full")) {
+      hp <- build_html_doc("QA", sp$id, sp$layout, md, "buildFlashFromPayload", payloads_flash[[sp$id]])
       qa <- check_dom_qa(session, hp)
       if (length(qa$overflows) > 0 || length(qa$badStr) > 0) {
-        qa70_errs <- qa70_errs + 1L
-        cat(sprintf("  [QA ALERTA] %-5s + %s | overflows=%s | badStr=%s\n",
-                    rid, lid,
+        qa14_errs <- qa14_errs + 1L
+        cat(sprintf("  [QA ALERTA] %-5s (%s) | overflows=%s | badStr=%s\n",
+                    sp$id, md,
                     paste(vapply(qa$overflows, function(o) sprintf("p%d:%dpx", o$page, o$h), ""), collapse=","),
                     paste(qa$badStr, collapse=",")))
       }
     }
   }
-  cat(sprintf("[QA 70 COMBINACOES] %d/70 aprovadas sem overflow nem strings invalidas.\n", 70L - qa70_errs))
+  cat(sprintf("[QA 14 COMBINACOES] %d/14 aprovadas sem overflow nem strings invalidas.\n", 14L - qa14_errs))
 }, finally = {
   session$close()
 })

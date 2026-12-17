@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Catálogo Editorial: 30 Layouts (FLASH, ZOOM &amp; FORECAST) | Lastro Norte</title>
+<title>Catálogo Editorial: 27 Layouts (7 FLASH + 10 ZOOM + 10 FORECAST) | Lastro Norte</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -263,7 +263,8 @@
     transform: scale(0.7296);
     transform-origin: top left;
   }
-  .sheet-scale .lnb-page {
+  .sheet-scale .lnb-page,
+  .sheet-scale .lne-page {
     page-break-after: auto !important;
     break-after: auto !important;
   }
@@ -284,8 +285,8 @@
 <header class="gal-header">
   <div class="gal-header-inner">
     <div>
-      <h1>Sistema Editorial &amp; Catálogo dos 30 Layouts — Lastro Norte</h1>
-      <p>10 modelos <strong>FLASH</strong> + 10 modelos <strong>ZOOM</strong> + 10 modelos <strong>FORECAST (ForecasTO)</strong> · Formato Vertical 9:16 + Dupla Geração Segura</p>
+      <h1>Sistema Editorial &amp; Catálogo de Boletins — Lastro Norte</h1>
+      <p>7 modelos permanentes <strong>FLASH</strong> (1 por pesquisa) + 10 modelos <strong>ZOOM</strong> + 10 modelos <strong>FORECAST (ForecasTO)</strong> · Formato Vertical 9:16 + Dupla Geração Segura</p>
     </div>
     <div class="gal-top-links">
       <a href="../assinantes.html" class="gal-link-btn">Tela de Assinantes</a>
@@ -363,8 +364,8 @@
 <div class="gal-shell">
   <aside class="gal-sidebar">
     <div class="filter-row" role="tablist">
-      <button type="button" class="flt-btn active" data-serie="ALL">Todos (30)</button>
-      <button type="button" class="flt-btn" data-serie="FLASH">FLASH (10)</button>
+      <button type="button" class="flt-btn active" data-serie="ALL">Todos (27)</button>
+      <button type="button" class="flt-btn" data-serie="FLASH">FLASH (7)</button>
       <button type="button" class="flt-btn" data-serie="ZOOM">ZOOM (10)</button>
       <button type="button" class="flt-btn" data-serie="FORECAST">FORECAST</button>
     </div>
@@ -408,7 +409,7 @@
   var payloads = window.LN_FLASH_PAYLOADS || {};
 
   var activeSerie = "ALL";
-  var activeLayout = "F01";
+  var activeLayout = "LSPA";
   var activeMode = "free";
   var activeResearch = "LSPA";
 
@@ -441,11 +442,11 @@
       ? "FORECAST (100% Assinantes · Sem Borrões)"
       : (activeMode === "free" ? "Versão Gratuita · Com Borrões Clicáveis" : "Versão Assinante · 100% Aberta");
 
-    var isFlashReal = (meta.serie === "FLASH" && payloads[activeResearch]);
-    researchBox.style.display = (meta.serie === "FLASH") ? "block" : "none";
+    var isFlashReal = (meta.serie === "FLASH" && payloads[meta.id]);
+    researchBox.style.display = "none";
 
     var htmlPages = isFlashReal
-      ? window.LN_BOLETIM_ENGINE.buildFlashFromPayload(payloads[activeResearch], meta.id, {
+      ? window.LN_BOLETIM_ENGINE.buildFlashFromPayload(payloads[meta.id], meta.id, {
           mode: activeMode,
           imgPrefix: "../feed/imagens/",
           blurPrefix: "design_system/blur_assets/",
@@ -460,12 +461,12 @@
 
     var tmp = document.createElement("div");
     tmp.innerHTML = htmlPages;
-    var nodes = Array.from(tmp.querySelectorAll(".lnb-page"));
+    var nodes = Array.from(tmp.querySelectorAll(".lnb-page, .lne-page"));
 
     stageBar.innerHTML =
       '<div>' +
         '<small style="font-size:0.70rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#9a6c11;">' +
-          meta.serie + ' · LAYOUT ' + meta.id + (isFlashReal ? (' · ' + activeResearch) : '') + ' · ' + modeLabel +
+          meta.serie + ' · ' + meta.id + ' · ' + modeLabel +
         '</small>' +
         '<h2>' + meta.nome + '</h2>' +
         '<p>' + meta.sub + '</p>' +

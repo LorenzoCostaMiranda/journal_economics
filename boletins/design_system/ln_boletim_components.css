@@ -1081,6 +1081,305 @@
   margin-top: 2px;
 }
 
+/* ==============================================================================
+   SISTEMA EDITORIAL HUMANO (.lne-*) — ESTILO ECONOMIST / FT / ITAU BBA AGRO
+   Menos caixas, filetes finos, tipografia leve (600/400), zero espaços ociosos
+   ============================================================================== */
+
+.lne-page {
+  width: 540px;
+  height: 960px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #faf8f4;
+  color: #1e293b;
+  page-break-after: always;
+  break-after: page;
+  font-family: var(--lnb-sans);
+}
+.lne-page:last-child { page-break-after: auto; break-after: auto; }
+.lne-page--white { background: #ffffff; }
+
+.lne-body-wrap {
+  padding: 20px 26px 38px 26px;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-height: 0;
+}
+
+/* Cabeçalho corrente discreto de página interna (como revista/relatório real) */
+.lne-running-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #d9d3c7;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.lne-running-head b { color: #0f2537; font-weight: 700; }
+
+/* Tipografia Editorial Humana (leve e confortável) */
+.lne-kicker {
+  font-size: 8.8px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: #9a6c11;
+  margin: 0;
+}
+.lne-h1 {
+  font-family: var(--lnb-serif);
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.10;
+  letter-spacing: -0.015em;
+  color: #0f2537;
+  margin: 0;
+}
+.lne-h2 {
+  font-family: var(--lnb-serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.18;
+  color: #0f2537;
+  margin: 0;
+}
+.lne-h3 {
+  font-family: var(--lnb-serif);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.22;
+  color: #0f2537;
+  margin: 0;
+}
+.lne-prose {
+  font-size: 11.4px;
+  line-height: 1.54;
+  font-weight: 400;
+  color: #273445;
+  margin: 0;
+}
+.lne-source {
+  font-size: 8px;
+  font-weight: 500;
+  color: #64748b;
+  line-height: 1.25;
+  margin-top: 3px;
+}
+
+/* Rodapé editorial discreto */
+.lne-footer {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 13px;
+  padding-top: 6px;
+  border-top: 1px solid #e4dfd4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 8.2px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.lne-footer--dark {
+  border-top-color: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Faixa de Indicadores em Colunas Tipográficas (sem caixas arredondadas pesadas!) */
+.lne-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1.5px solid #0f2537;
+  border-bottom: 1px solid #d9d3c7;
+  background: #ffffff;
+}
+.lne-kpi-cell {
+  padding: 9px 11px;
+  border-bottom: 1px solid #ece7dc;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.lne-kpi-cell:nth-child(odd) { border-right: 1px solid #ece7dc; }
+.lne-kpi-cell--full { grid-column: 1 / -1; border-right: none !important; }
+.lne-kpi-cell:nth-last-child(-n+2) { border-bottom: none; }
+
+.lne-kpi-lbl {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.lne-kpi-num-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 2px 0;
+}
+.lne-kpi-num {
+  font-family: var(--lnb-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f2537;
+  line-height: 1.08;
+}
+.lne-kpi-delta {
+  font-size: 9.5px;
+  font-weight: 700;
+}
+.lne-kpi-delta.up { color: #1b6b40; }
+.lne-kpi-delta.down { color: #b42b20; }
+.lne-kpi-delta.neutral { color: #64748b; }
+
+.lne-kpi-sub {
+  font-size: 9px;
+  color: #475569;
+  line-height: 1.28;
+}
+
+.lne-qoq-line {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px dotted #d9d3c7;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 9px;
+}
+.lne-qoq-raw {
+  font-size: 7.6px;
+  color: #64748b;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1px;
+}
+
+/* Destaques tipográficos em 2 colunas limpas */
+.lne-hl-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 6px 0;
+  border-bottom: 1px solid #d9d3c7;
+}
+.lne-hl-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 9.3px;
+  padding: 3px 0;
+  border-bottom: 1px solid #eeeae1;
+}
+.lne-hl-row:last-child { border-bottom: none; }
+
+/* Análise Padrão como coluna editorial com filete fino */
+.lne-prose-block {
+  padding-left: 11px;
+  border-left: 2.5px solid #0f2537;
+}
+
+/* Seção de Gráfico Editorial Limpa (sem borda grossa) */
+.lne-chart-block {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e4dfd4;
+}
+.lne-chart-block:last-of-type { border-bottom: none; padding-bottom: 0; }
+
+/* Tabela Editorial Limpa (estilo Economist: linha dupla no topo, texto leve, tabular-nums) */
+.lne-table-wrap {
+  padding-top: 4px;
+}
+.lne-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.2px;
+  font-variant-numeric: tabular-nums;
+  border-top: 1.5px solid #0f2537;
+  border-bottom: 1.5px solid #0f2537;
+}
+.lne-table th {
+  text-align: left;
+  font-size: 7.7px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #475569;
+  padding: 5px 5px;
+  border-bottom: 1px solid #94a3b8;
+  background: #f3efe6;
+}
+.lne-table td {
+  padding: 4.5px 5px;
+  border-bottom: 1px solid #eae6dc;
+  color: #1e293b;
+  font-weight: 500;
+}
+.lne-table th.num, .lne-table td.num { text-align: right; }
+.lne-table tr.grp-total td { font-weight: 700; color: #0f2537; background: #f3efe6; }
+.lne-table tr.grp-sub td:first-child { padding-left: 12px; color: #475569; }
+
+/* Comentário do Analista Editorial (coluna de opinião elegante) */
+.lne-analyst-block {
+  background: #f2eee4;
+  border-left: 3px solid #c8942b;
+  padding: 12px 14px;
+  border-radius: 0 4px 4px 0;
+}
+.lne-analyst-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+}
+.lne-analyst-text {
+  font-family: var(--lnb-serif);
+  font-size: 12.2px;
+  line-height: 1.48;
+  color: #0f2537;
+  margin: 0 0 6px 0;
+}
+
+/* Página Metodológica Limpa (4 seções tipográficas em 2 colunas sem peso) */
+.lne-method-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px 20px;
+  align-content: start;
+  border-top: 1.5px solid #0f2537;
+  border-bottom: 1px solid #d9d3c7;
+  padding: 15px 0;
+}
+.lne-method-item h4 {
+  font-family: var(--lnb-serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f2537;
+  margin: 2px 0 4px 0;
+}
+.lne-method-item p {
+  font-size: 10.2px;
+  line-height: 1.46;
+  color: #334155;
+  margin: 0;
+}
+
 .lnb-method-card {
   background: #ffffff;
   border: 1px solid #dfd9cc;
