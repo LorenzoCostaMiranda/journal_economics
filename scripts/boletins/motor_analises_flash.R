@@ -42,17 +42,23 @@ selecionar_sinais_prioritarios <- function(cands, max_n = 3L) {
   cands[ord[seq_len(min(max_n, length(ord)))]]
 }
 
+mk_b <- function(tag, txt) list(tag = tag, txt = txt)
+
 # ==============================================================================
 # 1. LSPA — Análise Padrão & Pré-Análise Priorizada
 # ==============================================================================
 analisar_lspa <- function(m) {
-  # Análise Padrão (Rasa / Aberta)
   padrao <- sprintf(
     "No levantamento de %s, o Tocantins projeta %s de grãos (cereais, leguminosas e oleaginosas), variação de %s frente ao mês anterior (%s vs. ano-safra passado). A área plantada total do Estado soma %s de hectares, com %s já destinados à colheita. Entre as culturas prioritárias, a soja lidera com %s (%s m/m), seguida pelo milho (%s) e pelo arroz (%s).",
     m$periodo_lbl, fmt_vol_br(m$prod_graos, "t"), fmt_pct_s(m$prod_graos_mom, 2L), fmt_pct_s(m$prod_graos_yoy, 1L),
     fmt_vol_br(m$area_plantada_tot, "ha"), fmt_vol_br(m$area_colhida_tot, "ha"),
     fmt_vol_br(m$soja_prod, "t"), fmt_pct_s(m$soja_mom, 2L),
     fmt_vol_br(m$milho_prod, "t"), fmt_vol_br(m$arroz_prod, "t")
+  )
+  padrao_bullets <- list(
+    mk_b("Safra de grãos", sprintf("%s em %s (%s m/m; %s vs. safra anterior).", fmt_vol_br(m$prod_graos, "t"), m$periodo_lbl, fmt_pct_s(m$prod_graos_mom, 2L), fmt_pct_s(m$prod_graos_yoy, 1L))),
+    mk_b("Área no Estado", sprintf("%s plantados e %s destinados à colheita.", fmt_vol_br(m$area_plantada_tot, "ha"), fmt_vol_br(m$area_colhida_tot, "ha"))),
+    mk_b("Pódio produtivo", sprintf("Soja (%s, %s m/m), milho (%s) e arroz (%s).", fmt_vol_br(m$soja_prod, "t"), fmt_pct_s(m$soja_mom, 2L), fmt_vol_br(m$milho_prod, "t"), fmt_vol_br(m$arroz_prod, "t")))
   )
 
   # Sinais econômicos para Pré-Análise Profunda
@@ -122,14 +128,15 @@ analisar_lspa <- function(m) {
 
   top <- selecionar_sinais_prioritarios(cands, 2L)
   hook <- sprintf(
-    "Embora o agregado estadual da LSPA em %s indique aparente estabilidade produtiva, o cruzamento entre área plantada, colheita efetiva e produtividade revela um sinal decisivo para crédito e margens:",
+    "Em %s, o cruzamento entre área plantada, colheita e rendimento revela dois sinais decisivos para crédito e margens:",
     m$periodo_lbl
   )
   secret <- paste0(
     paste(vapply(seq_along(top), function(i) if (i == 1L) uc_first(top[[i]]$texto) else lc_first(top[[i]]$texto), character(1)), collapse = ". Além disso, "),
     "."
   )
-  list(padrao = padrao, hook = hook, secretFull = secret, sinais = top)
+  secret_bullets <- lapply(top, function(x) mk_b(x$eixo, paste0(uc_first(x$texto), ".")))
+  list(padrao = padrao, padraoBullets = padrao_bullets, hook = hook, secretFull = secret, secretBullets = secret_bullets, sinais = top)
 }
 
 # ==============================================================================
@@ -142,6 +149,11 @@ analisar_abate <- function(m) {
     trimws(fmt_vol_br(m$fra_cab, "")), fmt_pct_s(m$fra_yoy),
     trimws(fmt_vol_br(m$sui_cab, "")), fmt_pct_s(m$sui_yoy),
     fmt_br_dec(m$bov_peso_medio_kg, 1L), paste0(fmt_br_dec(m$pct_femeas, 1L), "%")
+  )
+  padrao_bullets <- list(
+    mk_b("Bovinos", sprintf("%s cabeças (%s YoY; %s dessaz. X-13 no trimestre).", trimws(fmt_vol_br(m$bov_cab, "")), fmt_pct_s(m$bov_yoy), fmt_pct_s(m$bov_qoq_sa))),
+    mk_b("Eficiência e ciclo", sprintf("Peso médio de %s kg/carcaça; fêmeas em %s do total.", fmt_br_dec(m$bov_peso_medio_kg, 1L), paste0(fmt_br_dec(m$pct_femeas, 1L), "%"))),
+    mk_b("Outras proteínas", sprintf("%s frangos (%s YoY) e %s suínos (%s YoY).", trimws(fmt_vol_br(m$fra_cab, "")), fmt_pct_s(m$fra_yoy), trimws(fmt_vol_br(m$sui_cab, "")), fmt_pct_s(m$sui_yoy)))
   )
 
   cands <- list()
@@ -205,14 +217,15 @@ analisar_abate <- function(m) {
 
   top <- selecionar_sinais_prioritarios(cands, 2L)
   hook <- sprintf(
-    "Para além do volume bruto abatido no %s, o dado que realmente antecipa os próximos 18 a 24 meses de preços da arroba e margens dos frigoríficos no Tocantins está na composição do rebanho:",
+    "Além do volume abatido no %s, a composição fêmeas vs. machos e o peso de carcaça antecipam o preço da arroba nos próximos 18 a 24 meses:",
     m$trim_lbl
   )
   secret <- paste0(
     paste(vapply(seq_along(top), function(i) if (i == 1L) uc_first(top[[i]]$texto) else lc_first(top[[i]]$texto), character(1)), collapse = ". Somado a isso, "),
     "."
   )
-  list(padrao = padrao, hook = hook, secretFull = secret, sinais = top)
+  secret_bullets <- lapply(top, function(x) mk_b(x$eixo, paste0(uc_first(x$texto), ".")))
+  list(padrao = padrao, padraoBullets = padrao_bullets, hook = hook, secretFull = secret, secretBullets = secret_bullets, sinais = top)
 }
 
 # ==============================================================================
@@ -225,6 +238,11 @@ analisar_ptl <- function(m) {
     fmt_pct_s(m$adq_qoq_sa), fmt_pct_s(m$adq_qoq_raw),
     paste0(fmt_br_dec(m$ind_mil_l / 1000, 2L), " mi"),
     fmt_br_dec(m$preco_medio, 2L), fmt_pct_s(m$preco_yoy)
+  )
+  padrao_bullets <- list(
+    mk_b("Captação formal", sprintf("%s litros adquiridos (%s YoY; %s dessaz. X-13 vs. %s bruto).", paste0(fmt_br_dec(m$adq_mil_l / 1000, 2L), " mi"), fmt_pct_s(m$adq_yoy), fmt_pct_s(m$adq_qoq_sa), fmt_pct_s(m$adq_qoq_raw))),
+    mk_b("Industrialização", sprintf("%s litros processados; saldo captado de %s mil L.", paste0(fmt_br_dec(m$ind_mil_l / 1000, 2L), " mi"), fmt_br_dec(m$vol_captado_diff, 0L))),
+    mk_b("Preço ao produtor", sprintf("Média trimestral de R$ %s/litro (%s YoY).", fmt_br_dec(m$preco_medio, 2L), fmt_pct_s(m$preco_yoy)))
   )
 
   cands <- list()
@@ -268,14 +286,15 @@ analisar_ptl <- function(m) {
 
   top <- selecionar_sinais_prioritarios(cands, 2L)
   hook <- sprintf(
-    "A variação bruta trimestral do leite costuma induzir erros graves de leitura por conta do regime de chuvas e pastagens. Ao isolar o efeito sazonal nos dados do %s, o sinal dominante aponta que",
+    "Ao remover o efeito climático de safra e entressafra dos dados do %s, o sinal dominante da bacia leiteira aponta que:",
     m$trim_lbl
   )
   secret <- paste0(
     paste(vapply(top, function(x) x$texto, character(1)), collapse = "; além disso, "),
     "."
   )
-  list(padrao = padrao, hook = hook, secretFull = secret, sinais = top)
+  secret_bullets <- lapply(top, function(x) mk_b(x$eixo, paste0(uc_first(x$texto), ".")))
+  list(padrao = padrao, padraoBullets = padrao_bullets, hook = hook, secretFull = secret, secretBullets = secret_bullets, sinais = top)
 }
 
 # ==============================================================================
@@ -287,6 +306,11 @@ analisar_pog <- function(m) {
     m$trim_lbl, fmt_br_dec(m$poedeiras / 1e6, 2L), fmt_pct_s(m$poed_yoy), fmt_pct_s(m$poed_qoq_sa),
     fmt_br_dec(m$ovos_mil_dz / 1000, 2L), fmt_pct_s(m$ovos_yoy), fmt_pct_s(m$ovos_qoq_sa), fmt_pct_s(m$ovos_qoq_raw),
     fmt_br_dec(m$taxa_postura_ovos_ave, 1L)
+  )
+  padrao_bullets <- list(
+    mk_b("Ovos produzidos", sprintf("%s milhões de dúzias (%s YoY; %s dessaz. X-13).", fmt_br_dec(m$ovos_mil_dz / 1000, 2L), fmt_pct_s(m$ovos_yoy), fmt_pct_s(m$ovos_qoq_sa))),
+    mk_b("Plantel comercial", sprintf("%s milhões de poedeiras (%s YoY; %s X-13).", fmt_br_dec(m$poedeiras / 1e6, 2L), fmt_pct_s(m$poed_yoy), fmt_pct_s(m$poed_qoq_sa))),
+    mk_b("Taxa de postura", sprintf("%s ovos/ave no trimestre (granjas ≥ 10 mil aves).", fmt_br_dec(m$taxa_postura_ovos_ave, 1L)))
   )
 
   cands <- list()
@@ -327,14 +351,15 @@ analisar_pog <- function(m) {
 
   top <- selecionar_sinais_prioritarios(cands, 2L)
   hook <- sprintf(
-    "Os números da POG para o %s escondem um contraste importante entre o tamanho do plantel alojado e o rendimento efetivo por ave nas granjas tocantinenses:",
+    "No %s, o contraste entre plantel alojado e produtividade por ave explica a pressão de custos e oferta:",
     m$trim_lbl
   )
   secret <- paste0(
     paste(vapply(seq_along(top), function(i) if (i == 1L) uc_first(top[[i]]$texto) else lc_first(top[[i]]$texto), character(1)), collapse = ". Ao mesmo tempo, "),
     "."
   )
-  list(padrao = padrao, hook = hook, secretFull = secret, sinais = top)
+  secret_bullets <- lapply(top, function(x) mk_b(x$eixo, paste0(uc_first(x$texto), ".")))
+  list(padrao = padrao, padraoBullets = padrao_bullets, hook = hook, secretFull = secret, secretBullets = secret_bullets, sinais = top)
 }
 
 # ==============================================================================
@@ -347,6 +372,11 @@ analisar_conab <- function(m) {
     fmt_vol_br(m$area_tot_ha, "ha"), fmt_br_dec(m$share_area_br_pct, 2L),
     m$semana_prog_lbl, fmt_br_dec(m$soja_sem_atual, 1L), gsub("%", "", fmt_pct_s(m$soja_vel_sem, 1L)),
     fmt_br_dec(m$arroz_sem_atual, 1L)
+  )
+  padrao_bullets <- list(
+    mk_b("Safra consolidada", sprintf("%s na safra %s (%s vs. anterior) em %s (%s%% do BR).", fmt_vol_br(m$prod_tot_ton, "t"), m$safra_atual, fmt_pct_s(m$prod_yoy), fmt_vol_br(m$area_tot_ha, "ha"), fmt_br_dec(m$share_area_br_pct, 2L))),
+    mk_b("Progresso semanal", sprintf("Soja em %s%% (%s p.p./sem) e arroz em %s%% (%s).", fmt_br_dec(m$soja_sem_atual, 1L), gsub("%", "", fmt_pct_s(m$soja_vel_sem, 1L)), fmt_br_dec(m$arroz_sem_atual, 1L), m$semana_prog_lbl)),
+    mk_b("Motor de crescimento", sprintf("%d%% via expansão de área (CAGR 10a %s) e %d%% via rendimento.", as.integer(m$decomp_area_pct), fmt_pct_s(m$cagr_area_10a, 1L), as.integer(m$decomp_rend_pct)))
   )
 
   cands <- list()
@@ -405,14 +435,15 @@ analisar_conab <- function(m) {
 
   top <- selecionar_sinais_prioritarios(cands, 2L)
   hook <- sprintf(
-    "Os dados consolidados da CONAB mostram que a expansão agrícola do Tocantins mudou de perfil — e a janela de plantio em %s traz um alerta operacional relevante:",
+    "A janela de plantio em %s e a decomposição histórica mostram onde estão os riscos logísticos e climáticos da safra:",
     m$semana_prog_lbl
   )
   secret <- paste0(
     paste(vapply(seq_along(top), function(i) if (i == 1L) uc_first(top[[i]]$texto) else lc_first(top[[i]]$texto), character(1)), collapse = ". Do ponto de vista estrutural, "),
     "."
   )
-  list(padrao = padrao, hook = hook, secretFull = secret, sinais = top)
+  secret_bullets <- lapply(top, function(x) mk_b(x$eixo, paste0(uc_first(x$texto), ".")))
+  list(padrao = padrao, padraoBullets = padrao_bullets, hook = hook, secretFull = secret, secretBullets = secret_bullets, sinais = top)
 }
 
 # ==============================================================================
@@ -426,6 +457,11 @@ analisar_comex <- function(m) {
     fmt_br_dec(m$agro_share_exp_pct, 1L), fmt_br_dec(m$agro_exp_mi, 1L),
     fmt_pct_s(m$agro_exp_yoy), fmt_pct_s(m$agro_exp_mom_sa), fmt_pct_s(m$agro_exp_mom_raw),
     fmt_br_dec(m$agro_insumos_imp_mi, 1L)
+  )
+  padrao_bullets <- list(
+    mk_b("Balança geral TO", sprintf("Exportações de US$ %s mi (%s YoY), importações de US$ %s mi e saldo de US$ %s mi.", fmt_br_dec(m$geral_exp_mi, 1L), fmt_pct_s(m$geral_exp_yoy), fmt_br_dec(m$geral_imp_mi, 1L), fmt_br_dec(m$geral_saldo_mi, 1L))),
+    mk_b("Peso do agro", sprintf("%s%% dos embarques (%s mi US$, %s YoY; %s dessaz. X-13 m/m).", fmt_br_dec(m$agro_share_exp_pct, 1L), fmt_br_dec(m$agro_exp_mi, 1L), fmt_pct_s(m$agro_exp_yoy), fmt_pct_s(m$agro_exp_mom_sa))),
+    mk_b("Insumos importados", sprintf("US$ %s mi em fertilizantes NPK, defensivos e máquinas (%s YoY).", fmt_br_dec(m$agro_insumos_imp_mi, 1L), fmt_pct_s(m$agro_insumos_yoy)))
   )
 
   cands <- list()
@@ -467,14 +503,15 @@ analisar_comex <- function(m) {
 
   top <- selecionar_sinais_prioritarios(cands, 2L)
   hook <- sprintf(
-    "Os embarques do Tocantins em %s mostram uma divergência importante entre a leitura bruta mensal de balança comercial e a formação real de receita cambial no campo:",
+    "Em %s, o ajuste sazonal X-13 e o preço implícito (US$/t) mostram o que sustenta de fato a receita externa:",
     m$periodo_lbl
   )
   secret <- paste0(
     paste(vapply(seq_along(top), function(i) if (i == 1L) uc_first(top[[i]]$texto) else lc_first(top[[i]]$texto), character(1)), collapse = ". Além disso, "),
     "."
   )
-  list(padrao = padrao, hook = hook, secretFull = secret, sinais = top)
+  secret_bullets <- lapply(top, function(x) mk_b(x$eixo, paste0(uc_first(x$texto), ".")))
+  list(padrao = padrao, padraoBullets = padrao_bullets, hook = hook, secretFull = secret, secretBullets = secret_bullets, sinais = top)
 }
 
 # ==============================================================================
@@ -488,6 +525,11 @@ analisar_cnpj <- function(m) {
     fmt_br_dec(m$agro_ativas, 0L), fmt_br_dec(m$agro_part_uf_pct, 2L),
     as.integer(m$agro_abert_mes), as.integer(m$agro_baixas_mes), as.integer(m$agro_saldo_mes),
     fmt_pct_s(m$agro_abert_mom_sa)
+  )
+  padrao_bullets <- list(
+    mk_b("Economia geral TO", sprintf("%s empresas ativas; %s aberturas e %s baixas (%s dessaz. X-13).", fmt_br_dec(m$geral_ativas, 0L), fmt_br_dec(m$geral_aberturas_mes, 0L), fmt_br_dec(m$geral_baixas_mes, 0L), fmt_pct_s(m$geral_abert_mom_sa))),
+    mk_b("Agronegócio (Seção A)", sprintf("%s ativas (%s%% do TO), com saldo de %+d CNPJs no mês (%s X-13).", fmt_br_dec(m$agro_ativas, 0L), fmt_br_dec(m$agro_part_uf_pct, 2L), as.integer(m$agro_saldo_mes), fmt_pct_s(m$agro_abert_mom_sa))),
+    mk_b("Estrutura e agilidade", sprintf("%s%% em ME/EPP/Demais (não-MEI); abertura em %sh no TO.", fmt_br_dec(100 - m$agro_pct_mei, 1L), fmt_br_dec(m$tempo_abertura_h, 1L)))
   )
 
   cands <- list()
@@ -526,12 +568,13 @@ analisar_cnpj <- function(m) {
 
   top <- selecionar_sinais_prioritarios(cands, 2L)
   hook <- sprintf(
-    "Mais do que o número bruto de novas empresas abertas em %s, a estrutura de porte e a taxa de sobrevivência dos CNPJs da Seção A revelam como o capital formal está se organizando no campo:",
+    "Em %s, o porte societário (ME/EPP vs. MEI) e a taxa de natalidade revelam como o capital se organiza no agro:",
     m$periodo_lbl
   )
   secret <- paste0(
     paste(vapply(seq_along(top), function(i) if (i == 1L) uc_first(top[[i]]$texto) else lc_first(top[[i]]$texto), character(1)), collapse = ". Somado a isso, "),
     "."
   )
-  list(padrao = padrao, hook = hook, secretFull = secret, sinais = top)
+  secret_bullets <- lapply(top, function(x) mk_b(x$eixo, paste0(uc_first(x$texto), ".")))
+  list(padrao = padrao, padraoBullets = padrao_bullets, hook = hook, secretFull = secret, secretBullets = secret_bullets, sinais = top)
 }

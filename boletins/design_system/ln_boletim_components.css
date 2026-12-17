@@ -1286,10 +1286,62 @@
 }
 .lne-hl-row:last-child { border-bottom: none; }
 
-/* Análise Padrão como coluna editorial com filete fino */
+/* Análise Padrão como coluna editorial Smart Brevity (bullets escaneáveis) */
 .lne-prose-block {
   padding-left: 11px;
   border-left: 2.5px solid #0f2537;
+}
+.lne-bullets {
+  list-style: none;
+  margin: 4px 0 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lne-bullet {
+  position: relative;
+  padding-left: 11px;
+  font-size: 10.6px;
+  line-height: 1.42;
+  font-weight: 400;
+  color: #273445;
+}
+.lne-bullet::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #c8942b;
+}
+.lne-bullet strong {
+  color: #0f2537;
+  font-weight: 700;
+}
+
+/* Barra proporcional Tufte (Porte Societário CNPJ) */
+.lne-porte-wrap {
+  padding: 6px 0;
+  border-top: 1px solid #e4dfd4;
+  border-bottom: 1px solid #e4dfd4;
+}
+.lne-porte-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 2px;
+  overflow: hidden;
+  gap: 1.5px;
+  margin: 5px 0;
+}
+.lne-porte-leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 8.2px;
+  color: #334155;
 }
 
 /* Seção de Gráfico Editorial Limpa (sem borda grossa) */
@@ -1309,24 +1361,24 @@
 .lne-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 9.2px;
+  font-size: 8.6px;
   font-variant-numeric: tabular-nums;
   border-top: 1.5px solid #0f2537;
   border-bottom: 1.5px solid #0f2537;
 }
 .lne-table th {
   text-align: left;
-  font-size: 7.7px;
+  font-size: 7.3px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: #475569;
-  padding: 5px 5px;
+  padding: 4px 4px;
   border-bottom: 1px solid #94a3b8;
   background: #f3efe6;
 }
 .lne-table td {
-  padding: 4.5px 5px;
+  padding: 3.4px 4px;
   border-bottom: 1px solid #eae6dc;
   color: #1e293b;
   font-weight: 500;

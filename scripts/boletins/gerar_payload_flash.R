@@ -388,14 +388,16 @@ build_payload_lspa <- function() {
     ),
     prognostico = prog_block,
     analisePadrao = list(
-      titulo = "Leitura Factual do Levantamento",
+      titulo = "Resumo em 10 segundos",
       texto = ana$padrao,
+      bullets = ana$padraoBullets,
       source = "Fonte: IBGE — LSPA (Tabela 6588)."
     ),
     analystBox = list(
       who = "Lorenzo Costa & Tarcisio Iago · Lastro Norte",
       hook = ana$hook,
       secretFull = ana$secretFull,
+      secretBullets = ana$secretBullets,
       explain = "Análise técnica combinando produtividade, taxa de perda nos talhões e pressão sobre custeio e frete."
     ),
     forecastoBox = forecasto_block,
@@ -564,14 +566,16 @@ build_payload_abate <- function() {
       rows = tab_rows
     ),
     analisePadrao = list(
-      titulo = "Leitura Factual do Trimestre",
+      titulo = "Resumo em 10 segundos",
       texto = ana$padrao,
+      bullets = ana$padraoBullets,
       source = "Fonte: IBGE — Pesquisa Trimestral do Abate (SIDRA 1092–1094) e X-13ARIMA-SEATS Lastro Norte."
     ),
     analystBox = list(
       who = "Lorenzo Costa & Tarcisio Iago · Lastro Norte",
       hook = ana$hook,
       secretFull = ana$secretFull,
+      secretBullets = ana$secretBullets,
       explain = "Ciclo pecuário de fêmeas, intensificação por peso de carcaça e substituição entre proteínas."
     ),
     forecastoBox = list(
@@ -708,14 +712,16 @@ build_payload_ptl <- function() {
       rows = tab_rows
     ),
     analisePadrao = list(
-      titulo = "Leitura Factual do Trimestre",
+      titulo = "Resumo em 10 segundos",
       texto = ana$padrao,
+      bullets = ana$padraoBullets,
       source = "Fonte: IBGE — SIDRA 1086 e X-13ARIMA-SEATS Lastro Norte."
     ),
     analystBox = list(
       who = "Lorenzo Costa & Tarcisio Iago · Lastro Norte",
       hook = ana$hook,
       secretFull = ana$secretFull,
+      secretBullets = ana$secretBullets,
       explain = "Separação entre efeito safra/entressafra, concentração industrial e tendência do preço ao produtor."
     ),
     forecastoBox = list(
@@ -848,14 +854,16 @@ build_payload_pog <- function() {
     ),
     table = NULL,
     analisePadrao = list(
-      titulo = "Leitura Factual do Trimestre",
+      titulo = "Resumo em 10 segundos",
       texto = ana$padrao,
+      bullets = ana$padraoBullets,
       source = "Fonte: IBGE — SIDRA 7524 e X-13ARIMA-SEATS Lastro Norte."
     ),
     analystBox = list(
       who = "Lorenzo Costa & Tarcisio Iago · Lastro Norte",
       hook = ana$hook,
       secretFull = ana$secretFull,
+      secretBullets = ana$secretBullets,
       explain = "Eficiência biológica de postura, pressão de custos de ração e sazonalidade mensal de demanda."
     ),
     forecastoBox = list(
@@ -962,7 +970,7 @@ build_payload_conab <- function() {
     list(cat = substr(tot_10$Safra[i], 3, 7), val = tot_10$Share_Area_Pct[i], lbl = paste0(fmt_br_dec(tot_10$Share_Area_Pct[i], 2L), "%"))
   })
 
-  # Tabela das principais culturas da última safra
+  # Tabela das principais culturas da última safra (+ Recorde histórico e CV 10a por cultura)
   d_ult_s <- dt_to[Safra == ult_t$Safra][order(-Producao_Mil_Ton)]
   d_ant_s <- dt_to[Safra == ant_t$Safra]
   tab_rows <- lapply(seq_len(min(7L, nrow(d_ult_s))), function(i) {
@@ -970,11 +978,18 @@ build_payload_conab <- function() {
     nm_lbl <- ifelse(r$Epoca_Safra == "UNICA", r$Produto, paste0(r$Produto, " (", r$Epoca_Safra, ")"))
     ra <- d_ant_s[Produto == r$Produto & Epoca_Safra == r$Epoca_Safra]
     dp <- if (nrow(ra) > 0) delta_pct(r$Producao_Mil_Ton, ra$Producao_Mil_Ton[1]) else NA_real_
+    hist_c <- dt_to[Produto == r$Produto & Epoca_Safra == r$Epoca_Safra & Area_Plantada_Mil_Ha > 0][order(Ano_Inicio_Safra)]
+    rec_val <- if (nrow(hist_c) > 0) max(hist_c$Rend_Kg_Ha, na.rm = TRUE) else NA_real_
+    rec_saf <- if (nrow(hist_c) > 0) substr(hist_c$Safra[which.max(hist_c$Rend_Kg_Ha)], 3, 7) else ""
+    h10 <- tail(hist_c, 10L)
+    cv_c <- if (nrow(h10) >= 4 && mean(h10$Rend_Kg_Ha, na.rm = TRUE) > 0) (sd(h10$Rend_Kg_Ha, na.rm = TRUE) / mean(h10$Rend_Kg_Ha, na.rm = TRUE)) * 100 else NA_real_
     list(
       cultura = nm_lbl,
       area = fmt_br_dec(r$Area_Plantada_Mil_Ha, 1L),
       prod = fmt_br_dec(r$Producao_Mil_Ton, 1L),
       rend = fmt_br_dec(r$Rend_Kg_Ha, 0L),
+      rec  = if (is.finite(rec_val)) sprintf("%s (%s)", fmt_br_dec(rec_val, 0L), rec_saf) else "--",
+      cv   = if (is.finite(cv_c)) paste0(fmt_br_dec(cv_c, 1L), "%") else "--",
       var  = fmt_pct_s(dp, 1L)
     )
   })
@@ -1043,19 +1058,21 @@ build_payload_conab <- function() {
     ),
     table = list(
       titulo = sprintf("Principais Culturas do Tocantins — Safra %s (CONAB)", ult_t$Safra),
-      source = "Fonte: CONAB — Série Histórica de Grãos (Área em mil ha, Produção em mil t).",
-      cols = c("Cultura / Ciclo", "Área (mil ha)", "Prod. (mil t)", "Rend. (kg/ha)", "Δ Safra"),
+      source = "Fonte: CONAB — Série Histórica de Grãos (Recorde = kg/ha e safra; CV 10a = risco climático).",
+      cols = c("Cultura / Ciclo", "Área (mil ha)", "Prod. (mil t)", "Rend. (kg/ha)", "Recorde", "CV 10a", "Δ Safra"),
       rows = tab_rows
     ),
     analisePadrao = list(
-      titulo = "Leitura Factual da Safra e do Calendário",
+      titulo = "Resumo em 10 segundos",
       texto = ana$padrao,
+      bullets = ana$padraoBullets,
       source = "Fonte: CONAB (Série Histórica de Grãos + Progresso de Safra)."
     ),
     analystBox = list(
       who = "Lorenzo Costa & Tarcisio Iago · Lastro Norte",
       hook = ana$hook,
       secretFull = ana$secretFull,
+      secretBullets = ana$secretBullets,
       explain = "Anomalias de calendário de plantio, velocidade semanal, risco climático (CV 10a) e necessidade de infraestrutura."
     ),
     forecastoBox = list(
@@ -1167,6 +1184,7 @@ build_payload_comex <- function() {
     list(
       prod = nm,
       fob = paste0("$", fmt_br_dec(r$FOB / 1e6, 1L), " mi"),
+      part = paste0(fmt_br_dec(r$FOB / max(1, a_u$Exp_Agro_USD) * 100, 1L), "%"),
       ton = fmt_vol_br(r$Ton, "t"),
       usdTon = ifelse(is.na(pm), "--", paste0("$", fmt_br_dec(pm, 0L))),
       var = fmt_pct_s(dy, 1L)
@@ -1210,16 +1228,20 @@ build_payload_comex <- function() {
     photo = "porto",
     readTime = "Leitura rápida de 3 min",
     kpis = list(
-      mk_kpi("BALANÇA GERAL TO (RÁPIDO)", paste0("Saldo US$ ", fmt_br_dec(g_u$Saldo_Geral_USD / 1e6, 1L), " mi"), x_ger_exp$yoy_pct,
-             sprintf("Exp: US$ %s mi | Imp: US$ %s mi", fmt_br_dec(g_u$Exp_Total_TO_USD / 1e6, 1L), fmt_br_dec(g_u$Imp_Total_TO_USD / 1e6, 1L)),
-             "Fonte: MDIC — Comex Stat (Total Geral Tocantins).",
+      mk_kpi("EXPORTAÇÕES GERAIS TO", paste0("US$ ", fmt_br_dec(g_u$Exp_Total_TO_USD / 1e6, 1L), " mi"), x_ger_exp$yoy_pct,
+             sprintf("Saldo Geral TO: US$ %s mi", fmt_br_dec(g_u$Saldo_Geral_USD / 1e6, 1L)),
+             "Fonte: MDIC — Comex Stat (Total Geral TO).",
              mk_qoq_pair(x_ger_exp, "vs. mesmo mês/ano ant.", "vs. mês ant. (X-13 LN)")),
+      mk_kpi("IMPORTAÇÕES GERAIS TO", paste0("US$ ", fmt_br_dec(g_u$Imp_Total_TO_USD / 1e6, 1L), " mi"), x_ger_imp$yoy_pct,
+             "Total estadual importado no mês",
+             "Fonte: MDIC — Comex Stat (Total Geral TO).",
+             mk_qoq_pair(x_ger_imp, "vs. mesmo mês/ano ant.", "vs. mês ant. (X-13 LN)")),
       mk_kpi("EXPORTAÇÕES DO AGRO TO", paste0("US$ ", fmt_br_dec(a_mi, 1L), " mi"), x_agr_exp$yoy_pct,
-             sprintf("Fatia na pauta estadual: %s%% | US$ %s/t", fmt_br_dec(share_agro_exp, 1L), fmt_br_dec(preco_impl_u, 0L)),
+             sprintf("Fatia estadual: %s%% | US$ %s/t", fmt_br_dec(share_agro_exp, 1L), fmt_br_dec(preco_impl_u, 0L)),
              "Fonte: MDIC — Comex Stat (Posições SH4 Agro).",
              mk_qoq_pair(x_agr_exp, "vs. mesmo mês/ano ant.", "vs. mês ant. (X-13 LN)")),
-      mk_kpi("IMPORTAÇÃO INSUMOS & MÁQUINAS", paste0("US$ ", fmt_br_dec(a_u$Imp_Ins_USD / 1e6, 1L), " mi"), x_agr_imp$yoy_pct,
-             "Fertilizantes NPK, defensivos e máquinas agrícolas",
+      mk_kpi("INSUMOS & MÁQ. AGRO (IMP.)", paste0("US$ ", fmt_br_dec(a_u$Imp_Ins_USD / 1e6, 1L), " mi"), x_agr_imp$yoy_pct,
+             "Fertilizantes NPK, defensivos e máquinas",
              "Fonte: MDIC — Comex Stat (Cap. 31 + SH4 Insumos).",
              mk_qoq_pair(x_agr_imp, "vs. mesmo mês/ano ant.", "vs. mês ant. (X-13 LN)"))
     ),
@@ -1233,19 +1255,21 @@ build_payload_comex <- function() {
     ),
     table = list(
       titulo = sprintf("Top 5 Produtos SH4 Exportados pelo Agro (%s)", periodo_lbl),
-      source = "Fonte: MDIC — Comex Stat (Valor FOB US$, massa líquida e preço implícito).",
-      cols = c("Produto (SH4)", "FOB (US$)", "Volume", "US$/t", "Δ YoY"),
+      source = "Fonte: MDIC — Comex Stat (Valor FOB US$, participação no Agro, massa líquida e preço implícito).",
+      cols = c("Produto (SH4)", "FOB (US$)", "Part. %", "Volume", "US$/t", "Δ YoY"),
       rows = tab_rows
     ),
     analisePadrao = list(
-      titulo = "Leitura Factual do Comércio Exterior",
+      titulo = "Resumo em 10 segundos",
       texto = ana$padrao,
+      bullets = ana$padraoBullets,
       source = "Fonte: MDIC — Comex Stat e X-13ARIMA-SEATS Lastro Norte."
     ),
     analystBox = list(
       who = "Lorenzo Costa & Tarcisio Iago · Lastro Norte",
       hook = ana$hook,
       secretFull = ana$secretFull,
+      secretBullets = ana$secretBullets,
       explain = "Decomposição preço vs. volume, efeito sazonal X-13 e demanda antecedente de fertilizantes."
     ),
     forecastoBox = list(
@@ -1311,18 +1335,25 @@ build_payload_cnpj <- function() {
     list(label = r$Municipio, val = r$Ativas, txt = sprintf("%s ativas (%+d ano)", fmt_br_dec(r$Ativas, 0L), as.integer(r$Saldo_Ano)), highlight = (i == 1L))
   })
 
-  # Tabela Divisões CNAE Seção A
+  # Tabela Divisões CNAE Seção A (+ Baixas/Ano e Share %)
   divs <- as.data.table(cj_a$divisoes_cnae_a)
   div01_sh <- (divs[cod_divisao_formatado == "01"]$Empresas_Ativas[1] / cj_a$ativas_agro) * 100
   tab_rows <- lapply(seq_len(nrow(divs)), function(i) {
     r <- divs[i]
+    sh_d <- (r$Empresas_Ativas / cj_a$ativas_agro) * 100
     list(
       div = gsub("^Div\\. [0-9]+\\s*—\\s*", "", r$Rotulo_Divisao),
       ativas = fmt_br_dec(r$Empresas_Ativas, 0L),
       mei = fmt_br_dec(r$MEI_Ativas, 0L),
-      abAno = fmt_br_dec(r$Abertas_Ano, 0L),
-      saldo = sprintf("%+d", as.integer(r$Saldo_Ano))
+      abBx = sprintf("%s / %s", fmt_br_dec(r$Abertas_Ano, 0L), fmt_br_dec(r$Baixas_Ano, 0L)),
+      saldo = sprintf("%+d", as.integer(r$Saldo_Ano)),
+      share = paste0(fmt_br_dec(sh_d, 1L), "%")
     )
+  })
+  tempo_br_h <- cj_g$indicadores_painel$media_brasil_h
+  porte_dt <- as.data.table(cj_a$porte_agro)
+  porte_items <- lapply(seq_len(nrow(porte_dt)), function(i) {
+    list(label = porte_dt$Porte[i], pct = round(porte_dt$Participacao_Pct[i], 1), val = as.integer(porte_dt$Ativas[i]))
   })
 
   ana <- analisar_cnpj(list(
@@ -1372,8 +1403,17 @@ build_payload_cnpj <- function() {
              "Fonte: Receita Federal — Seção A CNAE (Tocantins).",
              mk_qoq_pair(x_agr_ab, "vs. mesmo mês/ano ant.", "vs. mês ant. (X-13 LN)")),
       mk_kpi("ESTOQUE ATIVO & PERFIL AGRO", paste0(fmt_br_dec(cj_a$ativas_agro, 0L), " CNPJs"), NULL,
-             sprintf("Fatia UF: %s%% | Não-MEI (ME/EPP/Demais): %s%% | Tempo: %sh", fmt_br_dec(cj_a$part_agro_total_uf_pct, 2L), fmt_br_dec(100 - cj_a$pct_mei_agro, 1L), fmt_br_dec(cj_a$tempo_abertura_to_h, 1L)),
+             sprintf("Fatia UF: %s%% | Não-MEI: %s%% | Abertura TO: %sh vs. %sh BR",
+                     fmt_br_dec(cj_a$part_agro_total_uf_pct, 2L),
+                     fmt_br_dec(100 - cj_a$pct_mei_agro, 1L),
+                     fmt_br_dec(cj_a$tempo_abertura_to_h, 1L),
+                     fmt_br_dec(tempo_br_h, 1L)),
              "Fonte: Receita Federal & Mapa de Empresas (MDIC).")
+    ),
+    porteAgro = list(
+      titulo = "Composição por Porte Societário no Agro (Seção A)",
+      source = "Fonte: Receita Federal — Empresas Ativas por Porte (TO).",
+      items = porte_items
     ),
     charts = list(
       list(id = "cn_ab_12m", titulo = "Aberturas vs. Baixas Mensais no Agro (Seção A · 12 Meses)", tipo = "dual_12m",
@@ -1386,18 +1426,20 @@ build_payload_cnpj <- function() {
     table = list(
       titulo = "Estrutura da Seção A CNAE no Tocantins por Divisão",
       source = "Fonte: Receita Federal — Dados Abertos CNPJ (Seção A: Agricultura, Pecuária, Florestal e Pesca).",
-      cols = c("Divisão CNAE", "Ativas", "MEI", "Abertas/Ano", "Saldo/Ano"),
+      cols = c("Divisão CNAE", "Ativas", "MEI", "Ab. / Bx. Ano", "Saldo", "Share"),
       rows = tab_rows
     ),
     analisePadrao = list(
-      titulo = "Leitura Factual da Demografia Empresarial",
+      titulo = "Resumo em 10 segundos",
       texto = ana$padrao,
+      bullets = ana$padraoBullets,
       source = "Fonte: Receita Federal, Mapa de Empresas e X-13ARIMA-SEATS Lastro Norte."
     ),
     analystBox = list(
       who = "Lorenzo Costa & Gustavo Guimarães · Lastro Norte",
       hook = ana$hook,
       secretFull = ana$secretFull,
+      secretBullets = ana$secretBullets,
       explain = "Natalidade empresarial (aberturas/baixas), profissionalização societária e ambiente de negócios."
     ),
     forecastoBox = list(

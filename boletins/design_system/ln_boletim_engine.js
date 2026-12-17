@@ -2425,12 +2425,8 @@
       const saColor = qp.saDir === "up" ? "#1b6b40" : (qp.saDir === "down" ? "#b42b20" : "#64748b");
       qoqHtml = `
         <div class="lne-qoq-line">
-          <span style="color:#475569;font-weight:600;">${esc(qp.saLbl)}</span>
-          <strong style="color:${saColor};">${esc(qp.saVal)}</strong>
-        </div>
-        <div class="lne-qoq-raw">
-          <span>Bruto (sem ajuste sazonal — referência auxiliar):</span>
-          <span>${esc(qp.rawVal)}</span>
+          <span><strong style="color:#0f2537;">X-13:</strong> <strong style="color:${saColor};">${esc(qp.saVal)}</strong> <small style="color:#64748b;">(${esc(qp.saLbl.replace(" (X-13 LN)", ""))})</small></span>
+          <span style="font-size:7.6px;color:#64748b;">Bruto: ${esc(qp.rawVal)}</span>
         </div>`;
     }
     return `
@@ -2489,19 +2485,40 @@
       </div>`;
   }
 
+  function renderLnePorteBar(porte) {
+    if (!porte || !porte.items || !porte.items.length) return "";
+    const cols = ["#94a3b8", "#0b3948", "#c8942b", "#0f2537"];
+    const segs = porte.items.map((it, i) =>
+      `<div style="width:${it.pct}%;background:${cols[i % cols.length]};" title="${esc(it.label)}: ${it.pct}%"></div>`).join("");
+    const leg = porte.items.map((it, i) =>
+      `<span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:7px;height:7px;border-radius:1px;background:${cols[i % cols.length]};display:inline-block;"></span><strong>${esc(it.label)}:</strong> ${String(it.pct).replace(".", ",")}%</span>`).join("");
+    return `
+      <div class="lne-porte-wrap">
+        <div class="lne-kicker" style="color:#0f2537;">${esc(porte.titulo)}</div>
+        <div class="lne-porte-bar">${segs}</div>
+        <div class="lne-porte-leg">${leg}</div>
+        <div class="lne-source">${esc(porte.source || "")}</div>
+      </div>`;
+  }
+
   function renderLneAnalystBlock(cfg, opts) {
     const mode = (opts && opts.mode) || "free";
     const isFree = (mode === "free");
     const link = subLink(opts, "FLASH", cfg.layoutId, "comentario_analista");
     if (!isFree) {
+      const sBullets = (cfg.secretBullets && cfg.secretBullets.length)
+        ? `<ul class="lne-bullets" style="margin-top:4px;">${cfg.secretBullets.map(b =>
+            `<li class="lne-bullet"><strong>${esc(b.tag)}:</strong> ${esc(b.txt)}</li>`).join("")}</ul>`
+        : `<p class="lne-analyst-text">${esc(cfg.secretFull || "")}</p>`;
       return `
         <div class="lne-analyst-block">
           <div class="lne-analyst-meta">
             <span class="lne-kicker">COMENTÁRIO DO ANALISTA · ASSINANTE</span>
             <span style="font-size:9px;color:#64748b;font-weight:600;">${esc(cfg.who || "Equipe Lastro Norte")}</span>
           </div>
-          <p class="lne-analyst-text">${esc(cfg.hook)} <strong>${esc(cfg.secretFull || "")}</strong></p>
-          <div class="lne-source">Elaboração: Lastro Norte sobre dados oficiais da pesquisa.</div>
+          <p class="lne-analyst-text" style="font-size:11.6px;margin-bottom:3px;">${esc(cfg.hook)}</p>
+          ${sBullets}
+          <div class="lne-source" style="margin-top:5px;">Elaboração: Lastro Norte sobre dados oficiais da pesquisa.</div>
         </div>`;
     }
     const blurImg = blurUrl("blur_analyst_light.png", opts);
@@ -2638,8 +2655,11 @@
           </div>
           <div class="lne-kpi-strip">${kpiHtml}</div>
           <div class="lne-prose-block">
-            <span class="lne-kicker">${esc(payload.analisePadrao.titulo)} · LEITURA OBJETIVA</span>
-            <p class="lne-prose" style="margin-top:3px;">${esc(payload.analisePadrao.texto)}</p>
+            <span class="lne-kicker">${esc(payload.analisePadrao.titulo)} · LEITURA DIRETA</span>
+            ${(payload.analisePadrao.bullets && payload.analisePadrao.bullets.length)
+              ? `<ul class="lne-bullets">${payload.analisePadrao.bullets.map(b =>
+                  `<li class="lne-bullet"><strong>${esc(b.tag)}:</strong> ${esc(b.txt)}</li>`).join("")}</ul>`
+              : `<p class="lne-prose" style="margin-top:3px;">${esc(payload.analisePadrao.texto)}</p>`}
             <div class="lne-source">${esc(payload.analisePadrao.source)}</div>
           </div>
           ${x13Note}
@@ -2652,19 +2672,40 @@
       </section>`;
     });
 
-    // PÁGINAS DE GRÁFICOS & TABELA (PAPEL LIMPO, ZERO CONTRATAQUE DE FUNDOS)
+    // PÁGINAS DE GRÁFICOS & TABELA (TABELA SEMPRE COMPACTA INLINE — ZERO PÁGINA EXCLUSIVA DE TABELA)
     const charts = (payload.charts || []).slice();
     let idxCh = 0;
     let tableDone = false;
     while (idxCh < charts.length) {
       const rem = charts.length - idxCh;
-      if (rem === 1 && payload.table) {
+      // Caso especial (ex: ABATE 4 gráficos + tabela compacta): coloca 2 gráficos menores + tabela juntos na mesma folha!
+      if (rem === 2 && payload.table && !tableDone && (payload.table.rows || []).length <= 9) {
+        const ch1 = charts[idxCh];
+        const ch2 = charts[idxCh + 1];
+        const pgIdx = pageFactories.length + 1;
+        pageFactories.push((tot) => `
+          <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
+            <div class="lne-body-wrap" style="gap:8px;">
+              <div class="lne-running-head">
+                <span><b>${esc(payload.edicaoBadge)}</b> · Séries &amp; Abertura Mensal</span>
+                <span>Tocantins</span>
+              </div>
+              ${renderLneChart(ch1, 168)}
+              ${renderLneChart(ch2, 168)}
+              ${renderLneTable(payload.table)}
+            </div>
+            ${renderLneFooter("FLASH · " + meta.id, pgIdx, tot, false)}
+          </section>`);
+        idxCh += 2;
+        tableDone = true;
+      } else if (rem === 1 && payload.table && !tableDone) {
         const ch = charts[idxCh];
         const pgIdx = pageFactories.length + 1;
         const rowN = (payload.table.rows || []).length;
-        const chH = (rowN >= 9) ? 248 : 265;
-        const shortTblFiller = (rowN <= 6)
-          ? `<div style="flex:1 1 auto;min-height:110px;border-radius:4px;overflow:hidden;border:1px solid #d9d3c7;">
+        const chH = (rowN >= 9) ? 248 : (payload.porteAgro ? 210 : (rowN === 7 ? 218 : 255));
+        const porteHtml = payload.porteAgro ? renderLnePorteBar(payload.porteAgro) : "";
+        const shortTblFiller = (rowN <= 7)
+          ? `<div style="flex:1 1 auto;min-height:80px;border-radius:4px;overflow:hidden;border:1px solid #d9d3c7;">
                <img src="${esc(photoUrl(payload.photo || "soja", opts))}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
              </div>`
           : "";
@@ -2672,10 +2713,11 @@
           <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
             <div class="lne-body-wrap">
               <div class="lne-running-head">
-                <span><b>${esc(payload.edicaoBadge)}</b> · Série &amp; Tabela</span>
+                <span><b>${esc(payload.edicaoBadge)}</b> · Série &amp; Síntese Tabular</span>
                 <span>Tocantins</span>
               </div>
               ${renderLneChart(ch, chH)}
+              ${porteHtml}
               ${renderLneTable(payload.table)}
               ${shortTblFiller}
             </div>
@@ -2768,7 +2810,8 @@
               layoutId: meta.id,
               who: payload.analystBox.who,
               hook: payload.analystBox.hook,
-              secretFull: payload.analystBox.secretFull
+              secretFull: payload.analystBox.secretFull,
+              secretBullets: payload.analystBox.secretBullets
             }, opts)}
             <div style="flex:1 1 auto;min-height:60px;border-top:1px solid #d9d3c7;padding-top:9px;">
               <span class="lne-kicker">COMO USAR NA DECISÃO</span>
@@ -2790,7 +2833,8 @@
               layoutId: meta.id,
               who: payload.analystBox.who,
               hook: payload.analystBox.hook,
-              secretFull: payload.analystBox.secretFull
+              secretFull: payload.analystBox.secretFull,
+              secretBullets: payload.analystBox.secretBullets
             }, opts)}
             ${payload.forecastoBox ? renderForecastoBox(Object.assign({}, payload.forecastoBox, {
               serie: "FLASH",
