@@ -1,5 +1,6 @@
 ---
 title: "Atualizado em `r format(Sys.Date(), '%d/%m/%Y')`"
+pagetitle: "Painel Agropecuário | Lastro Norte"
 lang: pt-BR
 format:
   dashboard:

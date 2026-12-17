@@ -18,6 +18,7 @@ mkt_json_raw <- if (file.exists("dados/mercados_agro.json")) {
 qmd_lines <- c(
 '---',
 'title: "Atualizado em `r format(Sys.Date(), \'%d/%m/%Y\')`"',
+'pagetitle: "Painel Agropecuário | Lastro Norte"',
 'lang: pt-BR',
 'format:',
 '  dashboard:',

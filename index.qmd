@@ -1,5 +1,6 @@
 ---
 title: "Atualizado em `r format(Sys.Date(), '%d/%m/%Y')`"
+pagetitle: "Lastro Norte | Inteligência Agropecuária & Econômica"
 lang: pt-BR
 format: 
   dashboard:
