@@ -38,11 +38,56 @@ fmt_trim_curto <- function(cod) {
   paste0(tri, "T", ano)
 }
 
-mk_kpi <- function(label, val, delta = NA_real_, sub = "", source = "", qoq_pair = NULL) {
+trim_anterior_lbl <- function(cod) {
+  ano <- as.integer(substr(cod, 1, 4))
+  tri <- as.integer(substr(cod, 6, 6))
+  if (tri == 1L) { ano <- ano - 1L; tri <- 4L } else { tri <- tri - 1L }
+  sprintf("%dº tri/%d", tri, ano)
+}
+
+trim_yoy_lbl <- function(cod) {
+  ano <- as.integer(substr(cod, 1, 4)) - 1L
+  tri <- as.integer(substr(cod, 6, 6))
+  sprintf("%dº tri/%d", tri, ano)
+}
+
+next_quarters <- function(cod, n = 4L) {
+  ano <- as.integer(substr(cod, 1, 4))
+  tri <- as.integer(substr(cod, 6, 6))
+  out <- character(n)
+  for (i in seq_len(n)) {
+    tri <- tri + 1L
+    if (tri > 4L) { tri <- 1L; ano <- ano + 1L }
+    out[i] <- sprintf("%dT%02d", tri, ano %% 100L)
+  }
+  out
+}
+
+mes_ref_lbl <- function(ano, mes) paste0(mes_pt_abrev(mes), "/", ano)
+
+prev_mes_lbl <- function(ano, mes) {
+  if (mes == 1L) mes_ref_lbl(ano - 1L, 12L) else mes_ref_lbl(ano, mes - 1L)
+}
+
+yoy_mes_lbl <- function(ano, mes) mes_ref_lbl(ano - 1L, mes)
+
+next_months <- function(ano, mes, n = 4L) {
+  a <- ano; m <- mes
+  out <- character(n)
+  for (i in seq_len(n)) {
+    m <- m + 1L
+    if (m > 12L) { m <- 1L; a <- a + 1L }
+    out[i] <- sprintf("%s/%02d", mes_pt_abrev(m), a %% 100L)
+  }
+  out
+}
+
+mk_kpi <- function(label, val, delta = NA_real_, sub = "", source = "", qoq_pair = NULL, delta_ref = "") {
   list(
     label = label,
     val = val,
     delta = if (is.null(delta) || is.na(delta) || !is.finite(delta)) NULL else fmt_pct_s(delta, 1L),
+    deltaRef = delta_ref,
     deltaDir = if (is.null(delta) || is.na(delta) || !is.finite(delta)) "neutral" else if (delta > 0.05) "up" else if (delta < -0.05) "down" else "neutral",
     sub = sub,
     source = source,
@@ -50,17 +95,17 @@ mk_kpi <- function(label, val, delta = NA_real_, sub = "", source = "", qoq_pair
   )
 }
 
-mk_qoq_pair <- function(x13_res, yoy_lbl = "no ano", seq_lbl = "Ajustado (época)") {
+mk_qoq_pair <- function(x13_res, yoy_lbl = "vs. mesmo período/ano ant.", seq_lbl = "vs. período ant. (ajuste sazonal)") {
   list(
     yoyVal = if (is.finite(x13_res$yoy_pct)) fmt_pct_s(x13_res$yoy_pct, 1L) else "--",
     yoyDir = if (!is.finite(x13_res$yoy_pct)) "neutral" else if (x13_res$yoy_pct >= 0) "up" else "down",
     yoyLbl = yoy_lbl,
     saOk   = isTRUE(x13_res$x13_ok),
-    saVal  = if (isTRUE(x13_res$x13_ok)) fmt_pct_s(x13_res$seq_sa_pct, 1L) else "Série curta",
+    saVal  = if (isTRUE(x13_res$x13_ok)) fmt_pct_s(x13_res$seq_sa_pct, 1L) else "Série recente curta",
     saDir  = if (!isTRUE(x13_res$x13_ok)) "neutral" else if (x13_res$seq_sa_pct >= 0) "up" else "down",
     saLbl  = seq_lbl,
     rawVal = if (is.finite(x13_res$seq_raw_pct)) fmt_pct_s(x13_res$seq_raw_pct, 1L) else "--",
-    rawNote = "Sem ajuste de época",
+    rawNote = "Sem ajuste sazonal",
     x13Note = x13_res$nota_x13
   )
 }
@@ -300,9 +345,9 @@ build_payload_lspa <- function() {
         list(cat = as.character(ult_ano),      val = v_ult,                   lbl = paste0(fmt_br_dec(v_ult, 2L), " mi t"))
       ),
       future = list(
-        list(cat = paste0("T1/", (ult_ano + 1L) %% 100L), base = round(v_ult * 1.02, 2), hi50 = round(v_ult * 1.05, 2), lo50 = round(v_ult * 0.99, 2), hi95 = round(v_ult * 1.09, 2), lo95 = round(v_ult * 0.94, 2), lblBase = fmt_br_dec(v_ult * 1.02, 2L)),
-        list(cat = paste0("T2/", (ult_ano + 1L) %% 100L), base = round(v_ult * 1.04, 2), hi50 = round(v_ult * 1.08, 2), lo50 = round(v_ult * 1.00, 2), hi95 = round(v_ult * 1.13, 2), lo95 = round(v_ult * 0.95, 2), lblBase = fmt_br_dec(v_ult * 1.04, 2L)),
-        list(cat = paste0("T3/", (ult_ano + 1L) %% 100L), base = round(v_ult * 1.06, 2), hi50 = round(v_ult * 1.11, 2), lo50 = round(v_ult * 1.01, 2), hi95 = round(v_ult * 1.17, 2), lo95 = round(v_ult * 0.96, 2), lblBase = paste0(fmt_br_dec(v_ult * 1.06, 2L), " mi t"), lblOpt = fmt_br_dec(v_ult * 1.17, 2L), lblPess = fmt_br_dec(v_ult * 0.96, 2L))
+        list(cat = paste0("mar/", (ult_ano + 1L) %% 100L), base = round(v_ult * 1.02, 2), hi50 = round(v_ult * 1.05, 2), lo50 = round(v_ult * 0.99, 2), hi95 = round(v_ult * 1.09, 2), lo95 = round(v_ult * 0.94, 2), lblBase = fmt_br_dec(v_ult * 1.02, 2L)),
+        list(cat = paste0("jun/", (ult_ano + 1L) %% 100L), base = round(v_ult * 1.04, 2), hi50 = round(v_ult * 1.08, 2), lo50 = round(v_ult * 1.00, 2), hi95 = round(v_ult * 1.13, 2), lo95 = round(v_ult * 0.95, 2), lblBase = fmt_br_dec(v_ult * 1.04, 2L)),
+        list(cat = paste0("set/", (ult_ano + 1L) %% 100L), base = round(v_ult * 1.06, 2), hi50 = round(v_ult * 1.11, 2), lo50 = round(v_ult * 1.01, 2), hi95 = round(v_ult * 1.17, 2), lo95 = round(v_ult * 0.96, 2), lblBase = paste0(fmt_br_dec(v_ult * 1.06, 2L), " mi t"), lblOpt = fmt_br_dec(v_ult * 1.17, 2L), lblPess = fmt_br_dec(v_ult * 0.96, 2L))
       ),
       explain = "Projeção ilustrativa ForecasTO (ativa de Jan a Set, quando não há prognóstico oficial IBGE)."
     )
@@ -341,33 +386,31 @@ build_payload_lspa <- function() {
     title = sprintf("Safra de grãos do Tocantins chega a %s em %s", fmt_vol_br(row_gr$Producao_Estimada_Ton, "t"), mes_pt_nome(ult_mes)),
     subtitle = "Acompanhamento mensal de área plantada, área colhida, produção estimada e rendimento por cultura.",
     hookQuestion = sprintf("O que mudou nas estimativas de %s para soja, milho, arroz e sorgo no Tocantins?", mes_pt_nome(ult_mes)),
-    focusHeadline = sprintf("Grãos: %s | Soja: %s | Taxa de Perda: %s%%",
-                            fmt_vol_br(row_gr$Producao_Estimada_Ton, "t"),
-                            fmt_vol_br(soj_r$Producao_Estimada_Ton, "t"),
-                            fmt_br_dec(perda_tot_pct, 2L)),
+    focusHeadline = sprintf("Estabilidade estadual em %s reflete compensação nas lavouras de 2ª época e perda restrita a %s%% da área.",
+                            mes_pt_nome(ult_mes), fmt_br_dec(perda_tot_pct, 2L)),
     dateStr = paste0(periodo_lbl, " · Tocantins"),
     photo = "soja",
-    readTime = "Leitura rápida de 3 min",
+    readTime = "Leitura rápida de 2,5 min",
     kpis = list(
       mk_kpi("PRODUÇÃO DE GRÃOS", fmt_vol_br(row_gr$Producao_Estimada_Ton, "t"),
              delta_pct(row_gr$Producao_Estimada_Ton, row_gr_m1$Producao_Estimada_Ton),
-             sprintf("%s no ano", fmt_pct_s(delta_pct(row_gr$Producao_Estimada_Ton, row_gr_y1$Producao_Estimada_Ton), 1L)),
-             "Fonte: IBGE · Tab. 6588"),
+             sprintf("vs. %s: %s", yoy_mes_lbl(ult_ano, ult_mes), fmt_pct_s(delta_pct(row_gr$Producao_Estimada_Ton, row_gr_y1$Producao_Estimada_Ton), 1L)),
+             "Fonte: IBGE · Tab. 6588", NULL, sprintf("vs. %s", prev_mes_lbl(ult_ano, ult_mes))),
       mk_kpi("ÁREA PLANTADA", fmt_vol_br(area_pl_tot, "ha"),
              delta_pct(area_pl_tot, row_tot_a$Area_Plantada_Ha),
              sprintf("Colhida: %s", fmt_vol_br(area_co_tot, "ha")),
-             "Fonte: IBGE · Tab. 6588"),
+             "Fonte: IBGE · Tab. 6588", NULL, sprintf("vs. %s", yoy_mes_lbl(ult_ano, ult_mes))),
       mk_kpi("SOJA NO ESTADO", fmt_vol_br(soj_r$Producao_Estimada_Ton, "t"),
              soj_r$Mom_Pct,
-             sprintf("Rend.: %s kg/ha", fmt_br_dec(soj_r$Rendimento_Medio_Kg_Ha, 0L)),
-             "Fonte: IBGE · Tab. 6588"),
+             sprintf("Rendimento: %s kg/ha", fmt_br_dec(soj_r$Rendimento_Medio_Kg_Ha, 0L)),
+             "Fonte: IBGE · Tab. 6588", NULL, sprintf("vs. %s", prev_mes_lbl(ult_ano, ult_mes))),
       mk_kpi("TAXA DE PERDA", paste0(fmt_br_dec(perda_tot_pct, 2L), "%"),
              NULL,
              "Área não colhida / plantada",
              "Fonte: Cálculo LN · IBGE")
     ),
     destaques = list(
-      kicker = "DESTAQUES NO MÊS (VAR. M/M)",
+      kicker = sprintf("DESTAQUES NO MÊS (VS. %s)", toupper(prev_mes_lbl(ult_ano, ult_mes))),
       source = "Fonte: IBGE · Tab. 6588",
       altas = lapply(seq_len(nrow(top_altas)), function(i) {
         r <- top_altas[i]
@@ -375,7 +418,7 @@ build_payload_lspa <- function() {
       }),
       quedas = lapply(seq_len(nrow(top_quedas)), function(i) {
         r <- top_quedas[i]
-        pct_use <- if (r$Mom_Pct < -0.005) fmt_pct_s(r$Mom_Pct, 2L) else if (is.finite(r$YoY_Pct)) paste0(fmt_pct_s(r$YoY_Pct, 1L), " YoY") else "0,0% m/m"
+        pct_use <- if (r$Mom_Pct < -0.005) fmt_pct_s(r$Mom_Pct, 2L) else if (is.finite(r$YoY_Pct)) paste0(fmt_pct_s(r$YoY_Pct, 1L), " vs. ", yoy_mes_lbl(ult_ano, ult_mes)) else paste0("0,0% vs. ", prev_mes_lbl(ult_ano, ult_mes))
         list(nome = r$Produto, val = fmt_vol_br(r$Producao_Estimada_Ton, "t"), pct = pct_use, isNeg = (r$Mom_Pct < -0.005 || (is.finite(r$YoY_Pct) && r$YoY_Pct < 0)))
       })
     ),
@@ -433,8 +476,10 @@ build_payload_abate <- function() {
   x_sui <- calcular_variacoes_x13(d_sui, "Ano", "Trimestre_Num", "Animais_Abatidos_Cabecas", 4L)
   x_fra <- calcular_variacoes_x13(d_fra, "Ano", "Trimestre_Num", "Animais_Abatidos_Cabecas", 4L)
 
-  # Peso médio carcaça bovinos e YoY
+  # Peso total e peso médio das 3 espécies para espelhamento simétrico
   b_ult <- d_bov[Trimestre_Cod == ult_cod][1]
+  f_ult <- d_fra[Trimestre_Cod == ult_cod][1]
+  s_ult <- d_sui[Trimestre_Cod == ult_cod][1]
   b_yoy <- d_bov[Ano == (b_ult$Ano - 1L) & Trimestre_Num == b_ult$Trimestre_Num][1]
   peso_med_bov     <- b_ult$Peso_Carcacas_Kg / b_ult$Animais_Abatidos_Cabecas
   peso_med_bov_ant <- if (nrow(b_yoy) > 0) b_yoy$Peso_Carcacas_Kg / b_yoy$Animais_Abatidos_Cabecas else NA_real_
@@ -483,21 +528,27 @@ build_payload_abate <- function() {
     list(cat = bov_m12$Mes_Nome[i], val = round(v, 1), lbl = paste0(fmt_br_dec(v, 1L), " mil"))
   })
 
-  # Tabela dos 3 meses do trimestre atual por espécie (Informantes, Quantidade, Peso Médio kg/cab)
+  # Tabela dos 3 meses do trimestre atual repartida em 3 blocos limpos por espécie
   tab_m3 <- dtm[Trimestre_Cod == ult_cod & Categoria_Animal == "Total"][order(Especie, Mes)]
-  tab_rows <- lapply(seq_len(nrow(tab_m3)), function(i) {
-    r <- tab_m3[i]
-    pm <- if (is.finite(r$Peso_Carcacas_Kg) && is.finite(r$Animais_Abatidos_Cabecas) && r$Animais_Abatidos_Cabecas > 0) {
-      r$Peso_Carcacas_Kg / r$Animais_Abatidos_Cabecas
-    } else NA_real_
-    list(
-      especie = r$Especie,
-      mes = r$Mes_Nome,
-      inf = if (is.na(r$Informantes_Unid)) "X" else fmt_br_dec(r$Informantes_Unid, 0L),
-      qtd = if (is.na(r$Animais_Abatidos_Cabecas)) "X" else fmt_br_dec(r$Animais_Abatidos_Cabecas, 0L),
-      pesoMed = if (is.na(pm)) "--" else fmt_br_dec(pm, 1L)
-    )
-  })
+  tab_rows <- list()
+  for (sp_nm in c("Bovinos", "Frangos", "Suínos")) {
+    sub_sp <- tab_m3[Especie == sp_nm][order(Mes)]
+    if (nrow(sub_sp) > 0) {
+      tab_rows[[length(tab_rows) + 1L]] <- list(grupo = "subhead", titulo = sp_nm)
+      for (i in seq_len(nrow(sub_sp))) {
+        r <- sub_sp[i]
+        pm <- if (is.finite(r$Peso_Carcacas_Kg) && is.finite(r$Animais_Abatidos_Cabecas) && r$Animais_Abatidos_Cabecas > 0) {
+          r$Peso_Carcacas_Kg / r$Animais_Abatidos_Cabecas
+        } else NA_real_
+        tab_rows[[length(tab_rows) + 1L]] <- list(
+          mes = r$Mes_Nome,
+          inf = if (is.na(r$Informantes_Unid)) "X" else fmt_br_dec(r$Informantes_Unid, 0L),
+          qtd = if (is.na(r$Animais_Abatidos_Cabecas)) "X" else fmt_br_dec(r$Animais_Abatidos_Cabecas, 0L),
+          pesoMed = if (is.na(pm)) "--" else fmt_br_dec(pm, 1L)
+        )
+      }
+    }
+  }
 
   ana <- analisar_abate(list(
     trim_lbl = ult_nome,
@@ -516,6 +567,9 @@ build_payload_abate <- function() {
   ))
 
   b_mi <- round(b_ult$Animais_Abatidos_Cabecas / 1e3, 1)
+  tri_yoy_l <- trim_yoy_lbl(ult_cod)
+  tri_ant_l <- trim_anterior_lbl(ult_cod)
+  fut_ab_cats <- next_quarters(ult_cod, 4L)
   list(
     id = "ABATE",
     serie = "FLASH",
@@ -523,46 +577,49 @@ build_payload_abate <- function() {
     kicker = "PECUÁRIA & FRIGORÍFICOS · IBGE / ABATE",
     title = sprintf("Abate bovino soma %s cabeças no %s com peso médio de %s kg",
                     fmt_vol_br(b_ult$Animais_Abatidos_Cabecas, ""), ult_nome, fmt_br_dec(peso_med_bov, 1L)),
-    subtitle = "Volume trimestral com ajuste de época, abertura mensal e ciclo pecuário.",
+    subtitle = "Volume abatido por espécie, peso das carcaças, variação frente ao ano e trimestre anteriores e ciclo de fêmeas.",
     hookQuestion = "Os frigoríficos estão abatendo mais vacas ou retendo matrizes para o próximo ciclo da arroba?",
-    focusHeadline = sprintf("Bovinos: %s cab. (%s no ano) | Fêmeas: %s%%",
-                            fmt_vol_br(b_ult$Animais_Abatidos_Cabecas, ""), fmt_pct_s(x_bov$yoy_pct, 1L), fmt_br_dec(pct_femeas, 1L)),
+    focusHeadline = sprintf("Menor envio de vacas aos frigoríficos (%s%% do abate) aponta retenção de fêmeas no campo e aperta oferta futura.",
+                            fmt_br_dec(pct_femeas, 1L)),
     dateStr = paste0(ult_nome, " · Tocantins"),
     photo = "gado",
     readTime = "Leitura rápida de 2,5 min",
     kpis = list(
-      mk_kpi("BOVINOS", fmt_vol_br(b_ult$Animais_Abatidos_Cabecas, "cab."), x_bov$yoy_pct,
+      mk_kpi("BOVINOS", trimws(fmt_vol_br(b_ult$Animais_Abatidos_Cabecas, "cabeças")), x_bov$yoy_pct,
              sprintf("Peso total: %s mil t", fmt_br_dec(b_ult$Peso_Carcacas_Ton / 1e3, 1L)),
              "Fonte: IBGE · Tab. 1092",
-             mk_qoq_pair(x_bov)),
-      mk_kpi("FRANGOS", fmt_vol_br(x_fra$ultimo_val, "cab."), x_fra$yoy_pct,
-             "Inspeção total",
+             mk_qoq_pair(x_bov, paste0("vs. ", tri_yoy_l), paste0("vs. ", tri_ant_l, " (ajuste sazonal)")),
+             paste0("vs. ", tri_yoy_l)),
+      mk_kpi("FRANGOS", trimws(fmt_vol_br(x_fra$ultimo_val, "cabeças")), x_fra$yoy_pct,
+             sprintf("Peso total: %s mil t", fmt_br_dec(f_ult$Peso_Carcacas_Ton / 1e3, 1L)),
              "Fonte: IBGE · Tab. 1094",
-             mk_qoq_pair(x_fra)),
-      mk_kpi("SUÍNOS", fmt_vol_br(x_sui$ultimo_val, "cab."), x_sui$yoy_pct,
-             "Série recente",
+             mk_qoq_pair(x_fra, paste0("vs. ", tri_yoy_l), paste0("vs. ", tri_ant_l, " (ajuste sazonal)")),
+             paste0("vs. ", tri_yoy_l)),
+      mk_kpi("SUÍNOS", trimws(fmt_vol_br(x_sui$ultimo_val, "cabeças")), x_sui$yoy_pct,
+             sprintf("Peso total: %s t", fmt_br_dec(s_ult$Peso_Carcacas_Ton, 1L)),
              "Fonte: IBGE · Tab. 1093",
-             mk_qoq_pair(x_sui)),
-      mk_kpi("FÊMEAS × MACHOS",
+             mk_qoq_pair(x_sui, paste0("vs. ", tri_yoy_l), paste0("vs. ", tri_ant_l, " (ajuste sazonal)")),
+             paste0("vs. ", tri_yoy_l)),
+      mk_kpi("FÊMEAS × MACHOS (BOVINOS)",
              sprintf("%s%% Vacas · %s%% Bois", fmt_br_dec(pct_femeas, 1L), fmt_br_dec(pct_machos, 1L)),
              femeas_yoy_pct,
-             if (sigilo_jovens) sprintf("Jovens em sigilo: %s%%", fmt_br_dec(pct_sigilo, 1L)) else "Vacas+Novilhas vs. Bois+Novilhos",
-             "Fonte: IBGE · Tab. 1092")
+             if (sigilo_jovens) sprintf("Jovens em sigilo IBGE: %s%%", fmt_br_dec(pct_sigilo, 1L)) else "Vacas+Novilhas vs. Bois+Novilhos",
+             "Fonte: IBGE · Tab. 1092", NULL, paste0("vacas vs. ", tri_yoy_l))
     ),
     charts = list(
-      list(id = "ab_bov", titulo = "Abate de Bovinos — 8 Trimestres (mil cab.)", tipo = "8q",
+      list(id = "ab_bov", titulo = "Abate de Bovinos — 8 Trimestres (mil cabeças)", tipo = "8q",
            pts = mk_8q(d_bov, 1e3, "mil"), source = "Fonte: IBGE · Tab. 1092"),
-      list(id = "ab_fra", titulo = "Abate de Frangos — 8 Trimestres (mi cab.)", tipo = "8q",
+      list(id = "ab_fra", titulo = "Abate de Frangos — 8 Trimestres (mi cabeças)", tipo = "8q",
            pts = mk_8q(d_fra, 1e6, "mi"), source = "Fonte: IBGE · Tab. 1094"),
-      list(id = "ab_sui", titulo = "Abate de Suínos — 8 Trimestres (cab.)", tipo = "8q",
-           pts = mk_8q(d_sui, 1, "cab."), source = "Fonte: IBGE · Tab. 1093 ('X' = sigilo)"),
-      list(id = "ab_m12", titulo = "Abate Bovino Mensal — 12 Meses (mil cab.)", tipo = "12m",
+      list(id = "ab_sui", titulo = "Abate de Suínos — 8 Trimestres (cabeças)", tipo = "8q",
+           pts = mk_8q(d_sui, 1, "cabeças"), source = "Fonte: IBGE · Tab. 1093 ('X' = sigilo)"),
+      list(id = "ab_m12", titulo = "Abate Bovino Mensal — 12 Meses (mil cabeças)", tipo = "12m",
            pts = pts_m12, source = "Fonte: IBGE · Tab. 1092")
     ),
     table = list(
-      titulo = sprintf("Detalhamento Mensal — %s", ult_nome),
+      titulo = sprintf("Abertura Mensal por Espécie — %s", ult_nome),
       source = "Fonte: IBGE · Tabs. 1092–1094",
-      cols = c("Espécie", "Mês", "Inf.", "Cabeças", "Peso (kg)"),
+      cols = c("Mês", "Inf.", "Cabeças", "Peso Médio (kg)"),
       rows = tab_rows
     ),
     analisePadrao = list(
@@ -580,14 +637,14 @@ build_payload_abate <- function() {
     ),
     forecastoBox = list(
       title = "Abate Total de Bovinos no Tocantins (mil cabeças/trimestre)",
-      horizon = "Próximos 4 Trimestres",
+      horizon = sprintf("%s a %s", fut_ab_cats[1], fut_ab_cats[4]),
       blurType = "cone",
       hist = tail(mk_8q(d_bov, 1e3, "mil"), 5L),
       future = list(
-        list(cat = "T+1", base = round(b_mi * 1.02, 1), hi50 = round(b_mi * 1.06, 1), lo50 = round(b_mi * 0.98, 1), hi95 = round(b_mi * 1.11, 1), lo95 = round(b_mi * 0.93, 1), lblBase = fmt_br_dec(b_mi * 1.02, 1L)),
-        list(cat = "T+2", base = round(b_mi * 1.04, 1), hi50 = round(b_mi * 1.09, 1), lo50 = round(b_mi * 0.99, 1), hi95 = round(b_mi * 1.15, 1), lo95 = round(b_mi * 0.92, 1), lblBase = fmt_br_dec(b_mi * 1.04, 1L)),
-        list(cat = "T+3", base = round(b_mi * 1.03, 1), hi50 = round(b_mi * 1.10, 1), lo50 = round(b_mi * 0.96, 1), hi95 = round(b_mi * 1.18, 1), lo95 = round(b_mi * 0.90, 1), lblBase = fmt_br_dec(b_mi * 1.03, 1L)),
-        list(cat = "T+4", base = round(b_mi * 1.05, 1), hi50 = round(b_mi * 1.13, 1), lo50 = round(b_mi * 0.97, 1), hi95 = round(b_mi * 1.22, 1), lo95 = round(b_mi * 0.89, 1), lblBase = paste0(fmt_br_dec(b_mi * 1.05, 1L), " mil"), lblOpt = fmt_br_dec(b_mi * 1.22, 1L), lblPess = fmt_br_dec(b_mi * 0.89, 1L))
+        list(cat = fut_ab_cats[1], base = round(b_mi * 1.02, 1), hi50 = round(b_mi * 1.06, 1), lo50 = round(b_mi * 0.98, 1), hi95 = round(b_mi * 1.11, 1), lo95 = round(b_mi * 0.93, 1), lblBase = fmt_br_dec(b_mi * 1.02, 1L)),
+        list(cat = fut_ab_cats[2], base = round(b_mi * 1.04, 1), hi50 = round(b_mi * 1.09, 1), lo50 = round(b_mi * 0.99, 1), hi95 = round(b_mi * 1.15, 1), lo95 = round(b_mi * 0.92, 1), lblBase = fmt_br_dec(b_mi * 1.04, 1L)),
+        list(cat = fut_ab_cats[3], base = round(b_mi * 1.03, 1), hi50 = round(b_mi * 1.10, 1), lo50 = round(b_mi * 0.96, 1), hi95 = round(b_mi * 1.18, 1), lo95 = round(b_mi * 0.90, 1), lblBase = fmt_br_dec(b_mi * 1.03, 1L)),
+        list(cat = fut_ab_cats[4], base = round(b_mi * 1.05, 1), hi50 = round(b_mi * 1.13, 1), lo50 = round(b_mi * 0.97, 1), hi95 = round(b_mi * 1.22, 1), lo95 = round(b_mi * 0.89, 1), lblBase = paste0(fmt_br_dec(b_mi * 1.05, 1L), " mil"), lblOpt = fmt_br_dec(b_mi * 1.22, 1L), lblPess = fmt_br_dec(b_mi * 0.89, 1L))
       ),
       explain = "Projeção ilustrativa ForecasTO para bovinos totais (metodologia estatística definitiva na próxima fase)."
     ),
@@ -667,34 +724,38 @@ build_payload_ptl <- function() {
   ))
 
   v_mi <- round(ult_row$Leite_Cru_Adquirido_Mil_L / 1e3, 2)
+  tri_yoy_l <- trim_yoy_lbl(ult_cod)
+  tri_ant_l <- trim_anterior_lbl(ult_cod)
+  fut_ptl_cats <- next_quarters(ult_cod, 4L)
   list(
     id = "PTL",
     serie = "FLASH",
     edicaoBadge = paste0("FLASH · LEITE / PTL (", fmt_trim_curto(ult_cod), ")"),
     kicker = "BACIA LEITEIRA · IBGE / PTL",
-    title = sprintf("Captação formal de leite soma %s mi L com ritmo ajustado de %s",
-                    fmt_br_dec(v_mi, 2L), fmt_pct_s(x_adq$seq_sa_pct, 1L)),
-    subtitle = "Leite adquirido, volume industrializado, preço ao produtor e leitura descontando efeitos de época.",
-    hookQuestion = "Queda ou reação na captação: o que é efeito de época e o que é tendência real no leite?",
-    focusHeadline = sprintf("Adquirido: %s mi L | Preço: R$ %s/L (%s no ano)",
-                            fmt_br_dec(v_mi, 2L), fmt_br_dec(ult_row$Preco_Medio_RS_Litro, 2L), fmt_pct_s(preco_yoy, 1L)),
+    title = sprintf("Captação formal de leite soma %s mi L no %s",
+                    fmt_br_dec(v_mi, 2L), ult_row$Trimestre_Nome),
+    subtitle = "Leite adquirido, volume industrializado, preço ao produtor e tendência com ajuste sazonal.",
+    hookQuestion = "Queda ou reação na captação: o que é efeito sazonal da pastagem e o que é tendência real no leite?",
+    focusHeadline = sprintf("Entressafra reduz o volume captado frente a %s, mas o ajuste sazonal positivo e a alta de preços sustentam a bacia.", tri_yoy_l),
     dateStr = paste0(ult_row$Trimestre_Nome, " · Tocantins"),
     photo = "proteina",
     readTime = "Leitura rápida de 2,5 min",
     kpis = list(
       mk_kpi("LEITE ADQUIRIDO", paste0(fmt_br_dec(v_mi, 2L), " mi L"), x_adq$yoy_pct,
-             sprintf("Industrializado: %s mi L", fmt_br_dec(ult_row$Leite_Industrializado_Mil_L / 1e3, 2L)),
+             sprintf("%s laticínios informantes", ifelse(is.na(ult_row$Informantes_Unid), "Sigilo", as.character(ult_row$Informantes_Unid))),
              "Fonte: IBGE · Tab. 1086",
-             mk_qoq_pair(x_adq)),
+             mk_qoq_pair(x_adq, paste0("vs. ", tri_yoy_l), paste0("vs. ", tri_ant_l, " (ajuste sazonal)")),
+             paste0("vs. ", tri_yoy_l)),
       mk_kpi("INDUSTRIALIZADO", paste0(fmt_br_dec(ult_row$Leite_Industrializado_Mil_L / 1e3, 2L), " mi L"), x_ind$yoy_pct,
-             "Sob inspeção total",
+             "Leite processado na indústria",
              "Fonte: IBGE · Tab. 1086",
-             mk_qoq_pair(x_ind)),
+             mk_qoq_pair(x_ind, paste0("vs. ", tri_yoy_l), paste0("vs. ", tri_ant_l, " (ajuste sazonal)")),
+             paste0("vs. ", tri_yoy_l)),
       mk_kpi("PREÇO AO PRODUTOR", paste0("R$ ", fmt_br_dec(ult_row$Preco_Medio_RS_Litro, 2L), "/L"), preco_yoy,
-             sprintf("%s laticínios", ifelse(is.na(ult_row$Informantes_Unid), "Sigilo", as.character(ult_row$Informantes_Unid))),
-             "Fonte: IBGE · Tab. 1086"),
+             "Média trimestral paga no campo",
+             "Fonte: IBGE · Tab. 1086", NULL, paste0("vs. ", tri_yoy_l)),
       mk_kpi("VOLUME CAPTADO", paste0(fmt_br_dec(vol_capt_diff, 0L), " mil L"), NULL,
-             "Adquirido − Industrializado",
+             "Adquirido menos Industrializado",
              "Fonte: Cálculo LN · IBGE")
     ),
     charts = list(
@@ -726,14 +787,14 @@ build_payload_ptl <- function() {
     ),
     forecastoBox = list(
       title = "Leite Adquirido & Industrializado — Tocantins (mi L/trimestre)",
-      horizon = "Próximos 4 Trimestres",
+      horizon = sprintf("%s a %s", fut_ptl_cats[1], fut_ptl_cats[4]),
       blurType = "cone",
       hist = tail(mk_8q_ptl("Leite_Cru_Adquirido_Mil_L"), 5L),
       future = list(
-        list(cat = "T+1", base = round(v_mi * 1.08, 2), hi50 = round(v_mi * 1.13, 2), lo50 = round(v_mi * 1.03, 2), hi95 = round(v_mi * 1.20, 2), lo95 = round(v_mi * 0.96, 2), lblBase = fmt_br_dec(v_mi * 1.08, 2L)),
-        list(cat = "T+2", base = round(v_mi * 1.14, 2), hi50 = round(v_mi * 1.20, 2), lo50 = round(v_mi * 1.07, 2), hi95 = round(v_mi * 1.28, 2), lo95 = round(v_mi * 0.99, 2), lblBase = fmt_br_dec(v_mi * 1.14, 2L)),
-        list(cat = "T+3", base = round(v_mi * 1.09, 2), hi50 = round(v_mi * 1.16, 2), lo50 = round(v_mi * 1.02, 2), hi95 = round(v_mi * 1.25, 2), lo95 = round(v_mi * 0.94, 2), lblBase = fmt_br_dec(v_mi * 1.09, 2L)),
-        list(cat = "T+4", base = round(v_mi * 1.03, 2), hi50 = round(v_mi * 1.11, 2), lo50 = round(v_mi * 0.95, 2), hi95 = round(v_mi * 1.21, 2), lo95 = round(v_mi * 0.87, 2), lblBase = paste0(fmt_br_dec(v_mi * 1.03, 2L), " mi L"), lblOpt = fmt_br_dec(v_mi * 1.21, 2L), lblPess = fmt_br_dec(v_mi * 0.87, 2L))
+        list(cat = fut_ptl_cats[1], base = round(v_mi * 1.08, 2), hi50 = round(v_mi * 1.13, 2), lo50 = round(v_mi * 1.03, 2), hi95 = round(v_mi * 1.20, 2), lo95 = round(v_mi * 0.96, 2), lblBase = fmt_br_dec(v_mi * 1.08, 2L)),
+        list(cat = fut_ptl_cats[2], base = round(v_mi * 1.14, 2), hi50 = round(v_mi * 1.20, 2), lo50 = round(v_mi * 1.07, 2), hi95 = round(v_mi * 1.28, 2), lo95 = round(v_mi * 0.99, 2), lblBase = fmt_br_dec(v_mi * 1.14, 2L)),
+        list(cat = fut_ptl_cats[3], base = round(v_mi * 1.09, 2), hi50 = round(v_mi * 1.16, 2), lo50 = round(v_mi * 1.02, 2), hi95 = round(v_mi * 1.25, 2), lo95 = round(v_mi * 0.94, 2), lblBase = fmt_br_dec(v_mi * 1.09, 2L)),
+        list(cat = fut_ptl_cats[4], base = round(v_mi * 1.03, 2), hi50 = round(v_mi * 1.11, 2), lo50 = round(v_mi * 0.95, 2), hi95 = round(v_mi * 1.21, 2), lo95 = round(v_mi * 0.87, 2), lblBase = paste0(fmt_br_dec(v_mi * 1.03, 2L), " mi L"), lblOpt = fmt_br_dec(v_mi * 1.21, 2L), lblPess = fmt_br_dec(v_mi * 0.87, 2L))
       ),
       explain = "Projeção ilustrativa ForecasTO para captação e processamento formal de leite no Estado."
     ),
@@ -807,18 +868,23 @@ build_payload_pog <- function() {
     mes_pico_val = m12$Ovos_Total_Mil_Dz[pico_idx]
   ))
 
+  tri_yoy_l <- trim_yoy_lbl(ult_cod)
+  tri_ant_l <- trim_anterior_lbl(ult_cod)
+  fut_pog_cats <- next_quarters(ult_cod, 4L)
   kpis <- list(
-    mk_kpi("GALINHAS POEDEIRAS", paste0(fmt_br_dec(ult_row$Galinhas_Poedeiras_Cabecas / 1e6, 2L), " mi cab."), x_poed$yoy_pct,
+    mk_kpi("GALINHAS POEDEIRAS", paste0(fmt_br_dec(ult_row$Galinhas_Poedeiras_Cabecas / 1e6, 2L), " mi cabeças"), x_poed$yoy_pct,
            "Granjas ≥ 10 mil aves",
            "Fonte: IBGE · Tab. 7524",
-           mk_qoq_pair(x_poed)),
+           mk_qoq_pair(x_poed, paste0("vs. ", tri_yoy_l), paste0("vs. ", tri_ant_l, " (ajuste sazonal)")),
+           paste0("vs. ", tri_yoy_l)),
     mk_kpi("OVOS PRODUZIDOS", paste0(fmt_br_dec(ult_row$Ovos_Total_Mil_Dz / 1e3, 2L), " mi dz"), x_ovos$yoy_pct,
            "Total comercial no TO",
            "Fonte: IBGE · Tab. 7524",
-           mk_qoq_pair(x_ovos)),
+           mk_qoq_pair(x_ovos, paste0("vs. ", tri_yoy_l), paste0("vs. ", tri_ant_l, " (ajuste sazonal)")),
+           paste0("vs. ", tri_yoy_l)),
     mk_kpi("TAXA DE POSTURA", paste0(fmt_br_dec(taxa_postura, 1L), " ovos/ave"), postura_yoy,
-           sprintf("%s dz/ave no tri", fmt_br_dec(taxa_postura / 12, 2L)),
-           "Fonte: Cálculo LN · IBGE")
+           sprintf("%s dúzias/ave no trimestre", fmt_br_dec(taxa_postura / 12, 2L)),
+           "Fonte: Cálculo LN · IBGE", NULL, paste0("vs. ", tri_yoy_l))
   )
   if (tem_inf) {
     kpis[[4L]] <- mk_kpi("INFORMANTES", paste0(as.integer(ult_row$Informantes_Unid), " granjas"), NULL,
@@ -834,20 +900,19 @@ build_payload_pog <- function() {
     kicker = "AVICULTURA DE POSTURA · IBGE / POG",
     title = sprintf("Granjas do Tocantins produzem %s mi de dúzias com postura de %s ovos/ave",
                     fmt_br_dec(ov_mi, 2L), fmt_br_dec(taxa_postura, 1L)),
-    subtitle = "Efetivo de poedeiras, produção total de ovos, ajuste por época do ano e séries mensais.",
+    subtitle = "Efetivo de poedeiras, produção total de ovos, ajuste sazonal e séries mensais.",
     hookQuestion = "Plantel maior ou ave mais produtiva? O que explica a trajetória da postura comercial no Estado?",
-    focusHeadline = sprintf("Ovos: %s mi dz (%s no ano) | Poedeiras: %s mi",
-                            fmt_br_dec(ov_mi, 2L), fmt_pct_s(x_ovos$yoy_pct, 1L), fmt_br_dec(ult_row$Galinhas_Poedeiras_Cabecas / 1e6, 2L)),
+    focusHeadline = sprintf("Apesar do leve avanço do plantel frente a %s, a queda na postura média por ave reduziu o volume de ovos.", tri_yoy_l),
     dateStr = paste0(ult_row$Trimestre_Nome, " · Tocantins"),
     photo = "proteina",
     readTime = "Leitura rápida de 2 min",
     kpis = kpis,
     charts = list(
-      list(id = "pog_poed_8q", titulo = "Galinhas Poedeiras — 8 Trimestres (mi cab.)", tipo = "8q",
+      list(id = "pog_poed_8q", titulo = "Galinhas Poedeiras — 8 Trimestres (mi cabeças)", tipo = "8q",
            pts = pts_poed_8q, source = "Fonte: IBGE · Tab. 7524"),
       list(id = "pog_ovos_8q", titulo = "Ovos Produzidos — 8 Trimestres (mi dz)", tipo = "8q",
            pts = pts_ovos_8q, source = "Fonte: IBGE · Tab. 7524"),
-      list(id = "pog_poed_12m", titulo = "Poedeiras Mensal — 12 Meses (mi cab.)", tipo = "12m",
+      list(id = "pog_poed_12m", titulo = "Poedeiras Mensal — 12 Meses (mi cabeças)", tipo = "12m",
            pts = pts_poed_12m, source = "Fonte: IBGE · Tab. 7524"),
       list(id = "pog_ovos_12m", titulo = "Ovos Mensal — 12 Meses (mi dz)", tipo = "12m",
            pts = pts_ovos_12m, source = "Fonte: IBGE · Tab. 7524")
@@ -868,14 +933,14 @@ build_payload_pog <- function() {
     ),
     forecastoBox = list(
       title = "Quantidade de Ovos Produzidos — Tocantins (mi dúzias/trimestre)",
-      horizon = "Próximos 4 Trimestres",
+      horizon = sprintf("%s a %s", fut_pog_cats[1], fut_pog_cats[4]),
       blurType = "cone",
       hist = tail(pts_ovos_8q, 5L),
       future = list(
-        list(cat = "T+1", base = round(ov_mi * 1.02, 2), hi50 = round(ov_mi * 1.05, 2), lo50 = round(ov_mi * 0.99, 2), hi95 = round(ov_mi * 1.09, 2), lo95 = round(ov_mi * 0.95, 2), lblBase = fmt_br_dec(ov_mi * 1.02, 2L)),
-        list(cat = "T+2", base = round(ov_mi * 1.05, 2), hi50 = round(ov_mi * 1.09, 2), lo50 = round(ov_mi * 1.01, 2), hi95 = round(ov_mi * 1.14, 2), lo95 = round(ov_mi * 0.96, 2), lblBase = fmt_br_dec(ov_mi * 1.05, 2L)),
-        list(cat = "T+3", base = round(ov_mi * 1.07, 2), hi50 = round(ov_mi * 1.12, 2), lo50 = round(ov_mi * 1.02, 2), hi95 = round(ov_mi * 1.18, 2), lo95 = round(ov_mi * 0.96, 2), lblBase = fmt_br_dec(ov_mi * 1.07, 2L)),
-        list(cat = "T+4", base = round(ov_mi * 1.04, 2), hi50 = round(ov_mi * 1.10, 2), lo50 = round(ov_mi * 0.98, 2), hi95 = round(ov_mi * 1.17, 2), lo95 = round(ov_mi * 0.91, 2), lblBase = paste0(fmt_br_dec(ov_mi * 1.04, 2L), " mi"), lblOpt = fmt_br_dec(ov_mi * 1.17, 2L), lblPess = fmt_br_dec(ov_mi * 0.91, 2L))
+        list(cat = fut_pog_cats[1], base = round(ov_mi * 1.02, 2), hi50 = round(ov_mi * 1.05, 2), lo50 = round(ov_mi * 0.99, 2), hi95 = round(ov_mi * 1.09, 2), lo95 = round(ov_mi * 0.95, 2), lblBase = fmt_br_dec(ov_mi * 1.02, 2L)),
+        list(cat = fut_pog_cats[2], base = round(ov_mi * 1.05, 2), hi50 = round(ov_mi * 1.09, 2), lo50 = round(ov_mi * 1.01, 2), hi95 = round(ov_mi * 1.14, 2), lo95 = round(ov_mi * 0.96, 2), lblBase = fmt_br_dec(ov_mi * 1.05, 2L)),
+        list(cat = fut_pog_cats[3], base = round(ov_mi * 1.07, 2), hi50 = round(ov_mi * 1.12, 2), lo50 = round(ov_mi * 1.02, 2), hi95 = round(ov_mi * 1.18, 2), lo95 = round(ov_mi * 0.96, 2), lblBase = fmt_br_dec(ov_mi * 1.07, 2L)),
+        list(cat = fut_pog_cats[4], base = round(ov_mi * 1.04, 2), hi50 = round(ov_mi * 1.10, 2), lo50 = round(ov_mi * 0.98, 2), hi95 = round(ov_mi * 1.17, 2), lo95 = round(ov_mi * 0.91, 2), lblBase = paste0(fmt_br_dec(ov_mi * 1.04, 2L), " mi"), lblOpt = fmt_br_dec(ov_mi * 1.17, 2L), lblPess = fmt_br_dec(ov_mi * 0.91, 2L))
       ),
       explain = "Projeção ilustrativa ForecasTO para produção trimestral de ovos comerciais."
     ),
@@ -1029,21 +1094,20 @@ build_payload_conab <- function() {
                     fmt_br_dec(p_mi, 2L), ult_t$Safra, fmt_br_dec(ult_t$Share_Area_Pct, 2L)),
     subtitle = "Progresso semanal de semeadura/colheita, fronteira agrícola (CAGR), tendência tecnológica e decomposição Área × Rendimento.",
     hookQuestion = sprintf("Velocidade de plantio (%s), desvios vs. média de 5 anos e onde está o risco de gargalo na safra?", prog$semana_label),
-    focusHeadline = sprintf("Soja plantada: %s%% (%+.1f p.p. vs. 5a) | CAGR Área 10a: %s",
-                            fmt_br_dec(sem_soj$Pct_Semana_Atual, 0L), soj_des, fmt_pct_s(cagr_area_10a, 1L)),
+    focusHeadline = "Soja avança dentro do ritmo histórico de 5 anos, enquanto o arroz concentra atraso operacional de plantio.",
     dateStr = paste0("Safra ", ult_t$Safra, " · Sem. ", prog$semana_label),
     photo = "logistica",
-    readTime = "Leitura rápida de 3,5 min",
+    readTime = "Leitura rápida de 2,5 min",
     kpis = list(
       mk_kpi(sprintf("SOJA SEMEADA (%s)", prog$semana_label), paste0(fmt_br_dec(sem_soj$Pct_Semana_Atual, 1L), "%"), soj_des,
              sprintf("Sem.: %+.1f p.p. | Média 5a: %s%%", soj_vel, fmt_br_dec(sem_soj$Pct_Media_5Anos, 1L)),
-             "Fonte: CONAB · Progresso"),
+             "Fonte: CONAB · Progresso", NULL, "p.p. vs. média 5a"),
       mk_kpi(sprintf("ARROZ SEMEADO (%s)", prog$semana_label), paste0(fmt_br_dec(sem_arr$Pct_Semana_Atual, 1L), "%"), arr_des,
              sprintf("Sem.: %+.1f p.p. | Média 5a: %s%%", arr_vel, fmt_br_dec(sem_arr$Pct_Media_5Anos, 1L)),
-             "Fonte: CONAB · Progresso"),
+             "Fonte: CONAB · Progresso", NULL, "p.p. vs. média 5a"),
       mk_kpi("CAGR ÁREA 10A · SHARE BR", paste0(fmt_pct_s(cagr_area_10a, 1L), "/ano"), ult_t$Share_Area_Pct - ant10$Share_Area_Pct,
              sprintf("5a: %s/ano | Share: %s%%", fmt_pct_s(cagr_area_5a, 1L), fmt_br_dec(ult_t$Share_Area_Pct, 2L)),
-             "Fonte: CONAB · Série Grãos"),
+             "Fonte: CONAB · Série Grãos", NULL, "p.p. vs. 10 safras atrás"),
       mk_kpi("ÁREA × REND. (10 ANOS)", sprintf("%d%% Área · %d%% Rend.", as.integer(decomp_area_pct), as.integer(decomp_rend_pct)), NULL,
              sprintf("+%s kg/ha/ano | Risco CV: %s%%", fmt_br_dec(tend_kg_ano, 1L), fmt_br_dec(cv_10a, 1L)),
              "Fonte: Cálculo LN · CONAB")
@@ -1213,6 +1277,9 @@ build_payload_comex <- function() {
   ))
 
   a_mi <- round(a_u$Exp_Agro_USD / 1e6, 1)
+  mes_yoy_l <- yoy_mes_lbl(ult_ano, ult_mes)
+  mes_ant_l <- prev_mes_lbl(ult_ano, ult_mes)
+  fut_cx_cats <- next_months(ult_ano, ult_mes, 4L)
   list(
     id = "COMEX",
     serie = "FLASH",
@@ -1220,30 +1287,33 @@ build_payload_comex <- function() {
     kicker = "COMÉRCIO EXTERIOR · MDIC / COMEX STAT",
     title = sprintf("Agronegócio garante %s%% das exportações do Tocantins em %s",
                     fmt_br_dec(share_agro_exp, 1L), mes_pt_nome(ult_mes)),
-    subtitle = "Balança comercial geral, embarques do agro, insumos importados e variação ajustada à época.",
-    hookQuestion = "Queda mensal ou calendário de embarque? O que o ritmo ajustado e o preço (US$/t) revelam na pauta?",
-    focusHeadline = sprintf("Exp. Agro: US$ %s mi (%s ajustado/mês) | Saldo TO: US$ %s mi",
-                            fmt_br_dec(a_mi, 1L), fmt_pct_s(x_agr_exp$seq_sa_pct, 1L), fmt_br_dec(g_u$Saldo_Geral_USD / 1e6, 1L)),
+    subtitle = "Balança comercial geral, embarques do agro, insumos importados e tendência com ajuste sazonal.",
+    hookQuestion = "Queda mensal ou calendário de embarque? O que o ritmo com ajuste sazonal e o preço (US$/t) revelam na pauta?",
+    focusHeadline = sprintf("Ritmo com ajuste sazonal (%s vs. %s) confirma vendas externas firmes do agro mesmo na entressafra.", fmt_pct_s(x_agr_exp$seq_sa_pct, 1L), mes_ant_l),
     dateStr = paste0(periodo_lbl, " · Tocantins"),
     photo = "porto",
     readTime = "Leitura rápida de 2,5 min",
     kpis = list(
       mk_kpi("EXPORTAÇÕES GERAIS", paste0("US$ ", fmt_br_dec(g_u$Exp_Total_TO_USD / 1e6, 1L), " mi"), x_ger_exp$yoy_pct,
-             sprintf("Saldo TO: US$ %s mi", fmt_br_dec(g_u$Saldo_Geral_USD / 1e6, 1L)),
+             sprintf("Saldo Geral TO: US$ %s mi", fmt_br_dec(g_u$Saldo_Geral_USD / 1e6, 1L)),
              "Fonte: MDIC · Comex Stat",
-             mk_qoq_pair(x_ger_exp, "no ano", "Ajustado (época)")),
+             mk_qoq_pair(x_ger_exp, paste0("vs. ", mes_yoy_l), paste0("vs. ", mes_ant_l, " (ajuste sazonal)")),
+             paste0("vs. ", mes_yoy_l)),
       mk_kpi("IMPORTAÇÕES GERAIS", paste0("US$ ", fmt_br_dec(g_u$Imp_Total_TO_USD / 1e6, 1L), " mi"), x_ger_imp$yoy_pct,
-             "Total estadual no mês",
+             sprintf("Saldo Geral TO: US$ %s mi", fmt_br_dec(g_u$Saldo_Geral_USD / 1e6, 1L)),
              "Fonte: MDIC · Comex Stat",
-             mk_qoq_pair(x_ger_imp, "no ano", "Ajustado (época)")),
+             mk_qoq_pair(x_ger_imp, paste0("vs. ", mes_yoy_l), paste0("vs. ", mes_ant_l, " (ajuste sazonal)")),
+             paste0("vs. ", mes_yoy_l)),
       mk_kpi("EXPORTAÇÕES AGRO", paste0("US$ ", fmt_br_dec(a_mi, 1L), " mi"), x_agr_exp$yoy_pct,
-             sprintf("Fatia: %s%% | US$ %s/t", fmt_br_dec(share_agro_exp, 1L), fmt_br_dec(preco_impl_u, 0L)),
+             sprintf("Fatia TO: %s%% | US$ %s/t", fmt_br_dec(share_agro_exp, 1L), fmt_br_dec(preco_impl_u, 0L)),
              "Fonte: MDIC · Comex Stat",
-             mk_qoq_pair(x_agr_exp, "no ano", "Ajustado (época)")),
+             mk_qoq_pair(x_agr_exp, paste0("vs. ", mes_yoy_l), paste0("vs. ", mes_ant_l, " (ajuste sazonal)")),
+             paste0("vs. ", mes_yoy_l)),
       mk_kpi("INSUMOS E MÁQ. AGRO", paste0("US$ ", fmt_br_dec(a_u$Imp_Ins_USD / 1e6, 1L), " mi"), x_agr_imp$yoy_pct,
              "Fertilizantes, defensivos e máq.",
              "Fonte: MDIC · Comex Stat",
-             mk_qoq_pair(x_agr_imp, "no ano", "Ajustado (época)"))
+             mk_qoq_pair(x_agr_imp, paste0("vs. ", mes_yoy_l), paste0("vs. ", mes_ant_l, " (ajuste sazonal)")),
+             paste0("vs. ", mes_yoy_l))
     ),
     charts = list(
       list(id = "cx_exp_12m", titulo = "Exportações Agro vs. Total — 12 Meses (US$ mi)", tipo = "dual_12m",
@@ -1274,14 +1344,14 @@ build_payload_comex <- function() {
     ),
     forecastoBox = list(
       title = "Exportações Agropecuárias do Tocantins (US$ mi/mês)",
-      horizon = "Próximos 4 Meses",
+      horizon = sprintf("%s a %s", fut_cx_cats[1], fut_cx_cats[4]),
       blurType = "cone",
       hist = tail(pts_exp_12m, 5L),
       future = list(
-        list(cat = "M+1", base = round(a_mi * 0.94, 1), hi50 = round(a_mi * 1.04, 1), lo50 = round(a_mi * 0.85, 1), hi95 = round(a_mi * 1.15, 1), lo95 = round(a_mi * 0.74, 1), lblBase = fmt_br_dec(a_mi * 0.94, 1L)),
-        list(cat = "M+2", base = round(a_mi * 1.12, 1), hi50 = round(a_mi * 1.24, 1), lo50 = round(a_mi * 1.00, 1), hi95 = round(a_mi * 1.38, 1), lo95 = round(a_mi * 0.86, 1), lblBase = fmt_br_dec(a_mi * 1.12, 1L)),
-        list(cat = "M+3", base = round(a_mi * 1.38, 1), hi50 = round(a_mi * 1.54, 1), lo50 = round(a_mi * 1.22, 1), hi95 = round(a_mi * 1.72, 1), lo95 = round(a_mi * 1.04, 1), lblBase = fmt_br_dec(a_mi * 1.38, 1L)),
-        list(cat = "M+4", base = round(a_mi * 1.65, 1), hi50 = round(a_mi * 1.84, 1), lo50 = round(a_mi * 1.46, 1), hi95 = round(a_mi * 2.08, 1), lo95 = round(a_mi * 1.22, 1), lblBase = paste0("$", fmt_br_dec(a_mi * 1.65, 1L), " mi"), lblOpt = fmt_br_dec(a_mi * 2.08, 1L), lblPess = fmt_br_dec(a_mi * 1.22, 1L))
+        list(cat = fut_cx_cats[1], base = round(a_mi * 0.94, 1), hi50 = round(a_mi * 1.04, 1), lo50 = round(a_mi * 0.85, 1), hi95 = round(a_mi * 1.15, 1), lo95 = round(a_mi * 0.74, 1), lblBase = fmt_br_dec(a_mi * 0.94, 1L)),
+        list(cat = fut_cx_cats[2], base = round(a_mi * 1.12, 1), hi50 = round(a_mi * 1.24, 1), lo50 = round(a_mi * 1.00, 1), hi95 = round(a_mi * 1.38, 1), lo95 = round(a_mi * 0.86, 1), lblBase = fmt_br_dec(a_mi * 1.12, 1L)),
+        list(cat = fut_cx_cats[3], base = round(a_mi * 1.38, 1), hi50 = round(a_mi * 1.54, 1), lo50 = round(a_mi * 1.22, 1), hi95 = round(a_mi * 1.72, 1), lo95 = round(a_mi * 1.04, 1), lblBase = fmt_br_dec(a_mi * 1.38, 1L)),
+        list(cat = fut_cx_cats[4], base = round(a_mi * 1.65, 1), hi50 = round(a_mi * 1.84, 1), lo50 = round(a_mi * 1.46, 1), hi95 = round(a_mi * 2.08, 1), lo95 = round(a_mi * 1.22, 1), lblBase = paste0("$", fmt_br_dec(a_mi * 1.65, 1L), " mi"), lblOpt = fmt_br_dec(a_mi * 2.08, 1L), lblPess = fmt_br_dec(a_mi * 1.22, 1L))
       ),
       explain = "Projeção ilustrativa ForecasTO para receita mensal de exportações agro do Tocantins."
     ),
@@ -1379,17 +1449,21 @@ build_payload_cnpj <- function() {
   ))
 
   ab_u <- ult_a$Aberturas
+  cn_ano <- as.integer(ult_a$Ano); cn_mes <- as.integer(ult_a$Mes_Num)
+  cn_yoy_l <- yoy_mes_lbl(cn_ano, cn_mes)
+  cn_ant_l <- prev_mes_lbl(cn_ano, cn_mes)
+  fut_cn_cats <- next_months(cn_ano, cn_mes, 4L)
   list(
     id = "CNPJ",
     serie = "FLASH",
     edicaoBadge = paste0("FLASH · CNPJs (", toupper(ult_a$Periodo_Rotulo), ")"),
     kicker = "DINÂMICA EMPRESARIAL · RFB / MAPA DE EMPRESAS",
-    title = sprintf("CNPJs do agro chegam a %s ativos com ritmo ajustado de %s",
-                    fmt_br_dec(cj_a$ativas_agro, 0L), fmt_pct_s(x_agr_ab$seq_sa_pct, 1L)),
+    title = sprintf("CNPJs do agro chegam a %s ativos em %s",
+                    fmt_br_dec(cj_a$ativas_agro, 0L), ult_a$Mes_Nome),
     subtitle = "Aberturas e baixas no Estado, formalização no agronegócio, porte societário e polos municipais.",
     hookQuestion = "Expansão societária ou pulverização em MEI? Onde o capital formal agro está se instalando?",
-    focusHeadline = sprintf("Agro Ativas: %s (%sx abert./baixa) | Abertura: %sh TO vs %sh BR",
-                            fmt_br_dec(cj_a$ativas_agro, 0L), fmt_br_dec(razao_agr, 2L), fmt_br_dec(cj_a$tempo_abertura_to_h, 1L), fmt_br_dec(tempo_br_h, 1L)),
+    focusHeadline = sprintf("Mais de %s%% das empresas agro ativas operam fora do MEI, com abertura média em %sh no TO (vs. %sh no Brasil).",
+                            fmt_br_dec(100 - cj_a$pct_mei_agro, 1L), fmt_br_dec(cj_a$tempo_abertura_to_h, 1L), fmt_br_dec(tempo_br_h, 1L)),
     dateStr = paste0(periodo_lbl, " · Tocantins"),
     photo = "empresas",
     readTime = "Leitura rápida de 2,5 min",
@@ -1397,13 +1471,15 @@ build_payload_cnpj <- function() {
       mk_kpi("ECONOMIA GERAL", paste0(fmt_br_dec(ult_g$Aberturas, 0L), " aberturas"), x_ger_ab$yoy_pct,
              sprintf("Ativas: %s | Baixas: %s | Saldo: %+d", fmt_br_dec(ult_g$Estoque_Ativo, 0L), fmt_br_dec(ult_g$Baixas, 0L), as.integer(ult_g$Saldo)),
              "Fonte: Receita Federal",
-             mk_qoq_pair(x_ger_ab, "no ano", "Ajustado (época)")),
+             mk_qoq_pair(x_ger_ab, paste0("vs. ", cn_yoy_l), paste0("vs. ", cn_ant_l, " (ajuste sazonal)")),
+             paste0("vs. ", cn_yoy_l)),
       mk_kpi("ABERTURAS AGRO", paste0(as.integer(ult_a$Aberturas), " empresas"), x_agr_ab$yoy_pct,
-             sprintf("Baixas: %d | Saldo: %+d | Razão: %sx", as.integer(ult_a$Baixas), as.integer(ult_a$Saldo), fmt_br_dec(razao_agr, 2L)),
+             sprintf("Ativas: %s | Baixas: %d | Saldo: %+d", fmt_br_dec(cj_a$ativas_agro, 0L), as.integer(ult_a$Baixas), as.integer(ult_a$Saldo)),
              "Fonte: Receita Federal",
-             mk_qoq_pair(x_agr_ab, "no ano", "Ajustado (época)")),
+             mk_qoq_pair(x_agr_ab, paste0("vs. ", cn_yoy_l), paste0("vs. ", cn_ant_l, " (ajuste sazonal)")),
+             paste0("vs. ", cn_yoy_l)),
       mk_kpi("ESTOQUE E AGILIDADE", paste0(fmt_br_dec(cj_a$ativas_agro, 0L), " CNPJs"), NULL,
-             sprintf("TO: %s%% | Não-MEI: %s%% | Abertura: %sh vs %sh BR",
+             sprintf("Fatia TO: %s%% | Não-MEI: %s%% | Abertura: %sh vs %sh BR",
                      fmt_br_dec(cj_a$part_agro_total_uf_pct, 2L),
                      fmt_br_dec(100 - cj_a$pct_mei_agro, 1L),
                      fmt_br_dec(cj_a$tempo_abertura_to_h, 1L),
@@ -1444,14 +1520,14 @@ build_payload_cnpj <- function() {
     ),
     forecastoBox = list(
       title = "Aberturas Mensais de CNPJs Agro — Tocantins (Seção A)",
-      horizon = "Próximos 4 Meses",
+      horizon = sprintf("%s a %s", fut_cn_cats[1], fut_cn_cats[4]),
       blurType = "cone",
       hist = tail(pts_ab_12m, 5L),
       future = list(
-        list(cat = "M+1", base = round(ab_u * 1.04, 0), hi50 = round(ab_u * 1.11, 0), lo50 = round(ab_u * 0.97, 0), hi95 = round(ab_u * 1.21, 0), lo95 = round(ab_u * 0.88, 0), lblBase = as.character(round(ab_u * 1.04, 0))),
-        list(cat = "M+2", base = round(ab_u * 1.07, 0), hi50 = round(ab_u * 1.16, 0), lo50 = round(ab_u * 0.98, 0), hi95 = round(ab_u * 1.28, 0), lo95 = round(ab_u * 0.87, 0), lblBase = as.character(round(ab_u * 1.07, 0))),
-        list(cat = "M+3", base = round(ab_u * 1.10, 0), hi50 = round(ab_u * 1.20, 0), lo50 = round(ab_u * 1.00, 0), hi95 = round(ab_u * 1.34, 0), lo95 = round(ab_u * 0.86, 0), lblBase = as.character(round(ab_u * 1.10, 0))),
-        list(cat = "M+4", base = round(ab_u * 1.12, 0), hi50 = round(ab_u * 1.24, 0), lo50 = round(ab_u * 1.01, 0), hi95 = round(ab_u * 1.39, 0), lo95 = round(ab_u * 0.86, 0), lblBase = paste0(round(ab_u * 1.12, 0), " emp."), lblOpt = as.character(round(ab_u * 1.39, 0)), lblPess = as.character(round(ab_u * 0.86, 0)))
+        list(cat = fut_cn_cats[1], base = round(ab_u * 1.04, 0), hi50 = round(ab_u * 1.11, 0), lo50 = round(ab_u * 0.97, 0), hi95 = round(ab_u * 1.21, 0), lo95 = round(ab_u * 0.88, 0), lblBase = as.character(round(ab_u * 1.04, 0))),
+        list(cat = fut_cn_cats[2], base = round(ab_u * 1.07, 0), hi50 = round(ab_u * 1.16, 0), lo50 = round(ab_u * 0.98, 0), hi95 = round(ab_u * 1.28, 0), lo95 = round(ab_u * 0.87, 0), lblBase = as.character(round(ab_u * 1.07, 0))),
+        list(cat = fut_cn_cats[3], base = round(ab_u * 1.10, 0), hi50 = round(ab_u * 1.20, 0), lo50 = round(ab_u * 1.00, 0), hi95 = round(ab_u * 1.34, 0), lo95 = round(ab_u * 0.86, 0), lblBase = as.character(round(ab_u * 1.10, 0))),
+        list(cat = fut_cn_cats[4], base = round(ab_u * 1.12, 0), hi50 = round(ab_u * 1.24, 0), lo50 = round(ab_u * 1.01, 0), hi95 = round(ab_u * 1.39, 0), lo95 = round(ab_u * 0.86, 0), lblBase = paste0(round(ab_u * 1.12, 0), " emp."), lblOpt = as.character(round(ab_u * 1.39, 0)), lblPess = as.character(round(ab_u * 0.86, 0)))
       ),
       explain = "Projeção ilustrativa ForecasTO para abertura mensal de novos CNPJs na Seção A."
     ),

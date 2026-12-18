@@ -619,6 +619,7 @@
 
 /* Caixa ForecasTO (Previsão Estatística Borrada no Free / Fan Chart Nítido no Full) */
 .lnb-forecasto-box {
+  flex: 0 0 auto;
   background: #0d2234;
   color: #ffffff;
   border: 1px solid rgba(34, 211, 238, 0.32);
@@ -1225,21 +1226,24 @@
 }
 .lne-kpi-num-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 2px 8px;
   margin: 2px 0;
 }
 .lne-kpi-num {
   font-family: var(--lnb-serif);
-  font-size: 20px;
+  font-size: 16.5px;
   font-weight: 700;
   color: #0f2537;
   line-height: 1.08;
+  white-space: nowrap;
 }
 .lne-kpi-delta {
-  font-size: 9.5px;
+  font-size: 8.8px;
   font-weight: 700;
+  white-space: nowrap;
 }
 .lne-kpi-delta.up { color: #1b6b40; }
 .lne-kpi-delta.down { color: #b42b20; }
@@ -1386,6 +1390,16 @@
 .lne-table th.num, .lne-table td.num { text-align: right; }
 .lne-table tr.grp-total td { font-weight: 700; color: #0f2537; background: transparent; border-bottom: 1px solid #cbd5e1; }
 .lne-table tr.grp-sub td:first-child { padding-left: 12px; color: #475569; }
+.lne-table tr.grp-subhead td {
+  font-weight: 700;
+  font-size: 7.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0f2537;
+  background: #f3efe6;
+  padding: 3px 5px;
+  border-bottom: 1px solid #cbd5e1;
+}
 
 /* Comentário do Analista Editorial (coluna de opinião elegante) */
 .lne-analyst-block {

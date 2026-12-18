@@ -211,7 +211,7 @@
   // Metade HISTÓRICA para o módulo ForecasTO (usada quando modo = FREE, sem futuros no DOM!)
   function svgForecastoHistOnly(histPts, heightPx) {
     const w = 225, h = heightPx || 132;
-    const padL = 14, padR = 14, padT = 22, padB = 22;
+    const padL = 16, padR = 16, padT = 22, padB = 22;
     const vals = histPts.map(p => p.val);
     const minV = Math.min.apply(null, vals) * 0.88;
     const maxV = Math.max.apply(null, vals) * 1.15;
@@ -224,12 +224,11 @@
     const lineD = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
     const areaD = `${lineD} L${coords[coords.length - 1].x.toFixed(1)} ${h - padB} L${coords[0].x.toFixed(1)} ${h - padB} Z`;
     const last = coords[coords.length - 1];
+    const xFontSz = coords.length > 6 ? "6.2" : "7.0";
     let dots = "";
-    coords.forEach((c, i) => {
+    coords.forEach((c) => {
       dots += `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="2.8" fill="#22d3ee"/>`;
-      if (i === 0 || i === coords.length - 1) {
-        dots += `<text x="${c.x.toFixed(1)}" y="${h - 4}" text-anchor="middle" fill="#94a3b8" font-size="8.8" font-weight="700">${esc(c.cat)}</text>`;
-      }
+      dots += `<text x="${c.x.toFixed(1)}" y="${h - 4}" text-anchor="middle" fill="#94a3b8" font-size="${xFontSz}" font-weight="700">${esc(c.cat)}</text>`;
     });
     return `
       <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" style="display:block;">
@@ -238,7 +237,7 @@
         <path d="${lineD}" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
         ${dots}
         <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="4.5" fill="#e5b34c"/>
-        <text x="${(last.x - 4).toFixed(1)}" y="${(last.y - 8).toFixed(1)}" text-anchor="end" fill="#e5b34c" font-size="9.5" font-weight="800">${esc(last.lbl)}</text>
+        <text x="${(last.x - 4).toFixed(1)}" y="${Math.max(20, last.y - 10).toFixed(1)}" text-anchor="end" fill="#e5b34c" font-size="9.2" font-weight="800">${esc(last.lbl)}</text>
       </svg>`;
   }
 
@@ -292,16 +291,13 @@
     const gridCol = lightBg ? "#e2e8f0" : "rgba(255,255,255,0.10)";
     const histCol = lightBg ? "#0f2537" : "#f8fafc";
 
+    const xFanFontSz = (hCoords.length + fCoords.length) > 10 ? "7.0" : "7.6";
     let xLabels = "";
-    hCoords.forEach((c, i) => {
-      if (i === 0 || i === hCoords.length - 1) {
-        xLabels += `<text x="${c.x.toFixed(1)}" y="${h - 5}" text-anchor="middle" fill="${textCol}" font-size="8.5" font-weight="700">${esc(c.cat)}</text>`;
-      }
+    hCoords.forEach((c) => {
+      xLabels += `<text x="${c.x.toFixed(1)}" y="${h - 5}" text-anchor="middle" fill="${textCol}" font-size="${xFanFontSz}" font-weight="700">${esc(c.cat)}</text>`;
     });
-    fCoords.forEach((c, i) => {
-      if (i === fCoords.length - 1 || i === Math.floor(fCoords.length / 2)) {
-        xLabels += `<text x="${c.x.toFixed(1)}" y="${h - 5}" text-anchor="middle" fill="${lightBg ? "#0e7490" : "#22d3ee"}" font-size="8.5" font-weight="800">${esc(c.cat)}</text>`;
-      }
+    fCoords.forEach((c) => {
+      xLabels += `<text x="${c.x.toFixed(1)}" y="${h - 5}" text-anchor="middle" fill="${lightBg ? "#0e7490" : "#22d3ee"}" font-size="${xFanFontSz}" font-weight="800">${esc(c.cat)}</text>`;
     });
 
     return `
@@ -2036,6 +2032,9 @@
     const cols = tbl.cols || [];
     const thead = `<tr>${cols.map((c, idx) => `<th class="${idx > 0 ? "num" : ""}">${esc(c)}</th>`).join("")}</tr>`;
     const tbody = tbl.rows.map(r => {
+      if (r.grupo === "subhead") {
+        return `<tr class="grp-subhead"><td colspan="${cols.length}">${esc(r.titulo)}</td></tr>`;
+      }
       const grp = r.grupo ? `grp-${r.grupo}` : "";
       const vals = Object.keys(r).filter(k => k !== "grupo").map(k => r[k]).filter(v => v !== null && v !== undefined);
       return `<tr class="${esc(grp)}">${vals.map((v, idx) => `<td class="${idx > 0 ? "num" : ""}">${esc(v)}</td>`).join("")}</tr>`;
@@ -2183,10 +2182,10 @@
     const kpis = (payload.kpis || []).slice(0, 3);
     const imgUrl = photoUrl(payload.photo || "soja", opts);
     const coverKpisHtml = kpis.map((k, idx) => `
-      <div style="padding:8px 10px;${idx > 0 ? "border-left:1px solid #d9d3c7;" : ""}">
-        <div style="font-size:7.8px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#64748b;">${esc(k.label.split("·")[0].trim())}</div>
-        <div style="font-family:var(--lnb-serif);font-size:18px;font-weight:700;color:#0f2537;margin-top:2px;">${esc(k.val)}</div>
-        ${k.delta ? `<div style="font-size:8.5px;font-weight:600;color:${k.deltaDir === "down" ? "#b42b20" : "#1b6b40"};margin-top:1px;">${esc(k.delta)}</div>` : ""}
+      <div style="padding:8px 9px;${idx > 0 ? "border-left:1px solid #d9d3c7;" : ""}">
+        <div style="font-size:7.6px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">${esc(k.label.split("·")[0].trim())}</div>
+        <div style="font-family:var(--lnb-serif);font-size:15.5px;font-weight:700;color:#0f2537;margin-top:2px;line-height:1.1;">${esc(k.val)}</div>
+        ${k.delta ? `<div style="font-size:8px;font-weight:600;color:${k.deltaDir === "down" ? "#b42b20" : "#1b6b40"};margin-top:2px;">${esc(k.delta)}${k.deltaRef ? " " + esc(k.deltaRef) : ""}</div>` : ""}
       </div>`).join("");
     const gridCols = Math.max(1, kpis.length);
 
@@ -2204,7 +2203,7 @@
           <div style="flex:1 1 auto;min-height:200px;position:relative;overflow:hidden;border-radius:4px;border:1px solid #d9d3c7;">
             <img src="${esc(imgUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
             <div style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(9,25,38,0.86));padding:18px 14px 12px;color:#fff;">
-              <span style="font-size:7.8px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#e5b34c;">SÍNTESE DO PERÍODO</span>
+              <span style="font-size:7.8px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#e5b34c;">TESE CENTRAL</span>
               <div style="font-family:var(--lnb-serif);font-size:15px;font-weight:600;line-height:1.28;margin-top:3px;">${esc(payload.focusHeadline)}</div>
             </div>
           </div>
@@ -2236,7 +2235,7 @@
         <div class="lne-body-wrap" style="flex:0 0 auto;padding-top:16px;gap:12px;">
           <p class="lne-prose" style="font-size:12px;color:#1e293b;">${esc(payload.subtitle)}</p>
           <div style="padding:10px 12px;border-left:3px solid #c8942b;background:#f2eee4;">
-            <span class="lne-kicker">LEITURA CENTRAL</span>
+            <span class="lne-kicker">TESE CENTRAL</span>
             <div style="font-family:var(--lnb-serif);font-size:14.2px;font-weight:600;color:#0f2537;margin-top:2px;">${esc(payload.focusHeadline)}</div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(${gridCols},1fr);border-top:1.5px solid #0f2537;border-bottom:1px solid #d9d3c7;background:#fff;">
@@ -2244,7 +2243,7 @@
           </div>
           <div style="display:flex;justify-content:space-between;font-size:9px;color:#64748b;">
             <span>${esc(payload.dateStr)}</span>
-            <span>Inclui ajuste de época · ${totalPages} págs.</span>
+            <span>Inclui ajuste sazonal · ${totalPages} págs.</span>
           </div>
         </div>
         ${renderLneFooter("FLASH · " + meta.id, 1, totalPages, false)}
@@ -2256,7 +2255,7 @@
       const ptlHighlights = (payload.kpis || []).slice(0, 3).map((k, idx) => `
         <div style="padding:6px 0;border-bottom:1px solid #eae6dc;">
           <div style="font-size:7.6px;font-weight:700;text-transform:uppercase;color:#64748b;">0${idx + 1} · ${esc(k.label.split("·")[0].trim())}</div>
-          <div style="font-family:var(--lnb-serif);font-size:13.5px;font-weight:700;color:#0f2537;">${esc(k.val)} <span style="font-family:var(--lnb-sans);font-size:8.5px;font-weight:600;color:${k.deltaDir === "down" ? "#b42b20" : "#1b6b40"};">${esc(k.delta || "")}</span></div>
+          <div style="font-family:var(--lnb-serif);font-size:13.5px;font-weight:700;color:#0f2537;">${esc(k.val)} <span style="font-family:var(--lnb-sans);font-size:8.2px;font-weight:600;color:${k.deltaDir === "down" ? "#b42b20" : "#1b6b40"};">${esc(k.delta || "")}${k.deltaRef ? " " + esc(k.deltaRef) : ""}</span></div>
         </div>`).join("");
       return `
       <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
@@ -2283,7 +2282,7 @@
             </div>
           </div>
           <div style="border-left:3px solid #0b3948;padding:8px 12px;background:#faf8f4;">
-            <span class="lne-kicker" style="color:#0b3948;">SÍNTESE LÁCTEA</span>
+            <span class="lne-kicker" style="color:#0b3948;">TESE CENTRAL</span>
             <div style="font-family:var(--lnb-serif);font-size:13.5px;font-weight:600;color:#0f2537;margin-top:2px;">${esc(payload.focusHeadline)}</div>
           </div>
           <div style="display:flex;justify-content:space-between;font-size:9px;color:#64748b;">
@@ -2381,7 +2380,7 @@
             </div>
           </div>
           <div style="display:flex;justify-content:space-between;font-size:9px;color:#64748b;">
-            <span>${esc(payload.dateStr)} · Série mensal ajustada à época</span>
+            <span>${esc(payload.dateStr)} · Série mensal com ajuste sazonal</span>
             <span>${totalPages} págs.</span>
           </div>
         </div>
@@ -2422,16 +2421,22 @@
 
   function renderLneKpiCell(k, fullSpan) {
     const deltaHtml = k.delta
-      ? `<span class="lne-kpi-delta ${esc(k.deltaDir || "neutral")}">${esc(k.delta)}</span>`
+      ? `<span class="lne-kpi-delta ${esc(k.deltaDir || "neutral")}">${esc(k.delta)}${k.deltaRef ? `<small style="font-weight:500;color:#64748b;"> ${esc(k.deltaRef)}</small>` : ""}</span>`
       : "";
     let qoqHtml = "";
     if (k.qoqPair) {
       const qp = k.qoqPair;
       const saColor = qp.saDir === "up" ? "#1b6b40" : (qp.saDir === "down" ? "#b42b20" : "#64748b");
       qoqHtml = `
-        <div class="lne-qoq-line">
-          <span><strong style="color:#0f2537;">Ajustada (época):</strong> <strong style="color:${saColor};">${esc(qp.saVal)}</strong></span>
-          <span style="font-size:7.6px;color:#64748b;">Bruta: ${esc(qp.rawVal)}</span>
+        <div class="lne-qoq-line" style="flex-direction:column;align-items:stretch;gap:2px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;">
+            <span style="font-size:8.2px;color:#334155;">${esc(qp.saLbl)}:</span>
+            <strong style="color:${qp.saOk ? saColor : "#64748b"};font-size:8.8px;">${esc(qp.saVal)}</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:7.6px;color:#64748b;">
+            <span>Sem ajuste sazonal (auxiliar):</span>
+            <span>${esc(qp.rawVal)}</span>
+          </div>
         </div>`;
     }
     return `
@@ -2475,6 +2480,9 @@
     const cols = tbl.cols || [];
     const thead = `<tr>${cols.map((c, idx) => `<th class="${idx > 0 ? "num" : ""}">${esc(c)}</th>`).join("")}</tr>`;
     const tbody = tbl.rows.map(r => {
+      if (r.grupo === "subhead") {
+        return `<tr class="grp-subhead"><td colspan="${cols.length}">${esc(r.titulo)}</td></tr>`;
+      }
       const grp = r.grupo ? `grp-${r.grupo}` : "";
       const vals = Object.keys(r).filter(k => k !== "grupo").map(k => r[k]).filter(v => v !== null && v !== undefined);
       return `<tr class="${esc(grp)}">${vals.map((v, idx) => `<td class="${idx > 0 ? "num" : ""}">${esc(v)}</td>`).join("")}</tr>`;
@@ -2518,7 +2526,7 @@
       return `
         <div class="lne-analyst-block">
           <div class="lne-analyst-meta">
-            <span class="lne-kicker">COMENTÁRIO DO ANALISTA · ASSINANTE</span>
+            <span class="lne-kicker">COMENTÁRIO DO ANALISTA</span>
             <span style="font-size:9px;color:#64748b;font-weight:600;">${esc(cfg.who || "Equipe Lastro Norte")}</span>
           </div>
           <p class="lne-analyst-text" style="font-size:11.6px;margin-bottom:3px;">${esc(cfg.hook)}</p>
@@ -2634,8 +2642,8 @@
           <div>
             <div class="lne-kicker" style="margin-bottom:3px;">${esc(payload.destaques.kicker)}</div>
             <div class="lne-hl-strip">
-              <div><div style="font-size:7.4px;font-weight:700;color:#1b6b40;margin-bottom:2px;">▲ MAIORES ALTAS M/M</div>${altos}</div>
-              <div><div style="font-size:7.4px;font-weight:700;color:#b42b20;margin-bottom:2px;">▼ MENORES VARIAÇÕES</div>${baixos}</div>
+              <div><div style="font-size:7.4px;font-weight:700;color:#1b6b40;margin-bottom:2px;">▲ MAIORES ALTAS VS. MÊS ANTERIOR</div>${altos}</div>
+              <div><div style="font-size:7.4px;font-weight:700;color:#b42b20;margin-bottom:2px;">▼ QUEDAS E MENORES VARIAÇÕES</div>${baixos}</div>
             </div>
             <div class="lne-source">${esc(payload.destaques.source)}</div>
           </div>`;
@@ -2647,7 +2655,7 @@
         : "";
 
       const ch0Html = firstChart
-        ? renderLneChart(firstChart, payload.destaques ? 275 : 445)
+        ? renderLneChart(firstChart, payload.destaques ? 265 : 415)
         : "";
 
       return `
@@ -2673,10 +2681,13 @@
     // PÁGINA 3+ : GRÁFICOS RESTANTES + TABELA INLINE COMPACTA (5 PÁGINAS NO TOTAL, 6 NA LSPA)
     let idxCh = 0;
     let tableDone = false;
+    const dataRowN = (payload.table && payload.table.rows)
+      ? payload.table.rows.filter(r => r.grupo !== "subhead").length
+      : 0;
     while (idxCh < remCharts.length) {
       const rem = remCharts.length - idxCh;
       // 3 gráficos restantes + tabela (ABATE -> tudo na Pág 3!)
-      if (rem === 3 && payload.table && !tableDone && (payload.table.rows || []).length <= 9) {
+      if (rem === 3 && payload.table && !tableDone && dataRowN <= 9) {
         const c1 = remCharts[idxCh], c2 = remCharts[idxCh + 1], c3 = remCharts[idxCh + 2];
         const pgIdx = pageFactories.length + 1;
         pageFactories.push((tot) => `
@@ -2686,9 +2697,9 @@
                 <span><b>${esc(payload.edicaoBadge)}</b> · Séries &amp; Abertura Mensal</span>
                 <span>Tocantins</span>
               </div>
-              ${renderLneChart(c1, 152)}
-              ${renderLneChart(c2, 152)}
-              ${renderLneChart(c3, 152)}
+              ${renderLneChart(c1, 145)}
+              ${renderLneChart(c2, 145)}
+              ${renderLneChart(c3, 145)}
               ${renderLneTable(payload.table)}
             </div>
             ${renderLneFooter("FLASH · " + meta.id, pgIdx, tot, false)}
@@ -2713,11 +2724,11 @@
             ${renderLneFooter("FLASH · " + meta.id, pgIdx, tot, false)}
           </section>`);
         idxCh += 3;
-      } else if (rem === 2 && payload.table && !tableDone && (payload.table.rows || []).length <= 7) {
+      } else if (rem === 2 && payload.table && !tableDone && dataRowN <= 7) {
         // 2 gráficos restantes + tabela compacta (PTL, CONAB, COMEX, CNPJ -> tudo na Pág 3!)
         const c1 = remCharts[idxCh], c2 = remCharts[idxCh + 1];
         const pgIdx = pageFactories.length + 1;
-        const rowN = (payload.table.rows || []).length;
+        const rowN = dataRowN;
         const h1 = (rowN >= 7) ? 248 : (payload.porteAgro ? 245 : 275);
         const h2 = (c2.tipo === "hbar") ? 185 : ((rowN >= 7) ? 248 : 275);
         const porteHtml = payload.porteAgro ? renderLnePorteBar(payload.porteAgro) : "";
@@ -2755,7 +2766,7 @@
           </section>`);
         idxCh += 1;
         tableDone = true;
-      } else if (rem >= 3 && payload.table && (payload.table.rows || []).length > 9) {
+      } else if (rem >= 3 && payload.table && dataRowN > 9) {
         // LSPA Pág 3: 3 gráficos (Soja, Milho, Arroz) empilhados limpos
         const c1 = remCharts[idxCh], c2 = remCharts[idxCh + 1], c3 = remCharts[idxCh + 2];
         const pgIdx = pageFactories.length + 1;
@@ -2813,7 +2824,7 @@
       const progTbl = {
         titulo: payload.prognostico.titulo,
         source: payload.prognostico.source,
-        cols: ["Lavoura", "Prognóstico (t)", "Var. vs. Safra"],
+        cols: ["Lavoura", "Prognóstico (t)", "Var. vs. Safra Atual"],
         rows: payload.prognostico.rows.map(r => ({
           grupo: r.grupo,
           produto: r.produto,
@@ -2855,7 +2866,7 @@
           <div class="lne-body-wrap" style="gap:14px;">
             <div class="lne-running-head">
               <span><b>${esc(payload.edicaoBadge)}</b> · Análise &amp; ForecasTO</span>
-              <span>Exclusivo Assinantes</span>
+              <span>Tocantins</span>
             </div>
             ${renderLneAnalystBlock({
               layoutId: meta.id,
@@ -2867,7 +2878,7 @@
             ${payload.forecastoBox ? renderForecastoBox(Object.assign({}, payload.forecastoBox, {
               serie: "FLASH",
               layoutId: meta.id,
-              chartHeight: 315,
+              chartHeight: 275,
               blurType: (meta.id === "PTL" || meta.id === "COMEX") ? "bars" : "cone"
             }), opts) : ""}
             <div style="flex:1 1 auto;min-height:24px;max-height:185px;border-radius:4px;overflow:hidden;border:1px solid #d9d3c7;">

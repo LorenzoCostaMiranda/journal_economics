@@ -98,7 +98,7 @@ calcular_variacoes_x13 <- function(df, col_ano, col_sub, col_val, freq = 4L, min
         seq_sa_pct <- calc_pct(tail(sa_vec, 1L), tail(sa_vec, 2L)[1])
         x13_ok <- is.finite(seq_sa_pct)
         modelo_arima <- tryCatch(paste(fit$model$arima$model, collapse = ""), error = function(e) "Automático")
-        nota_x13 <- "Valores com variação ajustada pelo Lastro Norte para descontar efeitos típicos de época do ano."
+        nota_x13 <- "Ajuste sazonal Lastro Norte: desconta variações normais da época (chuvas, safra ou feriados) entre períodos seguidos para mostrar a tendência real."
       }
     }
   } else if (sum(!is.na(grid_x13$Val)) >= 3L * freq && any(grid_x13$Val == 0, na.rm = TRUE)) {
@@ -111,15 +111,15 @@ calcular_variacoes_x13 <- function(df, col_ano, col_sub, col_val, freq = 4L, min
       if (!is.null(sa_vec) && length(sa_vec) >= 2L) {
         seq_sa_pct <- calc_pct(tail(sa_vec, 1L), tail(sa_vec, 2L)[1])
         x13_ok <- is.finite(seq_sa_pct)
-        nota_x13 <- "Valores com variação ajustada pelo Lastro Norte para descontar efeitos típicos de época do ano."
+        nota_x13 <- "Ajuste sazonal Lastro Norte: desconta variações normais da época (chuvas, safra ou feriados) entre períodos seguidos para mostrar a tendência real."
       }
     }
   }
 
   if (!x13_ok) {
     nota_x13 <- sprintf(
-      "Série recente curta (%d períodos; exige mínimo de %d para ajuste sazonal). Exibindo variação bruta como referência.",
-      sum(!is.na(grid_x13$Val)), 3L * freq
+      "Em séries com menos de %d períodos contínuos recentes, exibimos apenas a variação sem ajuste sazonal.",
+      3L * freq
     )
   }
 
