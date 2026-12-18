@@ -49,17 +49,12 @@ mk_b <- function(tag, txt) list(tag = tag, txt = txt)
 # ==============================================================================
 analisar_lspa <- function(m) {
   padrao <- sprintf(
-    "No levantamento de %s, o Tocantins projeta %s de grãos (cereais, leguminosas e oleaginosas), variação de %s frente ao mês anterior (%s vs. ano-safra passado). A área plantada total do Estado soma %s de hectares, com %s já destinados à colheita. Entre as culturas prioritárias, a soja lidera com %s (%s m/m), seguida pelo milho (%s) e pelo arroz (%s).",
+    "Em %s, o Tocantins projeta %s de grãos (%s no mês; %s no ano) em %s plantados, liderados por soja (%s), milho (%s) e arroz (%s).",
     m$periodo_lbl, fmt_vol_br(m$prod_graos, "t"), fmt_pct_s(m$prod_graos_mom, 2L), fmt_pct_s(m$prod_graos_yoy, 1L),
-    fmt_vol_br(m$area_plantada_tot, "ha"), fmt_vol_br(m$area_colhida_tot, "ha"),
-    fmt_vol_br(m$soja_prod, "t"), fmt_pct_s(m$soja_mom, 2L),
-    fmt_vol_br(m$milho_prod, "t"), fmt_vol_br(m$arroz_prod, "t")
+    fmt_vol_br(m$area_plantada_tot, "ha"),
+    fmt_vol_br(m$soja_prod, "t"), fmt_vol_br(m$milho_prod, "t"), fmt_vol_br(m$arroz_prod, "t")
   )
-  padrao_bullets <- list(
-    mk_b("Safra de grãos", sprintf("%s em %s (%s m/m; %s vs. safra anterior).", fmt_vol_br(m$prod_graos, "t"), m$periodo_lbl, fmt_pct_s(m$prod_graos_mom, 2L), fmt_pct_s(m$prod_graos_yoy, 1L))),
-    mk_b("Área no Estado", sprintf("%s plantados e %s destinados à colheita.", fmt_vol_br(m$area_plantada_tot, "ha"), fmt_vol_br(m$area_colhida_tot, "ha"))),
-    mk_b("Pódio produtivo", sprintf("Soja (%s, %s m/m), milho (%s) e arroz (%s).", fmt_vol_br(m$soja_prod, "t"), fmt_pct_s(m$soja_mom, 2L), fmt_vol_br(m$milho_prod, "t"), fmt_vol_br(m$arroz_prod, "t")))
-  )
+  padrao_bullets <- list()
 
   # Sinais econômicos para Pré-Análise Profunda
   cands <- list()
@@ -144,17 +139,13 @@ analisar_lspa <- function(m) {
 # ==============================================================================
 analisar_abate <- function(m) {
   padrao <- sprintf(
-    "No %s, o abate inspecionado no Tocantins totalizou %s cabeças de bovinos (%s vs. mesmo tri/ano anterior e %s dessazonalizado frente ao tri anterior), %s frangos (%s YoY) e %s suínos (%s YoY). O peso médio das carcaças bovinas ficou em %s kg/cabeça, enquanto fêmeas responderam por %s das cabeças bovinas com categoria divulgada.",
+    "No %s, o abate somou %s bovinos (%s no ano; %s ajustado vs. tri anterior), %s frangos (%s) e %s suínos (%s), com peso médio bovino de %s kg.",
     m$trim_lbl, trimws(fmt_vol_br(m$bov_cab, "")), fmt_pct_s(m$bov_yoy), fmt_pct_s(m$bov_qoq_sa),
     trimws(fmt_vol_br(m$fra_cab, "")), fmt_pct_s(m$fra_yoy),
     trimws(fmt_vol_br(m$sui_cab, "")), fmt_pct_s(m$sui_yoy),
-    fmt_br_dec(m$bov_peso_medio_kg, 1L), paste0(fmt_br_dec(m$pct_femeas, 1L), "%")
+    fmt_br_dec(m$bov_peso_medio_kg, 1L)
   )
-  padrao_bullets <- list(
-    mk_b("Bovinos", sprintf("%s cabeças (%s YoY; %s dessaz. X-13 no trimestre).", trimws(fmt_vol_br(m$bov_cab, "")), fmt_pct_s(m$bov_yoy), fmt_pct_s(m$bov_qoq_sa))),
-    mk_b("Eficiência e ciclo", sprintf("Peso médio de %s kg/carcaça; fêmeas em %s do total.", fmt_br_dec(m$bov_peso_medio_kg, 1L), paste0(fmt_br_dec(m$pct_femeas, 1L), "%"))),
-    mk_b("Outras proteínas", sprintf("%s frangos (%s YoY) e %s suínos (%s YoY).", trimws(fmt_vol_br(m$fra_cab, "")), fmt_pct_s(m$fra_yoy), trimws(fmt_vol_br(m$sui_cab, "")), fmt_pct_s(m$sui_yoy)))
-  )
+  padrao_bullets <- list()
 
   cands <- list()
   # Eixo 1: Ciclo Pecuário (Fêmeas vs. Machos)
@@ -233,27 +224,21 @@ analisar_abate <- function(m) {
 # ==============================================================================
 analisar_ptl <- function(m) {
   padrao <- sprintf(
-    "No %s, os laticínios do Tocantins captaram %s de litros de leite cru (%s YoY; %s dessazonalizado vs. trimestre anterior, frente a %s na variação bruta sem ajuste). O volume industrializado foi de %s de litros, com preço médio pago ao produtor de R$ %s/litro (%s YoY).",
+    "No %s, os laticínios captaram e industrializaram %s de litros (%s no ano; %s ajustado vs. tri anterior), com preço médio ao produtor de R$ %s/L (%s).",
     m$trim_lbl, paste0(fmt_br_dec(m$adq_mil_l / 1000, 2L), " mi"), fmt_pct_s(m$adq_yoy),
-    fmt_pct_s(m$adq_qoq_sa), fmt_pct_s(m$adq_qoq_raw),
-    paste0(fmt_br_dec(m$ind_mil_l / 1000, 2L), " mi"),
-    fmt_br_dec(m$preco_medio, 2L), fmt_pct_s(m$preco_yoy)
+    fmt_pct_s(m$adq_qoq_sa), fmt_br_dec(m$preco_medio, 2L), fmt_pct_s(m$preco_yoy)
   )
-  padrao_bullets <- list(
-    mk_b("Captação formal", sprintf("%s litros adquiridos (%s YoY; %s dessaz. X-13 vs. %s bruto).", paste0(fmt_br_dec(m$adq_mil_l / 1000, 2L), " mi"), fmt_pct_s(m$adq_yoy), fmt_pct_s(m$adq_qoq_sa), fmt_pct_s(m$adq_qoq_raw))),
-    mk_b("Industrialização", sprintf("%s litros processados; saldo captado de %s mil L.", paste0(fmt_br_dec(m$ind_mil_l / 1000, 2L), " mi"), fmt_br_dec(m$vol_captado_diff, 0L))),
-    mk_b("Preço ao produtor", sprintf("Média trimestral de R$ %s/litro (%s YoY).", fmt_br_dec(m$preco_medio, 2L), fmt_pct_s(m$preco_yoy)))
-  )
+  padrao_bullets <- list()
 
   cands <- list()
-  # Eixo 1: Sazonalidade (QoQ Dessazonalizado vs Bruto) & Pressão de Preços
+  # Eixo 1: Sazonalidade vs. Tendência Real & Pressão de Preços
   if (is.finite(m$adq_qoq_sa) && is.finite(m$adq_qoq_raw)) {
     diverg <- abs(m$adq_qoq_sa - m$adq_qoq_raw)
     cands[[length(cands) + 1L]] <- list(
       score = 18 + diverg * 0.6,
-      eixo = "Sazonalidade vs. Tendência Real (X-13)",
+      eixo = "Sazonalidade vs. Tendência Real",
       texto = sprintf(
-        "enquanto a leitura bruta aponta %s sobre o trimestre anterior por puro efeito climático de entressafra/safra, a série dessazonalizada revela ritmo real de %s — leitura decisiva para projetar a curva do preço pago ao produtor (atualmente R$ %s/L, %s YoY)",
+        "enquanto a leitura bruta aponta %s sobre o trimestre anterior por puro efeito climático de entressafra/safra, o ritmo ajustado revela variação real de %s — sinal decisivo para o preço ao produtor (R$ %s/L, %s no ano)",
         fmt_pct_s(m$adq_qoq_raw), fmt_pct_s(m$adq_qoq_sa), fmt_br_dec(m$preco_medio, 2L), fmt_pct_s(m$preco_yoy)
       )
     )
@@ -302,16 +287,12 @@ analisar_ptl <- function(m) {
 # ==============================================================================
 analisar_pog <- function(m) {
   padrao <- sprintf(
-    "No %s, as granjas comerciais do Tocantins (≥ 10 mil aves) registraram %s milhões de galinhas poedeiras (%s YoY; %s dessazonalizado) e produção de %s milhões de dúzias de ovos (%s YoY; %s dessazonalizado vs. %s bruto). A taxa média de postura alcançou %s ovos por ave no trimestre.",
-    m$trim_lbl, fmt_br_dec(m$poedeiras / 1e6, 2L), fmt_pct_s(m$poed_yoy), fmt_pct_s(m$poed_qoq_sa),
-    fmt_br_dec(m$ovos_mil_dz / 1000, 2L), fmt_pct_s(m$ovos_yoy), fmt_pct_s(m$ovos_qoq_sa), fmt_pct_s(m$ovos_qoq_raw),
+    "No %s, granjas comerciais com 10 mil+ aves somaram %s mi de poedeiras (%s no ano) e %s mi de dúzias (%s no ano; %s ajustado), com postura de %s ovos/ave.",
+    m$trim_lbl, fmt_br_dec(m$poedeiras / 1e6, 2L), fmt_pct_s(m$poed_yoy),
+    fmt_br_dec(m$ovos_mil_dz / 1000, 2L), fmt_pct_s(m$ovos_yoy), fmt_pct_s(m$ovos_qoq_sa),
     fmt_br_dec(m$taxa_postura_ovos_ave, 1L)
   )
-  padrao_bullets <- list(
-    mk_b("Ovos produzidos", sprintf("%s milhões de dúzias (%s YoY; %s dessaz. X-13).", fmt_br_dec(m$ovos_mil_dz / 1000, 2L), fmt_pct_s(m$ovos_yoy), fmt_pct_s(m$ovos_qoq_sa))),
-    mk_b("Plantel comercial", sprintf("%s milhões de poedeiras (%s YoY; %s X-13).", fmt_br_dec(m$poedeiras / 1e6, 2L), fmt_pct_s(m$poed_yoy), fmt_pct_s(m$poed_qoq_sa))),
-    mk_b("Taxa de postura", sprintf("%s ovos/ave no trimestre (granjas ≥ 10 mil aves).", fmt_br_dec(m$taxa_postura_ovos_ave, 1L)))
-  )
+  padrao_bullets <- list()
 
   cands <- list()
   # Eixo 1: Produtividade e Eficiência Biológica
@@ -332,7 +313,7 @@ analisar_pog <- function(m) {
     score = 16 + abs(ifelse(is.finite(m$poed_yoy), m$poed_yoy, 0)),
     eixo = "Pressão de Oferta e Ração",
     texto = sprintf(
-      "como o plantel comercial de poedeiras variou %s YoY (%s dessazonalizado) e a avicultura de postura é altamente sensível ao custo da ração de milho e farelo, a diferença entre a curva de aves e a de ovos antecipa pressões de margem e repasse no atacado estadual",
+      "como o plantel comercial variou %s no ano (%s ajustado pela época) e a postura responde rápido ao custo de milho e farelo, o descompasso entre aves e ovos antecipa pressão nas cotações",
       fmt_pct_s(m$poed_yoy), fmt_pct_s(m$poed_qoq_sa)
     )
   )
@@ -367,17 +348,12 @@ analisar_pog <- function(m) {
 # ==============================================================================
 analisar_conab <- function(m) {
   padrao <- sprintf(
-    "Na série oficial da CONAB, o Tocantins consolida produção de %s de grãos na safra %s (%s vs. safra anterior) sobre %s de hectares plantados (%s%% do total nacional). No acompanhamento semanal de campo (%s), a semeadura da soja alcançou %s%% (%s p.p. na semana) e a do arroz chegou a %s%%.",
-    fmt_vol_br(m$prod_tot_ton, "t"), m$safra_atual, fmt_pct_s(m$prod_yoy),
-    fmt_vol_br(m$area_tot_ha, "ha"), fmt_br_dec(m$share_area_br_pct, 2L),
-    m$semana_prog_lbl, fmt_br_dec(m$soja_sem_atual, 1L), gsub("%", "", fmt_pct_s(m$soja_vel_sem, 1L)),
-    fmt_br_dec(m$arroz_sem_atual, 1L)
+    "Na safra %s, o Tocantins soma %s de grãos (%s vs. anterior; %s%% do Brasil). Na semana %s, o plantio atingiu %s%% na soja e %s%% no arroz.",
+    m$safra_atual, fmt_vol_br(m$prod_tot_ton, "t"), fmt_pct_s(m$prod_yoy),
+    fmt_br_dec(m$share_area_br_pct, 2L), m$semana_prog_lbl,
+    fmt_br_dec(m$soja_sem_atual, 1L), fmt_br_dec(m$arroz_sem_atual, 1L)
   )
-  padrao_bullets <- list(
-    mk_b("Safra consolidada", sprintf("%s na safra %s (%s vs. anterior) em %s (%s%% do BR).", fmt_vol_br(m$prod_tot_ton, "t"), m$safra_atual, fmt_pct_s(m$prod_yoy), fmt_vol_br(m$area_tot_ha, "ha"), fmt_br_dec(m$share_area_br_pct, 2L))),
-    mk_b("Progresso semanal", sprintf("Soja em %s%% (%s p.p./sem) e arroz em %s%% (%s).", fmt_br_dec(m$soja_sem_atual, 1L), gsub("%", "", fmt_pct_s(m$soja_vel_sem, 1L)), fmt_br_dec(m$arroz_sem_atual, 1L), m$semana_prog_lbl)),
-    mk_b("Motor de crescimento", sprintf("%d%% via expansão de área (CAGR 10a %s) e %d%% via rendimento.", as.integer(m$decomp_area_pct), fmt_pct_s(m$cagr_area_10a, 1L), as.integer(m$decomp_rend_pct)))
-  )
+  padrao_bullets <- list()
 
   cands <- list()
   # Eixo 1: Progresso de Safra (Velocidade Semanal + Desvio vs. Média 5 Anos)
@@ -451,29 +427,23 @@ analisar_conab <- function(m) {
 # ==============================================================================
 analisar_comex <- function(m) {
   padrao <- sprintf(
-    "Em %s, o Tocantins exportou US$ %s mi no total geral (%s YoY) e importou US$ %s mi, gerando saldo comercial de US$ %s mi. O agronegócio respondeu por %s%% dos embarques estaduais (US$ %s mi, %s YoY e %s dessazonalizado m/m frente a %s bruto), enquanto as importações de insumos e máquinas somaram US$ %s mi.",
+    "Em %s, o Tocantins exportou US$ %s mi (%s no ano) e teve saldo de US$ %s mi; o agro gerou %s%% da pauta (%s mi US$, %s ajustado no mês).",
     m$periodo_lbl, fmt_br_dec(m$geral_exp_mi, 1L), fmt_pct_s(m$geral_exp_yoy),
-    fmt_br_dec(m$geral_imp_mi, 1L), fmt_br_dec(m$geral_saldo_mi, 1L),
-    fmt_br_dec(m$agro_share_exp_pct, 1L), fmt_br_dec(m$agro_exp_mi, 1L),
-    fmt_pct_s(m$agro_exp_yoy), fmt_pct_s(m$agro_exp_mom_sa), fmt_pct_s(m$agro_exp_mom_raw),
-    fmt_br_dec(m$agro_insumos_imp_mi, 1L)
+    fmt_br_dec(m$geral_saldo_mi, 1L), fmt_br_dec(m$agro_share_exp_pct, 1L),
+    fmt_br_dec(m$agro_exp_mi, 1L), fmt_pct_s(m$agro_exp_mom_sa)
   )
-  padrao_bullets <- list(
-    mk_b("Balança geral TO", sprintf("Exportações de US$ %s mi (%s YoY), importações de US$ %s mi e saldo de US$ %s mi.", fmt_br_dec(m$geral_exp_mi, 1L), fmt_pct_s(m$geral_exp_yoy), fmt_br_dec(m$geral_imp_mi, 1L), fmt_br_dec(m$geral_saldo_mi, 1L))),
-    mk_b("Peso do agro", sprintf("%s%% dos embarques (%s mi US$, %s YoY; %s dessaz. X-13 m/m).", fmt_br_dec(m$agro_share_exp_pct, 1L), fmt_br_dec(m$agro_exp_mi, 1L), fmt_pct_s(m$agro_exp_yoy), fmt_pct_s(m$agro_exp_mom_sa))),
-    mk_b("Insumos importados", sprintf("US$ %s mi em fertilizantes NPK, defensivos e máquinas (%s YoY).", fmt_br_dec(m$agro_insumos_imp_mi, 1L), fmt_pct_s(m$agro_insumos_yoy)))
-  )
+  padrao_bullets <- list()
 
   cands <- list()
-  # Eixo 1: Sazonalidade de Embarques (MoM Dessazonalizado vs Bruto)
+  # Eixo 1: Sazonalidade de Embarques (Ajustado vs Bruto)
   if (is.finite(m$agro_exp_mom_sa) && is.finite(m$agro_exp_mom_raw)) {
     cands[[length(cands) + 1L]] <- list(
       score = 19 + abs(m$agro_exp_mom_sa - m$agro_exp_mom_raw) * 0.4,
-      eixo = "Ritmo Real de Embarques (X-13)",
+      eixo = "Ritmo Real de Embarques",
       texto = sprintf(
-        "a queda ou oscilação bruta de %s m/m nos embarques agro reflete sobretudo a sazonalidade de escoamento pós-safra; após dessazonalização X-13, a variação real na margem foi de %s, indicando %s",
+        "a variação bruta de %s no mês reflete o calendário de escoamento pós-safra; descontado o efeito de época, o ritmo real foi de %s, indicando %s",
         fmt_pct_s(m$agro_exp_mom_raw), fmt_pct_s(m$agro_exp_mom_sa),
-        ifelse(m$agro_exp_mom_sa < -2, "desaceleração efetiva de ritmo além do calendário normal", "tração subjacente resiliente mesmo na entressafra portuária")
+        ifelse(m$agro_exp_mom_sa < -2, "desaceleração efetiva além do calendário normal", "tração subjacente resiliente na entressafra")
       )
     )
   }
@@ -503,7 +473,7 @@ analisar_comex <- function(m) {
 
   top <- selecionar_sinais_prioritarios(cands, 2L)
   hook <- sprintf(
-    "Em %s, o ajuste sazonal X-13 e o preço implícito (US$/t) mostram o que sustenta de fato a receita externa:",
+    "Em %s, o ajuste de época e o preço médio (US$/t) mostram o que sustenta de fato a receita externa:",
     m$periodo_lbl
   )
   secret <- paste0(
@@ -519,18 +489,12 @@ analisar_comex <- function(m) {
 # ==============================================================================
 analisar_cnpj <- function(m) {
   padrao <- sprintf(
-    "Em %s, o Tocantins contabilizou %s empresas ativas no estoque geral, com %s aberturas e %s baixas no mês (%s dessazonalizado nas aberturas vs. %s bruto; saldo líquido de %+d CNPJs). No agronegócio (Seção A CNAE), há %s CNPJs ativos (%s%% do Estado), com %d aberturas, %d baixas e saldo de %+d empresas no mês (%s dessazonalizado).",
-    m$periodo_lbl, fmt_br_dec(m$geral_ativas, 0L), fmt_br_dec(m$geral_aberturas_mes, 0L), fmt_br_dec(m$geral_baixas_mes, 0L),
-    fmt_pct_s(m$geral_abert_mom_sa), fmt_pct_s(m$geral_abert_mom_raw), as.integer(m$geral_saldo_mes),
+    "Em %s, o Estado soma %s empresas ativas (%+d saldo no mês). No agro, são %s ativas (%s%% do TO), com %d aberturas (%s ajustado).",
+    m$periodo_lbl, fmt_br_dec(m$geral_ativas, 0L), as.integer(m$geral_saldo_mes),
     fmt_br_dec(m$agro_ativas, 0L), fmt_br_dec(m$agro_part_uf_pct, 2L),
-    as.integer(m$agro_abert_mes), as.integer(m$agro_baixas_mes), as.integer(m$agro_saldo_mes),
-    fmt_pct_s(m$agro_abert_mom_sa)
+    as.integer(m$agro_abert_mes), fmt_pct_s(m$agro_abert_mom_sa)
   )
-  padrao_bullets <- list(
-    mk_b("Economia geral TO", sprintf("%s empresas ativas; %s aberturas e %s baixas (%s dessaz. X-13).", fmt_br_dec(m$geral_ativas, 0L), fmt_br_dec(m$geral_aberturas_mes, 0L), fmt_br_dec(m$geral_baixas_mes, 0L), fmt_pct_s(m$geral_abert_mom_sa))),
-    mk_b("Agronegócio (Seção A)", sprintf("%s ativas (%s%% do TO), com saldo de %+d CNPJs no mês (%s X-13).", fmt_br_dec(m$agro_ativas, 0L), fmt_br_dec(m$agro_part_uf_pct, 2L), as.integer(m$agro_saldo_mes), fmt_pct_s(m$agro_abert_mom_sa))),
-    mk_b("Estrutura e agilidade", sprintf("%s%% em ME/EPP/Demais (não-MEI); abertura em %sh no TO.", fmt_br_dec(100 - m$agro_pct_mei, 1L), fmt_br_dec(m$tempo_abertura_h, 1L)))
-  )
+  padrao_bullets <- list()
 
   cands <- list()
   # Eixo 1: Natalidade Líquida & Pressão de Mortalidade (Razão Abertura/Baixa)

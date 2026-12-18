@@ -142,7 +142,13 @@ render_pdf_from_html <- function(session, html_path, pdf_path) {
     if (isTRUE(res)) { ok <- TRUE; break }
     Sys.sleep(0.5)
   }
-  if (!ok) writeBin(bytes, pdf_path)
+  qa$out_path <- pdf_path
+  qa$locked <- FALSE
+  if (!ok) {
+    alt_p <- sub("\\.pdf$", ".novo.pdf", pdf_path)
+    tryCatch({ writeBin(bytes, alt_p); qa$out_path <- alt_p; qa$locked <- TRUE }, error = function(e) stop(e))
+    if (file.exists(tmp_p)) unlink(tmp_p)
+  }
   qa
 }
 
@@ -183,13 +189,15 @@ tryCatch({
     html_p <- build_html_doc(jb$serie, jb$rid, jb$layout, jb$mode, jb$fn, jb$payload)
     out_p  <- file.path(OUT_DIR, jb$out)
     qa     <- render_pdf_from_html(session, html_p, out_p)
-    info   <- pdftools::pdf_info(out_p)
-    sz     <- round(file.info(out_p)$size / 1024, 1)
+    used_p <- qa$out_path
+    info   <- pdftools::pdf_info(used_p)
+    sz     <- round(file.info(used_p)$size / 1024, 1)
     ov_txt <- if (length(qa$overflows) > 0) {
       overflow_alerts <<- overflow_alerts + length(qa$overflows)
       paste0(" [OVERFLOW: ", paste(vapply(qa$overflows, function(o) sprintf("p%d=%dpx", o$page, o$h), ""), collapse=","), "]")
     } else " [OK fit]"
-    cat(sprintf("  [OK] %-44s | %2d pags | %6.1f KB%s\n", jb$out, info$pages, sz, ov_txt))
+    lk_txt <- if (isTRUE(qa$locked)) " [LOCKED->.novo.pdf]" else ""
+    cat(sprintf("  [OK] %-44s | %2d pags | %6.1f KB%s%s\n", jb$out, info$pages, sz, ov_txt, lk_txt))
   }
 
   # QA das 14 compilações permanentes FLASH (7 pesquisas x modo free e full)
@@ -221,6 +229,8 @@ leaks <- 0L
 for (sp in flash_specs) {
   fname <- sprintf("FLASH_%s_GRATUITO.pdf", sp$id)
   fpath <- file.path(OUT_DIR, fname)
+  alt_p <- sub("\\.pdf$", ".novo.pdf", fpath)
+  if (file.exists(alt_p)) fpath <- alt_p
   txt <- paste(pdftools::pdf_text(fpath), collapse = "\n")
   pl  <- payloads_flash[[sp$id]]
   sec <- pl$analystBox$secretFull

@@ -50,17 +50,17 @@ mk_kpi <- function(label, val, delta = NA_real_, sub = "", source = "", qoq_pair
   )
 }
 
-mk_qoq_pair <- function(x13_res, yoy_lbl = "vs. mesmo tri/ano ant.", seq_lbl = "vs. tri ant. (X-13 LN)") {
+mk_qoq_pair <- function(x13_res, yoy_lbl = "no ano", seq_lbl = "Ajustado (época)") {
   list(
     yoyVal = if (is.finite(x13_res$yoy_pct)) fmt_pct_s(x13_res$yoy_pct, 1L) else "--",
     yoyDir = if (!is.finite(x13_res$yoy_pct)) "neutral" else if (x13_res$yoy_pct >= 0) "up" else "down",
     yoyLbl = yoy_lbl,
     saOk   = isTRUE(x13_res$x13_ok),
-    saVal  = if (isTRUE(x13_res$x13_ok)) fmt_pct_s(x13_res$seq_sa_pct, 1L) else "Indisp. (< 3a)",
+    saVal  = if (isTRUE(x13_res$x13_ok)) fmt_pct_s(x13_res$seq_sa_pct, 1L) else "Série curta",
     saDir  = if (!isTRUE(x13_res$x13_ok)) "neutral" else if (x13_res$seq_sa_pct >= 0) "up" else "down",
     saLbl  = seq_lbl,
     rawVal = if (is.finite(x13_res$seq_raw_pct)) fmt_pct_s(x13_res$seq_raw_pct, 1L) else "--",
-    rawNote = "Sem dessaz. (referência secundária; não usar como tendência)",
+    rawNote = "Sem ajuste de época",
     x13Note = x13_res$nota_x13
   )
 }
@@ -351,24 +351,24 @@ build_payload_lspa <- function() {
     kpis = list(
       mk_kpi("PRODUÇÃO DE GRÃOS", fmt_vol_br(row_gr$Producao_Estimada_Ton, "t"),
              delta_pct(row_gr$Producao_Estimada_Ton, row_gr_m1$Producao_Estimada_Ton),
-             sprintf("vs. mês anterior (%s YoY)", fmt_pct_s(delta_pct(row_gr$Producao_Estimada_Ton, row_gr_y1$Producao_Estimada_Ton), 1L)),
-             "Fonte: IBGE — LSPA (Tabela 6588)."),
-      mk_kpi("ÁREA PLANTADA TOTAL", fmt_vol_br(area_pl_tot, "ha"),
+             sprintf("%s no ano", fmt_pct_s(delta_pct(row_gr$Producao_Estimada_Ton, row_gr_y1$Producao_Estimada_Ton), 1L)),
+             "Fonte: IBGE · Tab. 6588"),
+      mk_kpi("ÁREA PLANTADA", fmt_vol_br(area_pl_tot, "ha"),
              delta_pct(area_pl_tot, row_tot_a$Area_Plantada_Ha),
              sprintf("Colhida: %s", fmt_vol_br(area_co_tot, "ha")),
-             "Fonte: IBGE — LSPA (Tabela 6588)."),
+             "Fonte: IBGE · Tab. 6588"),
       mk_kpi("SOJA NO ESTADO", fmt_vol_br(soj_r$Producao_Estimada_Ton, "t"),
              soj_r$Mom_Pct,
-             sprintf("Rendimento: %s kg/ha", fmt_br_dec(soj_r$Rendimento_Medio_Kg_Ha, 0L)),
-             "Fonte: IBGE — LSPA (Tabela 6588)."),
-      mk_kpi("TAXA DE PERDA / ABANDONO", paste0(fmt_br_dec(perda_tot_pct, 2L), "%"),
+             sprintf("Rend.: %s kg/ha", fmt_br_dec(soj_r$Rendimento_Medio_Kg_Ha, 0L)),
+             "Fonte: IBGE · Tab. 6588"),
+      mk_kpi("TAXA DE PERDA", paste0(fmt_br_dec(perda_tot_pct, 2L), "%"),
              NULL,
-             "1 − (Área Colhida ÷ Área Plantada)",
-             "Fonte: Cálculo Lastro Norte · IBGE/LSPA.")
+             "Área não colhida / plantada",
+             "Fonte: Cálculo LN · IBGE")
     ),
     destaques = list(
-      kicker = "DESTAQUES DE REVISÃO MENSAL (PRODUÇÃO VS. MÊS ANTERIOR)",
-      source = "Fonte: IBGE — LSPA (Tabela 6588 · Tocantins).",
+      kicker = "DESTAQUES NO MÊS (VAR. M/M)",
+      source = "Fonte: IBGE · Tab. 6588",
       altas = lapply(seq_len(nrow(top_altas)), function(i) {
         r <- top_altas[i]
         list(nome = r$Produto, val = fmt_vol_br(r$Producao_Estimada_Ton, "t"), pct = fmt_pct_s(r$Mom_Pct, 2L))
@@ -495,7 +495,7 @@ build_payload_abate <- function() {
       mes = r$Mes_Nome,
       inf = if (is.na(r$Informantes_Unid)) "X" else fmt_br_dec(r$Informantes_Unid, 0L),
       qtd = if (is.na(r$Animais_Abatidos_Cabecas)) "X" else fmt_br_dec(r$Animais_Abatidos_Cabecas, 0L),
-      pesoMed = if (is.na(pm)) "--" else paste0(fmt_br_dec(pm, 1L), " kg")
+      pesoMed = if (is.na(pm)) "--" else fmt_br_dec(pm, 1L)
     )
   })
 
@@ -523,53 +523,53 @@ build_payload_abate <- function() {
     kicker = "PECUÁRIA & FRIGORÍFICOS · IBGE / ABATE",
     title = sprintf("Abate bovino soma %s cabeças no %s com peso médio de %s kg",
                     fmt_vol_br(b_ult$Animais_Abatidos_Cabecas, ""), ult_nome, fmt_br_dec(peso_med_bov, 1L)),
-    subtitle = "Leitura trimestral com dessazonalização X-13ARIMA-SEATS, abertura mensal e ciclo pecuário fêmeas vs. machos.",
+    subtitle = "Volume trimestral com ajuste de época, abertura mensal e ciclo pecuário.",
     hookQuestion = "Os frigoríficos estão abatendo mais vacas ou retendo matrizes para o próximo ciclo da arroba?",
-    focusHeadline = sprintf("Bovinos: %s cab. (%s YoY) | Fêmeas: %s%%",
+    focusHeadline = sprintf("Bovinos: %s cab. (%s no ano) | Fêmeas: %s%%",
                             fmt_vol_br(b_ult$Animais_Abatidos_Cabecas, ""), fmt_pct_s(x_bov$yoy_pct, 1L), fmt_br_dec(pct_femeas, 1L)),
     dateStr = paste0(ult_nome, " · Tocantins"),
     photo = "gado",
-    readTime = "Leitura rápida de 3 min",
+    readTime = "Leitura rápida de 2,5 min",
     kpis = list(
-      mk_kpi("ABATE DE BOVINOS", fmt_vol_br(b_ult$Animais_Abatidos_Cabecas, "cab."), x_bov$yoy_pct,
+      mk_kpi("BOVINOS", fmt_vol_br(b_ult$Animais_Abatidos_Cabecas, "cab."), x_bov$yoy_pct,
              sprintf("Peso total: %s mil t", fmt_br_dec(b_ult$Peso_Carcacas_Ton / 1e3, 1L)),
-             "Fonte: IBGE — Pesquisa Trimestral do Abate (SIDRA 1092 · Insp. Total).",
+             "Fonte: IBGE · Tab. 1092",
              mk_qoq_pair(x_bov)),
-      mk_kpi("ABATE DE FRANGOS", fmt_vol_br(x_fra$ultimo_val, "cab."), x_fra$yoy_pct,
-             "Inspeção Total no Tocantins",
-             "Fonte: IBGE — Pesquisa Trimestral do Abate (SIDRA 1094).",
+      mk_kpi("FRANGOS", fmt_vol_br(x_fra$ultimo_val, "cab."), x_fra$yoy_pct,
+             "Inspeção total",
+             "Fonte: IBGE · Tab. 1094",
              mk_qoq_pair(x_fra)),
-      mk_kpi("ABATE DE SUÍNOS", fmt_vol_br(x_sui$ultimo_val, "cab."), x_sui$yoy_pct,
-             "Inspeção Total (série pós-sigilo recente)",
-             "Fonte: IBGE — Pesquisa Trimestral do Abate (SIDRA 1093).",
+      mk_kpi("SUÍNOS", fmt_vol_br(x_sui$ultimo_val, "cab."), x_sui$yoy_pct,
+             "Série recente",
+             "Fonte: IBGE · Tab. 1093",
              mk_qoq_pair(x_sui)),
-      mk_kpi("CICLO PECUÁRIO · FÊMEAS VS. MACHOS",
+      mk_kpi("FÊMEAS × MACHOS",
              sprintf("%s%% Vacas · %s%% Bois", fmt_br_dec(pct_femeas, 1L), fmt_br_dec(pct_machos, 1L)),
              femeas_yoy_pct,
-             if (sigilo_jovens) sprintf("Novilhos/Novilhas sob sigilo IBGE ('X'): %s%% do total", fmt_br_dec(pct_sigilo, 1L)) else "Vacas + Novilhas vs. Bois + Novilhos",
-             "Fonte: IBGE — SIDRA 1092 (Categorias Bovinas).")
+             if (sigilo_jovens) sprintf("Jovens em sigilo: %s%%", fmt_br_dec(pct_sigilo, 1L)) else "Vacas+Novilhas vs. Bois+Novilhos",
+             "Fonte: IBGE · Tab. 1092")
     ),
     charts = list(
-      list(id = "ab_bov", titulo = "Abate de Bovinos — Últimos 8 Trimestres (mil cab.)", tipo = "8q",
-           pts = mk_8q(d_bov, 1e3, "mil"), source = "Fonte: IBGE — SIDRA 1092 (Inspeção Total)."),
-      list(id = "ab_fra", titulo = "Abate de Frangos — Últimos 8 Trimestres (mi cab.)", tipo = "8q",
-           pts = mk_8q(d_fra, 1e6, "mi"), source = "Fonte: IBGE — SIDRA 1094 (Inspeção Total)."),
-      list(id = "ab_sui", titulo = "Abate de Suínos — Últimos 8 Trimestres (cab.)", tipo = "8q",
-           pts = mk_8q(d_sui, 1, "cab."), source = "Fonte: IBGE — SIDRA 1093 (Inspeção Total · 'X' = sigilo IBGE)."),
-      list(id = "ab_m12", titulo = "Série Mensal de Abate Bovino — Últimos 12 Meses (mil cab.)", tipo = "12m",
-           pts = pts_m12, source = "Fonte: IBGE — SIDRA 1092 (Abertura mensal do trimestre).")
+      list(id = "ab_bov", titulo = "Abate de Bovinos — 8 Trimestres (mil cab.)", tipo = "8q",
+           pts = mk_8q(d_bov, 1e3, "mil"), source = "Fonte: IBGE · Tab. 1092"),
+      list(id = "ab_fra", titulo = "Abate de Frangos — 8 Trimestres (mi cab.)", tipo = "8q",
+           pts = mk_8q(d_fra, 1e6, "mi"), source = "Fonte: IBGE · Tab. 1094"),
+      list(id = "ab_sui", titulo = "Abate de Suínos — 8 Trimestres (cab.)", tipo = "8q",
+           pts = mk_8q(d_sui, 1, "cab."), source = "Fonte: IBGE · Tab. 1093 ('X' = sigilo)"),
+      list(id = "ab_m12", titulo = "Abate Bovino Mensal — 12 Meses (mil cab.)", tipo = "12m",
+           pts = pts_m12, source = "Fonte: IBGE · Tab. 1092")
     ),
     table = list(
-      titulo = sprintf("Detalhamento Mensal do %s por Espécie", ult_nome),
-      source = "Fonte: IBGE — SIDRA 1092, 1093 e 1094. Peso médio calculado por Peso das Carcaças ÷ Cabeças.",
-      cols = c("Espécie", "Mês", "Inform.", "Cabeças", "Peso Médio"),
+      titulo = sprintf("Detalhamento Mensal — %s", ult_nome),
+      source = "Fonte: IBGE · Tabs. 1092–1094",
+      cols = c("Espécie", "Mês", "Inf.", "Cabeças", "Peso (kg)"),
       rows = tab_rows
     ),
     analisePadrao = list(
-      titulo = "Resumo em 10 segundos",
+      titulo = "Leitura objetiva",
       texto = ana$padrao,
       bullets = ana$padraoBullets,
-      source = "Fonte: IBGE — Pesquisa Trimestral do Abate (SIDRA 1092–1094) e X-13ARIMA-SEATS Lastro Norte."
+      source = "Fonte: IBGE · Tabs. 1092–1094"
     ),
     analystBox = list(
       who = "Lorenzo Costa & Tarcisio Iago · Lastro Norte",
@@ -639,7 +639,7 @@ build_payload_ptl <- function() {
 
   tab_m3 <- dtm[Trimestre_Cod == ult_cod][order(Mes)]
   tem_inf <- !all(is.na(tab_m3$Informantes_Unid))
-  tab_cols <- if (tem_inf) c("Mês", "Inform.", "Adquirido (mil L)", "Industr. (mil L)", "Preço (R$/L)") else c("Mês", "Adquirido (mil L)", "Industr. (mil L)", "Preço (R$/L)")
+  tab_cols <- if (tem_inf) c("Mês", "Inf.", "Adq. (mil L)", "Ind. (mil L)", "Preço (R$)") else c("Mês", "Adq. (mil L)", "Ind. (mil L)", "Preço (R$)")
   tab_rows <- lapply(seq_len(nrow(tab_m3)), function(i) {
     r <- tab_m3[i]
     list(
@@ -647,7 +647,7 @@ build_payload_ptl <- function() {
       inf = if (!tem_inf) NULL else ifelse(is.na(r$Informantes_Unid), "X", fmt_br_dec(r$Informantes_Unid, 0L)),
       adq = fmt_br_dec(r$Leite_Cru_Adquirido_Mil_L, 0L),
       ind = fmt_br_dec(r$Leite_Industrializado_Mil_L, 0L),
-      prc = paste0("R$ ", fmt_br_dec(r$Preco_Medio_RS_Litro, 2L))
+      prc = fmt_br_dec(r$Preco_Medio_RS_Litro, 2L)
     )
   })
 
@@ -672,50 +672,50 @@ build_payload_ptl <- function() {
     serie = "FLASH",
     edicaoBadge = paste0("FLASH · LEITE / PTL (", fmt_trim_curto(ult_cod), ")"),
     kicker = "BACIA LEITEIRA · IBGE / PTL",
-    title = sprintf("Captação formal de leite soma %s mi de litros com ajuste X-13 de %s",
+    title = sprintf("Captação formal de leite soma %s mi L com ritmo ajustado de %s",
                     fmt_br_dec(v_mi, 2L), fmt_pct_s(x_adq$seq_sa_pct, 1L)),
-    subtitle = "Leite cru adquirido vs. industrializado, preço médio pago ao produtor e leitura dessazonalizada.",
-    hookQuestion = "Queda ou reação na captação: o que é sazonalidade de pasto e o que é tendência real no leite?",
-    focusHeadline = sprintf("Adquirido: %s mi L | Preço: R$ %s/L (%s YoY)",
+    subtitle = "Leite adquirido, volume industrializado, preço ao produtor e leitura descontando efeitos de época.",
+    hookQuestion = "Queda ou reação na captação: o que é efeito de época e o que é tendência real no leite?",
+    focusHeadline = sprintf("Adquirido: %s mi L | Preço: R$ %s/L (%s no ano)",
                             fmt_br_dec(v_mi, 2L), fmt_br_dec(ult_row$Preco_Medio_RS_Litro, 2L), fmt_pct_s(preco_yoy, 1L)),
     dateStr = paste0(ult_row$Trimestre_Nome, " · Tocantins"),
     photo = "proteina",
-    readTime = "Leitura rápida de 3 min",
+    readTime = "Leitura rápida de 2,5 min",
     kpis = list(
-      mk_kpi("LEITE CRU ADQUIRIDO", paste0(fmt_br_dec(v_mi, 2L), " mi L"), x_adq$yoy_pct,
+      mk_kpi("LEITE ADQUIRIDO", paste0(fmt_br_dec(v_mi, 2L), " mi L"), x_adq$yoy_pct,
              sprintf("Industrializado: %s mi L", fmt_br_dec(ult_row$Leite_Industrializado_Mil_L / 1e3, 2L)),
-             "Fonte: IBGE — Pesquisa Trimestral do Leite (SIDRA 1086).",
+             "Fonte: IBGE · Tab. 1086",
              mk_qoq_pair(x_adq)),
-      mk_kpi("LEITE INDUSTRIALIZADO", paste0(fmt_br_dec(ult_row$Leite_Industrializado_Mil_L / 1e3, 2L), " mi L"), x_ind$yoy_pct,
-             "Processamento sob inspeção total",
-             "Fonte: IBGE — Pesquisa Trimestral do Leite (SIDRA 1086).",
+      mk_kpi("INDUSTRIALIZADO", paste0(fmt_br_dec(ult_row$Leite_Industrializado_Mil_L / 1e3, 2L), " mi L"), x_ind$yoy_pct,
+             "Sob inspeção total",
+             "Fonte: IBGE · Tab. 1086",
              mk_qoq_pair(x_ind)),
-      mk_kpi("PREÇO MÉDIO AO PRODUTOR", paste0("R$ ", fmt_br_dec(ult_row$Preco_Medio_RS_Litro, 2L), "/L"), preco_yoy,
-             sprintf("Informantes: %s laticínios", ifelse(is.na(ult_row$Informantes_Unid), "X", as.character(ult_row$Informantes_Unid))),
-             "Fonte: IBGE — SIDRA 1086 (Preço médio trimestral)."),
-      mk_kpi("VOLUME CAPTADO (ADQ. − IND.)", paste0(fmt_br_dec(vol_capt_diff, 0L), " mil L"), NULL,
-             ifelse(abs(vol_capt_diff) < 50, "100% processado dentro da própria malha local", "Fluxo líquido entre captação e processamento local"),
-             "Fonte: Cálculo Lastro Norte · IBGE/PTL (SIDRA 1086).")
+      mk_kpi("PREÇO AO PRODUTOR", paste0("R$ ", fmt_br_dec(ult_row$Preco_Medio_RS_Litro, 2L), "/L"), preco_yoy,
+             sprintf("%s laticínios", ifelse(is.na(ult_row$Informantes_Unid), "Sigilo", as.character(ult_row$Informantes_Unid))),
+             "Fonte: IBGE · Tab. 1086"),
+      mk_kpi("VOLUME CAPTADO", paste0(fmt_br_dec(vol_capt_diff, 0L), " mil L"), NULL,
+             "Adquirido − Industrializado",
+             "Fonte: Cálculo LN · IBGE")
     ),
     charts = list(
-      list(id = "ptl_adq", titulo = "Leite Cru Adquirido — Últimos 8 Trimestres (mi L)", tipo = "8q",
-           pts = mk_8q_ptl("Leite_Cru_Adquirido_Mil_L"), source = "Fonte: IBGE — SIDRA 1086 (Inspeção Total)."),
-      list(id = "ptl_ind", titulo = "Leite Industrializado — Últimos 8 Trimestres (mi L)", tipo = "8q",
-           pts = mk_8q_ptl("Leite_Industrializado_Mil_L"), source = "Fonte: IBGE — SIDRA 1086 (Inspeção Total)."),
-      list(id = "ptl_m12", titulo = "Série Mensal de Leite Adquirido — Últimos 12 Meses (mi L)", tipo = "12m",
-           pts = pts_m12, source = "Fonte: IBGE — SIDRA 1086 (Abertura mensal).")
+      list(id = "ptl_adq", titulo = "Leite Cru Adquirido — 8 Trimestres (mi L)", tipo = "8q",
+           pts = mk_8q_ptl("Leite_Cru_Adquirido_Mil_L"), source = "Fonte: IBGE · Tab. 1086"),
+      list(id = "ptl_ind", titulo = "Leite Industrializado — 8 Trimestres (mi L)", tipo = "8q",
+           pts = mk_8q_ptl("Leite_Industrializado_Mil_L"), source = "Fonte: IBGE · Tab. 1086"),
+      list(id = "ptl_m12", titulo = "Leite Adquirido Mensal — 12 Meses (mi L)", tipo = "12m",
+           pts = pts_m12, source = "Fonte: IBGE · Tab. 1086")
     ),
     table = list(
-      titulo = sprintf("Abertura Mensal do %s — Laticínios & Preços", ult_row$Trimestre_Nome),
-      source = "Fonte: IBGE — Pesquisa Trimestral do Leite (SIDRA 1086 · Inspeção Total).",
+      titulo = sprintf("Meses do %s", ult_row$Trimestre_Nome),
+      source = "Fonte: IBGE · Tab. 1086",
       cols = tab_cols,
       rows = tab_rows
     ),
     analisePadrao = list(
-      titulo = "Resumo em 10 segundos",
+      titulo = "Leitura objetiva",
       texto = ana$padrao,
       bullets = ana$padraoBullets,
-      source = "Fonte: IBGE — SIDRA 1086 e X-13ARIMA-SEATS Lastro Norte."
+      source = "Fonte: IBGE · Tab. 1086"
     ),
     analystBox = list(
       who = "Lorenzo Costa & Tarcisio Iago · Lastro Norte",
@@ -809,21 +809,21 @@ build_payload_pog <- function() {
 
   kpis <- list(
     mk_kpi("GALINHAS POEDEIRAS", paste0(fmt_br_dec(ult_row$Galinhas_Poedeiras_Cabecas / 1e6, 2L), " mi cab."), x_poed$yoy_pct,
-           "Granjas comerciais ≥ 10 mil aves",
-           "Fonte: IBGE — Produção de Ovos de Galinha (SIDRA 7524).",
+           "Granjas ≥ 10 mil aves",
+           "Fonte: IBGE · Tab. 7524",
            mk_qoq_pair(x_poed)),
-    mk_kpi("OVOS PRODUZIDOS (TOTAL)", paste0(fmt_br_dec(ult_row$Ovos_Total_Mil_Dz / 1e3, 2L), " mi dz"), x_ovos$yoy_pct,
-           "Consumo + Incubação consolidados ('Total')",
-           "Fonte: IBGE — Produção de Ovos de Galinha (SIDRA 7524).",
+    mk_kpi("OVOS PRODUZIDOS", paste0(fmt_br_dec(ult_row$Ovos_Total_Mil_Dz / 1e3, 2L), " mi dz"), x_ovos$yoy_pct,
+           "Total comercial no TO",
+           "Fonte: IBGE · Tab. 7524",
            mk_qoq_pair(x_ovos)),
-    mk_kpi("TAXA MÉDIA DE POSTURA", paste0(fmt_br_dec(taxa_postura, 1L), " ovos/ave"), postura_yoy,
-           sprintf("%s dúzias/ave no trimestre (Ovos ÷ Poedeiras)", fmt_br_dec(taxa_postura / 12, 2L)),
-           "Fonte: Cálculo Lastro Norte · IBGE/POG (SIDRA 7524).")
+    mk_kpi("TAXA DE POSTURA", paste0(fmt_br_dec(taxa_postura, 1L), " ovos/ave"), postura_yoy,
+           sprintf("%s dz/ave no tri", fmt_br_dec(taxa_postura / 12, 2L)),
+           "Fonte: Cálculo LN · IBGE")
   )
   if (tem_inf) {
-    kpis[[4L]] <- mk_kpi("GRANJAS INFORMANTES", paste0(as.integer(ult_row$Informantes_Unid), " granjas"), NULL,
-                         "Estabelecimentos ≥ 10 mil poedeiras no TO (recorte empresarial)",
-                         "Fonte: IBGE — SIDRA 7524.")
+    kpis[[4L]] <- mk_kpi("INFORMANTES", paste0(as.integer(ult_row$Informantes_Unid), " granjas"), NULL,
+                         "Estabelecimentos ≥ 10 mil aves",
+                         "Fonte: IBGE · Tab. 7524")
   }
 
   ov_mi <- round(ult_row$Ovos_Total_Mil_Dz / 1e3, 2)
@@ -834,30 +834,30 @@ build_payload_pog <- function() {
     kicker = "AVICULTURA DE POSTURA · IBGE / POG",
     title = sprintf("Granjas do Tocantins produzem %s mi de dúzias com postura de %s ovos/ave",
                     fmt_br_dec(ov_mi, 2L), fmt_br_dec(taxa_postura, 1L)),
-    subtitle = "Efetivo de poedeiras, produção total (SIDRA 7524), ajuste sazonal X-13 e abertura mensal.",
+    subtitle = "Efetivo de poedeiras, produção total de ovos, ajuste por época do ano e séries mensais.",
     hookQuestion = "Plantel maior ou ave mais produtiva? O que explica a trajetória da postura comercial no Estado?",
-    focusHeadline = sprintf("Ovos: %s mi dz (%s YoY) | Poedeiras: %s mi",
+    focusHeadline = sprintf("Ovos: %s mi dz (%s no ano) | Poedeiras: %s mi",
                             fmt_br_dec(ov_mi, 2L), fmt_pct_s(x_ovos$yoy_pct, 1L), fmt_br_dec(ult_row$Galinhas_Poedeiras_Cabecas / 1e6, 2L)),
     dateStr = paste0(ult_row$Trimestre_Nome, " · Tocantins"),
     photo = "proteina",
-    readTime = "Leitura rápida de 2,5 min",
+    readTime = "Leitura rápida de 2 min",
     kpis = kpis,
     charts = list(
-      list(id = "pog_poed_8q", titulo = "Galinhas Poedeiras — Últimos 8 Trimestres (mi cab.)", tipo = "8q",
-           pts = pts_poed_8q, source = "Fonte: IBGE — SIDRA 7524 (Granjas ≥ 10 mil aves)."),
-      list(id = "pog_ovos_8q", titulo = "Ovos Produzidos — Últimos 8 Trimestres (mi dúzias)", tipo = "8q",
-           pts = pts_ovos_8q, source = "Fonte: IBGE — SIDRA 7524 (Finalidade Total)."),
-      list(id = "pog_poed_12m", titulo = "Galinhas Poedeiras — Série Mensal (Últimos 12 Meses)", tipo = "12m",
-           pts = pts_poed_12m, source = "Fonte: IBGE — SIDRA 7524 (Abertura mensal)."),
-      list(id = "pog_ovos_12m", titulo = "Ovos Produzidos — Série Mensal (Últimos 12 Meses)", tipo = "12m",
-           pts = pts_ovos_12m, source = "Fonte: IBGE — SIDRA 7524 (Abertura mensal).")
+      list(id = "pog_poed_8q", titulo = "Galinhas Poedeiras — 8 Trimestres (mi cab.)", tipo = "8q",
+           pts = pts_poed_8q, source = "Fonte: IBGE · Tab. 7524"),
+      list(id = "pog_ovos_8q", titulo = "Ovos Produzidos — 8 Trimestres (mi dz)", tipo = "8q",
+           pts = pts_ovos_8q, source = "Fonte: IBGE · Tab. 7524"),
+      list(id = "pog_poed_12m", titulo = "Poedeiras Mensal — 12 Meses (mi cab.)", tipo = "12m",
+           pts = pts_poed_12m, source = "Fonte: IBGE · Tab. 7524"),
+      list(id = "pog_ovos_12m", titulo = "Ovos Mensal — 12 Meses (mi dz)", tipo = "12m",
+           pts = pts_ovos_12m, source = "Fonte: IBGE · Tab. 7524")
     ),
     table = NULL,
     analisePadrao = list(
-      titulo = "Resumo em 10 segundos",
+      titulo = "Leitura objetiva",
       texto = ana$padrao,
       bullets = ana$padraoBullets,
-      source = "Fonte: IBGE — SIDRA 7524 e X-13ARIMA-SEATS Lastro Norte."
+      source = "Fonte: IBGE · Tab. 7524"
     ),
     analystBox = list(
       who = "Lorenzo Costa & Tarcisio Iago · Lastro Norte",
@@ -1035,38 +1035,38 @@ build_payload_conab <- function() {
     photo = "logistica",
     readTime = "Leitura rápida de 3,5 min",
     kpis = list(
-      mk_kpi(sprintf("SEMEADURA SOJA (%s)", prog$semana_label), paste0(fmt_br_dec(sem_soj$Pct_Semana_Atual, 1L), "%"), soj_des,
-             sprintf("Avanço semanal: %+.1f p.p. | Média 5a: %s%%", soj_vel, fmt_br_dec(sem_soj$Pct_Media_5Anos, 1L)),
-             "Fonte: CONAB — Acompanhamento das Lavouras (Progresso de Safra)."),
-      mk_kpi(sprintf("SEMEADURA ARROZ (%s)", prog$semana_label), paste0(fmt_br_dec(sem_arr$Pct_Semana_Atual, 1L), "%"), arr_des,
-             sprintf("Avanço semanal: %+.1f p.p. | Média 5a: %s%%", arr_vel, fmt_br_dec(sem_arr$Pct_Media_5Anos, 1L)),
-             "Fonte: CONAB — Acompanhamento das Lavouras (Progresso de Safra)."),
-      mk_kpi("CAGR ÁREA (10 ANOS) · SHARE BR", paste0(fmt_pct_s(cagr_area_10a, 1L), "/ano"), ult_t$Share_Area_Pct - ant10$Share_Area_Pct,
-             sprintf("CAGR 5a: %s/ano | Share BR: %s%%", fmt_pct_s(cagr_area_5a, 1L), fmt_br_dec(ult_t$Share_Area_Pct, 2L)),
-             "Fonte: CONAB — Série Histórica de Grãos (TO vs. Brasil)."),
-      mk_kpi("DECOMPOSIÇÃO 10 ANOS · TENDÊNCIA SOJA", sprintf("%d%% Área · %d%% Rend.", as.integer(decomp_area_pct), as.integer(decomp_rend_pct)), NULL,
-             sprintf("Ganho tecnológico: +%s kg/ha/ano | CV 10a: %s%%", fmt_br_dec(tend_kg_ano, 1L), fmt_br_dec(cv_10a, 1L)),
-             "Fonte: Cálculo Lastro Norte · Série Histórica CONAB.")
+      mk_kpi(sprintf("SOJA SEMEADA (%s)", prog$semana_label), paste0(fmt_br_dec(sem_soj$Pct_Semana_Atual, 1L), "%"), soj_des,
+             sprintf("Sem.: %+.1f p.p. | Média 5a: %s%%", soj_vel, fmt_br_dec(sem_soj$Pct_Media_5Anos, 1L)),
+             "Fonte: CONAB · Progresso"),
+      mk_kpi(sprintf("ARROZ SEMEADO (%s)", prog$semana_label), paste0(fmt_br_dec(sem_arr$Pct_Semana_Atual, 1L), "%"), arr_des,
+             sprintf("Sem.: %+.1f p.p. | Média 5a: %s%%", arr_vel, fmt_br_dec(sem_arr$Pct_Media_5Anos, 1L)),
+             "Fonte: CONAB · Progresso"),
+      mk_kpi("CAGR ÁREA 10A · SHARE BR", paste0(fmt_pct_s(cagr_area_10a, 1L), "/ano"), ult_t$Share_Area_Pct - ant10$Share_Area_Pct,
+             sprintf("5a: %s/ano | Share: %s%%", fmt_pct_s(cagr_area_5a, 1L), fmt_br_dec(ult_t$Share_Area_Pct, 2L)),
+             "Fonte: CONAB · Série Grãos"),
+      mk_kpi("ÁREA × REND. (10 ANOS)", sprintf("%d%% Área · %d%% Rend.", as.integer(decomp_area_pct), as.integer(decomp_rend_pct)), NULL,
+             sprintf("+%s kg/ha/ano | Risco CV: %s%%", fmt_br_dec(tend_kg_ano, 1L), fmt_br_dec(cv_10a, 1L)),
+             "Fonte: Cálculo LN · CONAB")
     ),
     charts = list(
-      list(id = "cb_prog", titulo = sprintf("Progresso de Semeadura (%s) — Atual vs. Safra Ant. vs. Média 5 Anos", prog$semana_label), tipo = "progresso",
-           bars = prog_bars, source = "Fonte: CONAB — Progresso de Safra (gov.br/conab)."),
-      list(id = "cb_rend", titulo = "Produtividade da Soja (kg/ha) vs. Linha de Tendência Tecnológica", tipo = "trend_line",
-           pts = pts_rend, source = sprintf("Fonte: CONAB — Série Histórica (%s kg/ha/ano; %d quebras >10%% em 20 safras).", fmt_br_dec(tend_kg_ano, 1L), as.integer(quebras_n))),
-      list(id = "cb_share", titulo = "Participação do Tocantins na Área Brasileira de Grãos (%)", tipo = "12m",
-           pts = pts_share, source = "Fonte: CONAB — Série Histórica de Grãos (TO ÷ Soma Nacional).")
+      list(id = "cb_prog", titulo = sprintf("Progresso de Plantio (%s) — Atual vs. Anterior vs. 5a", prog$semana_label), tipo = "progresso",
+           bars = prog_bars, source = "Fonte: CONAB · Progresso de Safra"),
+      list(id = "cb_rend", titulo = "Produtividade da Soja (kg/ha) e Tendência Tecnológica", tipo = "trend_line",
+           pts = pts_rend, source = sprintf("Fonte: CONAB (%s kg/ha/ano; %d quebras >10%% em 20a)", fmt_br_dec(tend_kg_ano, 1L), as.integer(quebras_n))),
+      list(id = "cb_share", titulo = "Participação do TO na Área Nacional de Grãos (%)", tipo = "12m",
+           pts = pts_share, source = "Fonte: CONAB · Série Histórica")
     ),
     table = list(
-      titulo = sprintf("Principais Culturas do Tocantins — Safra %s (CONAB)", ult_t$Safra),
-      source = "Fonte: CONAB — Série Histórica de Grãos (Recorde = kg/ha e safra; CV 10a = risco climático).",
-      cols = c("Cultura / Ciclo", "Área (mil ha)", "Prod. (mil t)", "Rend. (kg/ha)", "Recorde", "CV 10a", "Δ Safra"),
+      titulo = sprintf("Culturas do Tocantins — Safra %s", ult_t$Safra),
+      source = "Fonte: CONAB (Recorde = kg/ha e safra; CV 10a = risco climático)",
+      cols = c("Cultura", "Área (mil ha)", "Prod. (mil t)", "Rend.", "Recorde", "CV 10a", "Δ"),
       rows = tab_rows
     ),
     analisePadrao = list(
-      titulo = "Resumo em 10 segundos",
+      titulo = "Leitura objetiva",
       texto = ana$padrao,
       bullets = ana$padraoBullets,
-      source = "Fonte: CONAB (Série Histórica de Grãos + Progresso de Safra)."
+      source = "Fonte: CONAB"
     ),
     analystBox = list(
       who = "Lorenzo Costa & Tarcisio Iago · Lastro Norte",
@@ -1220,50 +1220,50 @@ build_payload_comex <- function() {
     kicker = "COMÉRCIO EXTERIOR · MDIC / COMEX STAT",
     title = sprintf("Agronegócio garante %s%% das exportações do Tocantins em %s",
                     fmt_br_dec(share_agro_exp, 1L), mes_pt_nome(ult_mes)),
-    subtitle = "Balança comercial geral do Estado, embarques agropecuários, insumos importados e ajuste sazonal X-13 mensal.",
-    hookQuestion = "Queda mensal ou calendário de embarque? O que o X-13 e o preço implícito (US$/t) revelam na pauta?",
-    focusHeadline = sprintf("Exp. Agro: US$ %s mi (%s m/m X-13) | Saldo TO: US$ %s mi",
+    subtitle = "Balança comercial geral, embarques do agro, insumos importados e variação ajustada à época.",
+    hookQuestion = "Queda mensal ou calendário de embarque? O que o ritmo ajustado e o preço (US$/t) revelam na pauta?",
+    focusHeadline = sprintf("Exp. Agro: US$ %s mi (%s ajustado/mês) | Saldo TO: US$ %s mi",
                             fmt_br_dec(a_mi, 1L), fmt_pct_s(x_agr_exp$seq_sa_pct, 1L), fmt_br_dec(g_u$Saldo_Geral_USD / 1e6, 1L)),
     dateStr = paste0(periodo_lbl, " · Tocantins"),
     photo = "porto",
-    readTime = "Leitura rápida de 3 min",
+    readTime = "Leitura rápida de 2,5 min",
     kpis = list(
-      mk_kpi("EXPORTAÇÕES GERAIS TO", paste0("US$ ", fmt_br_dec(g_u$Exp_Total_TO_USD / 1e6, 1L), " mi"), x_ger_exp$yoy_pct,
-             sprintf("Saldo Geral TO: US$ %s mi", fmt_br_dec(g_u$Saldo_Geral_USD / 1e6, 1L)),
-             "Fonte: MDIC — Comex Stat (Total Geral TO).",
-             mk_qoq_pair(x_ger_exp, "vs. mesmo mês/ano ant.", "vs. mês ant. (X-13 LN)")),
-      mk_kpi("IMPORTAÇÕES GERAIS TO", paste0("US$ ", fmt_br_dec(g_u$Imp_Total_TO_USD / 1e6, 1L), " mi"), x_ger_imp$yoy_pct,
-             "Total estadual importado no mês",
-             "Fonte: MDIC — Comex Stat (Total Geral TO).",
-             mk_qoq_pair(x_ger_imp, "vs. mesmo mês/ano ant.", "vs. mês ant. (X-13 LN)")),
-      mk_kpi("EXPORTAÇÕES DO AGRO TO", paste0("US$ ", fmt_br_dec(a_mi, 1L), " mi"), x_agr_exp$yoy_pct,
-             sprintf("Fatia estadual: %s%% | US$ %s/t", fmt_br_dec(share_agro_exp, 1L), fmt_br_dec(preco_impl_u, 0L)),
-             "Fonte: MDIC — Comex Stat (Posições SH4 Agro).",
-             mk_qoq_pair(x_agr_exp, "vs. mesmo mês/ano ant.", "vs. mês ant. (X-13 LN)")),
-      mk_kpi("INSUMOS & MÁQ. AGRO (IMP.)", paste0("US$ ", fmt_br_dec(a_u$Imp_Ins_USD / 1e6, 1L), " mi"), x_agr_imp$yoy_pct,
-             "Fertilizantes NPK, defensivos e máquinas",
-             "Fonte: MDIC — Comex Stat (Cap. 31 + SH4 Insumos).",
-             mk_qoq_pair(x_agr_imp, "vs. mesmo mês/ano ant.", "vs. mês ant. (X-13 LN)"))
+      mk_kpi("EXPORTAÇÕES GERAIS", paste0("US$ ", fmt_br_dec(g_u$Exp_Total_TO_USD / 1e6, 1L), " mi"), x_ger_exp$yoy_pct,
+             sprintf("Saldo TO: US$ %s mi", fmt_br_dec(g_u$Saldo_Geral_USD / 1e6, 1L)),
+             "Fonte: MDIC · Comex Stat",
+             mk_qoq_pair(x_ger_exp, "no ano", "Ajustado (época)")),
+      mk_kpi("IMPORTAÇÕES GERAIS", paste0("US$ ", fmt_br_dec(g_u$Imp_Total_TO_USD / 1e6, 1L), " mi"), x_ger_imp$yoy_pct,
+             "Total estadual no mês",
+             "Fonte: MDIC · Comex Stat",
+             mk_qoq_pair(x_ger_imp, "no ano", "Ajustado (época)")),
+      mk_kpi("EXPORTAÇÕES AGRO", paste0("US$ ", fmt_br_dec(a_mi, 1L), " mi"), x_agr_exp$yoy_pct,
+             sprintf("Fatia: %s%% | US$ %s/t", fmt_br_dec(share_agro_exp, 1L), fmt_br_dec(preco_impl_u, 0L)),
+             "Fonte: MDIC · Comex Stat",
+             mk_qoq_pair(x_agr_exp, "no ano", "Ajustado (época)")),
+      mk_kpi("INSUMOS E MÁQ. AGRO", paste0("US$ ", fmt_br_dec(a_u$Imp_Ins_USD / 1e6, 1L), " mi"), x_agr_imp$yoy_pct,
+             "Fertilizantes, defensivos e máq.",
+             "Fonte: MDIC · Comex Stat",
+             mk_qoq_pair(x_agr_imp, "no ano", "Ajustado (época)"))
     ),
     charts = list(
-      list(id = "cx_exp_12m", titulo = "Exportações Agro vs. Total TO — Últimos 12 Meses (US$ mi)", tipo = "dual_12m",
-           pts = pts_exp_12m, source = "Fonte: MDIC — Comex Stat (Sólida: Agro | Tracejada: Geral TO)."),
-      list(id = "cx_imp_12m", titulo = "Importações de Insumos & Máquinas Agro — 12 Meses (US$ mi)", tipo = "12m",
-           pts = pts_imp_12m, source = "Fonte: MDIC — Comex Stat (Tocantins)."),
-      list(id = "cx_pais", titulo = sprintf("Principais Destinos das Exportações Agro (%s)", periodo_lbl), tipo = "hbar",
-           items = top_paises_hbar, source = "Fonte: MDIC — Comex Stat (Participação sobre FOB Agro do mês).")
+      list(id = "cx_exp_12m", titulo = "Exportações Agro vs. Total — 12 Meses (US$ mi)", tipo = "dual_12m",
+           pts = pts_exp_12m, source = "Fonte: MDIC · Comex Stat (Sólida: Agro | Tracejada: Total TO)"),
+      list(id = "cx_imp_12m", titulo = "Importações de Insumos e Máquinas — 12 Meses (US$ mi)", tipo = "12m",
+           pts = pts_imp_12m, source = "Fonte: MDIC · Comex Stat"),
+      list(id = "cx_pais", titulo = sprintf("Top 5 Destinos do Agro (%s)", periodo_lbl), tipo = "hbar",
+           items = top_paises_hbar, source = "Fonte: MDIC · Comex Stat")
     ),
     table = list(
-      titulo = sprintf("Top 5 Produtos SH4 Exportados pelo Agro (%s)", periodo_lbl),
-      source = "Fonte: MDIC — Comex Stat (Valor FOB US$, participação no Agro, massa líquida e preço implícito).",
-      cols = c("Produto (SH4)", "FOB (US$)", "Part. %", "Volume", "US$/t", "Δ YoY"),
+      titulo = sprintf("Top 5 Produtos SH4 do Agro (%s)", periodo_lbl),
+      source = "Fonte: MDIC · Comex Stat",
+      cols = c("Produto", "FOB", "Part.", "Vol.", "US$/t", "Ano"),
       rows = tab_rows
     ),
     analisePadrao = list(
-      titulo = "Resumo em 10 segundos",
+      titulo = "Leitura objetiva",
       texto = ana$padrao,
       bullets = ana$padraoBullets,
-      source = "Fonte: MDIC — Comex Stat e X-13ARIMA-SEATS Lastro Norte."
+      source = "Fonte: MDIC · Comex Stat"
     ),
     analystBox = list(
       who = "Lorenzo Costa & Tarcisio Iago · Lastro Norte",
@@ -1384,56 +1384,56 @@ build_payload_cnpj <- function() {
     serie = "FLASH",
     edicaoBadge = paste0("FLASH · CNPJs (", toupper(ult_a$Periodo_Rotulo), ")"),
     kicker = "DINÂMICA EMPRESARIAL · RFB / MAPA DE EMPRESAS",
-    title = sprintf("CNPJs do agronegócio alcançam %s ativos com abertura X-13 de %s",
+    title = sprintf("CNPJs do agro chegam a %s ativos com ritmo ajustado de %s",
                     fmt_br_dec(cj_a$ativas_agro, 0L), fmt_pct_s(x_agr_ab$seq_sa_pct, 1L)),
-    subtitle = "Panorama empresarial geral do Tocantins, formalização na Seção A CNAE, porte societário e polos municipais.",
+    subtitle = "Aberturas e baixas no Estado, formalização no agronegócio, porte societário e polos municipais.",
     hookQuestion = "Expansão societária ou pulverização em MEI? Onde o capital formal agro está se instalando?",
-    focusHeadline = sprintf("Agro Ativas: %s (%sx abert./baixa) | Tempo Abertura TO: %sh",
-                            fmt_br_dec(cj_a$ativas_agro, 0L), fmt_br_dec(razao_agr, 2L), fmt_br_dec(cj_a$tempo_abertura_to_h, 1L)),
+    focusHeadline = sprintf("Agro Ativas: %s (%sx abert./baixa) | Abertura: %sh TO vs %sh BR",
+                            fmt_br_dec(cj_a$ativas_agro, 0L), fmt_br_dec(razao_agr, 2L), fmt_br_dec(cj_a$tempo_abertura_to_h, 1L), fmt_br_dec(tempo_br_h, 1L)),
     dateStr = paste0(periodo_lbl, " · Tocantins"),
     photo = "empresas",
-    readTime = "Leitura rápida de 3 min",
+    readTime = "Leitura rápida de 2,5 min",
     kpis = list(
-      mk_kpi("ECONOMIA GERAL TO (RÁPIDO)", paste0(fmt_br_dec(ult_g$Aberturas, 0L), " aberturas"), x_ger_ab$yoy_pct,
+      mk_kpi("ECONOMIA GERAL", paste0(fmt_br_dec(ult_g$Aberturas, 0L), " aberturas"), x_ger_ab$yoy_pct,
              sprintf("Ativas: %s | Baixas: %s | Saldo: %+d", fmt_br_dec(ult_g$Estoque_Ativo, 0L), fmt_br_dec(ult_g$Baixas, 0L), as.integer(ult_g$Saldo)),
-             "Fonte: Receita Federal / Mapa de Empresas (Total UF).",
-             mk_qoq_pair(x_ger_ab, "vs. mesmo mês/ano ant.", "vs. mês ant. (X-13 LN)")),
-      mk_kpi("ABERTURAS AGRO (SEÇÃO A)", paste0(as.integer(ult_a$Aberturas), " empresas"), x_agr_ab$yoy_pct,
-             sprintf("Baixas: %d | Saldo mês: %+d | Razão: %sx", as.integer(ult_a$Baixas), as.integer(ult_a$Saldo), fmt_br_dec(razao_agr, 2L)),
-             "Fonte: Receita Federal — Seção A CNAE (Tocantins).",
-             mk_qoq_pair(x_agr_ab, "vs. mesmo mês/ano ant.", "vs. mês ant. (X-13 LN)")),
-      mk_kpi("ESTOQUE ATIVO & PERFIL AGRO", paste0(fmt_br_dec(cj_a$ativas_agro, 0L), " CNPJs"), NULL,
-             sprintf("Fatia UF: %s%% | Não-MEI: %s%% | Abertura TO: %sh vs. %sh BR",
+             "Fonte: Receita Federal",
+             mk_qoq_pair(x_ger_ab, "no ano", "Ajustado (época)")),
+      mk_kpi("ABERTURAS AGRO", paste0(as.integer(ult_a$Aberturas), " empresas"), x_agr_ab$yoy_pct,
+             sprintf("Baixas: %d | Saldo: %+d | Razão: %sx", as.integer(ult_a$Baixas), as.integer(ult_a$Saldo), fmt_br_dec(razao_agr, 2L)),
+             "Fonte: Receita Federal",
+             mk_qoq_pair(x_agr_ab, "no ano", "Ajustado (época)")),
+      mk_kpi("ESTOQUE E AGILIDADE", paste0(fmt_br_dec(cj_a$ativas_agro, 0L), " CNPJs"), NULL,
+             sprintf("TO: %s%% | Não-MEI: %s%% | Abertura: %sh vs %sh BR",
                      fmt_br_dec(cj_a$part_agro_total_uf_pct, 2L),
                      fmt_br_dec(100 - cj_a$pct_mei_agro, 1L),
                      fmt_br_dec(cj_a$tempo_abertura_to_h, 1L),
                      fmt_br_dec(tempo_br_h, 1L)),
-             "Fonte: Receita Federal & Mapa de Empresas (MDIC).")
+             "Fonte: Receita Federal & MDIC")
     ),
     porteAgro = list(
-      titulo = "Composição por Porte Societário no Agro (Seção A)",
-      source = "Fonte: Receita Federal — Empresas Ativas por Porte (TO).",
+      titulo = "Porte Societário no Agro (Seção A)",
+      source = "Fonte: Receita Federal",
       items = porte_items
     ),
     charts = list(
-      list(id = "cn_ab_12m", titulo = "Aberturas vs. Baixas Mensais no Agro (Seção A · 12 Meses)", tipo = "dual_12m",
-           pts = pts_ab_12m, source = "Fonte: Receita Federal (Sólida: Aberturas | Tracejada: Baixas)."),
-      list(id = "cn_est_12m", titulo = "Crescimento do Estoque Ativo: Agro vs. Economia Geral (Base 100)", tipo = "dual_12m",
-           pts = pts_est_12m, source = "Fonte: Receita Federal (Sólida: Agro Seção A | Tracejada: Total TO)."),
-      list(id = "cn_muns", titulo = "Top 5 Municípios em CNPJs Ativos do Agro (Seção A)", tipo = "hbar",
-           items = top_muns, source = "Fonte: Receita Federal — Cadastro Nacional da Pessoa Jurídica.")
+      list(id = "cn_ab_12m", titulo = "Aberturas vs. Baixas no Agro — 12 Meses", tipo = "dual_12m",
+           pts = pts_ab_12m, source = "Fonte: Receita Federal (Sólida: Aberturas | Tracejada: Baixas)"),
+      list(id = "cn_est_12m", titulo = "Estoque Ativo: Agro vs. Geral (Base 100)", tipo = "dual_12m",
+           pts = pts_est_12m, source = "Fonte: Receita Federal (Sólida: Agro | Tracejada: Total TO)"),
+      list(id = "cn_muns", titulo = "Top 5 Municípios em CNPJs Agro", tipo = "hbar",
+           items = top_muns, source = "Fonte: Receita Federal")
     ),
     table = list(
-      titulo = "Estrutura da Seção A CNAE no Tocantins por Divisão",
-      source = "Fonte: Receita Federal — Dados Abertos CNPJ (Seção A: Agricultura, Pecuária, Florestal e Pesca).",
-      cols = c("Divisão CNAE", "Ativas", "MEI", "Ab. / Bx. Ano", "Saldo", "Share"),
+      titulo = "Seção A CNAE por Divisão",
+      source = "Fonte: Receita Federal",
+      cols = c("Divisão", "Ativas", "MEI", "Ab./Bx.", "Saldo", "Share"),
       rows = tab_rows
     ),
     analisePadrao = list(
-      titulo = "Resumo em 10 segundos",
+      titulo = "Leitura objetiva",
       texto = ana$padrao,
       bullets = ana$padraoBullets,
-      source = "Fonte: Receita Federal, Mapa de Empresas e X-13ARIMA-SEATS Lastro Norte."
+      source = "Fonte: Receita Federal & MDIC"
     ),
     analystBox = list(
       who = "Lorenzo Costa & Gustavo Guimarães · Lastro Norte",

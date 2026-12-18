@@ -1206,7 +1206,7 @@
   background: #ffffff;
 }
 .lne-kpi-cell {
-  padding: 9px 11px;
+  padding: 7px 10px;
   border-bottom: 1px solid #ece7dc;
   display: flex;
   flex-direction: column;
@@ -1368,23 +1368,23 @@
 }
 .lne-table th {
   text-align: left;
-  font-size: 7.3px;
+  font-size: 7.2px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #475569;
-  padding: 4px 4px;
-  border-bottom: 1px solid #94a3b8;
-  background: #f3efe6;
+  color: #64748b;
+  padding: 3.5px 4px;
+  border-bottom: 1px solid #0f2537;
+  background: transparent;
 }
 .lne-table td {
-  padding: 3.4px 4px;
-  border-bottom: 1px solid #eae6dc;
+  padding: 3px 4px;
+  border-bottom: 1px solid #ece7dc;
   color: #1e293b;
-  font-weight: 500;
+  font-weight: 400;
 }
 .lne-table th.num, .lne-table td.num { text-align: right; }
-.lne-table tr.grp-total td { font-weight: 700; color: #0f2537; background: #f3efe6; }
+.lne-table tr.grp-total td { font-weight: 700; color: #0f2537; background: transparent; border-bottom: 1px solid #cbd5e1; }
 .lne-table tr.grp-sub td:first-child { padding-left: 12px; color: #475569; }
 
 /* Comentário do Analista Editorial (coluna de opinião elegante) */
