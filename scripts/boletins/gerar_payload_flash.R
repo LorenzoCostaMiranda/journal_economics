@@ -508,7 +508,7 @@ build_payload_abate <- function() {
   vac_yoy_cab <- cats_yoy[Categoria_Animal == "Vacas"]$Animais_Abatidos_Cabecas[1]
   femeas_yoy_pct <- delta_pct(femeas_num, vac_yoy_cab)
 
-  # Gráficos últimos 8 trimestres (Bovinos, Suínos, Frangos)
+  # Gráficos: Pág. 2 = Bovinos 8 trimestres | Pág. 3 = 3 séries mensais (12 meses) com Bovinos no topo
   ult_8 <- tail(sort(unique(dt$Trimestre_Cod)), 8L)
   mk_8q <- function(dsub, div = 1e3, unit_lbl = "mil") {
     sub <- merge(data.table(Trimestre_Cod = ult_8), dsub[, .(Trimestre_Cod, val = Animais_Abatidos_Cabecas)], by = "Trimestre_Cod", all.x = TRUE)
@@ -521,12 +521,26 @@ build_payload_abate <- function() {
     })
   }
 
-  # Gráfico final: últimos 12 meses de Abate Bovinos (Q2)
-  bov_m12 <- tail(dtm[Especie == "Bovinos" & Categoria_Animal == "Total"][order(Mes_Codigo)], 12L)
-  pts_m12 <- lapply(seq_len(nrow(bov_m12)), function(i) {
-    v <- bov_m12$Animais_Abatidos_Cabecas[i] / 1e3
-    list(cat = bov_m12$Mes_Nome[i], val = round(v, 1), lbl = paste0(fmt_br_dec(v, 1L), " mil"))
-  })
+  # Helper séries mensais contínuas (últimos 12 meses) por espécie
+  mk_12m <- function(sp_nm, div = 1e3, unit_lbl = "mil") {
+    sub_m <- tail(dtm[Especie == sp_nm & Categoria_Animal == "Total"][order(Mes_Codigo)], 12L)
+    lapply(seq_len(nrow(sub_m)), function(i) {
+      raw_v <- sub_m$Animais_Abatidos_Cabecas[i]
+      v <- if (is.na(raw_v)) NA_real_ else raw_v / div
+      dec_n <- if (div == 1) 0L else if (div == 1e6) 2L else 1L
+      lbl_txt <- if (is.na(v)) {
+        "X"
+      } else if (div == 1 && unit_lbl == "cabeças") {
+        paste0(fmt_br_dec(v, 0L), " ", unit_lbl)
+      } else {
+        paste0(fmt_br_dec(v, dec_n), " ", unit_lbl)
+      }
+      list(cat = sub_m$Mes_Nome[i], val = if (is.na(v)) NULL else round(v, 2), lbl = lbl_txt)
+    })
+  }
+  pts_bov_m12 <- mk_12m("Bovinos", 1e3, "mil")
+  pts_fra_m12 <- mk_12m("Frangos", 1e6, "mi")
+  pts_sui_m12 <- mk_12m("Suínos", 1, "cabeças")
 
   # Tabela dos 3 meses do trimestre atual repartida em 3 blocos limpos por espécie
   tab_m3 <- dtm[Trimestre_Cod == ult_cod & Categoria_Animal == "Total"][order(Especie, Mes)]
@@ -609,12 +623,12 @@ build_payload_abate <- function() {
     charts = list(
       list(id = "ab_bov", titulo = "Abate de Bovinos — 8 Trimestres (mil cabeças)", tipo = "8q",
            pts = mk_8q(d_bov, 1e3, "mil"), source = "Fonte: IBGE · Tab. 1092"),
-      list(id = "ab_fra", titulo = "Abate de Frangos — 8 Trimestres (mi cabeças)", tipo = "8q",
-           pts = mk_8q(d_fra, 1e6, "mi"), source = "Fonte: IBGE · Tab. 1094"),
-      list(id = "ab_sui", titulo = "Abate de Suínos — 8 Trimestres (cabeças)", tipo = "8q",
-           pts = mk_8q(d_sui, 1, "cabeças"), source = "Fonte: IBGE · Tab. 1093 ('X' = sigilo)"),
-      list(id = "ab_m12", titulo = "Abate Bovino Mensal — 12 Meses (mil cabeças)", tipo = "12m",
-           pts = pts_m12, source = "Fonte: IBGE · Tab. 1092")
+      list(id = "ab_bov_m12", titulo = "Abate Bovino Mensal — 12 Meses (mil cabeças)", tipo = "12m",
+           pts = pts_bov_m12, source = "Fonte: IBGE · Tab. 1092"),
+      list(id = "ab_fra_m12", titulo = "Abate de Frangos Mensal — 12 Meses (mi cabeças)", tipo = "12m",
+           pts = pts_fra_m12, source = "Fonte: IBGE · Tab. 1094"),
+      list(id = "ab_sui_m12", titulo = "Abate de Suínos Mensal — 12 Meses (cabeças)", tipo = "12m",
+           pts = pts_sui_m12, source = "Fonte: IBGE · Tab. 1093")
     ),
     table = list(
       titulo = sprintf("Abertura Mensal por Espécie — %s", ult_nome),
@@ -641,9 +655,9 @@ build_payload_abate <- function() {
       blurType = "cone",
       hist = tail(mk_8q(d_bov, 1e3, "mil"), 5L),
       future = list(
-        list(cat = fut_ab_cats[1], base = round(b_mi * 1.02, 1), hi50 = round(b_mi * 1.06, 1), lo50 = round(b_mi * 0.98, 1), hi95 = round(b_mi * 1.11, 1), lo95 = round(b_mi * 0.93, 1), lblBase = fmt_br_dec(b_mi * 1.02, 1L)),
-        list(cat = fut_ab_cats[2], base = round(b_mi * 1.04, 1), hi50 = round(b_mi * 1.09, 1), lo50 = round(b_mi * 0.99, 1), hi95 = round(b_mi * 1.15, 1), lo95 = round(b_mi * 0.92, 1), lblBase = fmt_br_dec(b_mi * 1.04, 1L)),
-        list(cat = fut_ab_cats[3], base = round(b_mi * 1.03, 1), hi50 = round(b_mi * 1.10, 1), lo50 = round(b_mi * 0.96, 1), hi95 = round(b_mi * 1.18, 1), lo95 = round(b_mi * 0.90, 1), lblBase = fmt_br_dec(b_mi * 1.03, 1L)),
+        list(cat = fut_ab_cats[1], base = round(b_mi * 1.02, 1), hi50 = round(b_mi * 1.06, 1), lo50 = round(b_mi * 0.98, 1), hi95 = round(b_mi * 1.11, 1), lo95 = round(b_mi * 0.93, 1), lblBase = fmt_br_dec(b_mi * 1.02, 1L), lblOpt = fmt_br_dec(b_mi * 1.11, 1L), lblPess = fmt_br_dec(b_mi * 0.93, 1L)),
+        list(cat = fut_ab_cats[2], base = round(b_mi * 1.04, 1), hi50 = round(b_mi * 1.09, 1), lo50 = round(b_mi * 0.99, 1), hi95 = round(b_mi * 1.15, 1), lo95 = round(b_mi * 0.92, 1), lblBase = fmt_br_dec(b_mi * 1.04, 1L), lblOpt = fmt_br_dec(b_mi * 1.15, 1L), lblPess = fmt_br_dec(b_mi * 0.92, 1L)),
+        list(cat = fut_ab_cats[3], base = round(b_mi * 1.03, 1), hi50 = round(b_mi * 1.10, 1), lo50 = round(b_mi * 0.96, 1), hi95 = round(b_mi * 1.18, 1), lo95 = round(b_mi * 0.90, 1), lblBase = fmt_br_dec(b_mi * 1.03, 1L), lblOpt = fmt_br_dec(b_mi * 1.18, 1L), lblPess = fmt_br_dec(b_mi * 0.90, 1L)),
         list(cat = fut_ab_cats[4], base = round(b_mi * 1.05, 1), hi50 = round(b_mi * 1.13, 1), lo50 = round(b_mi * 0.97, 1), hi95 = round(b_mi * 1.22, 1), lo95 = round(b_mi * 0.89, 1), lblBase = paste0(fmt_br_dec(b_mi * 1.05, 1L), " mil"), lblOpt = fmt_br_dec(b_mi * 1.22, 1L), lblPess = fmt_br_dec(b_mi * 0.89, 1L))
       ),
       explain = "Projeção ilustrativa ForecasTO para bovinos totais (metodologia estatística definitiva na próxima fase)."

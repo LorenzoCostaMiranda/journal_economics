@@ -245,19 +245,26 @@
   function svgForecastoFanChart(histPts, futPts, opts) {
     const w = (opts && opts.width) || 460;
     const h = (opts && opts.height) || 175;
-    const padL = 18, padR = 54, padT = 24, padB = 24;
+    const showAllPts = (h >= 220) || !!(opts && opts.showAllPoints);
+    const padL = 22, padR = 60, padT = showAllPts ? 28 : 24, padB = showAllPts ? 26 : 24;
     const allVals = []
       .concat(histPts.map(p => p.val))
       .concat(futPts.map(p => p.hi95))
       .concat(futPts.map(p => p.lo95));
-    const minV = Math.min.apply(null, allVals) * 0.90;
-    const maxV = Math.max.apply(null, allVals) * 1.10;
+    const minV = Math.min.apply(null, allVals) * (showAllPts ? 0.93 : 0.90);
+    const maxV = Math.max.apply(null, allVals) * (showAllPts ? 1.07 : 1.10);
     const span = Math.max(maxV - minV, 1);
     const totalN = histPts.length + futPts.length;
     const toX = idx => padL + (idx / Math.max(1, totalN - 1)) * (w - padL - padR);
     const toY = val => h - padB - ((val - minV) / span) * (h - padT - padB);
+    const fmtValBr = v => {
+      if (v === null || v === undefined || isNaN(v)) return "";
+      const r = Math.abs(v) >= 100 ? Math.round(v * 10) / 10 : Math.round(v * 100) / 100;
+      return String(r).replace(".", ",");
+    };
+    const shortPt = s => String(s || "").replace(/\s+(mil|mi\s*[tL]?|cabeças|emp\.)$/i, "");
 
-    const hCoords = histPts.map((p, i) => ({ x: toX(i), y: toY(p.val), cat: p.cat, lbl: p.lbl }));
+    const hCoords = histPts.map((p, i) => ({ x: toX(i), y: toY(p.val), cat: p.cat, lbl: p.lbl || fmtValBr(p.val) }));
     const pivot = hCoords[hCoords.length - 1];
     const fCoords = futPts.map((p, i) => {
       const idx = histPts.length + i;
@@ -269,9 +276,9 @@
         yHi50: toY(p.hi50),
         yLo50: toY(p.lo50),
         cat: p.cat,
-        lblBase: p.lblBase,
-        lblOpt: p.lblOpt,
-        lblPess: p.lblPess
+        lblBase: p.lblBase || fmtValBr(p.base),
+        lblOpt: p.lblOpt || fmtValBr(p.hi95),
+        lblPess: p.lblPess || fmtValBr(p.lo95)
       };
     });
 
@@ -289,7 +296,10 @@
     const lightBg = opts && opts.light;
     const textCol = lightBg ? "#475569" : "#94a3b8";
     const gridCol = lightBg ? "#e2e8f0" : "rgba(255,255,255,0.10)";
-    const histCol = lightBg ? "#0f2537" : "#f8fafc";
+    const histCol = lightBg ? "#0f2537" : "#ffffff";
+    const optCol = lightBg ? "#15803d" : "#4ade80";
+    const pessCol = lightBg ? "#b91c1c" : "#f87171";
+    const baseCol = lightBg ? "#9a6c11" : "#e5b34c";
 
     const xFanFontSz = (hCoords.length + fCoords.length) > 10 ? "7.0" : "7.6";
     let xLabels = "";
@@ -300,21 +310,56 @@
       xLabels += `<text x="${c.x.toFixed(1)}" y="${h - 5}" text-anchor="middle" fill="${lightBg ? "#0e7490" : "#22d3ee"}" font-size="${xFanFontSz}" font-weight="800">${esc(c.cat)}</text>`;
     });
 
+    let pointMarks = "";
+    if (showAllPts) {
+      hCoords.forEach((c, i) => {
+        const isLast = (i === hCoords.length - 1);
+        pointMarks += `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isLast ? 4 : 3}" fill="${histCol}"/>`;
+        if (isLast) {
+          const prev = i > 0 ? hCoords[i - 1] : null;
+          const belowLeft = prev && prev.y < c.y;
+          const py = belowLeft ? (c.y + 12) : (c.y - 7);
+          pointMarks += `<text x="${(c.x - 5).toFixed(1)}" y="${py.toFixed(1)}" text-anchor="end" fill="${histCol}" font-size="8.2" font-weight="800">${esc(shortPt(c.lbl))}</text>`;
+        } else {
+          const prev = i > 0 ? hCoords[i - 1] : null;
+          const next = i < hCoords.length - 1 ? hCoords[i + 1] : null;
+          const risingStart = !prev && next && next.y < c.y - 4;
+          const isValley = prev && next && c.y >= prev.y && c.y >= next.y;
+          const isConcaveElbow = prev && next && (c.y - prev.y) > 14 && (next.y - c.y) >= 0 && (next.y - c.y) < 12;
+          const ly = (risingStart || isValley || isConcaveElbow) ? (c.y + 12.5) : Math.max(padT + 8, c.y - 7.5);
+          pointMarks += `<text x="${c.x.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="${histCol}" font-size="8.0" font-weight="700">${esc(shortPt(c.lbl))}</text>`;
+        }
+      });
+      fCoords.forEach((c, i) => {
+        const isLast = (i === fCoords.length - 1);
+        pointMarks += `<circle cx="${c.x.toFixed(1)}" cy="${c.yHi95.toFixed(1)}" r="2.4" fill="${optCol}"/>`;
+        pointMarks += `<circle cx="${c.x.toFixed(1)}" cy="${c.yLo95.toFixed(1)}" r="2.4" fill="${pessCol}"/>`;
+        pointMarks += `<circle cx="${c.x.toFixed(1)}" cy="${c.yMid.toFixed(1)}" r="${isLast ? 4.8 : 3.2}" fill="${baseCol}"/>`;
+        if (!isLast) {
+          pointMarks += `<text x="${c.x.toFixed(1)}" y="${(c.yHi95 - 6.5).toFixed(1)}" text-anchor="middle" fill="${optCol}" font-size="7.7" font-weight="700">${esc(c.lblOpt)}</text>`;
+          pointMarks += `<text x="${c.x.toFixed(1)}" y="${(c.yMid - 7).toFixed(1)}" text-anchor="middle" fill="${baseCol}" font-size="8.1" font-weight="800">${esc(shortPt(c.lblBase))}</text>`;
+          pointMarks += `<text x="${c.x.toFixed(1)}" y="${(c.yLo95 + 12).toFixed(1)}" text-anchor="middle" fill="${pessCol}" font-size="7.7" font-weight="700">${esc(c.lblPess)}</text>`;
+        }
+      });
+    } else {
+      pointMarks += `<circle cx="${pivot.x.toFixed(1)}" cy="${pivot.y.toFixed(1)}" r="4" fill="${histCol}"/>`;
+      pointMarks += `<circle cx="${lastF.x.toFixed(1)}" cy="${lastF.yMid.toFixed(1)}" r="5" fill="${baseCol}"/>`;
+    }
+
     return `
       <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" style="display:block;">
         <line x1="${padL}" y1="${padT + 20}" x2="${w - padR}" y2="${padT + 20}" stroke="${gridCol}" stroke-dasharray="3 3"/>
         <line x1="${padL}" y1="${h * 0.52}" x2="${w - padR}" y2="${h * 0.52}" stroke="${gridCol}" stroke-dasharray="3 3"/>
         <line x1="${pivot.x.toFixed(1)}" y1="${padT - 6}" x2="${pivot.x.toFixed(1)}" y2="${h - padB}" stroke="#e5b34c" stroke-width="1.3" stroke-dasharray="4 3"/>
-        <text x="${(pivot.x + 5).toFixed(1)}" y="${padT + 4}" fill="#e5b34c" font-size="7.8" font-weight="800" letter-spacing="0.6">HORIZONTE ForecasTO →</text>
+        <text x="${(pivot.x + 5).toFixed(1)}" y="${padT - 8}" fill="#e5b34c" font-size="7.6" font-weight="800" letter-spacing="0.6">HORIZONTE ForecasTO →</text>
         <path d="${poly95}" fill="rgba(14, 165, 233, 0.16)"/>
         <path d="${poly50}" fill="rgba(14, 165, 233, 0.34)"/>
         <path d="${histD}" fill="none" stroke="${histCol}" stroke-width="2.5" stroke-linecap="round"/>
         <path d="${futD}" fill="none" stroke="#e5b34c" stroke-width="2.8" stroke-dasharray="5 3" stroke-linecap="round"/>
-        <circle cx="${pivot.x.toFixed(1)}" cy="${pivot.y.toFixed(1)}" r="4" fill="${histCol}"/>
-        <circle cx="${lastF.x.toFixed(1)}" cy="${lastF.yMid.toFixed(1)}" r="5" fill="#e5b34c"/>
-        <text x="${(lastF.x + 6).toFixed(1)}" y="${(lastF.yHi95 + 4).toFixed(1)}" fill="#4ade80" font-size="8.8" font-weight="800">${esc(lastF.lblOpt || "")}</text>
-        <text x="${(lastF.x + 6).toFixed(1)}" y="${(lastF.yMid + 3).toFixed(1)}" fill="${lightBg ? "#9a6c11" : "#e5b34c"}" font-size="10.5" font-weight="800">${esc(lastF.lblBase)}</text>
-        <text x="${(lastF.x + 6).toFixed(1)}" y="${(lastF.yLo95 + 3).toFixed(1)}" fill="#f87171" font-size="8.8" font-weight="800">${esc(lastF.lblPess || "")}</text>
+        ${pointMarks}
+        <text x="${(lastF.x + 6).toFixed(1)}" y="${(lastF.yHi95 + 4).toFixed(1)}" fill="${optCol}" font-size="8.8" font-weight="800">${esc(lastF.lblOpt || "")}</text>
+        <text x="${(lastF.x + 6).toFixed(1)}" y="${(lastF.yMid + 3).toFixed(1)}" fill="${baseCol}" font-size="10.2" font-weight="800">${esc(lastF.lblBase)}</text>
+        <text x="${(lastF.x + 6).toFixed(1)}" y="${(lastF.yLo95 + 3).toFixed(1)}" fill="${pessCol}" font-size="8.8" font-weight="800">${esc(lastF.lblPess || "")}</text>
         ${xLabels}
       </svg>`;
   }
@@ -2232,31 +2277,33 @@
       </section>`;
     }
 
-    // 2. ABATE — Capa Fotográfica Superior + Base Editorial Papel Quente
+    // 2. ABATE — Capa Fotográfica Ampliada + Abertura Editorial Pura (sem repetir os 3 KPIs da Pág. 2)
     if (meta.coverType === "photo_split") {
       return `
       <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
-        <div style="flex:1 1 auto;min-height:475px;position:relative;overflow:hidden;">
+        <div style="flex:1 1 auto;min-height:535px;position:relative;overflow:hidden;">
           <img src="${esc(imgUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
-          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,37,55,0.78) 0%,rgba(15,37,55,0.12) 48%,rgba(15,37,55,0.88) 100%);"></div>
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,37,55,0.78) 0%,rgba(15,37,55,0.10) 46%,rgba(15,37,55,0.88) 100%);"></div>
           <div style="position:absolute;top:20px;left:26px;right:26px;">${renderLneBrandHeader(payload.edicaoBadge, true)}</div>
-          <div style="position:absolute;left:26px;right:26px;bottom:18px;color:#fff;">
+          <div style="position:absolute;left:26px;right:26px;bottom:20px;color:#fff;">
             <span style="font-size:8.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#e5b34c;">${esc(payload.kicker)}</span>
             <h1 class="lne-h1" style="color:#fff;font-size:31px;margin-top:5px;">${esc(payload.title)}</h1>
           </div>
         </div>
         <div class="lne-body-wrap" style="flex:0 0 auto;padding-top:16px;gap:12px;">
           <p class="lne-prose" style="font-size:12px;color:#1e293b;">${esc(payload.subtitle)}</p>
-          <div style="padding:10px 12px;border-left:3px solid #c8942b;background:#f2eee4;">
+          <div style="padding:11px 13px;border-left:3px solid #c8942b;background:#f2eee4;">
             <span class="lne-kicker">TESE CENTRAL</span>
-            <div style="font-family:var(--lnb-serif);font-size:14.2px;font-weight:600;color:#0f2537;margin-top:2px;">${esc(payload.focusHeadline)}</div>
+            <div style="font-family:var(--lnb-serif);font-size:14.4px;font-weight:600;color:#0f2537;margin-top:2px;line-height:1.3;">${esc(payload.focusHeadline)}</div>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(${gridCols},1fr);border-top:1.5px solid #0f2537;border-bottom:1px solid #d9d3c7;background:#fff;">
-            ${coverKpisHtml}
-          </div>
+          ${payload.hookQuestion ? `
+          <div style="border-top:1px solid #d9d3c7;border-bottom:1px solid #d9d3c7;padding:9px 2px;">
+            <span class="lne-kicker" style="color:#0b3948;">QUESTÃO-CHAVE DESTA EDIÇÃO</span>
+            <div style="font-family:var(--lnb-serif);font-size:13px;font-weight:600;color:#0f2537;margin-top:2px;line-height:1.32;">${esc(payload.hookQuestion)}</div>
+          </div>` : ""}
           <div style="display:flex;justify-content:space-between;font-size:9px;color:#64748b;">
             <span>${esc(payload.dateStr)}</span>
-            <span>Inclui ajuste sazonal · ${totalPages} págs.</span>
+            <span>Visão trimestral, séries mensais &amp; ForecasTO · ${totalPages} págs.</span>
           </div>
         </div>
         ${renderLneFooter("FLASH · " + meta.id, 1, totalPages, false)}
@@ -2772,7 +2819,7 @@
           <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
             <div class="lne-body-wrap" style="gap:7px;">
               <div class="lne-running-head">
-                <span><b>${esc(payload.edicaoBadge)}</b> · Séries &amp; Abertura Mensal</span>
+                <span><b>${esc(payload.edicaoBadge)}</b> · Séries Mensais &amp; Abertura do Trimestre</span>
                 <span>Tocantins</span>
               </div>
               ${renderLneChart(c1, 152, true)}
@@ -2780,7 +2827,7 @@
               ${renderLneChart(c3, 152, true)}
               ${renderLneTable(payload.table, true)}
               <div class="lne-page-foot-source">
-                <strong>Fonte:</strong> ${esc(sp.sigla || "IBGE")} · ${esc(sp.nomeCompleto || "Pesquisa Trimestral do Abate de Animais")} (Tabs. 1092–1094). 'X' indica sigilo estatístico.
+                <strong>Fonte:</strong> ${esc(sp.sigla || "IBGE")} · ${esc(sp.nomeCompleto || "Pesquisa Trimestral do Abate de Animais")} (Tabs. 1092–1094).
               </div>
             </div>
             ${renderLneFooter("FLASH · " + meta.id, pgIdx, tot, false)}
