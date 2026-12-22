@@ -1198,6 +1198,54 @@
   color: rgba(255, 255, 255, 0.65);
 }
 
+/* Faixa de Destaques em 3 Colunas Limpas (zero cards pesados, só fios verticais 1px) */
+.lne-kpi-strip-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1.5px solid #0f2537;
+  border-bottom: 1px solid #d9d3c7;
+  padding: 6px 0;
+}
+.lne-kpi-col {
+  padding: 2px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lne-kpi-col:first-child { padding-left: 2px; }
+.lne-kpi-col:last-child { padding-right: 2px; }
+.lne-kpi-col + .lne-kpi-col {
+  border-left: 1px solid #d9d3c7;
+}
+.lne-sub-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 9.2px;
+  color: #334155;
+  padding: 4px 2px 6px 2px;
+  border-bottom: 1px solid #e4dfd4;
+}
+.lne-page-foot-source {
+  margin-top: auto;
+  padding-top: 5px;
+  border-top: 1px dotted #d9d3c7;
+  font-size: 7.8px;
+  line-height: 1.32;
+  color: #64748b;
+}
+/* Quadro ForecasTO Editorial Limpo dentro de boletins (.lne-page): sem aparência de app SaaS */
+.lne-page .lnb-forecasto-box {
+  border-radius: 5px;
+  border: none;
+  box-shadow: inset 0 2.5px 0 #c8942b;
+  padding: 16px 18px 15px 18px;
+}
+.lne-page .lnb-forecasto-title {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
 /* Faixa de Indicadores em Colunas Tipográficas (sem caixas arredondadas pesadas!) */
 .lne-kpi-strip {
   display: grid;
@@ -1360,12 +1408,12 @@
 
 /* Tabela Editorial Limpa (estilo Economist: linha dupla no topo, texto leve, tabular-nums) */
 .lne-table-wrap {
-  padding-top: 4px;
+  padding-top: 2px;
 }
 .lne-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 8.6px;
+  font-size: 9.1px;
   font-variant-numeric: tabular-nums;
   border-top: 1.5px solid #0f2537;
   border-bottom: 1.5px solid #0f2537;
@@ -1431,6 +1479,18 @@
   border-top: 1.5px solid #0f2537;
   border-bottom: 1px solid #d9d3c7;
   padding: 15px 0;
+}
+.lne-method-cols--airy {
+  gap: 30px 28px;
+  padding: 28px 0;
+}
+.lne-method-cols--airy .lne-method-item h4 {
+  font-size: 15px;
+  margin: 4px 0 7px 0;
+}
+.lne-method-cols--airy .lne-method-item p {
+  font-size: 11.4px;
+  line-height: 1.58;
 }
 .lne-method-item h4 {
   font-family: var(--lnb-serif);
