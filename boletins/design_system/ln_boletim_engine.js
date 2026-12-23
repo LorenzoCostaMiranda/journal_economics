@@ -2663,9 +2663,59 @@
 
   function renderLneSourcePage(payload, meta, pageNum, totalPages, opts) {
     const sp = payload.sourcePage || {};
+    const rg = payload.readingGuide;
     const mode = (opts && opts.mode) || "free";
     const isFree = (mode === "free");
     const link = subLink(opts, "FLASH", meta.id, "fonte_final_" + payload.id);
+
+    if (rg) {
+      const cmpRows = (rg.comparaRows || []).map(r => `
+        <tr>
+          <td>${esc(r.criterio)}</td>
+          <td>${esc(r.flash)}</td>
+          <td>${esc(r.zoom)}</td>
+        </tr>`).join("");
+      const glosHtml = (rg.glossario || []).map(g =>
+        `<div><strong>${esc(g.termo)}:</strong> ${esc(g.desc)}</div>`).join("");
+      return `
+      <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
+        <div class="lne-body-wrap" style="gap:12px;">
+          ${renderLneRunningHead(payload, meta)}
+          <div>
+            <span class="lne-kicker">${esc(rg.kicker || "GUIA DE LEITURA EDITORIAL")}</span>
+            <h2 class="lne-h2" style="font-size:23px;margin-top:3px;">${esc(rg.titulo || sp.nomeCompleto || payload.title)}</h2>
+          </div>
+          <div class="lne-guide-section lne-guide-section--top">
+            <span class="lne-kicker" style="color:#0b3948;">${esc(rg.sobreTitulo || "SOBRE A PESQUISA")}</span>
+            <p class="lne-guide-prose">${esc(rg.sobreTexto || "")}</p>
+          </div>
+          <div class="lne-guide-section">
+            <span class="lne-kicker">${esc(rg.comparaKicker || "NÃO CONFUNDA")}</span>
+            <h3 class="lne-h3" style="font-size:15.5px;margin-top:2px;">${esc(rg.comparaTitulo || "")}</h3>
+            <table class="lne-compare-table">
+              <thead><tr><th>Critério</th><th>FLASH Abate</th><th>ZOOM PPM</th></tr></thead>
+              <tbody>${cmpRows}</tbody>
+            </table>
+            ${rg.comparaNota ? `<p style="font-size:8.8px;line-height:1.42;color:#475569;margin:7px 0 0 0;">${esc(rg.comparaNota)}</p>` : ""}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;padding-top:2px;">
+            <div class="lne-glossary">${glosHtml}</div>
+            <div style="border-top:1px solid #d9d3c7;border-bottom:1px solid #d9d3c7;padding:7px 0;font-size:8.3px;line-height:1.38;color:#475569;">
+              ${esc(rg.ficha || "")}
+            </div>
+          </div>
+          <div style="margin-top:auto;border-left:3px solid #c8942b;padding:12px 14px;background:#f2eee4;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <strong style="display:block;font-family:var(--lnb-serif);font-size:13.5px;color:#0f2537;">${isFree ? "Acesso completo à análise e projeções ForecasTO" : "Séries históricas e planilhas oficiais"}</strong>
+              <span style="font-size:9.3px;color:#475569;">${isFree ? "Assine o Lastro Norte para desbloquear análises e séries em XLSX e RDS." : "Consulte as séries completas na aba Banco de Dados do portal Lastro Norte."}</span>
+            </div>
+            <a href="${esc(link)}" target="_blank" rel="noopener" style="font-size:9.5px;font-weight:700;color:#0f2537;text-decoration:none;border-bottom:1.5px solid #c8942b;padding-bottom:2px;white-space:nowrap;">${isFree ? "Assinantes →" : "Banco de Dados →"}</a>
+          </div>
+        </div>
+        ${renderLneFooter("FLASH · " + meta.id, pageNum, totalPages, false)}
+      </section>`;
+    }
+
     return `
     <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
       <div class="lne-body-wrap" style="gap:16px;">
@@ -2743,7 +2793,7 @@
              </div>`
           : "";
         const firstQoq = main3.find(k => k.qoqPair && k.qoqPair.x13Note);
-        const ch0Html = firstChart ? renderLneChart(firstChart, 228, true) : "";
+        const ch0Html = firstChart ? renderLneChart(firstChart, 275, true) : "";
         const analystHtml = payload.analystBox ? renderLneAnalystBlock({
           layoutId: meta.id,
           who: payload.analystBox.who,
@@ -2753,6 +2803,7 @@
           hideSource: true
         }, opts) : "";
         const sp = payload.sourcePage || {};
+        const fonteTxt = sp.fonteRodape || sp.sigla || "IBGE · Pesquisa Trimestral do Abate de Animais (Tabelas 1092, 1093 e 1094)";
         return `
         <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
           <div class="lne-body-wrap" style="gap:9px;">
@@ -2766,7 +2817,7 @@
             ${analystHtml}
             <div class="lne-page-foot-source">
               ${firstQoq ? `<div>*${esc(firstQoq.qoqPair.x13Note)}</div>` : ""}
-              <div><strong>Fonte:</strong> ${esc(sp.sigla || "IBGE")} · ${esc(sp.nomeCompleto || "Pesquisa Trimestral do Abate de Animais")} (Tabelas 1092, 1093 e 1094).</div>
+              <div><strong>Fonte:</strong> ${esc(fonteTxt)}.</div>
             </div>
           </div>
           ${renderLneFooter("FLASH · " + meta.id, 2, tot, false)}
@@ -2833,6 +2884,7 @@
         const c1 = remCharts[idxCh], c2 = remCharts[idxCh + 1], c3 = remCharts[idxCh + 2];
         const pgIdx = pageFactories.length + 1;
         const sp = payload.sourcePage || {};
+        const fonteTxt = sp.fonteRodape || sp.sigla || "IBGE · Pesquisa Trimestral do Abate de Animais (Tabelas 1092, 1093 e 1094)";
         pageFactories.push((tot) => `
           <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
             <div class="lne-body-wrap" style="gap:7px;">
@@ -2842,7 +2894,7 @@
               ${renderLneChart(c3, 152, true)}
               ${renderLneTable(payload.table, true)}
               <div class="lne-page-foot-source">
-                <strong>Fonte:</strong> ${esc(sp.sigla || "IBGE")} · ${esc(sp.nomeCompleto || "Pesquisa Trimestral do Abate de Animais")} (Tabs. 1092–1094).
+                <strong>Fonte:</strong> ${esc(fonteTxt)}.
               </div>
             </div>
             ${renderLneFooter("FLASH · " + meta.id, pgIdx, tot, false)}
@@ -2984,6 +3036,7 @@
     } else {
       const pgIdx = pageFactories.length + 1;
       const sp = payload.sourcePage || {};
+      const fonteTxt = sp.fonteRodape || sp.sigla || payload.edicaoBadge;
       const hasForecastPageLayout = (rid === "ABATE" && payload.forecastAnalysis);
       const topBlock = hasForecastPageLayout
         ? ""
@@ -3010,13 +3063,13 @@
         : "";
       pageFactories.push((tot) => `
         <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
-          <div class="lne-body-wrap" style="gap:${hasForecastPageLayout ? "12px" : "18px"};">
+          <div class="lne-body-wrap" style="gap:${hasForecastPageLayout ? "11px" : "18px"};">
             ${renderLneRunningHead(payload, meta)}
             ${topBlock}
             ${payload.forecastoBox ? renderForecastoBox(Object.assign({}, payload.forecastoBox, {
               serie: "FLASH",
               layoutId: meta.id,
-              chartHeight: hasForecastPageLayout ? 315 : 340,
+              chartHeight: hasForecastPageLayout ? 330 : 340,
               blurType: (meta.id === "PTL" || meta.id === "COMEX") ? "bars" : "cone"
             }), opts) : ""}
             <div style="border-left:2.5px solid #0b3948;padding:3px 0 3px 10px;font-size:9.3px;line-height:1.44;color:#334155;">
@@ -3024,7 +3077,7 @@
             </div>
             ${bottomBlock}
             <div class="lne-page-foot-source">
-              <strong>Elaboração &amp; Projeção:</strong> Lastro Norte sobre série oficial (${esc(sp.sigla || payload.edicaoBadge)}).
+              <strong>Fonte:</strong> ${esc(fonteTxt)}.
             </div>
           </div>
           ${renderLneFooter("FLASH · " + meta.id, pgIdx, tot, false)}

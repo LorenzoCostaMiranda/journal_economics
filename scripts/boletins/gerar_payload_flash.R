@@ -454,6 +454,7 @@ build_payload_lspa <- function() {
     forecastoBox = forecasto_block,
     sourcePage = list(
       sigla = "IBGE · LSPA (Tabelas 6588 e 7878)",
+      fonteRodape = "IBGE · Levantamento Sistemático da Produção Agrícola (Tabelas 6588 e 7878)",
       nomeCompleto = "Levantamento Sistemático da Produção Agrícola",
       oQueE = "Pesquisa conjuntural mensal do IBGE que acompanha, de janeiro a dezembro, as revisões de área plantada, área colhida, quantidade produzida e rendimento médio das lavouras temporárias e permanentes do Tocantins (além do prognóstico da safra seguinte em Out–Dez).",
       paraQueServe = "Antecipar quebras ou recordes de safra antes da colheita definitiva, orientar decisões de venda antecipada, estimar demanda por crédito de custeio, fertilizantes, armazenagem e frete no Arco Norte.",
@@ -688,25 +689,53 @@ build_payload_abate <- function() {
         list(
           tag = "Cenário Base vs. Banda de Alta (Verde)",
           txt = sprintf(
-            "A linha central avança de %s mil (%s) até %s mil cabeças (%s); com pastagem favorável e giro de confinamento, o teto estatístico de 95%% alcança %s mil cabeças.",
+            "A linha central avança de %s mil (%s) até %s mil cabeças (%s); se o regime de chuvas sustentar boas pastagens e o giro de confinamento acelerar, o limite superior (95%%) chega a %s mil cabeças.",
             fmt_br_dec(b_mi * 1.02, 1L), fut_ab_cats[1], fmt_br_dec(b_mi * 1.05, 1L), fut_ab_cats[4], fmt_br_dec(b_mi * 1.22, 1L)
           )
         ),
         list(
           tag = "Risco de Escassez no Piso (Vermelho)",
           txt = sprintf(
-            "Se a retenção de vacas observada no campo seguir forte na estação de monta, os abates podem testar a faixa inferior (%s mil cabeças em %s), enxugando a escala frigorífica e sustentando a arroba.",
+            "Caso a retenção de vacas observada no campo continue intensa durante a estação de monta, os abates podem testar a faixa inferior (%s mil cabeças em %s), enxugando a escala frigorífica e pressionando a arroba.",
             fmt_br_dec(b_mi * 0.89, 1L), fut_ab_cats[4]
           )
         ),
         list(
-          tag = "Impacto em Escalas e Crédito",
-          txt = "O alargamento gradual do leque de incerteza entre 1T27 e 3T27 recomenda travas escalonadas de compra de boi gordo e projeções conservadoras de capacidade ociosa."
+          tag = "Compensação por Peso e Confinamento",
+          txt = sprintf(
+            "Com carcaças já em %s kg no %s, parte da menor oferta de cabeças no curto prazo tende a ser amortecida por animais mais pesados no segundo ciclo de terminação intensiva.",
+            fmt_br_dec(peso_med_bov, 1L), fmt_trim_curto(ult_cod)
+          )
+        ),
+        list(
+          tag = "Decisão para Frigoríficos e Crédito Pecuário",
+          txt = "O alargamento progressivo das bandas entre 1T27 e 3T27 reforça a conveniência de travas escalonadas de compra de boi gordo, cautela na ociosidade industrial e prazos de custeio alinhados à retenção de bezerros."
         )
       )
     ),
+    readingGuide = list(
+      kicker = "GUIA DE LEITURA EDITORIAL",
+      titulo = "Pesquisa Trimestral do Abate de Animais",
+      sobreTitulo = "SOBRE A PESQUISA",
+      sobreTexto = "A Pesquisa Trimestral do Abate de Animais do IBGE (Tabelas 1092 a 1094) acompanha o fluxo formal de bovinos, frangos e suínos abatidos em frigoríficos sob inspeção sanitária oficial (SIF, SIE e SIM) no Tocantins. Com abertura mensal e por categoria animal, captura com agilidade o ritmo real de oferta de carnes ao mercado — ao contrário de pesquisas anuais voltadas apenas ao estoque vivo das fazendas.",
+      comparaKicker = "NÃO CONFUNDA · DIFERENCIAIS ENTRE PESQUISAS",
+      comparaTitulo = "FLASH Abate vs. ZOOM PPM",
+      comparaNota = "Outras pesquisas pecuárias do IBGE medem cadeias distintas na mesma base trimestral: a PTL acompanha a captação industrial de leite e a POG registra granjas comerciais de postura.",
+      comparaRows = list(
+        list(criterio = "O que mede", flash = "Fluxo de abate formal nos frigoríficos (cabeças e kg)", zoom = "Estoque do rebanho vivo total nas propriedades"),
+        list(criterio = "Frequência", flash = "Trimestral com abertura mensal", zoom = "Anual (fotografia consolidada do ano)"),
+        list(criterio = "Recorte", flash = "Estadual (Tocantins — UF 17)", zoom = "Municipal (todos os 139 municípios)"),
+        list(criterio = "Aplicação", flash = "Oferta imediata, ciclo da arroba e peso médio", zoom = "Mapa estrutural e ranking municipal")
+      ),
+      glossario = list(
+        list(termo = "Inspeção (SIF / SIE / SIM)", desc = "Fiscalização sanitária oficial federal (SIF), estadual (SIE) ou municipal (SIM); o boletim considera o total dos três regimes."),
+        list(termo = "Sigilo IBGE (X)", desc = "Ocultação obrigatória quando há menos de três estabelecimentos informantes em uma categoria, evitando exposição individual.")
+      ),
+      ficha = sprintf("Fonte: IBGE · Pesquisa Trimestral do Abate de Animais (Tabelas 1092, 1093 e 1094) · Recorte: Tocantins (UF 17) · Ref.: %s", ult_nome)
+    ),
     sourcePage = list(
-      sigla = "IBGE · Abate Trimestral (SIDRA 1092, 1093 e 1094)",
+      sigla = "IBGE · Pesquisa Trimestral do Abate de Animais",
+      fonteRodape = "IBGE · Pesquisa Trimestral do Abate de Animais (Tabelas 1092, 1093 e 1094)",
       nomeCompleto = "Pesquisa Trimestral do Abate de Animais",
       oQueE = "Levantamento trimestral oficial do IBGE que registra número de estabelecimentos informantes, quantidade de cabeças abatidas e peso total das carcaças (bovinos, suínos e frangos) sob inspeção sanitária federal, estadual ou municipal no Tocantins.",
       paraQueServe = "Monitorar o ritmo de oferta formal de carnes, diagnosticar a fase do ciclo pecuário (retenção ou descarte de fêmeas), avaliar ganhos de peso médio por confinamento e embasar decisões de frigoríficos, confinadores e crédito pecuário.",
@@ -860,6 +889,7 @@ build_payload_ptl <- function() {
     ),
     sourcePage = list(
       sigla = "IBGE · PTL (SIDRA 1086)",
+      fonteRodape = "IBGE · Pesquisa Trimestral do Leite (Tabela 1086)",
       nomeCompleto = "Pesquisa Trimestral do Leite",
       oQueE = "Pesquisa trimestral do IBGE que acompanha o número de laticínios informantes, o volume de leite cru adquirido, o volume efetivamente industrializado e o preço médio pago ao produtor rural sob inspeção sanitária.",
       paraQueServe = "Medir o pulso da bacia leiteira formal, detectar pontos de virada entre safra das águas e entressafra seca, avaliar capacidade de processamento e antecipar pressões de preço na porteira e nos lácteos.",
@@ -1009,6 +1039,7 @@ build_payload_pog <- function() {
     ),
     sourcePage = list(
       sigla = "IBGE · POG (Tabela SIDRA 7524)",
+      fonteRodape = "IBGE · Pesquisa Trimestral da Produção de Ovos de Galinha (Tabela 7524)",
       nomeCompleto = "Pesquisa Trimestral da Produção de Ovos de Galinha",
       oQueE = "Levantamento trimestral do IBGE (atualizado na Tabela 7524 a partir do 2º tri/2024 em substituição à antiga Tabela 915) que apura efetivo de galinhas poedeiras e produção de ovos com abertura mensal.",
       paraQueServe = "Acompanhar oferta comercial de proteína avícola, calcular a taxa média de postura por ave e monitorar ciclos sazonais de produção e pressão sobre preços ao consumidor.",
@@ -1222,6 +1253,7 @@ build_payload_conab <- function() {
     ),
     sourcePage = list(
       sigla = "CONAB · Grãos & Progresso de Safra",
+      fonteRodape = "CONAB · Acompanhamento da Safra Brasileira de Grãos",
       nomeCompleto = "Acompanhamento da Safra Brasileira de Grãos & Progresso Semanal",
       oQueE = "Levantamento oficial da Companhia Nacional de Abastecimento composto pela série histórica por ano-safra (desde 1987/88) e pelos boletins semanais de progresso de semeadura e colheita das principais lavouras.",
       paraQueServe = "Monitorar velocidade operacional de plantio/colheita, detectar atrasos ou antecipações de calendário frente à média de 5 anos, calcular ganho tecnológico de produtividade e dimensionar demanda logística e de armazenagem.",
@@ -1426,6 +1458,7 @@ build_payload_comex <- function() {
     ),
     sourcePage = list(
       sigla = "MDIC · Comex Stat (Geral & Agro)",
+      fonteRodape = "MDIC · Comex Stat (Estatísticas de Comércio Exterior)",
       nomeCompleto = "Sistema de Estatísticas de Comércio Exterior do Brasil",
       oQueE = "Base mensal oficial mantida pelo Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC) que registra todas as exportações e importações brasileiras por UF, município, país parceiro e código SH4.",
       paraQueServe = "Acompanhar o fluxo cambial da pauta estadual, medir o peso do agronegócio no comércio exterior, monitorar preços médios implícitos (US$/t) e antecipar o ciclo de plantio via importações de fertilizantes e máquinas.",
@@ -1605,6 +1638,7 @@ build_payload_cnpj <- function() {
     ),
     sourcePage = list(
       sigla = "RFB & MDIC · Dados Abertos CNPJ",
+      fonteRodape = "Receita Federal & MDIC · Cadastro CNPJ e Mapa de Empresas",
       nomeCompleto = "Cadastro Nacional da Pessoa Jurídica & Mapa de Empresas",
       oQueE = "Registro administrativo mensal da Receita Federal do Brasil combinado ao painel de tempos de abertura do Mapa de Empresas (MDIC), cobrindo o estoque ativo, aberturas, baixas, porte e divisão CNAE no Tocantins.",
       paraQueServe = "Medir o ritmo de formalização e mortalidade empresarial, identificar profissionalização societária no campo (ME/EPP vs. MEI) e mapear os polos municipais que mais atraem novos negócios rurais e serviços agrícolas.",

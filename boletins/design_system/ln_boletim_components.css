@@ -1454,23 +1454,35 @@
   border-top: 1.5px solid #0f2537;
   border-bottom: 1px solid #d9d3c7;
   border-left: 3px solid #0b3948;
-  padding: 11px 13px;
+  padding: 13px 15px;
+}
+.lne-forecast-analysis-block .lne-bullets {
+  gap: 5.5px;
+  margin-top: 5px;
 }
 .lne-forecast-analysis-block .lne-bullet {
-  font-size: 10px;
-  line-height: 1.40;
+  font-size: 10.4px;
+  line-height: 1.44;
 }
 .lne-forecast-analysis-block .lne-analyst-text {
-  font-size: 11px;
-  line-height: 1.42;
+  font-size: 11.4px;
+  line-height: 1.44;
   margin-bottom: 4px;
 }
 /* Comentário do Analista Editorial (coluna de opinião elegante) */
 .lne-analyst-block {
   background: #f2eee4;
   border-left: 3px solid #c8942b;
-  padding: 12px 14px;
+  padding: 14px 16px;
   border-radius: 0 4px 4px 0;
+}
+.lne-analyst-block .lne-bullets {
+  gap: 6px;
+  margin-top: 5px;
+}
+.lne-analyst-block .lne-bullet {
+  font-size: 10.8px;
+  line-height: 1.45;
 }
 .lne-analyst-meta {
   display: flex;
@@ -1485,6 +1497,63 @@
   color: #0f2537;
   margin: 0 0 6px 0;
 }
+
+/* Guia de Leitura Editorial (Página Final limpa sem grade 2x2 de cards) */
+.lne-guide-section {
+  padding: 13px 0;
+  border-bottom: 1px solid #d9d3c7;
+}
+.lne-guide-section--top {
+  border-top: 1.5px solid #0f2537;
+}
+.lne-guide-prose {
+  font-size: 11.1px;
+  line-height: 1.56;
+  color: #1e293b;
+  margin: 5px 0 0 0;
+}
+.lne-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 9.7px;
+  border-top: 1.5px solid #0f2537;
+  border-bottom: 1.5px solid #0f2537;
+}
+.lne-compare-table th {
+  text-align: left;
+  font-size: 7.8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0b3948;
+  padding: 6px 6px;
+  border-bottom: 1px solid #0f2537;
+}
+.lne-compare-table td {
+  padding: 6.5px 6px;
+  border-bottom: 1px solid #e4dfd4;
+  color: #1e293b;
+  line-height: 1.38;
+  vertical-align: top;
+}
+.lne-compare-table tr:last-child td { border-bottom: none; }
+.lne-compare-table td:first-child {
+  font-weight: 700;
+  color: #0f2537;
+  width: 19%;
+}
+.lne-glossary {
+  border-left: 2.5px solid #0b3948;
+  padding: 2px 0 2px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 10px;
+  line-height: 1.46;
+  color: #334155;
+}
+.lne-glossary strong { color: #0f2537; }
 
 /* Página Metodológica Limpa (4 seções tipográficas em 2 colunas sem peso) */
 .lne-method-cols {

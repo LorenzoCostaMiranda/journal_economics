@@ -123,7 +123,7 @@ analisar_lspa <- function(m) {
     )
   )
 
-  top <- selecionar_sinais_prioritarios(cands, 2L)
+  top <- selecionar_sinais_prioritarios(cands, 3L)
   hook <- sprintf(
     "Em %s, o cruzamento entre área plantada, colheita e rendimento revela dois sinais decisivos para crédito e margens:",
     m$periodo_lbl
@@ -206,7 +206,7 @@ analisar_abate <- function(m) {
     )
   }
 
-  top <- selecionar_sinais_prioritarios(cands, 2L)
+  top <- selecionar_sinais_prioritarios(cands, 3L)
   hook <- sprintf(
     "Além do volume abatido no %s, a composição fêmeas vs. machos e o peso de carcaça antecipam o preço da arroba nos próximos 18 a 24 meses:",
     m$trim_lbl
@@ -269,7 +269,7 @@ analisar_ptl <- function(m) {
     )
   }
 
-  top <- selecionar_sinais_prioritarios(cands, 2L)
+  top <- selecionar_sinais_prioritarios(cands, 3L)
   hook <- sprintf(
     "Ao remover o efeito climático de safra e entressafra dos dados do %s, o sinal dominante da bacia leiteira aponta que:",
     m$trim_lbl
@@ -329,7 +329,7 @@ analisar_pog <- function(m) {
     )
   }
 
-  top <- selecionar_sinais_prioritarios(cands, 2L)
+  top <- selecionar_sinais_prioritarios(cands, 3L)
   hook <- sprintf(
     "No %s, o contraste entre plantel alojado e produtividade por ave explica a pressão de custos e oferta:",
     m$trim_lbl
@@ -403,7 +403,7 @@ analisar_conab <- function(m) {
     )
   }
 
-  top <- selecionar_sinais_prioritarios(cands, 2L)
+  top <- selecionar_sinais_prioritarios(cands, 3L)
   hook <- sprintf(
     "A janela de plantio em %s e a decomposição histórica mostram onde estão os riscos logísticos e climáticos da safra:",
     m$semana_prog_lbl
@@ -460,7 +460,7 @@ analisar_comex <- function(m) {
     )
   )
 
-  top <- selecionar_sinais_prioritarios(cands, 2L)
+  top <- selecionar_sinais_prioritarios(cands, 3L)
   hook <- sprintf(
     "Em %s, o ajuste de época e o preço médio (US$/t) mostram o que sustenta de fato a receita externa:",
     m$periodo_lbl
@@ -514,7 +514,7 @@ analisar_cnpj <- function(m) {
     )
   )
 
-  top <- selecionar_sinais_prioritarios(cands, 2L)
+  top <- selecionar_sinais_prioritarios(cands, 3L)
   hook <- sprintf(
     "Em %s, o porte societário (ME/EPP vs. MEI) e a taxa de natalidade revelam como o capital se organiza no agro:",
     m$periodo_lbl
