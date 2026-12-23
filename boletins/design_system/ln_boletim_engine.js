@@ -2690,16 +2690,16 @@
             <p class="lne-guide-prose">${esc(rg.sobreTexto || "")}</p>
           </div>
           <div class="lne-guide-section">
+            <div class="lne-glossary">${glosHtml}</div>
+          </div>
+          <div style="padding:14px 0 4px 0;">
             <span class="lne-kicker">${esc(rg.comparaKicker || "NÃO CONFUNDA")}</span>
             <h3 class="lne-h3" style="font-size:15.5px;margin-top:2px;">${esc(rg.comparaTitulo || "")}</h3>
             <table class="lne-compare-table">
               <thead><tr><th>Critério</th><th>${esc(rg.colFlash || "ABATE")}</th><th>${esc(rg.colZoom || "PPM")}</th></tr></thead>
               <tbody>${cmpRows}</tbody>
             </table>
-            ${rg.comparaNota ? `<p style="font-size:8.8px;line-height:1.42;color:#475569;margin:7px 0 0 0;">${esc(rg.comparaNota)}</p>` : ""}
-          </div>
-          <div style="padding-top:4px;">
-            <div class="lne-glossary">${glosHtml}</div>
+            ${rg.comparaNota ? `<p style="font-size:8.8px;line-height:1.42;color:#475569;margin:8px 0 0 0;">${esc(rg.comparaNota)}</p>` : ""}
           </div>
           <div style="margin-top:auto;border-left:3px solid #c8942b;padding:12px 14px;background:#f2eee4;display:flex;align-items:center;justify-content:space-between;gap:12px;">
             <div>
