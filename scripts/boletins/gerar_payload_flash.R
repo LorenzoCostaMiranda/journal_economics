@@ -217,21 +217,21 @@ build_payload_lspa <- function() {
   }
 
   charts_lspa <- list(
-    list(id = "total", titulo = "Total de Grãos (Cereais, Leg. e Oleaginosas)", unit = "mi t",
+    list(id = "total", titulo = "Total de Grãos — Cereais, Leg. e Oleaginosas (milhões de toneladas)", unit = "mi t",
          serie = get_dual_year_pts("39428", 1e6, "mi t"),
-         source = "Fonte: IBGE — LSPA (Tabela 6588 · Cereais, leguminosas e oleaginosas)."),
-    list(id = "soja",  titulo = "Soja em Grão — Evolução Mensal da Safra", unit = "mi t",
+         source = "Fonte: IBGE — LSPA (Cereais, leguminosas e oleaginosas)."),
+    list(id = "soja",  titulo = "Soja em Grão — Evolução Mensal da Safra (milhões de toneladas)", unit = "mi t",
          serie = get_dual_year_pts("39443", 1e6, "mi t"),
-         source = "Fonte: IBGE — LSPA (Tabela 6588 · Produto: Soja)."),
-    list(id = "milho", titulo = "Milho Total (1ª + 2ª Safra) — Evolução Mensal", unit = "mi t",
+         source = "Fonte: IBGE — LSPA (Produto: Soja)."),
+    list(id = "milho", titulo = "Milho Total (1ª + 2ª Safra) — Evolução Mensal (milhões de toneladas)", unit = "mi t",
          serie = get_dual_year_pts(c("39441", "39442"), 1e6, "mi t"),
-         source = "Fonte: IBGE — LSPA (Tabela 6588 · Soma 1ª e 2ª Safra)."),
-    list(id = "arroz", titulo = "Arroz em Casca — Evolução Mensal", unit = "mil t",
+         source = "Fonte: IBGE — LSPA (Soma 1ª e 2ª Safra)."),
+    list(id = "arroz", titulo = "Arroz em Casca — Evolução Mensal (mil toneladas)", unit = "mil t",
          serie = get_dual_year_pts("39432", 1e3, "mil t"),
-         source = "Fonte: IBGE — LSPA (Tabela 6588 · Produto: Arroz)."),
-    list(id = "sorgo", titulo = "Sorgo Granífero — Evolução Mensal", unit = "mil t",
+         source = "Fonte: IBGE — LSPA (Produto: Arroz)."),
+    list(id = "sorgo", titulo = "Sorgo Granífero — Evolução Mensal (mil toneladas)", unit = "mil t",
          serie = get_dual_year_pts("39444", 1e3, "mil t"),
-         source = "Fonte: IBGE — LSPA (Tabela 6588 · Produto: Sorgo).")
+         source = "Fonte: IBGE — LSPA (Produto: Sorgo).")
   )
 
   # Tabela 1: Total + Prioritárias + Destaques por último
@@ -332,15 +332,15 @@ build_payload_lspa <- function() {
     }
     prog_block <- list(
       titulo = sprintf("Prognóstico Oficial IBGE · Safra %d (vs. Safra %d)", ult_ano + 1L, ult_ano),
-      nota   = "Levantamento oficial de intenção de plantio/produção (SIDRA 7878 · divulgado Out–Dez). Por existir previsão oficial IBGE neste mês, o ForecasTO não é acionado.",
-      source = "Fonte: IBGE — LSPA Prognóstico (Tabela 7878).",
+      nota   = "Levantamento oficial de intenção de plantio e produção divulgado entre outubro e dezembro. Por existir previsão oficial IBGE neste mês, o ForecasTO não é acionado.",
+      source = "Fonte: IBGE — LSPA Prognóstico.",
       rows   = prog_rows
     )
   } else {
     # Jan-Set: sem prognóstico oficial IBGE -> ativa ForecasTO (ilustrativo nesta etapa)
     v_ult <- round(row_gr$Producao_Estimada_Ton / 1e6, 2)
     forecasto_block <- list(
-      title = sprintf("Produção de Grãos — Tocantins (mi t · Safra %d)", ult_ano + 1L),
+      title = sprintf("Produção de Grãos — Tocantins (milhões de toneladas · Safra %d)", ult_ano + 1L),
       horizon = sprintf("Jan/%d–Dez/%d", ult_ano + 1L, ult_ano + 1L),
       blurType = "cone",
       hist = list(
@@ -403,15 +403,15 @@ build_payload_lspa <- function() {
       mk_kpi("PRODUÇÃO DE GRÃOS", fmt_vol_br(row_gr$Producao_Estimada_Ton, "t"),
              delta_pct(row_gr$Producao_Estimada_Ton, row_gr_m1$Producao_Estimada_Ton),
              sprintf("vs. %s: %s", yoy_mes_lbl(ult_ano, ult_mes), fmt_pct_s(delta_pct(row_gr$Producao_Estimada_Ton, row_gr_y1$Producao_Estimada_Ton), 1L)),
-             "Fonte: IBGE · Tab. 6588", NULL, sprintf("vs. %s", prev_mes_lbl(ult_ano, ult_mes))),
+             "Fonte: IBGE · LSPA", NULL, sprintf("vs. %s", prev_mes_lbl(ult_ano, ult_mes))),
       mk_kpi("ÁREA PLANTADA", fmt_vol_br(area_pl_tot, "ha"),
              delta_pct(area_pl_tot, row_tot_a$Area_Plantada_Ha),
              sprintf("Colhida: %s", fmt_vol_br(area_co_tot, "ha")),
-             "Fonte: IBGE · Tab. 6588", NULL, sprintf("vs. %s", yoy_mes_lbl(ult_ano, ult_mes))),
+             "Fonte: IBGE · LSPA", NULL, sprintf("vs. %s", yoy_mes_lbl(ult_ano, ult_mes))),
       mk_kpi("SOJA NO ESTADO", fmt_vol_br(soj_r$Producao_Estimada_Ton, "t"),
              soj_r$Mom_Pct,
              sprintf("Rendimento: %s kg/ha", fmt_br_dec(soj_r$Rendimento_Medio_Kg_Ha, 0L)),
-             "Fonte: IBGE · Tab. 6588", NULL, sprintf("vs. %s", prev_mes_lbl(ult_ano, ult_mes))),
+             "Fonte: IBGE · LSPA", NULL, sprintf("vs. %s", prev_mes_lbl(ult_ano, ult_mes))),
       mk_kpi("TAXA DE PERDA", paste0(fmt_br_dec(perda_tot_pct, 2L), "%"),
              NULL,
              "Área não colhida / plantada",
@@ -419,7 +419,7 @@ build_payload_lspa <- function() {
     ),
     destaques = list(
       kicker = sprintf("DESTAQUES NO MÊS (VS. %s)", toupper(prev_mes_lbl(ult_ano, ult_mes))),
-      source = "Fonte: IBGE · Tab. 6588",
+      source = "Fonte: IBGE · LSPA",
       altas = lapply(seq_len(nrow(top_altas)), function(i) {
         r <- top_altas[i]
         list(nome = r$Produto, val = fmt_vol_br(r$Producao_Estimada_Ton, "t"), pct = fmt_pct_s(r$Mom_Pct, 2L))
@@ -433,7 +433,7 @@ build_payload_lspa <- function() {
     charts = charts_lspa,
     table = list(
       titulo = sprintf("Quadro Produtivo Completo — %s", periodo_lbl),
-      source = "Fonte: IBGE — LSPA (Tabela 6588 · valores correntes da safra).",
+      source = "Fonte: IBGE — LSPA (valores correntes da safra).",
       cols = c("Lavoura", "Área Plant. (ha)", "Área Colh. (ha)", "Produção (t)", "Rend. (kg/ha)", "Δ m/m"),
       rows = tab_rows
     ),
@@ -442,7 +442,7 @@ build_payload_lspa <- function() {
       titulo = "Resumo em 10 segundos",
       texto = ana$padrao,
       bullets = ana$padraoBullets,
-      source = "Fonte: IBGE — LSPA (Tabela 6588)."
+      source = "Fonte: IBGE — LSPA."
     ),
     analystBox = list(
       who = "Lorenzo Costa & Tarcisio Iago · Lastro Norte",
@@ -454,6 +454,7 @@ build_payload_lspa <- function() {
     forecastoBox = forecasto_block,
     sourcePage = list(
       sigla = "IBGE · LSPA (Tabelas 6588 e 7878)",
+      fonteSemTabela = "IBGE · Levantamento Sistemático da Produção Agrícola",
       fonteRodape = "IBGE · Levantamento Sistemático da Produção Agrícola (Tabelas 6588 e 7878)",
       nomeCompleto = "Levantamento Sistemático da Produção Agrícola",
       oQueE = "Pesquisa conjuntural mensal do IBGE que acompanha, de janeiro a dezembro, as revisões de área plantada, área colhida, quantidade produzida e rendimento médio das lavouras temporárias e permanentes do Tocantins (além do prognóstico da safra seguinte em Out–Dez).",
@@ -613,38 +614,38 @@ build_payload_abate <- function() {
     kpis = list(
       mk_kpi("BOVINOS", trimws(fmt_vol_br(b_ult$Animais_Abatidos_Cabecas, "cabeças")), x_bov$yoy_pct,
              sprintf("Peso total: %s mil t", fmt_br_dec(b_ult$Peso_Carcacas_Ton / 1e3, 1L)),
-             "Fonte: IBGE · Tab. 1092",
+             "Fonte: IBGE · Pesquisa do Abate",
              mk_qoq_pair(x_bov, paste0("vs. ", tri_yoy_l), paste0("vs. ", tri_ant_l, " (ajuste sazonal)")),
              paste0("vs. ", tri_yoy_l)),
       mk_kpi("FRANGOS", trimws(fmt_vol_br(x_fra$ultimo_val, "cabeças")), x_fra$yoy_pct,
              sprintf("Peso total: %s mil t", fmt_br_dec(f_ult$Peso_Carcacas_Ton / 1e3, 1L)),
-             "Fonte: IBGE · Tab. 1094",
+             "Fonte: IBGE · Pesquisa do Abate",
              mk_qoq_pair(x_fra, paste0("vs. ", tri_yoy_l), paste0("vs. ", tri_ant_l, " (ajuste sazonal)")),
              paste0("vs. ", tri_yoy_l)),
       mk_kpi("SUÍNOS", trimws(fmt_vol_br(x_sui$ultimo_val, "cabeças")), x_sui$yoy_pct,
              sprintf("Peso total: %s t", fmt_br_dec(s_ult$Peso_Carcacas_Ton, 1L)),
-             "Fonte: IBGE · Tab. 1093",
+             "Fonte: IBGE · Pesquisa do Abate",
              mk_qoq_pair(x_sui, paste0("vs. ", tri_yoy_l), paste0("vs. ", tri_ant_l, " (ajuste sazonal)")),
              paste0("vs. ", tri_yoy_l)),
       mk_kpi("FÊMEAS × MACHOS (BOVINOS)",
              sprintf("%s%% Vacas · %s%% Bois", fmt_br_dec(pct_femeas, 1L), fmt_br_dec(pct_machos, 1L)),
              femeas_yoy_pct,
              if (sigilo_jovens) sprintf("Proporção de novilhos: %s%%", fmt_br_dec(pct_sigilo, 1L)) else "Vacas+Novilhas vs. Bois+Novilhos",
-             "Fonte: IBGE · Tab. 1092", NULL, paste0("vacas vs. ", tri_yoy_l))
+             "Fonte: IBGE · Pesquisa do Abate", NULL, paste0("vacas vs. ", tri_yoy_l))
     ),
     charts = list(
       list(id = "ab_bov", titulo = "Abate de Bovinos — 8 Trimestres (mil cabeças)", tipo = "8q",
-           pts = mk_8q(d_bov, 1e3, "mil"), source = "Fonte: IBGE · Tab. 1092"),
+           pts = mk_8q(d_bov, 1e3, "mil"), source = "Fonte: IBGE · Pesquisa do Abate"),
       list(id = "ab_bov_m12", titulo = "Abate Bovino Mensal — 12 Meses (mil cabeças)", tipo = "12m",
-           pts = pts_bov_m12, source = "Fonte: IBGE · Tab. 1092"),
-      list(id = "ab_fra_m12", titulo = "Abate de Frangos Mensal — 12 Meses (mi cabeças)", tipo = "12m",
-           pts = pts_fra_m12, source = "Fonte: IBGE · Tab. 1094"),
+           pts = pts_bov_m12, source = "Fonte: IBGE · Pesquisa do Abate"),
+      list(id = "ab_fra_m12", titulo = "Abate de Frangos Mensal — 12 Meses (milhões de cabeças)", tipo = "12m",
+           pts = pts_fra_m12, source = "Fonte: IBGE · Pesquisa do Abate"),
       list(id = "ab_sui_m12", titulo = "Abate de Suínos Mensal — 12 Meses (cabeças)", tipo = "12m",
-           pts = pts_sui_m12, source = "Fonte: IBGE · Tab. 1093")
+           pts = pts_sui_m12, source = "Fonte: IBGE · Pesquisa do Abate")
     ),
     table = list(
       titulo = sprintf("Abertura Mensal por Espécie — %s", ult_nome),
-      source = "Fonte: IBGE · Tabs. 1092–1094",
+      source = "Fonte: IBGE · Pesquisa Trimestral do Abate de Animais",
       cols = c("Mês", "Inf.", "Cabeças", "Peso Médio (kg)"),
       rows = tab_rows
     ),
@@ -652,7 +653,7 @@ build_payload_abate <- function() {
       titulo = "Leitura objetiva",
       texto = ana$padrao,
       bullets = ana$padraoBullets,
-      source = "Fonte: IBGE · Tabs. 1092–1094"
+      source = "Fonte: IBGE · Pesquisa Trimestral do Abate de Animais"
     ),
     analystBox = list(
       who = "Lorenzo Costa & Tarcisio Iago · Lastro Norte",
@@ -722,7 +723,7 @@ build_payload_abate <- function() {
       comparaTitulo = "Pesquisa Trimestral do Abate de Animais × Pesquisa da Pecuária Municipal",
       colFlash = "ABATE",
       colZoom = "PPM",
-      comparaNota = "Outras pesquisas pecuárias do IBGE medem cadeias distintas na mesma base trimestral: a PTL acompanha a captação industrial de leite e a POG registra granjas comerciais de postura.",
+      comparaNota = "Outras pesquisas pecuárias do IBGE medem cadeias distintas na mesma base trimestral: a Pesquisa Trimestral do Leite acompanha a captação industrial e a Pesquisa de Ovos de Galinha registra granjas comerciais de postura.",
       comparaRows = list(
         list(criterio = "O que mede", flash = "Fluxo de abate formal nos frigoríficos (cabeças e kg)", zoom = "Estoque do rebanho vivo total nas propriedades"),
         list(criterio = "Frequência", flash = "Trimestral com abertura mensal", zoom = "Anual (fotografia consolidada do ano)"),
@@ -736,6 +737,7 @@ build_payload_abate <- function() {
     ),
     sourcePage = list(
       sigla = "IBGE · Pesquisa Trimestral do Abate de Animais",
+      fonteSemTabela = "IBGE · Pesquisa Trimestral do Abate de Animais",
       fonteRodape = "IBGE · Pesquisa Trimestral do Abate de Animais (Tabelas 1092, 1093 e 1094)",
       nomeCompleto = "Pesquisa Trimestral do Abate de Animais",
       oQueE = "Levantamento trimestral oficial do IBGE que registra número de estabelecimentos informantes, quantidade de cabeças abatidas e peso total das carcaças (bovinos, suínos e frangos) sob inspeção sanitária federal, estadual ou municipal no Tocantins.",
@@ -811,6 +813,7 @@ build_payload_ptl <- function() {
   ))
 
   v_mi <- round(ult_row$Leite_Cru_Adquirido_Mil_L / 1e3, 2)
+  ind_mi <- round(ult_row$Leite_Industrializado_Mil_L / 1e3, 2)
   tri_yoy_l <- trim_yoy_lbl(ult_cod)
   tri_ant_l <- trim_anterior_lbl(ult_cod)
   fut_ptl_cats <- next_quarters(ult_cod, 4L)
@@ -818,11 +821,11 @@ build_payload_ptl <- function() {
     id = "PTL",
     serie = "FLASH",
     editionNumber = FLASH_ED_NUM,
-    edicaoBadge = mk_flash_badge(sprintf("PTL (%s)", fmt_trim_curto(ult_cod))),
-    runningTitle = mk_flash_running("PTL"),
+    edicaoBadge = mk_flash_badge(sprintf("PESQUISA TRIMESTRAL DO LEITE (%s)", fmt_trim_curto(ult_cod))),
+    runningTitle = mk_flash_running("PESQUISA TRIMESTRAL DO LEITE"),
     coverSourceFoot = "Dados extraídos do IBGE",
-    kicker = "BACIA LEITEIRA · IBGE / PTL",
-    title = sprintf("Captação formal de leite soma %s mi L no %s",
+    kicker = "PRODUÇÃO DE LEITE · IBGE",
+    title = sprintf("Captação formal de leite soma %s milhões de litros no %s",
                     fmt_br_dec(v_mi, 2L), ult_row$Trimestre_Nome),
     subtitle = "Leite adquirido, volume industrializado, preço ao produtor e tendência com ajuste sazonal.",
     hookQuestion = "Queda ou reação na captação: o que é efeito sazonal da pastagem e o que é tendência real no leite?",
@@ -831,34 +834,36 @@ build_payload_ptl <- function() {
     photo = "proteina",
     readTime = "Leitura rápida de 2,5 min",
     kpis = list(
-      mk_kpi("LEITE ADQUIRIDO", paste0(fmt_br_dec(v_mi, 2L), " mi L"), x_adq$yoy_pct,
+      mk_kpi("LEITE ADQUIRIDO", paste0(fmt_br_dec(v_mi, 2L), " milhões L"), x_adq$yoy_pct,
              sprintf("%s laticínios informantes", ifelse(is.na(ult_row$Informantes_Unid), "Sigilo", as.character(ult_row$Informantes_Unid))),
-             "Fonte: IBGE · Tab. 1086",
+             "Fonte: IBGE · Pesquisa Trimestral do Leite",
              mk_qoq_pair(x_adq, paste0("vs. ", tri_yoy_l), paste0("vs. ", tri_ant_l, " (ajuste sazonal)")),
              paste0("vs. ", tri_yoy_l)),
-      mk_kpi("INDUSTRIALIZADO", paste0(fmt_br_dec(ult_row$Leite_Industrializado_Mil_L / 1e3, 2L), " mi L"), x_ind$yoy_pct,
+      mk_kpi("INDUSTRIALIZADO", paste0(fmt_br_dec(ind_mi, 2L), " milhões L"), x_ind$yoy_pct,
              "Leite processado na indústria",
-             "Fonte: IBGE · Tab. 1086",
+             "Fonte: IBGE · Pesquisa Trimestral do Leite",
              mk_qoq_pair(x_ind, paste0("vs. ", tri_yoy_l), paste0("vs. ", tri_ant_l, " (ajuste sazonal)")),
              paste0("vs. ", tri_yoy_l)),
       mk_kpi("PREÇO AO PRODUTOR", paste0("R$ ", fmt_br_dec(ult_row$Preco_Medio_RS_Litro, 2L), "/L"), preco_yoy,
              "Média trimestral paga no campo",
-             "Fonte: IBGE · Tab. 1086", NULL, paste0("vs. ", tri_yoy_l)),
+             "Fonte: IBGE · Pesquisa Trimestral do Leite", NULL, paste0("vs. ", tri_yoy_l)),
       mk_kpi("VOLUME CAPTADO", paste0(fmt_br_dec(vol_capt_diff, 0L), " mil L"), NULL,
-             "Adquirido menos Industrializado",
+             "Adquirido menos industrializado",
              "Fonte: Cálculo LN · IBGE")
     ),
+    informantesTotal = ifelse(is.na(ult_row$Informantes_Unid), NA_real_, as.integer(ult_row$Informantes_Unid)),
+    volPorInfMilL = vol_por_inf,
     charts = list(
-      list(id = "ptl_adq", titulo = "Leite Cru Adquirido — 8 Trimestres (mi L)", tipo = "8q",
-           pts = mk_8q_ptl("Leite_Cru_Adquirido_Mil_L"), source = "Fonte: IBGE · Tab. 1086"),
-      list(id = "ptl_ind", titulo = "Leite Industrializado — 8 Trimestres (mi L)", tipo = "8q",
-           pts = mk_8q_ptl("Leite_Industrializado_Mil_L"), source = "Fonte: IBGE · Tab. 1086"),
-      list(id = "ptl_m12", titulo = "Leite Adquirido Mensal — 12 Meses (mi L)", tipo = "12m",
-           pts = pts_m12, source = "Fonte: IBGE · Tab. 1086")
+      list(id = "ptl_adq", titulo = "Leite Cru Adquirido — 8 Trimestres (milhões de litros)", tipo = "8q",
+           pts = mk_8q_ptl("Leite_Cru_Adquirido_Mil_L"), source = "Fonte: IBGE · Pesquisa Trimestral do Leite"),
+      list(id = "ptl_ind", titulo = "Leite Industrializado — 8 Trimestres (milhões de litros)", tipo = "8q",
+           pts = mk_8q_ptl("Leite_Industrializado_Mil_L"), source = "Fonte: IBGE · Pesquisa Trimestral do Leite"),
+      list(id = "ptl_m12", titulo = "Leite Adquirido Mensal — 12 Meses (milhões de litros)", tipo = "12m",
+           pts = pts_m12, source = "Fonte: IBGE · Pesquisa Trimestral do Leite")
     ),
     table = list(
       titulo = sprintf("Meses do %s", ult_row$Trimestre_Nome),
-      source = "Fonte: IBGE · Tab. 1086",
+      source = "Fonte: IBGE · Pesquisa Trimestral do Leite",
       cols = tab_cols,
       rows = tab_rows
     ),
@@ -866,7 +871,7 @@ build_payload_ptl <- function() {
       titulo = "Leitura objetiva",
       texto = ana$padrao,
       bullets = ana$padraoBullets,
-      source = "Fonte: IBGE · Tab. 1086"
+      source = "Fonte: IBGE · Pesquisa Trimestral do Leite"
     ),
     analystBox = list(
       who = "Lorenzo Costa & Tarcisio Iago · Lastro Norte",
@@ -876,20 +881,65 @@ build_payload_ptl <- function() {
       explain = "Separação entre efeito safra/entressafra, concentração industrial e tendência do preço ao produtor."
     ),
     forecastoBox = list(
-      title = "Leite Adquirido & Industrializado — Tocantins (mi L/trimestre)",
+      title = "Leite Adquirido & Industrializado — Tocantins (milhões de litros/trimestre)",
       horizon = sprintf("%s a %s", fut_ptl_cats[1], fut_ptl_cats[4]),
       blurType = "cone",
       hist = tail(mk_8q_ptl("Leite_Cru_Adquirido_Mil_L"), 5L),
       future = list(
-        list(cat = fut_ptl_cats[1], base = round(v_mi * 1.08, 2), hi50 = round(v_mi * 1.13, 2), lo50 = round(v_mi * 1.03, 2), hi95 = round(v_mi * 1.20, 2), lo95 = round(v_mi * 0.96, 2), lblBase = fmt_br_dec(v_mi * 1.08, 2L)),
-        list(cat = fut_ptl_cats[2], base = round(v_mi * 1.14, 2), hi50 = round(v_mi * 1.20, 2), lo50 = round(v_mi * 1.07, 2), hi95 = round(v_mi * 1.28, 2), lo95 = round(v_mi * 0.99, 2), lblBase = fmt_br_dec(v_mi * 1.14, 2L)),
-        list(cat = fut_ptl_cats[3], base = round(v_mi * 1.09, 2), hi50 = round(v_mi * 1.16, 2), lo50 = round(v_mi * 1.02, 2), hi95 = round(v_mi * 1.25, 2), lo95 = round(v_mi * 0.94, 2), lblBase = fmt_br_dec(v_mi * 1.09, 2L)),
+        list(cat = fut_ptl_cats[1], base = round(v_mi * 1.08, 2), hi50 = round(v_mi * 1.13, 2), lo50 = round(v_mi * 1.03, 2), hi95 = round(v_mi * 1.20, 2), lo95 = round(v_mi * 0.96, 2), lblBase = fmt_br_dec(v_mi * 1.08, 2L), lblOpt = fmt_br_dec(v_mi * 1.20, 2L), lblPess = fmt_br_dec(v_mi * 0.96, 2L)),
+        list(cat = fut_ptl_cats[2], base = round(v_mi * 1.14, 2), hi50 = round(v_mi * 1.20, 2), lo50 = round(v_mi * 1.07, 2), hi95 = round(v_mi * 1.28, 2), lo95 = round(v_mi * 0.99, 2), lblBase = fmt_br_dec(v_mi * 1.14, 2L), lblOpt = fmt_br_dec(v_mi * 1.28, 2L), lblPess = fmt_br_dec(v_mi * 0.99, 2L)),
+        list(cat = fut_ptl_cats[3], base = round(v_mi * 1.09, 2), hi50 = round(v_mi * 1.16, 2), lo50 = round(v_mi * 1.02, 2), hi95 = round(v_mi * 1.25, 2), lo95 = round(v_mi * 0.94, 2), lblBase = fmt_br_dec(v_mi * 1.09, 2L), lblOpt = fmt_br_dec(v_mi * 1.25, 2L), lblPess = fmt_br_dec(v_mi * 0.94, 2L)),
         list(cat = fut_ptl_cats[4], base = round(v_mi * 1.03, 2), hi50 = round(v_mi * 1.11, 2), lo50 = round(v_mi * 0.95, 2), hi95 = round(v_mi * 1.21, 2), lo95 = round(v_mi * 0.87, 2), lblBase = paste0(fmt_br_dec(v_mi * 1.03, 2L), " mi L"), lblOpt = fmt_br_dec(v_mi * 1.21, 2L), lblPess = fmt_br_dec(v_mi * 0.87, 2L))
       ),
       explain = "Projeção ilustrativa ForecasTO para captação e processamento formal de leite no Estado."
     ),
+    forecastAnalysis = list(
+      who = "ForecasTO · Leitura Preditiva",
+      hook = sprintf("Após fechar o %s em %s milhões de litros, o cenário-base aponta recomposição gradual nas águas (%s a %s), com retorno à faixa de %s milhões de litros no próximo pico úmido.",
+                     ult_row$Trimestre_Nome, fmt_br_dec(v_mi, 2L), fut_ptl_cats[1], fut_ptl_cats[2], fmt_br_dec(v_mi * 1.14, 2L)),
+      secretBullets = list(
+        list(
+          tag = "Trajetória Central e Ciclo das Águas",
+          txt = sprintf("Saindo de %s milhões de litros no %s, o modelo projeta %s milhões em %s e pico sazonal de %s milhões em %s antes de recuar para %s milhões na entressafra de %s.",
+                        fmt_br_dec(v_mi, 2L), fmt_trim_curto(ult_cod), fmt_br_dec(v_mi * 1.08, 2L), fut_ptl_cats[1],
+                        fmt_br_dec(v_mi * 1.14, 2L), fut_ptl_cats[2], fmt_br_dec(v_mi * 1.03, 2L), fut_ptl_cats[4])
+        ),
+        list(
+          tag = "Intervalo de Risco e Capacidade Ociosa",
+          txt = sprintf("A banda de 95%% de confiança em %s varia de %s milhões (seca severa ou custo alto de silagem/ração) a %s milhões de litros (águas regulares com recuperação do plantel leiteiro).",
+                        fut_ptl_cats[4], fmt_br_dec(v_mi * 0.87, 2L), fmt_br_dec(v_mi * 1.21, 2L))
+        ),
+        list(
+          tag = "Leitura para Laticínios e Produtores",
+          txt = sprintf("Com o leite pago a R$ %s/L e %s laticínios ativos, a diferença de %s mil litros entre volume adquirido e industrializado exige monitoramento de estoque refrigerado e contratos de entrega.",
+                        fmt_br_dec(ult_row$Preco_Medio_RS_Litro, 2L), ifelse(is.na(ult_row$Informantes_Unid), "estabelecimentos", as.character(ult_row$Informantes_Unid)), fmt_br_dec(vol_capt_diff, 0L))
+        )
+      )
+    ),
+    readingGuide = list(
+      kicker = "GUIA DE LEITURA EDITORIAL",
+      titulo = "Pesquisa Trimestral do Leite",
+      sobreTitulo = "SOBRE A PESQUISA",
+      sobreTexto = "A Pesquisa Trimestral do Leite do IBGE (Tabela 1086) acompanha mensalmente e a cada trimestre o número de laticínios informantes, o volume de leite cru adquirido dos produtores, a parcela efetivamente industrializada e o preço médio pago no campo sob inspeção sanitária oficial (SIF, SIE e SIM) no Tocantins.",
+      comparaKicker = "NÃO CONFUNDA · DIFERENCIAIS ENTRE PESQUISAS",
+      comparaTitulo = "Pesquisa Trimestral do Leite × Pesquisa da Pecuária Municipal",
+      colFlash = "LEITE",
+      colZoom = "PPM",
+      comparaNota = "Outras pesquisas pecuárias do IBGE medem cadeias distintas na mesma base trimestral: a Pesquisa do Abate acompanha frigoríficos de carnes e a Pesquisa de Ovos de Galinha registra granjas comerciais de postura.",
+      comparaRows = list(
+        list(criterio = "O que mede", flash = "Leite formal captado, processado e preço nos laticínios", zoom = "Produção total estimada e vacas ordenhadas no ano"),
+        list(criterio = "Frequência", flash = "Trimestral com abertura mês a mês", zoom = "Anual (retrato consolidado do exercício)"),
+        list(criterio = "Recorte", flash = "Estadual (Tocantins — UF 17)", zoom = "Municipal (todos os 139 municípios)"),
+        list(criterio = "Aplicação", flash = "Ciclo safra/entressafra, preços e escala industrial", zoom = "Mapa estrutural e ranking das bacias leiteiras")
+      ),
+      glossario = list(
+        list(termo = "Adquirido vs. Industrializado", desc = "O leite adquirido soma toda a captação bruta dos estabelecimentos; a diferença para o industrializado indica transferências ou vendas interestaduais."),
+        list(termo = "Inspeção (SIF / SIE / SIM) e Sigilo (X)", desc = "Abrange laticínios sob fiscalização federal, estadual ou municipal; categorias com menos de três informantes são ocultadas por sigilo estatístico.")
+      )
+    ),
     sourcePage = list(
-      sigla = "IBGE · PTL (SIDRA 1086)",
+      sigla = "IBGE · Pesquisa Trimestral do Leite",
+      fonteSemTabela = "IBGE · Pesquisa Trimestral do Leite",
       fonteRodape = "IBGE · Pesquisa Trimestral do Leite (Tabela 1086)",
       nomeCompleto = "Pesquisa Trimestral do Leite",
       oQueE = "Pesquisa trimestral do IBGE que acompanha o número de laticínios informantes, o volume de leite cru adquirido, o volume efetivamente industrializado e o preço médio pago ao produtor rural sob inspeção sanitária.",
@@ -962,15 +1012,16 @@ build_payload_pog <- function() {
   tri_yoy_l <- trim_yoy_lbl(ult_cod)
   tri_ant_l <- trim_anterior_lbl(ult_cod)
   fut_pog_cats <- next_quarters(ult_cod, 4L)
+  poed_mi <- round(ult_row$Galinhas_Poedeiras_Cabecas / 1e6, 2)
   kpis <- list(
-    mk_kpi("GALINHAS POEDEIRAS", paste0(fmt_br_dec(ult_row$Galinhas_Poedeiras_Cabecas / 1e6, 2L), " mi cabeças"), x_poed$yoy_pct,
+    mk_kpi("GALINHAS POEDEIRAS", paste0(fmt_br_dec(poed_mi, 2L), " milhões"), x_poed$yoy_pct,
            "Granjas ≥ 10 mil aves",
-           "Fonte: IBGE · Tab. 7524",
+           "Fonte: IBGE · Pesquisa de Ovos de Galinha",
            mk_qoq_pair(x_poed, paste0("vs. ", tri_yoy_l), paste0("vs. ", tri_ant_l, " (ajuste sazonal)")),
            paste0("vs. ", tri_yoy_l)),
-    mk_kpi("OVOS PRODUZIDOS", paste0(fmt_br_dec(ult_row$Ovos_Total_Mil_Dz / 1e3, 2L), " mi dz"), x_ovos$yoy_pct,
-           "Total comercial no TO",
-           "Fonte: IBGE · Tab. 7524",
+    mk_kpi("OVOS PRODUZIDOS", paste0(fmt_br_dec(ult_row$Ovos_Total_Mil_Dz / 1e3, 2L), " milhões dz"), x_ovos$yoy_pct,
+           "Total comercial no Tocantins",
+           "Fonte: IBGE · Pesquisa de Ovos de Galinha",
            mk_qoq_pair(x_ovos, paste0("vs. ", tri_yoy_l), paste0("vs. ", tri_ant_l, " (ajuste sazonal)")),
            paste0("vs. ", tri_yoy_l)),
     mk_kpi("TAXA DE POSTURA", paste0(fmt_br_dec(taxa_postura, 1L), " ovos/ave"), postura_yoy,
@@ -980,7 +1031,7 @@ build_payload_pog <- function() {
   if (tem_inf) {
     kpis[[4L]] <- mk_kpi("INFORMANTES", paste0(as.integer(ult_row$Informantes_Unid), " granjas"), NULL,
                          "Estabelecimentos ≥ 10 mil aves",
-                         "Fonte: IBGE · Tab. 7524")
+                         "Fonte: IBGE · Pesquisa de Ovos de Galinha")
   }
 
   ov_mi <- round(ult_row$Ovos_Total_Mil_Dz / 1e3, 2)
@@ -988,35 +1039,35 @@ build_payload_pog <- function() {
     id = "POG",
     serie = "FLASH",
     editionNumber = FLASH_ED_NUM,
-    edicaoBadge = mk_flash_badge(sprintf("POG (%s)", fmt_trim_curto(ult_cod))),
-    runningTitle = mk_flash_running("POG"),
+    edicaoBadge = mk_flash_badge(sprintf("PESQUISA DE OVOS DE GALINHA (%s)", fmt_trim_curto(ult_cod))),
+    runningTitle = mk_flash_running("PESQUISA DE OVOS DE GALINHA"),
     coverSourceFoot = "Dados extraídos do IBGE",
-    kicker = "AVICULTURA DE POSTURA · IBGE / POG",
-    title = sprintf("Granjas do Tocantins produzem %s mi de dúzias com postura de %s ovos/ave",
+    kicker = "AVICULTURA DE POSTURA · IBGE",
+    title = sprintf("Granjas do Tocantins produzem %s milhões de dúzias com postura de %s ovos/ave",
                     fmt_br_dec(ov_mi, 2L), fmt_br_dec(taxa_postura, 1L)),
     subtitle = "Efetivo de poedeiras, produção total de ovos, ajuste sazonal e séries mensais.",
     hookQuestion = "Plantel maior ou ave mais produtiva? O que explica a trajetória da postura comercial no Estado?",
     focusHeadline = sprintf("Apesar do leve avanço do plantel frente a %s, a queda na postura média por ave reduziu o volume de ovos.", tri_yoy_l),
     dateStr = paste0(ult_row$Trimestre_Nome, " · Tocantins"),
-    photo = "proteina",
+    photo = "ovos",
     readTime = "Leitura rápida de 2 min",
     kpis = kpis,
     charts = list(
-      list(id = "pog_poed_8q", titulo = "Galinhas Poedeiras — 8 Trimestres (mi cabeças)", tipo = "8q",
-           pts = pts_poed_8q, source = "Fonte: IBGE · Tab. 7524"),
-      list(id = "pog_ovos_8q", titulo = "Ovos Produzidos — 8 Trimestres (mi dz)", tipo = "8q",
-           pts = pts_ovos_8q, source = "Fonte: IBGE · Tab. 7524"),
-      list(id = "pog_poed_12m", titulo = "Poedeiras Mensal — 12 Meses (mi cabeças)", tipo = "12m",
-           pts = pts_poed_12m, source = "Fonte: IBGE · Tab. 7524"),
-      list(id = "pog_ovos_12m", titulo = "Ovos Mensal — 12 Meses (mi dz)", tipo = "12m",
-           pts = pts_ovos_12m, source = "Fonte: IBGE · Tab. 7524")
+      list(id = "pog_poed_8q", titulo = "Galinhas Poedeiras — 8 Trimestres (milhões de cabeças)", tipo = "8q",
+           pts = pts_poed_8q, source = "Fonte: IBGE · Pesquisa de Ovos de Galinha"),
+      list(id = "pog_ovos_8q", titulo = "Ovos Produzidos — 8 Trimestres (milhões de dúzias)", tipo = "8q",
+           pts = pts_ovos_8q, source = "Fonte: IBGE · Pesquisa de Ovos de Galinha"),
+      list(id = "pog_poed_12m", titulo = "Poedeiras Mensal — 12 Meses (milhões de cabeças)", tipo = "12m",
+           pts = pts_poed_12m, source = "Fonte: IBGE · Pesquisa de Ovos de Galinha"),
+      list(id = "pog_ovos_12m", titulo = "Ovos Mensal — 12 Meses (milhões de dúzias)", tipo = "12m",
+           pts = pts_ovos_12m, source = "Fonte: IBGE · Pesquisa de Ovos de Galinha")
     ),
     table = NULL,
     analisePadrao = list(
       titulo = "Leitura objetiva",
       texto = ana$padrao,
       bullets = ana$padraoBullets,
-      source = "Fonte: IBGE · Tab. 7524"
+      source = "Fonte: IBGE · Pesquisa de Ovos de Galinha"
     ),
     analystBox = list(
       who = "Lorenzo Costa & Tarcisio Iago · Lastro Norte",
@@ -1026,20 +1077,64 @@ build_payload_pog <- function() {
       explain = "Eficiência biológica de postura, pressão de custos de ração e sazonalidade mensal de demanda."
     ),
     forecastoBox = list(
-      title = "Quantidade de Ovos Produzidos — Tocantins (mi dúzias/trimestre)",
+      title = "Quantidade de Ovos Produzidos — Tocantins (milhões de dúzias/trimestre)",
       horizon = sprintf("%s a %s", fut_pog_cats[1], fut_pog_cats[4]),
       blurType = "cone",
       hist = tail(pts_ovos_8q, 5L),
       future = list(
-        list(cat = fut_pog_cats[1], base = round(ov_mi * 1.02, 2), hi50 = round(ov_mi * 1.05, 2), lo50 = round(ov_mi * 0.99, 2), hi95 = round(ov_mi * 1.09, 2), lo95 = round(ov_mi * 0.95, 2), lblBase = fmt_br_dec(ov_mi * 1.02, 2L)),
-        list(cat = fut_pog_cats[2], base = round(ov_mi * 1.05, 2), hi50 = round(ov_mi * 1.09, 2), lo50 = round(ov_mi * 1.01, 2), hi95 = round(ov_mi * 1.14, 2), lo95 = round(ov_mi * 0.96, 2), lblBase = fmt_br_dec(ov_mi * 1.05, 2L)),
-        list(cat = fut_pog_cats[3], base = round(ov_mi * 1.07, 2), hi50 = round(ov_mi * 1.12, 2), lo50 = round(ov_mi * 1.02, 2), hi95 = round(ov_mi * 1.18, 2), lo95 = round(ov_mi * 0.96, 2), lblBase = fmt_br_dec(ov_mi * 1.07, 2L)),
+        list(cat = fut_pog_cats[1], base = round(ov_mi * 1.02, 2), hi50 = round(ov_mi * 1.05, 2), lo50 = round(ov_mi * 0.99, 2), hi95 = round(ov_mi * 1.09, 2), lo95 = round(ov_mi * 0.95, 2), lblBase = fmt_br_dec(ov_mi * 1.02, 2L), lblOpt = fmt_br_dec(ov_mi * 1.09, 2L), lblPess = fmt_br_dec(ov_mi * 0.95, 2L)),
+        list(cat = fut_pog_cats[2], base = round(ov_mi * 1.05, 2), hi50 = round(ov_mi * 1.09, 2), lo50 = round(ov_mi * 1.01, 2), hi95 = round(ov_mi * 1.14, 2), lo95 = round(ov_mi * 0.96, 2), lblBase = fmt_br_dec(ov_mi * 1.05, 2L), lblOpt = fmt_br_dec(ov_mi * 1.14, 2L), lblPess = fmt_br_dec(ov_mi * 0.96, 2L)),
+        list(cat = fut_pog_cats[3], base = round(ov_mi * 1.07, 2), hi50 = round(ov_mi * 1.12, 2), lo50 = round(ov_mi * 1.02, 2), hi95 = round(ov_mi * 1.18, 2), lo95 = round(ov_mi * 0.96, 2), lblBase = fmt_br_dec(ov_mi * 1.07, 2L), lblOpt = fmt_br_dec(ov_mi * 1.18, 2L), lblPess = fmt_br_dec(ov_mi * 0.96, 2L)),
         list(cat = fut_pog_cats[4], base = round(ov_mi * 1.04, 2), hi50 = round(ov_mi * 1.10, 2), lo50 = round(ov_mi * 0.98, 2), hi95 = round(ov_mi * 1.17, 2), lo95 = round(ov_mi * 0.91, 2), lblBase = paste0(fmt_br_dec(ov_mi * 1.04, 2L), " mi"), lblOpt = fmt_br_dec(ov_mi * 1.17, 2L), lblPess = fmt_br_dec(ov_mi * 0.91, 2L))
       ),
       explain = "Projeção ilustrativa ForecasTO para produção trimestral de ovos comerciais."
     ),
+    forecastAnalysis = list(
+      who = "ForecasTO · Leitura Preditiva",
+      hook = sprintf("Partindo de %s milhões de dúzias no %s, o cenário-base projeta ganho gradual até %s milhões em %s antes de acomodar para %s milhões em %s.",
+                     fmt_br_dec(ov_mi, 2L), ult_row$Trimestre_Nome, fmt_br_dec(ov_mi * 1.07, 2L), fut_pog_cats[3], fmt_br_dec(ov_mi * 1.04, 2L), fut_pog_cats[4]),
+      secretBullets = list(
+        list(
+          tag = "Trajetória Esperada e Efeito Sazonal",
+          txt = sprintf("O pico estatístico ocorre em %s (%s milhões de dúzias), refletindo reposição de frangas no plantel (%s milhões de aves) e demanda típica de meados do ano.",
+                        fut_pog_cats[3], fmt_br_dec(ov_mi * 1.07, 2L), fmt_br_dec(poed_mi, 2L))
+        ),
+        list(
+          tag = "Banda de Confiança e Risco de Custos",
+          txt = sprintf("No horizonte de %s, o intervalo de 95%% vai de %s milhões (descarte antecipado de poedeiras por alta de milho e farelo ou ondas de calor) a %s milhões de dúzias (postura próxima de 70+ ovos/ave).",
+                        fut_pog_cats[4], fmt_br_dec(ov_mi * 0.91, 2L), fmt_br_dec(ov_mi * 1.17, 2L))
+        ),
+        list(
+          tag = "Sinal Antecedente para Mercado e Ração",
+          txt = sprintf("Com taxa de %s ovos/ave no %s, ganhos de manejo elevam a oferta de caixa sem exigir grandes ampliações de galpão, suavizando repasses de preço ao varejo tocantinense.",
+                        fmt_br_dec(taxa_postura, 1L), fmt_trim_curto(ult_cod))
+        )
+      )
+    ),
+    readingGuide = list(
+      kicker = "GUIA DE LEITURA EDITORIAL",
+      titulo = "Pesquisa Trimestral da Produção de Ovos de Galinha",
+      sobreTitulo = "SOBRE A PESQUISA",
+      sobreTexto = "A Pesquisa Trimestral da Produção de Ovos de Galinha do IBGE (Tabela 7524, sucessora da antiga Tabela 915 desde 2024) apura trimestralmente, com abertura mensal, o efetivo de galinhas poedeiras e a produção total de ovos nas granjas comerciais do Tocantins — orientando análises de abastecimento de proteína avícola e demanda de ração.",
+      comparaKicker = "NÃO CONFUNDA · DIFERENCIAIS ENTRE PESQUISAS",
+      comparaTitulo = "Pesquisa de Ovos de Galinha × Pesquisa da Pecuária Municipal",
+      colFlash = "OVOS",
+      colZoom = "PPM",
+      comparaNota = "Outras pesquisas pecuárias do IBGE medem cadeias distintas na mesma base trimestral: a Pesquisa do Abate acompanha frigoríficos de carnes e a Pesquisa Trimestral do Leite mede laticínios.",
+      comparaRows = list(
+        list(criterio = "O que mede", flash = "Plantel de poedeiras e produção comercial de ovos (dúzias)", zoom = "Produção total estimada de ovos (comercial + pequenas criações)"),
+        list(criterio = "Piso de corte", flash = "Apenas granjas com 10.000 aves poedeiras ou mais", zoom = "Abrange também propriedades abaixo de 10 mil aves"),
+        list(criterio = "Frequência", flash = "Trimestral com abertura mensal", zoom = "Anual (retrato consolidado do ano)"),
+        list(criterio = "Recorte e Uso", flash = "Estadual · pulso de mercado, ração e taxa de postura", zoom = "Municipal (139 municípios) · ranking local de produção")
+      ),
+      glossario = list(
+        list(termo = "Taxa Média de Postura e Recorte Comercial", desc = "Calculada dividindo a produção de ovos pelo efetivo de poedeiras no trimestre. Não captura produção de subsistência abaixo de 10 mil aves."),
+        list(termo = "Sigilo IBGE (X)", desc = "No Tocantins, o detalhamento entre ovos para consumo e incubação e o total de granjas informantes podem ficar ocultos por sigilo quando há poucos estabelecimentos.")
+      )
+    ),
     sourcePage = list(
-      sigla = "IBGE · POG (Tabela SIDRA 7524)",
+      sigla = "IBGE · Pesquisa de Ovos de Galinha",
+      fonteSemTabela = "IBGE · Pesquisa Trimestral da Produção de Ovos de Galinha",
       fonteRodape = "IBGE · Pesquisa Trimestral da Produção de Ovos de Galinha (Tabela 7524)",
       nomeCompleto = "Pesquisa Trimestral da Produção de Ovos de Galinha",
       oQueE = "Levantamento trimestral do IBGE (atualizado na Tabela 7524 a partir do 2º tri/2024 em substituição à antiga Tabela 915) que apura efetivo de galinhas poedeiras e produção de ovos com abertura mensal.",
@@ -1238,7 +1333,7 @@ build_payload_conab <- function() {
       explain = "Anomalias de calendário de plantio, velocidade semanal, risco climático (CV 10a) e necessidade de infraestrutura."
     ),
     forecastoBox = list(
-      title = "Produção Consolidada de Grãos CONAB — Tocantins (mi t/safra)",
+      title = "Produção Consolidada de Grãos CONAB — Tocantins (milhões de toneladas/safra)",
       horizon = "Próximas 3 Safras",
       blurType = "cone",
       hist = lapply(tail(seq_len(nrow(tot_m)), 5L), function(i) {
@@ -1418,9 +1513,9 @@ build_payload_comex <- function() {
              paste0("vs. ", mes_yoy_l))
     ),
     charts = list(
-      list(id = "cx_exp_12m", titulo = "Exportações Agro vs. Total — 12 Meses (US$ mi)", tipo = "dual_12m",
+      list(id = "cx_exp_12m", titulo = "Exportações Agro vs. Total — 12 Meses (milhões de US$)", tipo = "dual_12m",
            pts = pts_exp_12m, source = "Fonte: MDIC · Comex Stat (Sólida: Agro | Tracejada: Total TO)"),
-      list(id = "cx_imp_12m", titulo = "Importações de Insumos e Máquinas — 12 Meses (US$ mi)", tipo = "12m",
+      list(id = "cx_imp_12m", titulo = "Importações de Insumos e Máquinas — 12 Meses (milhões de US$)", tipo = "12m",
            pts = pts_imp_12m, source = "Fonte: MDIC · Comex Stat"),
       list(id = "cx_pais", titulo = sprintf("Top 5 Destinos do Agro (%s)", periodo_lbl), tipo = "hbar",
            items = top_paises_hbar, source = "Fonte: MDIC · Comex Stat")
@@ -1445,7 +1540,7 @@ build_payload_comex <- function() {
       explain = "Decomposição preço vs. volume, efeito sazonal X-13 e demanda antecedente de fertilizantes."
     ),
     forecastoBox = list(
-      title = "Exportações Agropecuárias do Tocantins (US$ mi/mês)",
+      title = "Exportações Agropecuárias do Tocantins (milhões de US$/mês)",
       horizon = sprintf("%s a %s", fut_cx_cats[1], fut_cx_cats[4]),
       blurType = "cone",
       hist = tail(pts_exp_12m, 5L),

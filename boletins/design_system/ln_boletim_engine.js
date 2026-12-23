@@ -61,6 +61,7 @@
     porto: "exportacao_porto_graos.jpg",
     logistica: "logistica_graos_to.jpg",
     proteina: "leite_ovos_proteina_to.jpg",
+    ovos: "ovos_poedeiras_to.jpg",
     comex: "containers_comex_agro.jpg",
     emprego: "emprego_agro_tecnologia.jpg",
     empresas: "empresas_agro_gestao.jpg",
@@ -246,7 +247,7 @@
     const w = (opts && opts.width) || 460;
     const h = (opts && opts.height) || 175;
     const showAllPts = (h >= 220) || !!(opts && opts.showAllPoints);
-    const padL = 22, padR = 46, padT = showAllPts ? 28 : 24, padB = showAllPts ? 26 : 24;
+    const padL = 24, padR = 52, padT = showAllPts ? 28 : 24, padB = showAllPts ? 26 : 24;
     const allVals = []
       .concat(histPts.map(p => p.val))
       .concat(futPts.map(p => p.hi95))
@@ -262,7 +263,7 @@
       const r = Math.abs(v) >= 100 ? Math.round(v * 10) / 10 : Math.round(v * 100) / 100;
       return String(r).replace(".", ",");
     };
-    const shortPt = s => String(s || "").replace(/\s+(mil|mi\s*[tL]?|mi\s*dz|dúzias|cabeças|emp\.)$/i, "");
+    const shortPt = s => String(s || "").replace(/\s+(milh[õo]es(?:\s+\w+)?|mil|mi\s*[tL]?|mi\s*dz|dúzias|cabeças|emp\.)$/i, "");
 
     const hCoords = histPts.map((p, i) => ({ x: toX(i), y: toY(p.val), cat: p.cat, lbl: p.lbl || fmtValBr(p.val) }));
     const pivot = hCoords[hCoords.length - 1];
@@ -317,17 +318,37 @@
         pointMarks += `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isLast ? 4 : 3}" fill="${histCol}"/>`;
         if (isLast) {
           const prev = i > 0 ? hCoords[i - 1] : null;
-          const belowLeft = prev && prev.y < c.y;
-          const py = belowLeft ? (c.y + 12) : (c.y - 7);
+          const belowLeft = prev && prev.y < c.y - 2;
+          const py = belowLeft ? Math.min(h - padB - 6, c.y + 13) : Math.max(padT + 8, c.y - 8);
           pointMarks += `<text x="${(c.x - 5).toFixed(1)}" y="${py.toFixed(1)}" text-anchor="end" fill="${histCol}" font-size="8.2" font-weight="800">${esc(shortPt(c.lbl))}</text>`;
         } else {
           const prev = i > 0 ? hCoords[i - 1] : null;
           const next = i < hCoords.length - 1 ? hCoords[i + 1] : null;
-          const risingStart = !prev && next && next.y < c.y - 4;
-          const isValley = prev && next && c.y >= prev.y && c.y >= next.y;
-          const isConcaveElbow = prev && next && (c.y - prev.y) > 14 && (next.y - c.y) >= 0 && (next.y - c.y) < 12;
-          const ly = (risingStart || isValley || isConcaveElbow) ? (c.y + 12.5) : Math.max(padT + 8, c.y - 7.5);
-          pointMarks += `<text x="${c.x.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="${histCol}" font-size="8.0" font-weight="700">${esc(shortPt(c.lbl))}</text>`;
+          let lx = c.x;
+          let ly = Math.max(padT + 8, c.y - 8);
+          let anchor = "middle";
+          if (!prev && next) {
+            if (next.y < c.y - 2) {
+              lx = c.x + 4; ly = Math.min(h - padB - 6, c.y + 13.5); anchor = "start";
+            } else {
+              lx = c.x + 4; ly = Math.max(padT + 8, c.y - 7.5); anchor = "start";
+            }
+          } else if (prev && next) {
+            const isPeak = (c.y <= prev.y && c.y <= next.y);
+            const isValley = (c.y >= prev.y && c.y >= next.y);
+            const isMonoFall = (prev.y < c.y - 1 && next.y > c.y - 1);
+            const isMonoRise = (prev.y > c.y + 1 && next.y < c.y + 1);
+            if (isPeak) {
+              ly = Math.max(padT + 8, c.y - 8); anchor = "middle";
+            } else if (isValley) {
+              ly = Math.min(h - padB - 6, c.y + 13); anchor = "middle";
+            } else if (isMonoFall) {
+              lx = c.x - 5; ly = Math.min(h - padB - 6, c.y + 12.5); anchor = "end";
+            } else if (isMonoRise) {
+              lx = c.x - 5; ly = Math.max(padT + 8, c.y - 7); anchor = "end";
+            }
+          }
+          pointMarks += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" fill="${histCol}" font-size="8.0" font-weight="700">${esc(shortPt(c.lbl))}</text>`;
         }
       });
       fCoords.forEach((c, i) => {
@@ -336,9 +357,9 @@
         pointMarks += `<circle cx="${c.x.toFixed(1)}" cy="${c.yLo95.toFixed(1)}" r="2.4" fill="${pessCol}"/>`;
         pointMarks += `<circle cx="${c.x.toFixed(1)}" cy="${c.yMid.toFixed(1)}" r="${isLast ? 4.8 : 3.2}" fill="${baseCol}"/>`;
         if (!isLast) {
-          pointMarks += `<text x="${c.x.toFixed(1)}" y="${(c.yHi95 - 6.5).toFixed(1)}" text-anchor="middle" fill="${optCol}" font-size="7.7" font-weight="700">${esc(c.lblOpt)}</text>`;
+          pointMarks += `<text x="${c.x.toFixed(1)}" y="${Math.max(10, c.yHi95 - 6.5).toFixed(1)}" text-anchor="middle" fill="${optCol}" font-size="7.7" font-weight="700">${esc(shortPt(c.lblOpt))}</text>`;
           pointMarks += `<text x="${c.x.toFixed(1)}" y="${(c.yMid - 7).toFixed(1)}" text-anchor="middle" fill="${baseCol}" font-size="8.1" font-weight="800">${esc(shortPt(c.lblBase))}</text>`;
-          pointMarks += `<text x="${c.x.toFixed(1)}" y="${(c.yLo95 + 12).toFixed(1)}" text-anchor="middle" fill="${pessCol}" font-size="7.7" font-weight="700">${esc(c.lblPess)}</text>`;
+          pointMarks += `<text x="${c.x.toFixed(1)}" y="${Math.min(h - padB - 4, c.yLo95 + 12).toFixed(1)}" text-anchor="middle" fill="${pessCol}" font-size="7.7" font-weight="700">${esc(shortPt(c.lblPess))}</text>`;
         }
       });
     } else {
@@ -1914,7 +1935,7 @@
     const col2 = dark ? "rgba(229,179,76,0.75)" : "#c8942b";
     const colTxt = dark ? "#cbd5e1" : "#475569";
     const colLblSub = dark ? "#94a3b8" : "#64748b";
-    const shortVal = s => String(s || "").replace(/\s+(mil|mi\s*[tL]?|mi\s*dz|dúzias|cabeças|emp\.)$/i, "");
+    const shortVal = s => String(s || "").replace(/\s+(milh[õo]es(?:\s+\w+)?|mil|mi\s*[tL]?|mi\s*dz|dúzias|cabeças|emp\.)$/i, "");
 
     // Segmentos contínuos para lidar com lacunas X (null)
     let path1 = "", area1 = "", seg = [];
@@ -1964,21 +1985,35 @@
       const p = validPts[k];
       const prev = k > 0 ? validPts[k - 1] : null;
       const next = validPts[k + 1];
-      const risingStart = !prev && next && next.y < p.y - 4;
-      const isValley = prev && next && p.y >= prev.y && p.y >= next.y;
-      const isConcaveElbow = prev && next && (p.y - prev.y) > 9 && (next.y - p.y) >= 0 && (next.y - p.y) < 10;
       let anchor = (k === 0 && p.i === 0) ? "start" : "middle";
       let lx = p.x;
       let ly = Math.max(11, p.y - 7);
-      if (risingStart && p.x > 46) {
-        anchor = "end";
-        lx = p.x - 5;
-        ly = Math.max(11, p.y - 6);
-      } else if ((risingStart || isValley || isConcaveElbow) && (p.y + 11.5 <= h - padB - 2)) {
-        anchor = (k === 0 && p.i === 0) ? "start" : "middle";
-        ly = p.y + 11;
+      if (!prev && next) {
+        if (next.y < p.y - 2 && p.y + 11.5 <= h - padB - 2) {
+          anchor = "start"; lx = p.x + 3; ly = p.y + 11.5;
+        } else {
+          anchor = "start"; lx = p.x + 3; ly = Math.max(11, p.y - 7);
+        }
+      } else if (prev && next) {
+        const isPeak = (p.y <= prev.y && p.y <= next.y);
+        const isValley = (p.y >= prev.y && p.y >= next.y);
+        const isMonoFall = (prev.y < p.y - 1 && next.y > p.y - 1);
+        const isMonoRise = (prev.y > p.y + 1 && next.y < p.y + 1);
+        if (isPeak) {
+          ly = Math.max(11, p.y - 7.5); anchor = "middle";
+        } else if (isValley && (p.y + 11.5 <= h - padB - 2)) {
+          ly = p.y + 11.5; anchor = "middle";
+        } else if (isMonoFall) {
+          if (p.y + 11.5 <= h - padB - 2) {
+            lx = p.x - 4; ly = p.y + 11; anchor = "end";
+          } else {
+            lx = p.x + 4; ly = Math.max(11, p.y - 6.5); anchor = "start";
+          }
+        } else if (isMonoRise) {
+          lx = p.x - 4; ly = Math.max(11, p.y - 6.5); anchor = "end";
+        }
       }
-      ptLabels += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" fill="${colLblSub}" font-size="7.1" font-weight="600">${esc(shortVal(p.lbl))}</text>`;
+      ptLabels += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" fill="${colLblSub}" font-size="7.0" font-weight="600">${esc(shortVal(p.lbl))}</text>`;
     }
 
     return `
@@ -2236,80 +2271,42 @@
   function renderLneBrandHeader(edicaoBadge, dark) {
     const colTxt = dark ? "#ffffff" : "#0f2537";
     const colSub = dark ? "rgba(255,255,255,0.72)" : "#64748b";
+    const longBadge = String(edicaoBadge || "").length > 36;
     return `
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;">
-        <div style="display:flex;align-items:center;gap:9px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;">
+        <div style="display:flex;align-items:center;gap:9px;flex-shrink:0;">
           <span style="width:28px;height:28px;border-radius:3px;background:#0f2537;color:#e5b34c;display:inline-flex;align-items:center;justify-content:center;font-family:var(--lnb-serif);font-weight:700;font-size:13px;">LN</span>
           <div>
             <div style="font-family:var(--lnb-serif);font-size:13.5px;font-weight:700;line-height:1.05;color:${colTxt};">Lastro Norte</div>
             <div style="font-size:7.6px;letter-spacing:0.11em;text-transform:uppercase;color:${colSub};font-weight:600;">Inteligência Agropecuária &amp; Econômica</div>
           </div>
         </div>
-        <div style="text-align:right;border-bottom:1.5px solid #c8942b;padding-bottom:3px;">
-          <span style="font-size:8.4px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:${dark ? "#e5b34c" : "#0f2537"};">${esc(edicaoBadge)}</span>
+        <div style="text-align:right;border-bottom:1.5px solid #c8942b;padding-bottom:3px;max-width:60%;">
+          <span style="font-size:${longBadge ? "7.4px" : "8.4px"};font-weight:700;letter-spacing:${longBadge ? "0.055em" : "0.09em"};text-transform:uppercase;color:${dark ? "#e5b34c" : "#0f2537"};white-space:nowrap;">${esc(edicaoBadge)}</span>
         </div>
       </div>`;
   }
 
   function renderLneCover(payload, meta, totalPages, opts) {
-    const kpis = (payload.kpis || []).slice(0, 3);
     const imgUrl = photoUrl(payload.photo || "soja", opts);
-    const coverKpisHtml = kpis.map((k, idx) => `
-      <div style="padding:8px 9px;${idx > 0 ? "border-left:1px solid #d9d3c7;" : ""}">
-        <div style="font-size:7.6px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">${esc(k.label.split("·")[0].trim())}</div>
-        <div style="font-family:var(--lnb-serif);font-size:15.5px;font-weight:700;color:#0f2537;margin-top:2px;line-height:1.1;">${esc(k.val)}</div>
-        ${k.delta ? `<div style="font-size:8px;font-weight:600;color:${k.deltaDir === "down" ? "#b42b20" : "#1b6b40"};margin-top:2px;">${esc(k.delta)}${k.deltaRef ? " " + esc(k.deltaRef) : ""}</div>` : ""}
-      </div>`).join("");
-    const gridCols = Math.max(1, kpis.length);
-
-    // 1. LSPA — Capa Editorial Clássica (Faixa superior limpa + Foto Full + Placar de Safra)
-    if (meta.coverType === "editorial_classic") {
-      return `
+    const titleStr = String(payload.title || "");
+    const h1Size = titleStr.length > 74 ? "27.5px" : "30.5px";
+    return `
       <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
-        <div class="lne-body-wrap" style="gap:12px;">
-          ${renderLneBrandHeader(payload.edicaoBadge, false)}
-          <div style="border-top:2px solid #0f2537;padding-top:12px;">
-            <span class="lne-kicker">${esc(payload.kicker)}</span>
-            <h1 class="lne-h1" style="margin-top:5px;">${esc(payload.title)}</h1>
-            <p class="lne-prose" style="margin-top:7px;font-size:12px;color:#334155;"><strong>Dados:</strong> ${esc(payload.subtitle)}</p>
-          </div>
-          <div style="flex:1 1 auto;min-height:200px;position:relative;overflow:hidden;border-radius:4px;border:1px solid #d9d3c7;">
-            <img src="${esc(imgUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
-            <div style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(9,25,38,0.86));padding:18px 14px 12px;color:#fff;">
-              <span style="font-size:7.8px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#e5b34c;">DESTAQUE</span>
-              <div style="font-family:var(--lnb-serif);font-size:15px;font-weight:600;line-height:1.28;margin-top:3px;">${esc(payload.focusHeadline)}</div>
-            </div>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(${gridCols},1fr);border-top:1.5px solid #0f2537;border-bottom:1px solid #d9d3c7;background:#fff;">
-            ${coverKpisHtml}
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:9px;color:#64748b;font-weight:500;">
-            <span>${esc(payload.dateStr)}</span>
-            <span>${esc(payload.coverSourceFoot || "Dados extraídos do IBGE")}</span>
-          </div>
-        </div>
-        ${renderLneFooter("FLASH · " + meta.id, 1, totalPages, false)}
-      </section>`;
-    }
-
-    // 2. ABATE — Capa Fotográfica Ampliada + Abertura Editorial Pura (sem repetir os 3 KPIs da Pág. 2)
-    if (meta.coverType === "photo_split") {
-      return `
-      <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
-        <div style="flex:1 1 auto;min-height:535px;position:relative;overflow:hidden;">
+        <div style="flex:1 1 auto;min-height:530px;position:relative;overflow:hidden;">
           <img src="${esc(imgUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
-          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,37,55,0.78) 0%,rgba(15,37,55,0.10) 46%,rgba(15,37,55,0.88) 100%);"></div>
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,37,55,0.80) 0%,rgba(15,37,55,0.10) 46%,rgba(15,37,55,0.90) 100%);"></div>
           <div style="position:absolute;top:20px;left:26px;right:26px;">${renderLneBrandHeader(payload.edicaoBadge, true)}</div>
           <div style="position:absolute;left:26px;right:26px;bottom:20px;color:#fff;">
             <span style="font-size:8.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#e5b34c;">${esc(payload.kicker)}</span>
-            <h1 class="lne-h1" style="color:#fff;font-size:31px;margin-top:5px;">${esc(payload.title)}</h1>
+            <h1 class="lne-h1" style="color:#fff;font-size:${h1Size};margin-top:5px;">${esc(payload.title)}</h1>
           </div>
         </div>
-        <div class="lne-body-wrap" style="flex:0 0 auto;padding-top:16px;gap:12px;">
+        <div class="lne-body-wrap" style="flex:0 0 auto;padding-top:15px;gap:11px;">
           <p class="lne-prose" style="font-size:11.6px;color:#1e293b;"><strong>Dados:</strong> ${esc(payload.subtitle)}</p>
           <div style="padding:11px 13px;border-left:3px solid #c8942b;background:#f2eee4;">
             <span class="lne-kicker">DESTAQUE</span>
-            <div style="font-family:var(--lnb-serif);font-size:14.4px;font-weight:600;color:#0f2537;margin-top:2px;line-height:1.3;">${esc(payload.focusHeadline)}</div>
+            <div style="font-family:var(--lnb-serif);font-size:14.2px;font-weight:600;color:#0f2537;margin-top:2px;line-height:1.3;">${esc(payload.focusHeadline)}</div>
           </div>
           ${payload.hookQuestion ? `
           <div style="border-top:1px solid #d9d3c7;border-bottom:1px solid #d9d3c7;padding:9px 2px;">
@@ -2319,175 +2316,6 @@
           <div style="display:flex;justify-content:space-between;font-size:9px;color:#64748b;">
             <span>${esc(payload.dateStr)}</span>
             <span>${esc(payload.coverSourceFoot || "Dados extraídos do IBGE")}</span>
-          </div>
-        </div>
-        ${renderLneFooter("FLASH · " + meta.id, 1, totalPages, false)}
-      </section>`;
-    }
-
-    // 3. PTL — Capa Assimétrica (Coluna Esquerda Editorial + Foto Vertical emoldurada à Direita)
-    if (meta.coverType === "side_split") {
-      const ptlHighlights = (payload.kpis || []).slice(0, 3).map((k, idx) => `
-        <div style="padding:6px 0;border-bottom:1px solid #eae6dc;">
-          <div style="font-size:7.6px;font-weight:700;text-transform:uppercase;color:#64748b;">0${idx + 1} · ${esc(k.label.split("·")[0].trim())}</div>
-          <div style="font-family:var(--lnb-serif);font-size:13.5px;font-weight:700;color:#0f2537;">${esc(k.val)} <span style="font-family:var(--lnb-sans);font-size:8.2px;font-weight:600;color:${k.deltaDir === "down" ? "#b42b20" : "#1b6b40"};">${esc(k.delta || "")}${k.deltaRef ? " " + esc(k.deltaRef) : ""}</span></div>
-        </div>`).join("");
-      return `
-      <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
-        <div class="lne-body-wrap" style="gap:13px;">
-          ${renderLneBrandHeader(payload.edicaoBadge, false)}
-          <div style="display:grid;grid-template-columns:1.12fr 0.88fr;gap:16px;flex:1 1 auto;min-height:0;border-top:2px solid #0f2537;padding-top:15px;">
-            <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
-              <div>
-                <span class="lne-kicker">${esc(payload.kicker)}</span>
-                <h1 class="lne-h1" style="font-size:27px;margin-top:6px;">${esc(payload.title)}</h1>
-                <p class="lne-prose" style="margin-top:9px;font-size:11.5px;"><strong>Dados:</strong> ${esc(payload.subtitle)}</p>
-              </div>
-              <div style="border-top:1.5px solid #0b3948;padding-top:6px;">
-                <span class="lne-kicker" style="color:#0b3948;">NESTA EDIÇÃO</span>
-                ${ptlHighlights}
-              </div>
-              <div style="border-top:1px solid #d9d3c7;padding-top:8px;">
-                <span class="lne-kicker">PERGUNTA-CHAVE</span>
-                <p style="font-family:var(--lnb-serif);font-size:13px;font-weight:600;color:#0f2537;line-height:1.3;margin:3px 0 0;">${esc(payload.hookQuestion)}</p>
-              </div>
-            </div>
-            <div style="border-radius:4px;overflow:hidden;border:1px solid #d9d3c7;height:100%;">
-              <img src="${esc(imgUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
-            </div>
-          </div>
-          <div style="border-left:3px solid #0b3948;padding:8px 12px;background:#faf8f4;">
-            <span class="lne-kicker" style="color:#0b3948;">DESTAQUE</span>
-            <div style="font-family:var(--lnb-serif);font-size:13.5px;font-weight:600;color:#0f2537;margin-top:2px;">${esc(payload.focusHeadline)}</div>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:9px;color:#64748b;">
-            <span>${esc(payload.dateStr)}</span>
-            <span>${esc(payload.coverSourceFoot || "Dados extraídos do IBGE")}</span>
-          </div>
-        </div>
-        ${renderLneFooter("FLASH · " + meta.id, 1, totalPages, false)}
-      </section>`;
-    }
-
-    // 4. POG — Estética Suíça Limpa (Tipografia Generosa + Foto Panorâmica Central)
-    if (meta.coverType === "swiss_clean") {
-      return `
-      <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
-        <div class="lne-body-wrap" style="gap:13px;">
-          ${renderLneBrandHeader(payload.edicaoBadge, false)}
-          <div style="border-top:3px solid #0f2537;border-bottom:1px solid #0f2537;padding:12px 0;">
-            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
-              <span class="lne-kicker">${esc(payload.kicker)}</span>
-              <span style="font-size:8.5px;color:#64748b;font-weight:600;">${esc(payload.dateStr)}</span>
-            </div>
-            <h1 class="lne-h1" style="font-size:30px;">${esc(payload.title)}</h1>
-            <p class="lne-prose" style="margin-top:8px;font-size:11.8px;"><strong>Dados:</strong> ${esc(payload.subtitle)}</p>
-          </div>
-          <div style="flex:1 1 auto;min-height:195px;border-radius:3px;overflow:hidden;border:1px solid #d9d3c7;">
-            <img src="${esc(imgUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(${gridCols},1fr);border-top:1.5px solid #0f2537;border-bottom:1px solid #d9d3c7;background:#fff;">
-            ${coverKpisHtml}
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:9.2px;color:#334155;">
-            <span><strong>Destaque:</strong> ${esc(payload.focusHeadline)}</span>
-            <span style="color:#64748b;white-space:nowrap;">${esc(payload.coverSourceFoot || "Dados extraídos do IBGE")}</span>
-          </div>
-        </div>
-        ${renderLneFooter("FLASH · " + meta.id, 1, totalPages, false)}
-      </section>`;
-    }
-
-    // 5. CONAB — Termômetro Agronômico + Foto de Lavoura
-    if (meta.coverType === "thermo_clean") {
-      const stripBadges = (payload.kpis || []).slice(0, 4).map(k => `
-        <div style="padding:7px 9px;background:#fff;border-top:2.5px solid ${k.deltaDir === "down" ? "#b42b20" : "#1b6b40"};border-bottom:1px solid #d9d3c7;">
-          <div style="font-size:7.4px;font-weight:700;text-transform:uppercase;color:#64748b;">${esc(k.label.split("·")[0].trim())}</div>
-          <div style="font-family:var(--lnb-serif);font-size:15.5px;font-weight:700;color:#0f2537;margin-top:2px;">${esc(k.val)}</div>
-        </div>`).join("");
-      return `
-      <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
-        <div class="lne-body-wrap" style="gap:12px;">
-          ${renderLneBrandHeader(payload.edicaoBadge, false)}
-          <div style="padding-top:6px;">
-            <span class="lne-kicker" style="color:#1b6b40;">TERMÔMETRO DE SAFRA CONAB · ${esc(payload.dateStr)}</span>
-            <h1 class="lne-h1" style="margin-top:5px;">${esc(payload.title)}</h1>
-            <p class="lne-prose" style="margin-top:7px;font-size:11.8px;"><strong>Dados:</strong> ${esc(payload.subtitle)}</p>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(${Math.min(4, (payload.kpis || []).length)},1fr);gap:8px;">
-            ${stripBadges}
-          </div>
-          <div style="flex:1 1 auto;min-height:210px;border-radius:4px;overflow:hidden;border:1px solid #d9d3c7;position:relative;">
-            <img src="${esc(imgUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
-            <div style="position:absolute;left:12px;right:12px;bottom:12px;background:rgba(250,248,244,0.94);padding:9px 12px;border-left:3px solid #1b6b40;border-radius:2px;">
-              <span class="lne-kicker" style="color:#1b6b40;">DESTAQUE</span>
-              <div style="font-family:var(--lnb-serif);font-size:13.5px;font-weight:700;color:#0f2537;margin-top:2px;">${esc(payload.focusHeadline)}</div>
-            </div>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:9px;color:#64748b;">
-            <span>Progresso semanal + Série histórica Tocantins</span>
-            <span>${esc(payload.coverSourceFoot || "Dados extraídos da CONAB")}</span>
-          </div>
-        </div>
-        ${renderLneFooter("FLASH · " + meta.id, 1, totalPages, false)}
-      </section>`;
-    }
-
-    // 6. COMEX — Dupla Leitura (Geral vs. Agropecuário) + Fotografia Portuária
-    if (meta.coverType === "comex_dual") {
-      return `
-      <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
-        <div class="lne-body-wrap" style="gap:12px;">
-          ${renderLneBrandHeader(payload.edicaoBadge, false)}
-          <div style="border-top:2px solid #0b3948;padding-top:11px;">
-            <span class="lne-kicker" style="color:#0b3948;">${esc(payload.kicker)}</span>
-            <h1 class="lne-h1" style="margin-top:5px;">${esc(payload.title)}</h1>
-            <p class="lne-prose" style="margin-top:7px;font-size:11.8px;"><strong>Dados:</strong> ${esc(payload.subtitle)}</p>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(${gridCols},1fr);border-top:1.5px solid #0b3948;border-bottom:1px solid #d9d3c7;background:#faf8f4;">
-            ${coverKpisHtml}
-          </div>
-          <div style="flex:1 1 auto;min-height:200px;border-radius:4px;overflow:hidden;border:1px solid #d9d3c7;position:relative;">
-            <img src="${esc(imgUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
-            <div style="position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(11,57,72,0.9));padding:16px 14px 11px;color:#fff;">
-              <span style="font-size:8px;font-weight:700;letter-spacing:0.1em;color:#e5b34c;text-transform:uppercase;">DESTAQUE</span>
-              <div style="font-family:var(--lnb-serif);font-size:14.5px;font-weight:600;margin-top:2px;">${esc(payload.focusHeadline)}</div>
-            </div>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:9px;color:#64748b;">
-            <span>${esc(payload.dateStr)} · Série mensal com ajuste sazonal</span>
-            <span>${esc(payload.coverSourceFoot || "Dados extraídos do MDIC / Comex Stat")}</span>
-          </div>
-        </div>
-        ${renderLneFooter("FLASH · " + meta.id, 1, totalPages, false)}
-      </section>`;
-    }
-
-    // 7. CNPJ — Radar Empresarial Sóbrio (Faixa Navy Superior + Foto Corporativa)
-    return `
-      <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
-        <div style="background:#0f2537;color:#fff;padding:22px 26px 20px;">
-          ${renderLneBrandHeader(payload.edicaoBadge, true)}
-          <div style="margin-top:18px;">
-            <span style="font-size:8.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#e5b34c;">${esc(payload.kicker)}</span>
-            <h1 class="lne-h1" style="color:#fff;margin-top:5px;">${esc(payload.title)}</h1>
-            <p style="font-size:11.6px;line-height:1.5;color:rgba(255,255,255,0.82);margin:8px 0 0;"><strong>Dados:</strong> ${esc(payload.subtitle)}</p>
-          </div>
-        </div>
-        <div class="lne-body-wrap" style="padding-top:16px;gap:12px;">
-          <div style="display:grid;grid-template-columns:repeat(${gridCols},1fr);border-top:1.5px solid #0f2537;border-bottom:1px solid #d9d3c7;background:#fff;">
-            ${coverKpisHtml}
-          </div>
-          <div style="flex:1 1 auto;min-height:175px;border-radius:4px;overflow:hidden;border:1px solid #d9d3c7;">
-            <img src="${esc(imgUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
-          </div>
-          <div style="border-left:3px solid #c8942b;padding:8px 12px;background:#f2eee4;">
-            <span class="lne-kicker">DESTAQUE</span>
-            <div style="font-family:var(--lnb-serif);font-size:13.5px;font-weight:600;color:#0f2537;margin-top:2px;">${esc(payload.focusHeadline)}</div>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:9px;color:#64748b;">
-            <span>${esc(payload.dateStr)} · Geral + Seção A Agropecuária</span>
-            <span>${esc(payload.coverSourceFoot || "Dados extraídos da Receita Federal e MDIC")}</span>
           </div>
         </div>
         ${renderLneFooter("FLASH · " + meta.id, 1, totalPages, false)}
@@ -2582,7 +2410,7 @@
       </div>`;
   }
 
-  function renderLneTable(tbl, hideSource) {
+  function renderLneTable(tbl, hideSource, tableClass) {
     if (!tbl || !tbl.rows || tbl.rows.length === 0) return "";
     const cols = tbl.cols || [];
     const thead = `<tr>${cols.map((c, idx) => `<th class="${idx > 0 ? "num" : ""}">${esc(c)}</th>`).join("")}</tr>`;
@@ -2597,7 +2425,7 @@
     return `
       <div class="lne-table-wrap">
         <h3 class="lne-h3" style="margin-bottom:5px;">${esc(tbl.titulo)}</h3>
-        <table class="lne-table">
+        <table class="lne-table ${tableClass ? esc(tableClass) : ""}">
           <thead>${thead}</thead>
           <tbody>${tbody}</tbody>
         </table>
@@ -2778,6 +2606,11 @@
     const firstChart = allCharts.length ? allCharts[0] : null;
     const remCharts = allCharts.slice(1);
 
+    const footFonte = (p) => {
+      const sp = (p && p.sourcePage) || {};
+      return sp.fonteSemTabela || sp.sigla || p.edicaoBadge || "";
+    };
+
     pageFactories.push((tot) => {
       const kpis = payload.kpis || [];
       if (rid === "ABATE") {
@@ -2799,8 +2632,7 @@
           secretBullets: payload.analystBox.secretBullets,
           hideSource: true
         }, opts) : "";
-        const sp = payload.sourcePage || {};
-        const fonteTxt = sp.fonteRodape || sp.sigla || "IBGE · Pesquisa Trimestral do Abate de Animais (Tabelas 1092, 1093 e 1094)";
+        const fonteTxt = footFonte(payload);
         return `
         <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
           <div class="lne-body-wrap" style="gap:9px;">
@@ -2815,6 +2647,88 @@
             <div class="lne-page-foot-source">
               ${firstQoq ? `<div>*${esc(firstQoq.qoqPair.x13Note)}</div>` : ""}
               <div><strong>Fonte:</strong> ${esc(fonteTxt)}.</div>
+            </div>
+          </div>
+          ${renderLneFooter("FLASH · " + meta.id, 2, tot, false)}
+        </section>`;
+      }
+
+      if (rid === "PTL") {
+        const kAdq = kpis[0], kInd = kpis[1], kPrc = kpis[2], kCap = kpis[3];
+        const sideRows = [
+          kPrc ? `<div class="lne-ptl-side-row"><div><div style="font-size:7.2px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#475569;">${esc(kPrc.label)}</div><div style="font-size:7.7px;color:#64748b;">${esc(kPrc.delta || "")} ${esc(kPrc.deltaRef || "")}</div></div><strong style="font-family:var(--lnb-serif);font-size:14.5px;color:#0b3948;white-space:nowrap;">${esc(kPrc.val)}</strong></div>` : "",
+          kCap ? `<div class="lne-ptl-side-row"><div><div style="font-size:7.2px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#475569;">${esc(kCap.label)}</div><div style="font-size:7.7px;color:#64748b;">Adquirido menos ind.</div></div><strong style="font-family:var(--lnb-serif);font-size:13.5px;color:#0f2537;white-space:nowrap;">${esc(kCap.val)}</strong></div>` : "",
+          `<div class="lne-ptl-side-row"><div><div style="font-size:7.2px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#475569;">LATICÍNIOS</div><div style="font-size:7.7px;color:#64748b;">Informantes no tri</div></div><strong style="font-family:var(--lnb-serif);font-size:13.5px;color:#0f2537;white-space:nowrap;">${payload.informantesTotal ? esc(payload.informantesTotal + " ativos") : "Sigilo"}</strong></div>`
+        ].join("");
+        const firstQoq = kpis.find(k => k.qoqPair && k.qoqPair.x13Note);
+        const ch0Html = firstChart ? renderLneChart(firstChart, 238, true) : "";
+        const analystHtml = payload.analystBox ? renderLneAnalystBlock({
+          layoutId: meta.id,
+          blockClass: "lne-analyst-block lne-analyst-block--teal",
+          kickerColor: "#0b3948",
+          who: payload.analystBox.who,
+          hook: payload.analystBox.hook,
+          secretFull: payload.analystBox.secretFull,
+          secretBullets: payload.analystBox.secretBullets,
+          hideSource: true
+        }, opts) : "";
+        return `
+        <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
+          <div class="lne-body-wrap" style="gap:9px;">
+            ${renderLneRunningHead(payload, meta)}
+            <div class="lne-ptl-hero">
+              <div class="lne-ptl-main2">${[kAdq, kInd].filter(Boolean).map(renderLneHighlightCol).join("")}</div>
+              <div class="lne-ptl-side">${sideRows}</div>
+            </div>
+            <div class="lne-prose-block" style="border-left-color:#0b3948;">
+              <p class="lne-prose" style="font-size:10.6px;line-height:1.42;">${esc(payload.analisePadrao.texto)}</p>
+            </div>
+            ${ch0Html}
+            ${analystHtml}
+            <div class="lne-page-foot-source">
+              ${firstQoq ? `<div>*${esc(firstQoq.qoqPair.x13Note)}</div>` : ""}
+              <div><strong>Fonte:</strong> ${esc(footFonte(payload))}.</div>
+            </div>
+          </div>
+          ${renderLneFooter("FLASH · " + meta.id, 2, tot, false)}
+        </section>`;
+      }
+
+      if (rid === "POG") {
+        const kPoed = kpis[0], kOvos = kpis[1], kPost = kpis[2], kInf = kpis[3];
+        const firstQoq = kpis.find(k => k.qoqPair && k.qoqPair.x13Note);
+        const ch0Html = firstChart ? renderLneChart(firstChart, 245, true) : "";
+        const analystHtml = payload.analystBox ? renderLneAnalystBlock({
+          layoutId: meta.id,
+          blockClass: "lne-analyst-block lne-analyst-block--gold",
+          who: payload.analystBox.who,
+          hook: payload.analystBox.hook,
+          secretFull: payload.analystBox.secretFull,
+          secretBullets: payload.analystBox.secretBullets,
+          hideSource: true
+        }, opts) : "";
+        return `
+        <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
+          <div class="lne-body-wrap" style="gap:9px;">
+            ${renderLneRunningHead(payload, meta)}
+            <div class="lne-pog-hero">
+              <div class="lne-ptl-main2">${[kPoed, kOvos].filter(Boolean).map(renderLneHighlightCol).join("")}</div>
+              ${kPost ? `<div class="lne-pog-rate">
+                <div class="lne-kpi-lbl" style="color:#9a6c11;">${esc(kPost.label)}</div>
+                <div style="font-family:var(--lnb-serif);font-size:17px;font-weight:700;color:#0f2537;line-height:1.1;">${esc(kPost.val)}</div>
+                ${kPost.delta ? `<div style="font-size:8.6px;font-weight:700;color:${kPost.deltaDir === "down" ? "#b42b20" : "#1b6b40"};">${esc(kPost.delta)} <span style="font-weight:500;color:#64748b;">${esc(kPost.deltaRef || "")}</span></div>` : ""}
+                <div style="font-size:8px;color:#475569;margin-top:1px;">${esc(kPost.sub || "")}</div>
+                ${kInf ? `<div style="font-size:7.6px;color:#64748b;border-top:1px dotted #d9ccb0;margin-top:3px;padding-top:3px;">Informantes: <strong>${esc(kInf.val)}</strong></div>` : ""}
+              </div>` : ""}
+            </div>
+            <div class="lne-prose-block">
+              <p class="lne-prose" style="font-size:10.6px;line-height:1.42;">${esc(payload.analisePadrao.texto)}</p>
+            </div>
+            ${ch0Html}
+            ${analystHtml}
+            <div class="lne-page-foot-source">
+              ${firstQoq ? `<div>*${esc(firstQoq.qoqPair.x13Note)}</div>` : ""}
+              <div><strong>Fonte:</strong> ${esc(footFonte(payload))}.</div>
             </div>
           </div>
           ${renderLneFooter("FLASH · " + meta.id, 2, tot, false)}
@@ -2880,8 +2794,7 @@
       if (rem === 3 && payload.table && !tableDone && dataRowN <= 9) {
         const c1 = remCharts[idxCh], c2 = remCharts[idxCh + 1], c3 = remCharts[idxCh + 2];
         const pgIdx = pageFactories.length + 1;
-        const sp = payload.sourcePage || {};
-        const fonteTxt = sp.fonteRodape || sp.sigla || "IBGE · Pesquisa Trimestral do Abate de Animais (Tabelas 1092, 1093 e 1094)";
+        const fonteTxt = footFonte(payload);
         pageFactories.push((tot) => `
           <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
             <div class="lne-body-wrap" style="gap:7px;">
@@ -2899,20 +2812,44 @@
         idxCh += 3;
         tableDone = true;
       } else if (rem === 3 && !payload.table) {
-        // 3 gráficos restantes sem tabela (POG -> tudo na Pág 3!)
+        // 3 gráficos restantes sem tabela (POG -> tudo na Pág 3, com fonte única no rodapé!)
         const c1 = remCharts[idxCh], c2 = remCharts[idxCh + 1], c3 = remCharts[idxCh + 2];
         const pgIdx = pageFactories.length + 1;
+        const fonteTxt = footFonte(payload);
         pageFactories.push((tot) => `
           <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
-            <div class="lne-body-wrap" style="justify-content:space-between;">
+            <div class="lne-body-wrap" style="justify-content:space-between;gap:8px;">
               ${renderLneRunningHead(payload, meta)}
-              ${renderLneChart(c1, 224)}
-              ${renderLneChart(c2, 224)}
-              ${renderLneChart(c3, 224)}
+              ${renderLneChart(c1, 238, true)}
+              ${renderLneChart(c2, 238, true)}
+              ${renderLneChart(c3, 238, true)}
+              <div class="lne-page-foot-source">
+                <strong>Fonte:</strong> ${esc(fonteTxt)}.
+              </div>
             </div>
             ${renderLneFooter("FLASH · " + meta.id, pgIdx, tot, false)}
           </section>`);
         idxCh += 3;
+      } else if (rid === "PTL" && rem === 2 && payload.table && !tableDone) {
+        // PTL Pág 3 Invertida: Tabela mensal NO TOPO (#0b3948) + 2 Gráficos largos abaixo + fonte única no rodapé!
+        const c1 = remCharts[idxCh], c2 = remCharts[idxCh + 1];
+        const pgIdx = pageFactories.length + 1;
+        const fonteTxt = footFonte(payload);
+        pageFactories.push((tot) => `
+          <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
+            <div class="lne-body-wrap" style="justify-content:space-between;gap:8px;">
+              ${renderLneRunningHead(payload, meta)}
+              ${renderLneTable(payload.table, true, "lne-table--teal")}
+              ${renderLneChart(c1, 285, true)}
+              ${renderLneChart(c2, 285, true)}
+              <div class="lne-page-foot-source">
+                <strong>Fonte:</strong> ${esc(fonteTxt)}.
+              </div>
+            </div>
+            ${renderLneFooter("FLASH · " + meta.id, pgIdx, tot, false)}
+          </section>`);
+        idxCh += 2;
+        tableDone = true;
       } else if (rem === 2 && payload.table && !tableDone && dataRowN <= 7) {
         // 2 gráficos restantes + tabela compacta (PTL, CONAB, COMEX, CNPJ -> tudo na Pág 3!)
         const c1 = remCharts[idxCh], c2 = remCharts[idxCh + 1];
@@ -3032,9 +2969,8 @@
         </section>`);
     } else {
       const pgIdx = pageFactories.length + 1;
-      const sp = payload.sourcePage || {};
-      const fonteTxt = sp.fonteRodape || sp.sigla || payload.edicaoBadge;
-      const hasForecastPageLayout = (rid === "ABATE" && payload.forecastAnalysis);
+      const fonteTxt = footFonte(payload);
+      const hasForecastPageLayout = Boolean(payload.forecastAnalysis);
       const topBlock = hasForecastPageLayout
         ? ""
         : renderLneAnalystBlock({
@@ -3066,8 +3002,8 @@
             ${payload.forecastoBox ? renderForecastoBox(Object.assign({}, payload.forecastoBox, {
               serie: "FLASH",
               layoutId: meta.id,
-              chartHeight: hasForecastPageLayout ? 330 : 340,
-              blurType: (meta.id === "PTL" || meta.id === "COMEX") ? "bars" : "cone"
+              chartHeight: hasForecastPageLayout ? 355 : 340,
+              blurType: (meta.id === "COMEX") ? "bars" : "cone"
             }), opts) : ""}
             <div style="border-left:2.5px solid #0b3948;padding:3px 0 3px 10px;font-size:9.3px;line-height:1.44;color:#334155;">
               <strong style="color:#0f2537;">Como ler a projeção:</strong> a linha pontilhada amarela indica a trajetória central esperada; a faixa interna concentra 50% dos cenários mais prováveis e a faixa externa delimita 95% de confiança estatística.
