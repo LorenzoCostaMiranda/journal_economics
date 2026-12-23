@@ -2696,11 +2696,16 @@
 
       if (rid === "POG") {
         const kPoed = kpis[0], kOvos = kpis[1], kPost = kpis[2], kInf = kpis[3];
+        const infHtml = kInf
+          ? `<div class="lne-sub-banner">
+               <span><strong style="color:#0f2537;">Base comercial:</strong> ${esc(kInf.val)} informantes no trimestre</span>
+               <span style="color:#64748b;font-size:8.4px;">Estabelecimentos com 10 mil aves poedeiras ou mais</span>
+             </div>`
+          : "";
         const firstQoq = kpis.find(k => k.qoqPair && k.qoqPair.x13Note);
-        const ch0Html = firstChart ? renderLneChart(firstChart, 245, true) : "";
+        const ch0Html = firstChart ? renderLneChart(firstChart, 250, true) : "";
         const analystHtml = payload.analystBox ? renderLneAnalystBlock({
           layoutId: meta.id,
-          blockClass: "lne-analyst-block lne-analyst-block--gold",
           who: payload.analystBox.who,
           hook: payload.analystBox.hook,
           secretFull: payload.analystBox.secretFull,
@@ -2711,21 +2716,13 @@
         <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
           <div class="lne-body-wrap" style="gap:9px;">
             ${renderLneRunningHead(payload, meta)}
-            <div class="lne-pog-hero">
-              <div class="lne-ptl-main2">${[kPoed, kOvos].filter(Boolean).map(renderLneHighlightCol).join("")}</div>
-              ${kPost ? `<div class="lne-pog-rate">
-                <div class="lne-kpi-lbl" style="color:#9a6c11;">${esc(kPost.label)}</div>
-                <div style="font-family:var(--lnb-serif);font-size:17px;font-weight:700;color:#0f2537;line-height:1.1;">${esc(kPost.val)}</div>
-                ${kPost.delta ? `<div style="font-size:8.6px;font-weight:700;color:${kPost.deltaDir === "down" ? "#b42b20" : "#1b6b40"};">${esc(kPost.delta)} <span style="font-weight:500;color:#64748b;">${esc(kPost.deltaRef || "")}</span></div>` : ""}
-                <div style="font-size:8px;color:#475569;margin-top:1px;">${esc(kPost.sub || "")}</div>
-                ${kInf ? `<div style="font-size:7.6px;color:#64748b;border-top:1px dotted #d9ccb0;margin-top:3px;padding-top:3px;">Informantes: <strong>${esc(kInf.val)}</strong></div>` : ""}
-              </div>` : ""}
-            </div>
+            <div class="lne-kpi-strip-3">${[kPoed, kOvos, kPost].filter(Boolean).map(renderLneHighlightCol).join("")}</div>
+            ${infHtml}
             <div class="lne-prose-block">
               <p class="lne-prose" style="font-size:10.6px;line-height:1.42;">${esc(payload.analisePadrao.texto)}</p>
             </div>
-            ${ch0Html}
             ${analystHtml}
+            ${ch0Html}
             <div class="lne-page-foot-source">
               ${firstQoq ? `<div>*${esc(firstQoq.qoqPair.x13Note)}</div>` : ""}
               <div><strong>Fonte:</strong> ${esc(footFonte(payload))}.</div>

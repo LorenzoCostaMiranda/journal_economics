@@ -982,15 +982,15 @@ build_payload_pog <- function() {
     v <- ult_8$Ovos_Total_Mil_Dz[i] / 1e3
     list(cat = fmt_trim_curto(ult_8$Trimestre_Cod[i]), val = round(v, 2), lbl = paste0(fmt_br_dec(v, 2L), " mi dz"))
   })
+  pts_postura_8q <- lapply(seq_len(nrow(ult_8)), function(i) {
+    v <- (ult_8$Ovos_Total_Mil_Dz[i] * 1000 * 12) / ult_8$Galinhas_Poedeiras_Cabecas[i]
+    list(cat = fmt_trim_curto(ult_8$Trimestre_Cod[i]), val = round(v, 1), lbl = fmt_br_dec(v, 1L))
+  })
 
   m12 <- tail(dtm[order(Mes_Codigo)], 12L)
-  pts_poed_12m <- lapply(seq_len(nrow(m12)), function(i) {
-    v <- m12$Galinhas_Poedeiras_Cabecas[i] / 1e6
-    list(cat = m12$Mes_Nome[i], val = round(v, 2), lbl = paste0(fmt_br_dec(v, 2L), " mi"))
-  })
-  pts_ovos_12m <- lapply(seq_len(nrow(m12)), function(i) {
-    v <- m12$Ovos_Total_Mil_Dz[i] / 1e3
-    list(cat = m12$Mes_Nome[i], val = round(v, 2), lbl = paste0(fmt_br_dec(v, 2L), " mi"))
+  pts_postura_12m <- lapply(seq_len(nrow(m12)), function(i) {
+    v <- (m12$Ovos_Total_Mil_Dz[i] * 1000 * 12) / m12$Galinhas_Poedeiras_Cabecas[i]
+    list(cat = m12$Mes_Nome[i], val = round(v, 1), lbl = fmt_br_dec(v, 1L))
   })
   pico_idx <- which.max(m12$Ovos_Total_Mil_Dz)
 
@@ -1024,8 +1024,8 @@ build_payload_pog <- function() {
            "Fonte: IBGE · Pesquisa de Ovos de Galinha",
            mk_qoq_pair(x_ovos, paste0("vs. ", tri_yoy_l), paste0("vs. ", tri_ant_l, " (ajuste sazonal)")),
            paste0("vs. ", tri_yoy_l)),
-    mk_kpi("TAXA DE POSTURA", paste0(fmt_br_dec(taxa_postura, 1L), " ovos/ave"), postura_yoy,
-           sprintf("%s dúzias/ave no trimestre", fmt_br_dec(taxa_postura / 12, 2L)),
+    mk_kpi("TAXA MÉDIA DE POSTURA", paste0(fmt_br_dec(taxa_postura, 1L), " ovos/ave"), postura_yoy,
+           sprintf("%s dúzias por ave no trimestre", fmt_br_dec(taxa_postura / 12, 2L)),
            "Fonte: Cálculo LN · IBGE", NULL, paste0("vs. ", tri_yoy_l))
   )
   if (tem_inf) {
@@ -1057,10 +1057,10 @@ build_payload_pog <- function() {
            pts = pts_poed_8q, source = "Fonte: IBGE · Pesquisa de Ovos de Galinha"),
       list(id = "pog_ovos_8q", titulo = "Ovos Produzidos — 8 Trimestres (milhões de dúzias)", tipo = "8q",
            pts = pts_ovos_8q, source = "Fonte: IBGE · Pesquisa de Ovos de Galinha"),
-      list(id = "pog_poed_12m", titulo = "Poedeiras Mensal — 12 Meses (milhões de cabeças)", tipo = "12m",
-           pts = pts_poed_12m, source = "Fonte: IBGE · Pesquisa de Ovos de Galinha"),
-      list(id = "pog_ovos_12m", titulo = "Ovos Mensal — 12 Meses (milhões de dúzias)", tipo = "12m",
-           pts = pts_ovos_12m, source = "Fonte: IBGE · Pesquisa de Ovos de Galinha")
+      list(id = "pog_postura_8q", titulo = "Taxa Média de Postura — 8 Trimestres (ovos por ave no trimestre)", tipo = "8q",
+           pts = pts_postura_8q, source = "Fonte: Cálculo LN · IBGE"),
+      list(id = "pog_postura_12m", titulo = "Taxa Média de Postura Mensal — 12 Meses (ovos por ave no mês)", tipo = "12m",
+           pts = pts_postura_12m, source = "Fonte: Cálculo LN · IBGE")
     ),
     table = NULL,
     analisePadrao = list(

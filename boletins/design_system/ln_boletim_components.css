@@ -1520,27 +1520,6 @@
 }
 .lne-ptl-side-row:last-child { border-bottom: none; padding-bottom: 0; }
 .lne-table--teal th { color: #0b3948; border-bottom: 1.5px solid #0b3948; }
-
-/* Identidade Visual POG — Postura Avícola (Quadro Taxa de Postura em Destaque) */
-.lne-pog-hero {
-  display: grid;
-  grid-template-columns: 1.48fr 0.92fr;
-  gap: 10px;
-  border-top: 1.5px solid #0f2537;
-  border-bottom: 1px solid #d9d3c7;
-  padding: 8px 0;
-  align-items: stretch;
-}
-.lne-pog-rate {
-  background: #f9f5eb;
-  border: 1px solid #e4d7b7;
-  border-left: 3px solid #c8942b;
-  padding: 8px 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 2px;
-}
 .lne-analyst-block .lne-bullets {
   gap: 6px;
   margin-top: 5px;
