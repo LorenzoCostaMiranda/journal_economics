@@ -1897,7 +1897,7 @@
   function svgSeriesCleanChart(pts, dark, opts) {
     const h = (opts && opts.height) || 175;
     const isDual = pts.some(p => p.val2 !== undefined && p.val2 !== null);
-    const w = 466, padL = 8, padR = 54, padT = isDual ? 24 : 22, padB = 20;
+    const w = 466, padL = 16, padR = 58, padT = isDual ? 24 : 24, padB = 22;
     const vals = [];
     pts.forEach(p => {
       if (p.val !== null && p.val !== undefined && !isNaN(p.val)) vals.push(p.val);
@@ -1905,7 +1905,7 @@
     });
     if (vals.length === 0) return `<div style="font-size:10.5px;color:#64748b;padding:24px;text-align:center;">Série sob sigilo estatístico ('X') neste recorte.</div>`;
     let minV = Math.min.apply(null, vals), maxV = Math.max.apply(null, vals);
-    if (minV === maxV) { minV *= 0.90; maxV *= 1.10; } else { const d = (maxV - minV) * 0.20; minV = Math.max(0, minV - d); maxV += d; }
+    if (minV === maxV) { minV *= 0.90; maxV *= 1.10; } else { const d = (maxV - minV) * 0.22; minV = Math.max(0, minV - d); maxV += d; }
     const span = Math.max(maxV - minV, 0.001);
     const toX = i => padL + (i / Math.max(1, pts.length - 1)) * (w - padL - padR);
     const toY = v => h - padB - ((v - minV) / span) * (h - padT - padB);
@@ -1913,6 +1913,8 @@
     const col1 = dark ? "#22d3ee" : "#0b3948";
     const col2 = dark ? "rgba(229,179,76,0.75)" : "#c8942b";
     const colTxt = dark ? "#cbd5e1" : "#475569";
+    const colLblSub = dark ? "#94a3b8" : "#64748b";
+    const shortVal = s => String(s || "").replace(/\s+(mil|mi\s*[tL]?|cabeças|emp\.)$/i, "");
 
     // Segmentos contínuos para lidar com lacunas X (null)
     let path1 = "", area1 = "", seg = [];
@@ -1935,47 +1937,48 @@
 
     let path2 = "";
     if (isDual) {
-      const c2 = pts.filter(p => p.val2 !== null && p.val2 !== undefined).map((p, idx) => {
+      const c2 = pts.filter(p => p.val2 !== null && p.val2 !== undefined).map((p) => {
         const realIdx = pts.indexOf(p);
         return { x: toX(realIdx), y: toY(p.val2) };
       });
       path2 = c2.map((c, j) => `${j === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
     }
 
-    let dots = "", xTicks = "";
-    let lastValid = null, firstValid = null, secondValid = null;
+    let dots = "", xTicks = "", ptLabels = "";
+    const validPts = [];
+    const tickFontSz = pts.length > 9 ? "6.8" : "7.6";
     pts.forEach((p, i) => {
       const x = toX(i);
-      if (i === 0 || i === pts.length - 1 || i === Math.floor(pts.length / 2) || (pts.length <= 8 && i % 2 === 0)) {
-        xTicks += `<text x="${x.toFixed(1)}" y="${h - 5}" text-anchor="middle" fill="${colTxt}" font-size="8.2" font-weight="700">${esc(p.cat)}</text>`;
-      }
+      xTicks += `<text x="${x.toFixed(1)}" y="${h - 5}" text-anchor="middle" fill="${colTxt}" font-size="${tickFontSz}" font-weight="700">${esc(p.cat)}</text>`;
       if (p.val !== null && p.val !== undefined && !isNaN(p.val)) {
         const y = toY(p.val);
-        const ptObj = { x, y, lbl: p.lbl };
-        if (!firstValid) firstValid = ptObj;
-        else if (!secondValid) secondValid = ptObj;
-        lastValid = ptObj;
-        dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.7" fill="${col1}"/>`;
+        validPts.push({ i, x, y, lbl: p.lbl });
+        dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${col1}"/>`;
       } else {
         dots += `<text x="${x.toFixed(1)}" y="${h - padB - 6}" text-anchor="middle" fill="#94a3b8" font-size="8" font-weight="800">X</text>`;
       }
     });
-    let firstLblX = firstValid ? firstValid.x : 0;
-    let firstLblY = firstValid ? Math.max(11, firstValid.y - 8) : 0;
-    let firstAnchor = "start";
-    if (firstValid && secondValid && secondValid.y < firstValid.y - 4) {
-      if (firstValid.x > 46) {
-        firstAnchor = "end";
-        firstLblX = firstValid.x - 5;
-        firstLblY = Math.max(11, firstValid.y - 6);
-      } else if (firstValid.y + 13 <= h - padB - 1) {
-        firstAnchor = "start";
-        firstLblX = firstValid.x + 2;
-        firstLblY = firstValid.y + 12;
-      } else {
-        firstAnchor = "middle";
-        firstLblY = Math.max(11, firstValid.y - 11);
+
+    const lastValid = validPts.length ? validPts[validPts.length - 1] : null;
+    for (let k = 0; k < validPts.length - 1; k++) {
+      const p = validPts[k];
+      const prev = k > 0 ? validPts[k - 1] : null;
+      const next = validPts[k + 1];
+      const risingStart = !prev && next && next.y < p.y - 4;
+      const isValley = prev && next && p.y >= prev.y && p.y >= next.y;
+      const isConcaveElbow = prev && next && (p.y - prev.y) > 9 && (next.y - p.y) >= 0 && (next.y - p.y) < 10;
+      let anchor = (k === 0 && p.i === 0) ? "start" : "middle";
+      let lx = p.x;
+      let ly = Math.max(11, p.y - 7);
+      if (risingStart && p.x > 46) {
+        anchor = "end";
+        lx = p.x - 5;
+        ly = Math.max(11, p.y - 6);
+      } else if ((risingStart || isValley || isConcaveElbow) && (p.y + 11.5 <= h - padB - 2)) {
+        anchor = (k === 0 && p.i === 0) ? "start" : "middle";
+        ly = p.y + 11;
       }
+      ptLabels += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" fill="${colLblSub}" font-size="7.1" font-weight="600">${esc(shortVal(p.lbl))}</text>`;
     }
 
     return `
@@ -1985,9 +1988,9 @@
         ${path2 ? `<path d="${path2}" fill="none" stroke="${col2}" stroke-width="2" stroke-dasharray="4 3"/>` : ""}
         ${path1 ? `<path d="${path1}" fill="none" stroke="${col1}" stroke-width="2.6" stroke-linecap="round"/>` : ""}
         ${dots}
-        ${firstValid ? `<text x="${firstLblX.toFixed(1)}" y="${firstLblY.toFixed(1)}" text-anchor="${firstAnchor}" fill="${colTxt}" font-size="8.4" font-weight="700">${esc(firstValid.lbl)}</text>` : ""}
-        ${lastValid ? `<circle cx="${lastValid.x.toFixed(1)}" cy="${lastValid.y.toFixed(1)}" r="4.8" fill="#e5b34c" stroke="#091926" stroke-width="1.3"/>
-                       <text x="${(lastValid.x + 6).toFixed(1)}" y="${(lastValid.y + 3).toFixed(1)}" fill="${dark ? "#e5b34c" : "#0f2537"}" font-size="9.6" font-weight="800">${esc(lastValid.lbl)}</text>` : ""}
+        ${ptLabels}
+        ${lastValid ? `<circle cx="${lastValid.x.toFixed(1)}" cy="${lastValid.y.toFixed(1)}" r="4.6" fill="#e5b34c" stroke="#091926" stroke-width="1.3"/>
+                       <text x="${(lastValid.x + 6).toFixed(1)}" y="${(lastValid.y + 3).toFixed(1)}" fill="${dark ? "#e5b34c" : "#0f2537"}" font-size="9.2" font-weight="800">${esc(lastValid.lbl)}</text>` : ""}
         ${xTicks}
       </svg>`;
   }
@@ -2215,24 +2218,36 @@
   function renderLneFooter(label, pageNum, totalPages, dark) {
     return `
       <footer class="lne-footer ${dark ? "lne-footer--dark" : ""}">
-        <span>Lastro Norte · ${esc(label)}</span>
+        <span>Lastro Norte – Inteligência Agropecuária e Econômica</span>
         <span>${pageNum} / ${totalPages}</span>
       </footer>`;
+  }
+
+  function renderLneRunningHead(payload, meta) {
+    const rt = (payload && payload.runningTitle)
+      ? payload.runningTitle
+      : `BOLETIM FLASH Nº ${(payload && payload.editionNumber) || 1} · ${meta.id}`;
+    return `
+      <div class="lne-running-head">
+        <span><b>${esc(rt)}</b></span>
+      </div>`;
   }
 
   function renderLneBrandHeader(edicaoBadge, dark) {
     const colTxt = dark ? "#ffffff" : "#0f2537";
     const colSub = dark ? "rgba(255,255,255,0.72)" : "#64748b";
     return `
-      <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;">
         <div style="display:flex;align-items:center;gap:9px;">
-          <span style="width:28px;height:28px;border-radius:4px;background:#0f2537;color:#e5b34c;display:inline-flex;align-items:center;justify-content:center;font-family:var(--lnb-serif);font-weight:700;font-size:13px;border:1px solid rgba(229,179,76,0.4);">LN</span>
+          <span style="width:28px;height:28px;border-radius:3px;background:#0f2537;color:#e5b34c;display:inline-flex;align-items:center;justify-content:center;font-family:var(--lnb-serif);font-weight:700;font-size:13px;">LN</span>
           <div>
             <div style="font-family:var(--lnb-serif);font-size:13.5px;font-weight:700;line-height:1.05;color:${colTxt};">Lastro Norte</div>
             <div style="font-size:7.6px;letter-spacing:0.11em;text-transform:uppercase;color:${colSub};font-weight:600;">Inteligência Agropecuária &amp; Econômica</div>
           </div>
         </div>
-        <span style="font-size:8.2px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:4px 9px;border:1px solid ${dark ? "rgba(229,179,76,0.5)" : "#c8942b"};color:${dark ? "#e5b34c" : "#9a6c11"};border-radius:3px;">${esc(edicaoBadge)}</span>
+        <div style="text-align:right;border-bottom:1.5px solid #c8942b;padding-bottom:3px;">
+          <span style="font-size:8.4px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:${dark ? "#e5b34c" : "#0f2537"};">${esc(edicaoBadge)}</span>
+        </div>
       </div>`;
   }
 
@@ -2256,12 +2271,12 @@
           <div style="border-top:2px solid #0f2537;padding-top:12px;">
             <span class="lne-kicker">${esc(payload.kicker)}</span>
             <h1 class="lne-h1" style="margin-top:5px;">${esc(payload.title)}</h1>
-            <p class="lne-prose" style="margin-top:7px;font-size:12px;color:#334155;">${esc(payload.subtitle)}</p>
+            <p class="lne-prose" style="margin-top:7px;font-size:12px;color:#334155;"><strong>Dados:</strong> ${esc(payload.subtitle)}</p>
           </div>
           <div style="flex:1 1 auto;min-height:200px;position:relative;overflow:hidden;border-radius:4px;border:1px solid #d9d3c7;">
             <img src="${esc(imgUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
             <div style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(9,25,38,0.86));padding:18px 14px 12px;color:#fff;">
-              <span style="font-size:7.8px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#e5b34c;">TESE CENTRAL</span>
+              <span style="font-size:7.8px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#e5b34c;">DESTAQUE</span>
               <div style="font-family:var(--lnb-serif);font-size:15px;font-weight:600;line-height:1.28;margin-top:3px;">${esc(payload.focusHeadline)}</div>
             </div>
           </div>
@@ -2270,7 +2285,7 @@
           </div>
           <div style="display:flex;justify-content:space-between;font-size:9px;color:#64748b;font-weight:500;">
             <span>${esc(payload.dateStr)}</span>
-            <span>${esc(payload.readTime || "Leitura rápida")} · ${totalPages} páginas</span>
+            <span>${esc(payload.coverSourceFoot || "Dados extraídos do IBGE")}</span>
           </div>
         </div>
         ${renderLneFooter("FLASH · " + meta.id, 1, totalPages, false)}
@@ -2291,9 +2306,9 @@
           </div>
         </div>
         <div class="lne-body-wrap" style="flex:0 0 auto;padding-top:16px;gap:12px;">
-          <p class="lne-prose" style="font-size:12px;color:#1e293b;">${esc(payload.subtitle)}</p>
+          <p class="lne-prose" style="font-size:11.6px;color:#1e293b;"><strong>Dados:</strong> ${esc(payload.subtitle)}</p>
           <div style="padding:11px 13px;border-left:3px solid #c8942b;background:#f2eee4;">
-            <span class="lne-kicker">TESE CENTRAL</span>
+            <span class="lne-kicker">DESTAQUE</span>
             <div style="font-family:var(--lnb-serif);font-size:14.4px;font-weight:600;color:#0f2537;margin-top:2px;line-height:1.3;">${esc(payload.focusHeadline)}</div>
           </div>
           ${payload.hookQuestion ? `
@@ -2303,7 +2318,7 @@
           </div>` : ""}
           <div style="display:flex;justify-content:space-between;font-size:9px;color:#64748b;">
             <span>${esc(payload.dateStr)}</span>
-            <span>Visão trimestral, séries mensais &amp; ForecasTO · ${totalPages} págs.</span>
+            <span>${esc(payload.coverSourceFoot || "Dados extraídos do IBGE")}</span>
           </div>
         </div>
         ${renderLneFooter("FLASH · " + meta.id, 1, totalPages, false)}
@@ -2326,7 +2341,7 @@
               <div>
                 <span class="lne-kicker">${esc(payload.kicker)}</span>
                 <h1 class="lne-h1" style="font-size:27px;margin-top:6px;">${esc(payload.title)}</h1>
-                <p class="lne-prose" style="margin-top:9px;font-size:11.5px;">${esc(payload.subtitle)}</p>
+                <p class="lne-prose" style="margin-top:9px;font-size:11.5px;"><strong>Dados:</strong> ${esc(payload.subtitle)}</p>
               </div>
               <div style="border-top:1.5px solid #0b3948;padding-top:6px;">
                 <span class="lne-kicker" style="color:#0b3948;">NESTA EDIÇÃO</span>
@@ -2342,12 +2357,12 @@
             </div>
           </div>
           <div style="border-left:3px solid #0b3948;padding:8px 12px;background:#faf8f4;">
-            <span class="lne-kicker" style="color:#0b3948;">TESE CENTRAL</span>
+            <span class="lne-kicker" style="color:#0b3948;">DESTAQUE</span>
             <div style="font-family:var(--lnb-serif);font-size:13.5px;font-weight:600;color:#0f2537;margin-top:2px;">${esc(payload.focusHeadline)}</div>
           </div>
           <div style="display:flex;justify-content:space-between;font-size:9px;color:#64748b;">
             <span>${esc(payload.dateStr)}</span>
-            <span>${esc(payload.readTime || "Leitura rápida")} · ${totalPages} páginas</span>
+            <span>${esc(payload.coverSourceFoot || "Dados extraídos do IBGE")}</span>
           </div>
         </div>
         ${renderLneFooter("FLASH · " + meta.id, 1, totalPages, false)}
@@ -2366,7 +2381,7 @@
               <span style="font-size:8.5px;color:#64748b;font-weight:600;">${esc(payload.dateStr)}</span>
             </div>
             <h1 class="lne-h1" style="font-size:30px;">${esc(payload.title)}</h1>
-            <p class="lne-prose" style="margin-top:8px;font-size:11.8px;">${esc(payload.subtitle)}</p>
+            <p class="lne-prose" style="margin-top:8px;font-size:11.8px;"><strong>Dados:</strong> ${esc(payload.subtitle)}</p>
           </div>
           <div style="flex:1 1 auto;min-height:195px;border-radius:3px;overflow:hidden;border:1px solid #d9d3c7;">
             <img src="${esc(imgUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
@@ -2375,8 +2390,8 @@
             ${coverKpisHtml}
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:9.2px;color:#334155;">
-            <span><strong>Foco:</strong> ${esc(payload.focusHeadline)}</span>
-            <span style="color:#64748b;white-space:nowrap;">${totalPages} págs.</span>
+            <span><strong>Destaque:</strong> ${esc(payload.focusHeadline)}</span>
+            <span style="color:#64748b;white-space:nowrap;">${esc(payload.coverSourceFoot || "Dados extraídos do IBGE")}</span>
           </div>
         </div>
         ${renderLneFooter("FLASH · " + meta.id, 1, totalPages, false)}
@@ -2397,7 +2412,7 @@
           <div style="padding-top:6px;">
             <span class="lne-kicker" style="color:#1b6b40;">TERMÔMETRO DE SAFRA CONAB · ${esc(payload.dateStr)}</span>
             <h1 class="lne-h1" style="margin-top:5px;">${esc(payload.title)}</h1>
-            <p class="lne-prose" style="margin-top:7px;font-size:11.8px;">${esc(payload.subtitle)}</p>
+            <p class="lne-prose" style="margin-top:7px;font-size:11.8px;"><strong>Dados:</strong> ${esc(payload.subtitle)}</p>
           </div>
           <div style="display:grid;grid-template-columns:repeat(${Math.min(4, (payload.kpis || []).length)},1fr);gap:8px;">
             ${stripBadges}
@@ -2405,13 +2420,13 @@
           <div style="flex:1 1 auto;min-height:210px;border-radius:4px;overflow:hidden;border:1px solid #d9d3c7;position:relative;">
             <img src="${esc(imgUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
             <div style="position:absolute;left:12px;right:12px;bottom:12px;background:rgba(250,248,244,0.94);padding:9px 12px;border-left:3px solid #1b6b40;border-radius:2px;">
-              <span class="lne-kicker" style="color:#1b6b40;">DESTAQUE DE CAMPO</span>
+              <span class="lne-kicker" style="color:#1b6b40;">DESTAQUE</span>
               <div style="font-family:var(--lnb-serif);font-size:13.5px;font-weight:700;color:#0f2537;margin-top:2px;">${esc(payload.focusHeadline)}</div>
             </div>
           </div>
           <div style="display:flex;justify-content:space-between;font-size:9px;color:#64748b;">
             <span>Progresso semanal + Série histórica Tocantins</span>
-            <span>${totalPages} páginas</span>
+            <span>${esc(payload.coverSourceFoot || "Dados extraídos da CONAB")}</span>
           </div>
         </div>
         ${renderLneFooter("FLASH · " + meta.id, 1, totalPages, false)}
@@ -2427,7 +2442,7 @@
           <div style="border-top:2px solid #0b3948;padding-top:11px;">
             <span class="lne-kicker" style="color:#0b3948;">${esc(payload.kicker)}</span>
             <h1 class="lne-h1" style="margin-top:5px;">${esc(payload.title)}</h1>
-            <p class="lne-prose" style="margin-top:7px;font-size:11.8px;">${esc(payload.subtitle)}</p>
+            <p class="lne-prose" style="margin-top:7px;font-size:11.8px;"><strong>Dados:</strong> ${esc(payload.subtitle)}</p>
           </div>
           <div style="display:grid;grid-template-columns:repeat(${gridCols},1fr);border-top:1.5px solid #0b3948;border-bottom:1px solid #d9d3c7;background:#faf8f4;">
             ${coverKpisHtml}
@@ -2435,13 +2450,13 @@
           <div style="flex:1 1 auto;min-height:200px;border-radius:4px;overflow:hidden;border:1px solid #d9d3c7;position:relative;">
             <img src="${esc(imgUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
             <div style="position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(11,57,72,0.9));padding:16px 14px 11px;color:#fff;">
-              <span style="font-size:8px;font-weight:700;letter-spacing:0.1em;color:#e5b34c;text-transform:uppercase;">BALANÇA TOCANTINENSE</span>
+              <span style="font-size:8px;font-weight:700;letter-spacing:0.1em;color:#e5b34c;text-transform:uppercase;">DESTAQUE</span>
               <div style="font-family:var(--lnb-serif);font-size:14.5px;font-weight:600;margin-top:2px;">${esc(payload.focusHeadline)}</div>
             </div>
           </div>
           <div style="display:flex;justify-content:space-between;font-size:9px;color:#64748b;">
             <span>${esc(payload.dateStr)} · Série mensal com ajuste sazonal</span>
-            <span>${totalPages} págs.</span>
+            <span>${esc(payload.coverSourceFoot || "Dados extraídos do MDIC / Comex Stat")}</span>
           </div>
         </div>
         ${renderLneFooter("FLASH · " + meta.id, 1, totalPages, false)}
@@ -2456,7 +2471,7 @@
           <div style="margin-top:18px;">
             <span style="font-size:8.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#e5b34c;">${esc(payload.kicker)}</span>
             <h1 class="lne-h1" style="color:#fff;margin-top:5px;">${esc(payload.title)}</h1>
-            <p style="font-size:11.6px;line-height:1.5;color:rgba(255,255,255,0.82);margin:8px 0 0;">${esc(payload.subtitle)}</p>
+            <p style="font-size:11.6px;line-height:1.5;color:rgba(255,255,255,0.82);margin:8px 0 0;"><strong>Dados:</strong> ${esc(payload.subtitle)}</p>
           </div>
         </div>
         <div class="lne-body-wrap" style="padding-top:16px;gap:12px;">
@@ -2467,12 +2482,12 @@
             <img src="${esc(imgUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
           </div>
           <div style="border-left:3px solid #c8942b;padding:8px 12px;background:#f2eee4;">
-            <span class="lne-kicker">RADAR DO PERÍODO</span>
+            <span class="lne-kicker">DESTAQUE</span>
             <div style="font-family:var(--lnb-serif);font-size:13.5px;font-weight:600;color:#0f2537;margin-top:2px;">${esc(payload.focusHeadline)}</div>
           </div>
           <div style="display:flex;justify-content:space-between;font-size:9px;color:#64748b;">
             <span>${esc(payload.dateStr)} · Geral + Seção A Agropecuária</span>
-            <span>${totalPages} páginas</span>
+            <span>${esc(payload.coverSourceFoot || "Dados extraídos da Receita Federal e MDIC")}</span>
           </div>
         </div>
         ${renderLneFooter("FLASH · " + meta.id, 1, totalPages, false)}
@@ -2609,30 +2624,33 @@
   function renderLneAnalystBlock(cfg, opts) {
     const mode = (opts && opts.mode) || "free";
     const isFree = (mode === "free");
-    const link = subLink(opts, "FLASH", cfg.layoutId, "comentario_analista");
+    const link = subLink(opts, "FLASH", cfg.layoutId, cfg.recurso || "comentario_analista");
+    const bCls = cfg.blockClass || "lne-analyst-block";
+    const kickerTitle = cfg.title || "COMENTÁRIO DO ANALISTA";
+    const metaRight = cfg.who || "Equipe Lastro Norte";
     if (!isFree) {
       const sBullets = (cfg.secretBullets && cfg.secretBullets.length)
         ? `<ul class="lne-bullets" style="margin-top:4px;">${cfg.secretBullets.map(b =>
             `<li class="lne-bullet"><strong>${esc(b.tag)}:</strong> ${esc(b.txt)}</li>`).join("")}</ul>`
         : `<p class="lne-analyst-text">${esc(cfg.secretFull || "")}</p>`;
       return `
-        <div class="lne-analyst-block">
+        <div class="${esc(bCls)}">
           <div class="lne-analyst-meta">
-            <span class="lne-kicker">COMENTÁRIO DO ANALISTA</span>
-            <span style="font-size:9px;color:#64748b;font-weight:600;">${esc(cfg.who || "Equipe Lastro Norte")}</span>
+            <span class="lne-kicker" style="${cfg.kickerColor ? "color:" + cfg.kickerColor + ";" : ""}">${esc(kickerTitle)}</span>
+            <span style="font-size:8.6px;color:#64748b;font-weight:600;">${esc(metaRight)}</span>
           </div>
-          <p class="lne-analyst-text" style="font-size:11.6px;margin-bottom:3px;">${esc(cfg.hook)}</p>
+          <p class="lne-analyst-text" style="font-size:11px;margin-bottom:3px;">${esc(cfg.hook)}</p>
           ${sBullets}
-          <div class="lne-source" style="margin-top:5px;">Elaboração: Lastro Norte sobre dados oficiais da pesquisa.</div>
+          ${cfg.hideSource ? "" : `<div class="lne-source" style="margin-top:5px;">Elaboração: Lastro Norte sobre dados oficiais da pesquisa.</div>`}
         </div>`;
     }
     const blurImg = blurUrl("blur_analyst_light.png", opts);
     return `
       <a href="${esc(link)}" target="_blank" rel="noopener" class="lnb-gate-link">
-        <div class="lne-analyst-block">
+        <div class="${esc(bCls)}">
           <div class="lne-analyst-meta">
-            <span class="lne-kicker">COMENTÁRIO DO ANALISTA</span>
-            <span style="font-size:9px;color:#64748b;font-weight:600;">${esc(cfg.who || "Equipe Lastro Norte")}</span>
+            <span class="lne-kicker" style="${cfg.kickerColor ? "color:" + cfg.kickerColor + ";" : ""}">${esc(kickerTitle)}</span>
+            <span style="font-size:8.6px;color:#64748b;font-weight:600;">${esc(metaRight)}</span>
           </div>
           <p class="lne-analyst-text">${esc(cfg.hook)}</p>
           <div class="lnb-blur-zone">
@@ -2651,10 +2669,7 @@
     return `
     <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
       <div class="lne-body-wrap" style="gap:16px;">
-        <div class="lne-running-head">
-          <span><b>${esc(sp.sigla || payload.edicaoBadge)}</b> · Nota Metodológica</span>
-          <span>Transparência</span>
-        </div>
+        ${renderLneRunningHead(payload, meta)}
         <div>
           <span class="lne-kicker">ORIGEM &amp; METODOLOGIA OFICIAL</span>
           <h2 class="lne-h2" style="font-size:22px;margin-top:4px;">${esc(sp.nomeCompleto || payload.title)}</h2>
@@ -2728,21 +2743,27 @@
              </div>`
           : "";
         const firstQoq = main3.find(k => k.qoqPair && k.qoqPair.x13Note);
-        const ch0Html = firstChart ? renderLneChart(firstChart, 475, true) : "";
+        const ch0Html = firstChart ? renderLneChart(firstChart, 228, true) : "";
+        const analystHtml = payload.analystBox ? renderLneAnalystBlock({
+          layoutId: meta.id,
+          who: payload.analystBox.who,
+          hook: payload.analystBox.hook,
+          secretFull: payload.analystBox.secretFull,
+          secretBullets: payload.analystBox.secretBullets,
+          hideSource: true
+        }, opts) : "";
         const sp = payload.sourcePage || {};
         return `
         <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
-          <div class="lne-body-wrap" style="gap:10px;">
-            <div class="lne-running-head">
-              <span><b>${esc(payload.edicaoBadge)}</b> · Destaques &amp; Gráfico Principal</span>
-              <span>${esc(payload.dateStr)}</span>
-            </div>
+          <div class="lne-body-wrap" style="gap:9px;">
+            ${renderLneRunningHead(payload, meta)}
             <div class="lne-kpi-strip-3">${main3.map(renderLneHighlightCol).join("")}</div>
             ${compHtml}
             <div class="lne-prose-block">
-              <p class="lne-prose" style="font-size:10.8px;line-height:1.45;">${esc(payload.analisePadrao.texto)}</p>
+              <p class="lne-prose" style="font-size:10.6px;line-height:1.42;">${esc(payload.analisePadrao.texto)}</p>
             </div>
             ${ch0Html}
+            ${analystHtml}
             <div class="lne-page-foot-source">
               ${firstQoq ? `<div>*${esc(firstQoq.qoqPair.x13Note)}</div>` : ""}
               <div><strong>Fonte:</strong> ${esc(sp.sigla || "IBGE")} · ${esc(sp.nomeCompleto || "Pesquisa Trimestral do Abate de Animais")} (Tabelas 1092, 1093 e 1094).</div>
@@ -2785,10 +2806,7 @@
       return `
       <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
         <div class="lne-body-wrap" style="gap:9px;">
-          <div class="lne-running-head">
-            <span><b>${esc(payload.edicaoBadge)}</b> · Números &amp; Gráfico Principal</span>
-            <span>${esc(payload.dateStr)}</span>
-          </div>
+          ${renderLneRunningHead(payload, meta)}
           <div class="lne-kpi-strip">${kpiHtml}</div>
           <div class="lne-prose-block">
             <p class="lne-prose" style="font-size:10.6px;line-height:1.42;">${esc(payload.analisePadrao.texto)}</p>
@@ -2818,10 +2836,7 @@
         pageFactories.push((tot) => `
           <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
             <div class="lne-body-wrap" style="gap:7px;">
-              <div class="lne-running-head">
-                <span><b>${esc(payload.edicaoBadge)}</b> · Séries Mensais &amp; Abertura do Trimestre</span>
-                <span>Tocantins</span>
-              </div>
+              ${renderLneRunningHead(payload, meta)}
               ${renderLneChart(c1, 152, true)}
               ${renderLneChart(c2, 152, true)}
               ${renderLneChart(c3, 152, true)}
@@ -2841,10 +2856,7 @@
         pageFactories.push((tot) => `
           <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
             <div class="lne-body-wrap" style="justify-content:space-between;">
-              <div class="lne-running-head">
-                <span><b>${esc(payload.edicaoBadge)}</b> · Evolução Trimestral &amp; Mensal</span>
-                <span>Tocantins</span>
-              </div>
+              ${renderLneRunningHead(payload, meta)}
               ${renderLneChart(c1, 224)}
               ${renderLneChart(c2, 224)}
               ${renderLneChart(c3, 224)}
@@ -2863,10 +2875,7 @@
         pageFactories.push((tot) => `
           <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
             <div class="lne-body-wrap" style="justify-content:space-between;gap:8px;">
-              <div class="lne-running-head">
-                <span><b>${esc(payload.edicaoBadge)}</b> · Séries &amp; Dados</span>
-                <span>Tocantins</span>
-              </div>
+              ${renderLneRunningHead(payload, meta)}
               ${renderLneChart(c1, h1)}
               ${renderLneChart(c2, h2)}
               ${porteHtml}
@@ -2883,10 +2892,7 @@
         pageFactories.push((tot) => `
           <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
             <div class="lne-body-wrap" style="justify-content:space-between;gap:10px;">
-              <div class="lne-running-head">
-                <span><b>${esc(payload.edicaoBadge)}</b> · Série &amp; Quadro Completo</span>
-                <span>Tocantins</span>
-              </div>
+              ${renderLneRunningHead(payload, meta)}
               ${renderLneChart(ch, 335)}
               ${renderLneTable(payload.table)}
             </div>
@@ -2901,10 +2907,7 @@
         pageFactories.push((tot) => `
           <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
             <div class="lne-body-wrap" style="justify-content:space-between;">
-              <div class="lne-running-head">
-                <span><b>${esc(payload.edicaoBadge)}</b> · Culturas Prioritárias</span>
-                <span>${esc(payload.dateStr)}</span>
-              </div>
+              ${renderLneRunningHead(payload, meta)}
               ${renderLneChart(c1, 224)}
               ${renderLneChart(c2, 224)}
               ${renderLneChart(c3, 224)}
@@ -2918,10 +2921,7 @@
         pageFactories.push((tot) => `
           <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
             <div class="lne-body-wrap" style="justify-content:space-between;">
-              <div class="lne-running-head">
-                <span><b>${esc(payload.edicaoBadge)}</b> · Séries Históricas</span>
-                <span>${esc(payload.dateStr)}</span>
-              </div>
+              ${renderLneRunningHead(payload, meta)}
               ${renderLneChart(ch1, 295)}
               ${renderLneChart(ch2, 295)}
             </div>
@@ -2934,10 +2934,7 @@
         pageFactories.push((tot) => `
           <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
             <div class="lne-body-wrap" style="justify-content:space-between;">
-              <div class="lne-running-head">
-                <span><b>${esc(payload.edicaoBadge)}</b> · Série Histórica</span>
-                <span>${esc(payload.dateStr)}</span>
-              </div>
+              ${renderLneRunningHead(payload, meta)}
               ${renderLneChart(ch, 420)}
             </div>
             ${renderLneFooter("FLASH · " + meta.id, pgIdx, tot, false)}
@@ -2963,10 +2960,7 @@
       pageFactories.push((tot) => `
         <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
           <div class="lne-body-wrap">
-            <div class="lne-running-head">
-              <span><b>${esc(payload.edicaoBadge)}</b> · Prognóstico &amp; Análise</span>
-              <span>Leitura de Fechamento</span>
-            </div>
+            ${renderLneRunningHead(payload, meta)}
             ${renderLneTable(progTbl)}
             <div style="font-size:9.3px;line-height:1.4;color:#334155;border-left:2.5px solid #0b3948;padding-left:9px;">
               <strong>Prognóstico Oficial (IBGE):</strong> ${esc(payload.prognostico.nota)}
@@ -2990,29 +2984,45 @@
     } else {
       const pgIdx = pageFactories.length + 1;
       const sp = payload.sourcePage || {};
+      const hasForecastPageLayout = (rid === "ABATE" && payload.forecastAnalysis);
+      const topBlock = hasForecastPageLayout
+        ? ""
+        : renderLneAnalystBlock({
+            layoutId: meta.id,
+            who: payload.analystBox.who,
+            hook: payload.analystBox.hook,
+            secretFull: payload.analystBox.secretFull,
+            secretBullets: payload.analystBox.secretBullets
+          }, opts);
+      const bottomBlock = (hasForecastPageLayout && payload.forecastAnalysis)
+        ? renderLneAnalystBlock({
+            layoutId: meta.id,
+            title: "ANÁLISE DA PREVISÃO",
+            kickerColor: "#0b3948",
+            blockClass: "lne-forecast-analysis-block",
+            recurso: "analise_previsao",
+            who: payload.forecastAnalysis.who || "ForecasTO · Leitura Preditiva",
+            hook: payload.forecastAnalysis.hook,
+            secretFull: payload.forecastAnalysis.secretFull,
+            secretBullets: payload.forecastAnalysis.secretBullets,
+            hideSource: true
+          }, opts)
+        : "";
       pageFactories.push((tot) => `
         <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
-          <div class="lne-body-wrap" style="gap:18px;">
-            <div class="lne-running-head">
-              <span><b>${esc(payload.edicaoBadge)}</b> · Análise &amp; ForecasTO</span>
-              <span>Tocantins</span>
-            </div>
-            ${renderLneAnalystBlock({
-              layoutId: meta.id,
-              who: payload.analystBox.who,
-              hook: payload.analystBox.hook,
-              secretFull: payload.analystBox.secretFull,
-              secretBullets: payload.analystBox.secretBullets
-            }, opts)}
+          <div class="lne-body-wrap" style="gap:${hasForecastPageLayout ? "12px" : "18px"};">
+            ${renderLneRunningHead(payload, meta)}
+            ${topBlock}
             ${payload.forecastoBox ? renderForecastoBox(Object.assign({}, payload.forecastoBox, {
               serie: "FLASH",
               layoutId: meta.id,
-              chartHeight: 340,
+              chartHeight: hasForecastPageLayout ? 315 : 340,
               blurType: (meta.id === "PTL" || meta.id === "COMEX") ? "bars" : "cone"
             }), opts) : ""}
-            <div style="border-left:2.5px solid #0b3948;padding:4px 0 4px 10px;font-size:9.6px;line-height:1.48;color:#334155;">
+            <div style="border-left:2.5px solid #0b3948;padding:3px 0 3px 10px;font-size:9.3px;line-height:1.44;color:#334155;">
               <strong style="color:#0f2537;">Como ler a projeção:</strong> a linha pontilhada amarela indica a trajetória central esperada; a faixa interna concentra 50% dos cenários mais prováveis e a faixa externa delimita 95% de confiança estatística.
             </div>
+            ${bottomBlock}
             <div class="lne-page-foot-source">
               <strong>Elaboração &amp; Projeção:</strong> Lastro Norte sobre série oficial (${esc(sp.sigla || payload.edicaoBadge)}).
             </div>

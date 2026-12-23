@@ -1449,6 +1449,22 @@
   border-bottom: 1px solid #cbd5e1;
 }
 
+.lne-forecast-analysis-block {
+  background: #ffffff;
+  border-top: 1.5px solid #0f2537;
+  border-bottom: 1px solid #d9d3c7;
+  border-left: 3px solid #0b3948;
+  padding: 11px 13px;
+}
+.lne-forecast-analysis-block .lne-bullet {
+  font-size: 10px;
+  line-height: 1.40;
+}
+.lne-forecast-analysis-block .lne-analyst-text {
+  font-size: 11px;
+  line-height: 1.42;
+  margin-bottom: 4px;
+}
 /* Comentário do Analista Editorial (coluna de opinião elegante) */
 .lne-analyst-block {
   background: #f2eee4;

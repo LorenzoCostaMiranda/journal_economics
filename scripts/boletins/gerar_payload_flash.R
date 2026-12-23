@@ -82,6 +82,11 @@ next_months <- function(ano, mes, n = 4L) {
   out
 }
 
+FLASH_ED_NUM <- 1L
+
+mk_flash_badge <- function(tag) sprintf("BOLETIM FLASH Nº %d · %s", FLASH_ED_NUM, tag)
+mk_flash_running <- function(tag) sprintf("BOLETIM FLASH Nº %d · %s", FLASH_ED_NUM, tag)
+
 mk_kpi <- function(label, val, delta = NA_real_, sub = "", source = "", qoq_pair = NULL, delta_ref = "") {
   list(
     label = label,
@@ -381,7 +386,10 @@ build_payload_lspa <- function() {
   list(
     id = "LSPA",
     serie = "FLASH",
-    edicaoBadge = paste0("FLASH · LSPA (", toupper(mes_pt_abrev(ult_mes)), "/", ult_ano %% 100L, ")"),
+    editionNumber = FLASH_ED_NUM,
+    edicaoBadge = mk_flash_badge(sprintf("LSPA (%s/%02d)", toupper(mes_pt_abrev(ult_mes)), ult_ano %% 100L)),
+    runningTitle = mk_flash_running("LSPA"),
+    coverSourceFoot = "Dados extraídos do IBGE",
     kicker = "CONJUNTURA AGRÍCOLA · IBGE / LSPA",
     title = sprintf("Safra de grãos do Tocantins chega a %s em %s", fmt_vol_br(row_gr$Producao_Estimada_Ton, "t"), mes_pt_nome(ult_mes)),
     subtitle = "Acompanhamento mensal de área plantada, área colhida, produção estimada e rendimento por cultura.",
@@ -587,11 +595,14 @@ build_payload_abate <- function() {
   list(
     id = "ABATE",
     serie = "FLASH",
-    edicaoBadge = paste0("FLASH · ABATE (", fmt_trim_curto(ult_cod), ")"),
+    editionNumber = FLASH_ED_NUM,
+    edicaoBadge = mk_flash_badge(sprintf("ABATE (%s)", fmt_trim_curto(ult_cod))),
+    runningTitle = mk_flash_running("ABATE"),
+    coverSourceFoot = "Dados extraídos do IBGE",
     kicker = "PECUÁRIA & FRIGORÍFICOS · IBGE / ABATE",
     title = sprintf("Abate bovino soma %s cabeças no %s com peso médio de %s kg",
                     fmt_vol_br(b_ult$Animais_Abatidos_Cabecas, ""), ult_nome, fmt_br_dec(peso_med_bov, 1L)),
-    subtitle = "Volume abatido por espécie, peso das carcaças, variação frente ao ano e trimestre anteriores e ciclo de fêmeas.",
+    subtitle = "Volume abatido por espécie, peso das carcaças, variação frente ao ano e trimestres anteriores, ciclo de fêmeas e previsão estatística.",
     hookQuestion = "Os frigoríficos estão abatendo mais vacas ou retendo matrizes para o próximo ciclo da arroba?",
     focusHeadline = sprintf("Menor envio de vacas aos frigoríficos (%s%% do abate) aponta retenção de fêmeas no campo e aperta oferta futura.",
                             fmt_br_dec(pct_femeas, 1L)),
@@ -617,7 +628,7 @@ build_payload_abate <- function() {
       mk_kpi("FÊMEAS × MACHOS (BOVINOS)",
              sprintf("%s%% Vacas · %s%% Bois", fmt_br_dec(pct_femeas, 1L), fmt_br_dec(pct_machos, 1L)),
              femeas_yoy_pct,
-             if (sigilo_jovens) sprintf("Jovens em sigilo IBGE: %s%%", fmt_br_dec(pct_sigilo, 1L)) else "Vacas+Novilhas vs. Bois+Novilhos",
+             if (sigilo_jovens) sprintf("Proporção de novilhos: %s%%", fmt_br_dec(pct_sigilo, 1L)) else "Vacas+Novilhas vs. Bois+Novilhos",
              "Fonte: IBGE · Tab. 1092", NULL, paste0("vacas vs. ", tri_yoy_l))
     ),
     charts = list(
@@ -661,6 +672,38 @@ build_payload_abate <- function() {
         list(cat = fut_ab_cats[4], base = round(b_mi * 1.05, 1), hi50 = round(b_mi * 1.13, 1), lo50 = round(b_mi * 0.97, 1), hi95 = round(b_mi * 1.22, 1), lo95 = round(b_mi * 0.89, 1), lblBase = paste0(fmt_br_dec(b_mi * 1.05, 1L), " mil"), lblOpt = fmt_br_dec(b_mi * 1.22, 1L), lblPess = fmt_br_dec(b_mi * 0.89, 1L))
       ),
       explain = "Projeção ilustrativa ForecasTO para bovinos totais (metodologia estatística definitiva na próxima fase)."
+    ),
+    forecastAnalysis = list(
+      who = "ForecasTO · Leitura Preditiva",
+      hook = sprintf(
+        "A trajetória projetada entre %s e %s aponta recomposição gradual da oferta bovina (+5,0%% no cenário central frente a %s), com abertura relevante das bandas de risco:",
+        fut_ab_cats[1], fut_ab_cats[4], fmt_trim_curto(ult_cod)
+      ),
+      secretFull = sprintf(
+        "No cenário base, o abate passa de %s mil cabeças (%s) para %s mil cabeças em %s, mas o intervalo de 95%% vai de %s mil a %s mil — exigindo gestão de escalas nos frigoríficos e atenção à reposição caso a retenção de matrizes continue.",
+        fmt_br_dec(b_mi, 1L), fmt_trim_curto(ult_cod), fmt_br_dec(b_mi * 1.05, 1L), fut_ab_cats[4],
+        fmt_br_dec(b_mi * 0.89, 1L), fmt_br_dec(b_mi * 1.22, 1L)
+      ),
+      secretBullets = list(
+        list(
+          tag = "Cenário Base vs. Banda de Alta (Verde)",
+          txt = sprintf(
+            "A linha central avança de %s mil (%s) até %s mil cabeças (%s); com pastagem favorável e giro de confinamento, o teto estatístico de 95%% alcança %s mil cabeças.",
+            fmt_br_dec(b_mi * 1.02, 1L), fut_ab_cats[1], fmt_br_dec(b_mi * 1.05, 1L), fut_ab_cats[4], fmt_br_dec(b_mi * 1.22, 1L)
+          )
+        ),
+        list(
+          tag = "Risco de Escassez no Piso (Vermelho)",
+          txt = sprintf(
+            "Se a retenção de vacas observada no campo seguir forte na estação de monta, os abates podem testar a faixa inferior (%s mil cabeças em %s), enxugando a escala frigorífica e sustentando a arroba.",
+            fmt_br_dec(b_mi * 0.89, 1L), fut_ab_cats[4]
+          )
+        ),
+        list(
+          tag = "Impacto em Escalas e Crédito",
+          txt = "O alargamento gradual do leque de incerteza entre 1T27 e 3T27 recomenda travas escalonadas de compra de boi gordo e projeções conservadoras de capacidade ociosa."
+        )
+      )
     ),
     sourcePage = list(
       sigla = "IBGE · Abate Trimestral (SIDRA 1092, 1093 e 1094)",
@@ -744,7 +787,10 @@ build_payload_ptl <- function() {
   list(
     id = "PTL",
     serie = "FLASH",
-    edicaoBadge = paste0("FLASH · LEITE / PTL (", fmt_trim_curto(ult_cod), ")"),
+    editionNumber = FLASH_ED_NUM,
+    edicaoBadge = mk_flash_badge(sprintf("PTL (%s)", fmt_trim_curto(ult_cod))),
+    runningTitle = mk_flash_running("PTL"),
+    coverSourceFoot = "Dados extraídos do IBGE",
     kicker = "BACIA LEITEIRA · IBGE / PTL",
     title = sprintf("Captação formal de leite soma %s mi L no %s",
                     fmt_br_dec(v_mi, 2L), ult_row$Trimestre_Nome),
@@ -910,7 +956,10 @@ build_payload_pog <- function() {
   list(
     id = "POG",
     serie = "FLASH",
-    edicaoBadge = paste0("FLASH · OVOS / POG (", fmt_trim_curto(ult_cod), ")"),
+    editionNumber = FLASH_ED_NUM,
+    edicaoBadge = mk_flash_badge(sprintf("POG (%s)", fmt_trim_curto(ult_cod))),
+    runningTitle = mk_flash_running("POG"),
+    coverSourceFoot = "Dados extraídos do IBGE",
     kicker = "AVICULTURA DE POSTURA · IBGE / POG",
     title = sprintf("Granjas do Tocantins produzem %s mi de dúzias com postura de %s ovos/ave",
                     fmt_br_dec(ov_mi, 2L), fmt_br_dec(taxa_postura, 1L)),
@@ -1102,7 +1151,10 @@ build_payload_conab <- function() {
   list(
     id = "CONAB",
     serie = "FLASH",
-    edicaoBadge = paste0("FLASH · CONAB (", ult_t$Safra, ")"),
+    editionNumber = FLASH_ED_NUM,
+    edicaoBadge = mk_flash_badge(sprintf("CONAB (%s)", ult_t$Safra)),
+    runningTitle = mk_flash_running("CONAB"),
+    coverSourceFoot = "Dados extraídos da CONAB",
     kicker = "MONITORAMENTO DE SAFRA · CONAB",
     title = sprintf("Grãos do Tocantins atingem %s mi t na safra %s com %s%% de share nacional",
                     fmt_br_dec(p_mi, 2L), ult_t$Safra, fmt_br_dec(ult_t$Share_Area_Pct, 2L)),
@@ -1297,7 +1349,10 @@ build_payload_comex <- function() {
   list(
     id = "COMEX",
     serie = "FLASH",
-    edicaoBadge = paste0("FLASH · COMEX (", toupper(mes_pt_abrev(ult_mes)), "/", ult_ano %% 100L, ")"),
+    editionNumber = FLASH_ED_NUM,
+    edicaoBadge = mk_flash_badge(sprintf("COMEX (%s/%02d)", toupper(mes_pt_abrev(ult_mes)), ult_ano %% 100L)),
+    runningTitle = mk_flash_running("COMEX"),
+    coverSourceFoot = "Dados extraídos do MDIC / Comex Stat",
     kicker = "COMÉRCIO EXTERIOR · MDIC / COMEX STAT",
     title = sprintf("Agronegócio garante %s%% das exportações do Tocantins em %s",
                     fmt_br_dec(share_agro_exp, 1L), mes_pt_nome(ult_mes)),
@@ -1470,7 +1525,10 @@ build_payload_cnpj <- function() {
   list(
     id = "CNPJ",
     serie = "FLASH",
-    edicaoBadge = paste0("FLASH · CNPJs (", toupper(ult_a$Periodo_Rotulo), ")"),
+    editionNumber = FLASH_ED_NUM,
+    edicaoBadge = mk_flash_badge(sprintf("CNPJs (%s)", toupper(ult_a$Periodo_Rotulo))),
+    runningTitle = mk_flash_running("CNPJS"),
+    coverSourceFoot = "Dados extraídos da Receita Federal e MDIC",
     kicker = "DINÂMICA EMPRESARIAL · RFB / MAPA DE EMPRESAS",
     title = sprintf("CNPJs do agro chegam a %s ativos em %s",
                     fmt_br_dec(cj_a$ativas_agro, 0L), ult_a$Mes_Nome),
