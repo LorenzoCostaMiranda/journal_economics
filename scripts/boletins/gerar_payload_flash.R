@@ -719,7 +719,9 @@ build_payload_abate <- function() {
       sobreTitulo = "SOBRE A PESQUISA",
       sobreTexto = "A Pesquisa Trimestral do Abate de Animais do IBGE (Tabelas 1092 a 1094) acompanha o fluxo formal de bovinos, frangos e suínos abatidos em frigoríficos sob inspeção sanitária oficial (SIF, SIE e SIM) no Tocantins. Com abertura mensal e por categoria animal, captura com agilidade o ritmo real de oferta de carnes ao mercado — ao contrário de pesquisas anuais voltadas apenas ao estoque vivo das fazendas.",
       comparaKicker = "NÃO CONFUNDA · DIFERENCIAIS ENTRE PESQUISAS",
-      comparaTitulo = "FLASH Abate vs. ZOOM PPM",
+      comparaTitulo = "Pesquisa Trimestral do Abate de Animais × Pesquisa da Pecuária Municipal",
+      colFlash = "ABATE",
+      colZoom = "PPM",
       comparaNota = "Outras pesquisas pecuárias do IBGE medem cadeias distintas na mesma base trimestral: a PTL acompanha a captação industrial de leite e a POG registra granjas comerciais de postura.",
       comparaRows = list(
         list(criterio = "O que mede", flash = "Fluxo de abate formal nos frigoríficos (cabeças e kg)", zoom = "Estoque do rebanho vivo total nas propriedades"),

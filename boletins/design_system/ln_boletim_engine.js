@@ -2693,7 +2693,7 @@
             <span class="lne-kicker">${esc(rg.comparaKicker || "NÃO CONFUNDA")}</span>
             <h3 class="lne-h3" style="font-size:15.5px;margin-top:2px;">${esc(rg.comparaTitulo || "")}</h3>
             <table class="lne-compare-table">
-              <thead><tr><th>Critério</th><th>FLASH Abate</th><th>ZOOM PPM</th></tr></thead>
+              <thead><tr><th>Critério</th><th>${esc(rg.colFlash || "ABATE")}</th><th>${esc(rg.colZoom || "PPM")}</th></tr></thead>
               <tbody>${cmpRows}</tbody>
             </table>
             ${rg.comparaNota ? `<p style="font-size:8.8px;line-height:1.42;color:#475569;margin:7px 0 0 0;">${esc(rg.comparaNota)}</p>` : ""}
