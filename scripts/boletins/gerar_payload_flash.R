@@ -732,8 +732,7 @@ build_payload_abate <- function() {
       glossario = list(
         list(termo = "Inspeção (SIF / SIE / SIM)", desc = "Fiscalização sanitária oficial federal (SIF), estadual (SIE) ou municipal (SIM); o boletim considera o total dos três regimes."),
         list(termo = "Sigilo IBGE (X)", desc = "Ocultação obrigatória quando há menos de três estabelecimentos informantes em uma categoria, evitando exposição individual.")
-      ),
-      ficha = sprintf("Fonte: IBGE · Pesquisa Trimestral do Abate de Animais (Tabelas 1092, 1093 e 1094) · Recorte: Tocantins (UF 17) · Ref.: %s", ult_nome)
+      )
     ),
     sourcePage = list(
       sigla = "IBGE · Pesquisa Trimestral do Abate de Animais",

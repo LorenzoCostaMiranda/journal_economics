@@ -1500,41 +1500,41 @@
 
 /* Guia de Leitura Editorial (Página Final limpa sem grade 2x2 de cards) */
 .lne-guide-section {
-  padding: 13px 0;
+  padding: 16px 0;
   border-bottom: 1px solid #d9d3c7;
 }
 .lne-guide-section--top {
   border-top: 1.5px solid #0f2537;
 }
 .lne-guide-prose {
-  font-size: 11.1px;
-  line-height: 1.56;
+  font-size: 11.4px;
+  line-height: 1.58;
   color: #1e293b;
-  margin: 5px 0 0 0;
+  margin: 6px 0 0 0;
 }
 .lne-compare-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 8px;
-  font-size: 9.7px;
+  margin-top: 9px;
+  font-size: 9.9px;
   border-top: 1.5px solid #0f2537;
   border-bottom: 1.5px solid #0f2537;
 }
 .lne-compare-table th {
   text-align: left;
-  font-size: 7.8px;
+  font-size: 7.9px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #0b3948;
-  padding: 6px 6px;
+  padding: 7px 6px;
   border-bottom: 1px solid #0f2537;
 }
 .lne-compare-table td {
-  padding: 6.5px 6px;
+  padding: 8px 6px;
   border-bottom: 1px solid #e4dfd4;
   color: #1e293b;
-  line-height: 1.38;
+  line-height: 1.40;
   vertical-align: top;
 }
 .lne-compare-table tr:last-child td { border-bottom: none; }

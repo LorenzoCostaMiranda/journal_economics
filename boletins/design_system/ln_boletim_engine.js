@@ -246,7 +246,7 @@
     const w = (opts && opts.width) || 460;
     const h = (opts && opts.height) || 175;
     const showAllPts = (h >= 220) || !!(opts && opts.showAllPoints);
-    const padL = 22, padR = 60, padT = showAllPts ? 28 : 24, padB = showAllPts ? 26 : 24;
+    const padL = 22, padR = 46, padT = showAllPts ? 28 : 24, padB = showAllPts ? 26 : 24;
     const allVals = []
       .concat(histPts.map(p => p.val))
       .concat(futPts.map(p => p.hi95))
@@ -262,7 +262,7 @@
       const r = Math.abs(v) >= 100 ? Math.round(v * 10) / 10 : Math.round(v * 100) / 100;
       return String(r).replace(".", ",");
     };
-    const shortPt = s => String(s || "").replace(/\s+(mil|mi\s*[tL]?|cabeças|emp\.)$/i, "");
+    const shortPt = s => String(s || "").replace(/\s+(mil|mi\s*[tL]?|mi\s*dz|dúzias|cabeças|emp\.)$/i, "");
 
     const hCoords = histPts.map((p, i) => ({ x: toX(i), y: toY(p.val), cat: p.cat, lbl: p.lbl || fmtValBr(p.val) }));
     const pivot = hCoords[hCoords.length - 1];
@@ -357,9 +357,9 @@
         <path d="${histD}" fill="none" stroke="${histCol}" stroke-width="2.5" stroke-linecap="round"/>
         <path d="${futD}" fill="none" stroke="#e5b34c" stroke-width="2.8" stroke-dasharray="5 3" stroke-linecap="round"/>
         ${pointMarks}
-        <text x="${(lastF.x + 6).toFixed(1)}" y="${(lastF.yHi95 + 4).toFixed(1)}" fill="${optCol}" font-size="8.8" font-weight="800">${esc(lastF.lblOpt || "")}</text>
-        <text x="${(lastF.x + 6).toFixed(1)}" y="${(lastF.yMid + 3).toFixed(1)}" fill="${baseCol}" font-size="10.2" font-weight="800">${esc(lastF.lblBase)}</text>
-        <text x="${(lastF.x + 6).toFixed(1)}" y="${(lastF.yLo95 + 3).toFixed(1)}" fill="${pessCol}" font-size="8.8" font-weight="800">${esc(lastF.lblPess || "")}</text>
+        <text x="${(lastF.x + 6).toFixed(1)}" y="${(lastF.yHi95 + 4).toFixed(1)}" fill="${optCol}" font-size="8.8" font-weight="800">${esc(shortPt(lastF.lblOpt || ""))}</text>
+        <text x="${(lastF.x + 6).toFixed(1)}" y="${(lastF.yMid + 3).toFixed(1)}" fill="${baseCol}" font-size="10.2" font-weight="800">${esc(shortPt(lastF.lblBase))}</text>
+        <text x="${(lastF.x + 6).toFixed(1)}" y="${(lastF.yLo95 + 3).toFixed(1)}" fill="${pessCol}" font-size="8.8" font-weight="800">${esc(shortPt(lastF.lblPess || ""))}</text>
         ${xLabels}
       </svg>`;
   }
@@ -1897,7 +1897,7 @@
   function svgSeriesCleanChart(pts, dark, opts) {
     const h = (opts && opts.height) || 175;
     const isDual = pts.some(p => p.val2 !== undefined && p.val2 !== null);
-    const w = 466, padL = 16, padR = 58, padT = isDual ? 24 : 24, padB = 22;
+    const w = 466, padL = 16, padR = 38, padT = isDual ? 24 : 24, padB = 22;
     const vals = [];
     pts.forEach(p => {
       if (p.val !== null && p.val !== undefined && !isNaN(p.val)) vals.push(p.val);
@@ -1914,7 +1914,7 @@
     const col2 = dark ? "rgba(229,179,76,0.75)" : "#c8942b";
     const colTxt = dark ? "#cbd5e1" : "#475569";
     const colLblSub = dark ? "#94a3b8" : "#64748b";
-    const shortVal = s => String(s || "").replace(/\s+(mil|mi\s*[tL]?|cabeças|emp\.)$/i, "");
+    const shortVal = s => String(s || "").replace(/\s+(mil|mi\s*[tL]?|mi\s*dz|dúzias|cabeças|emp\.)$/i, "");
 
     // Segmentos contínuos para lidar com lacunas X (null)
     let path1 = "", area1 = "", seg = [];
@@ -1990,7 +1990,7 @@
         ${dots}
         ${ptLabels}
         ${lastValid ? `<circle cx="${lastValid.x.toFixed(1)}" cy="${lastValid.y.toFixed(1)}" r="4.6" fill="#e5b34c" stroke="#091926" stroke-width="1.3"/>
-                       <text x="${(lastValid.x + 6).toFixed(1)}" y="${(lastValid.y + 3).toFixed(1)}" fill="${dark ? "#e5b34c" : "#0f2537"}" font-size="9.2" font-weight="800">${esc(lastValid.lbl)}</text>` : ""}
+                       <text x="${(lastValid.x + 6).toFixed(1)}" y="${(lastValid.y + 3).toFixed(1)}" fill="${dark ? "#e5b34c" : "#0f2537"}" font-size="9.2" font-weight="800">${esc(shortVal(lastValid.lbl))}</text>` : ""}
         ${xTicks}
       </svg>`;
   }
@@ -2698,11 +2698,8 @@
             </table>
             ${rg.comparaNota ? `<p style="font-size:8.8px;line-height:1.42;color:#475569;margin:7px 0 0 0;">${esc(rg.comparaNota)}</p>` : ""}
           </div>
-          <div style="display:flex;flex-direction:column;gap:10px;padding-top:2px;">
+          <div style="padding-top:4px;">
             <div class="lne-glossary">${glosHtml}</div>
-            <div style="border-top:1px solid #d9d3c7;border-bottom:1px solid #d9d3c7;padding:7px 0;font-size:8.3px;line-height:1.38;color:#475569;">
-              ${esc(rg.ficha || "")}
-            </div>
           </div>
           <div style="margin-top:auto;border-left:3px solid #c8942b;padding:12px 14px;background:#f2eee4;display:flex;align-items:center;justify-content:space-between;gap:12px;">
             <div>
