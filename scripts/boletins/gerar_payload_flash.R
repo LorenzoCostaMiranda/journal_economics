@@ -452,6 +452,27 @@ build_payload_lspa <- function() {
       explain = "Análise técnica combinando produtividade, taxa de perda nos talhões e pressão sobre custeio e frete."
     ),
     forecastoBox = forecasto_block,
+    readingGuide = list(
+      kicker = "GUIA DE LEITURA EDITORIAL",
+      titulo = "Levantamento Sistemático da Produção Agrícola",
+      sobreTitulo = "SOBRE A PESQUISA",
+      sobreTexto = "O Levantamento Sistemático da Produção Agrícola do IBGE (Tabelas 6588 e 7878) acompanha mês a mês, de janeiro a dezembro, as revisões de área plantada, área colhida, produção estimada e rendimento médio das lavouras do Tocantins. A coleta é feita via GCEAs e Comissões Municipais (COMEA), cruzando relatórios de campo de cooperativas, assistência técnica e bancos — com divulgação do prognóstico oficial da safra seguinte entre outubro e dezembro.",
+      comparaKicker = "NÃO CONFUNDA · DIFERENCIAIS ENTRE PESQUISAS",
+      comparaTitulo = "Levantamento Sistemático (LSPA) × Produção Agrícola Municipal (PAM)",
+      colFlash = "LSPA",
+      colZoom = "PAM",
+      comparaNota = "Para calendário agronômico por ano-safra (1ª e 2ª safras) e ritmo semanal de plantio/colheita, consulte também o Boletim CONAB.",
+      comparaRows = list(
+        list(criterio = "O que mede", flash = "Revisão mensal em curso da safra (estimativa e colheita)", zoom = "Balanço anual definitivo consolidado por cultura"),
+        list(criterio = "Frequência", flash = "Mensal (Jan–Dez, com prognóstico oficial Out–Dez)", zoom = "Anual (publicada após fechamento do ciclo)"),
+        list(criterio = "Recorte", flash = "Estadual (Tocantins — UF 17)", zoom = "Municipal (todos os 139 municípios)"),
+        list(criterio = "Aplicação", flash = "Choque climático, venda antecipada, frete e crédito", zoom = "Mapa estrutural municipal e ranking produtivo")
+      ),
+      glossario = list(
+        list(termo = "Taxa de Perda e Rendimento (IBGE)", desc = "A perda mede 1 - (Área Colhida / Área Plantada). Como o rendimento divide a produção apenas pela área colhida, sinistros graves podem ser mascarados pelos talhões sobreviventes."),
+        list(termo = "Revisão Mensal vs. Prognóstico", desc = "De janeiro a setembro acompanha a safra vigente mês a mês (sem prognóstico oficial); de outubro a dezembro divulga a primeira previsão oficial da safra seguinte.")
+      )
+    ),
     sourcePage = list(
       sigla = "IBGE · LSPA (Tabelas 6588 e 7878)",
       fonteSemTabela = "IBGE · Levantamento Sistemático da Produção Agrícola",
@@ -1347,8 +1368,30 @@ build_payload_conab <- function() {
       ),
       explain = "Projeção ilustrativa ForecasTO combinando tendência tecnológica e expansão de fronteira."
     ),
+    readingGuide = list(
+      kicker = "GUIA DE LEITURA EDITORIAL",
+      titulo = "Acompanhamento da Safra Brasileira de Grãos",
+      sobreTitulo = "SOBRE A PESQUISA",
+      sobreTexto = "O levantamento oficial da Companhia Nacional de Abastecimento (CONAB) reúne a série histórica por ano-safra agronômico desde 1987/88 e o monitoramento semanal de progresso de semeadura e colheita no Tocantins. Os dados são apurados em campo por técnicos da CONAB junto a cooperativas, secretarias de agricultura, assistência técnica e tradings regionais.",
+      comparaKicker = "NÃO CONFUNDA · DIFERENCIAIS ENTRE PESQUISAS",
+      comparaTitulo = "Safra Agronômica (CONAB) × Levantamento Mensal (LSPA / IBGE)",
+      colFlash = "CONAB",
+      colZoom = "LSPA",
+      comparaNota = "No Tocantins, culturas de segunda época (milho safrinha e sorgo) são acompanhadas diretamente como 2ª safra no calendário agronômico da CONAB.",
+      comparaRows = list(
+        list(criterio = "Calendário", flash = "Ano-safra agronômico (separando 1ª, 2ª e 3ª safras)", zoom = "Ano civil (revisões mensais de janeiro a dezembro)"),
+        list(criterio = "Velocidade", flash = "Progresso semanal (% plantado/colhido vs. média 5 anos)", zoom = "Estimativa mensal de área plantada, colhida e produção"),
+        list(criterio = "Foco analítico", flash = "Fronteira agrícola (CAGR), tendência tecnológica e risco", zoom = "Conjuntura estadual contínua de todas as lavouras"),
+        list(criterio = "Histórico", flash = "Série longa desde 1987/88 com recordes por cultura", zoom = "Série mensal oficial de conjuntura e prognóstico Out–Dez")
+      ),
+      glossario = list(
+        list(termo = "Desvio vs. Média de 5 Anos", desc = "Diferença entre o percentual concluído na semana atual e a média histórica de 5 anos — sinaliza atraso de janela climática ou antecipação de oferta física."),
+        list(termo = "Decomposição Área × Rendimento e CV 10a", desc = "Separa quanto da expansão da safra veio de novos hectares versus tecnologia (kg/ha), enquanto o CV (10 anos) mede o grau de risco climático histórico.")
+      )
+    ),
     sourcePage = list(
       sigla = "CONAB · Grãos & Progresso de Safra",
+      fonteSemTabela = "CONAB · Acompanhamento da Safra Brasileira de Grãos",
       fonteRodape = "CONAB · Acompanhamento da Safra Brasileira de Grãos",
       nomeCompleto = "Acompanhamento da Safra Brasileira de Grãos & Progresso Semanal",
       oQueE = "Levantamento oficial da Companhia Nacional de Abastecimento composto pela série histórica por ano-safra (desde 1987/88) e pelos boletins semanais de progresso de semeadura e colheita das principais lavouras.",
@@ -1552,8 +1595,30 @@ build_payload_comex <- function() {
       ),
       explain = "Projeção ilustrativa ForecasTO para receita mensal de exportações agro do Tocantins."
     ),
+    readingGuide = list(
+      kicker = "GUIA DE LEITURA EDITORIAL",
+      titulo = "Sistema de Estatísticas de Comércio Exterior (Comex Stat)",
+      sobreTitulo = "SOBRE A PESQUISA",
+      sobreTexto = "Mantido pelo Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC), o Comex Stat consolida mensalmente todas as exportações e importações brasileiras via Siscomex a partir das Declarações Únicas de Exportação (DU-E) e Importação. No Tocantins, acompanha a balança comercial geral, a pauta do agronegócio (SH4), destinos e compras externas de fertilizantes e máquinas.",
+      comparaKicker = "NÃO CONFUNDA · DIFERENCIAIS ENTRE PESQUISAS",
+      comparaTitulo = "Fluxo Aduaneiro (Comex Stat) × Produção Física no Campo",
+      colFlash = "COMEX STAT",
+      colZoom = "LSPA / ABATE",
+      comparaNota = "Os recortes detalhados por município tocantinense, código NCM/SH4 e país parceiro estão disponíveis na aba Banco de Dados do portal Lastro Norte.",
+      comparaRows = list(
+        list(criterio = "O que mede", flash = "Embarques efetivos em US$ FOB, peso líquido e destinos", zoom = "Estimativa de colheita agrícola ou abate formal no Estado"),
+        list(criterio = "Frequência", flash = "Mensal (cobertura censitária aduaneira sem amostra)", zoom = "Mensal (lavouras) ou trimestral (pecuária formal)"),
+        list(criterio = "Abertura", flash = "Produtos SH4, países compradores e insumos importados", zoom = "Culturas agrícolas e espécies animais inspecionadas"),
+        list(criterio = "Aplicação", flash = "Receita em dólar, preço implícito (US$/t) e adubação futura", zoom = "Oferta física na porteira e formação de preços internos")
+      ),
+      glossario = list(
+        list(termo = "Valor FOB e Preço Médio (US$/t)", desc = "O valor FOB registra a receita em dólar até o ponto de saída nacional sem frete marítimo; dividir o FOB pelo peso líquido revela o preço implícito por tonelada."),
+        list(termo = "Escoamento Estadual e Domicílio Fiscal", desc = "Considera exportadoras domiciliadas no Tocantins — cujo grão segue majoritariamente pela Ferrovia Norte-Sul até portos marítimos em outros estados.")
+      )
+    ),
     sourcePage = list(
       sigla = "MDIC · Comex Stat (Geral & Agro)",
+      fonteSemTabela = "MDIC · Comex Stat (Estatísticas de Comércio Exterior)",
       fonteRodape = "MDIC · Comex Stat (Estatísticas de Comércio Exterior)",
       nomeCompleto = "Sistema de Estatísticas de Comércio Exterior do Brasil",
       oQueE = "Base mensal oficial mantida pelo Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC) que registra todas as exportações e importações brasileiras por UF, município, país parceiro e código SH4.",
@@ -1732,8 +1797,30 @@ build_payload_cnpj <- function() {
       ),
       explain = "Projeção ilustrativa ForecasTO para abertura mensal de novos CNPJs na Seção A."
     ),
+    readingGuide = list(
+      kicker = "GUIA DE LEITURA EDITORIAL",
+      titulo = "Cadastro CNPJ & Mapa de Empresas no Tocantins",
+      sobreTitulo = "SOBRE A PESQUISA",
+      sobreTexto = "Combina os registros cadastrais mensais da Receita Federal do Brasil ao painel de tempo de abertura do Mapa de Empresas (MDIC), cobrindo estoque ativo, aberturas, baixas, porte empresarial e divisões CNAE nos 139 municípios do Tocantins — isolando a Seção A (agropecuária, produção florestal e pesca) frente à economia estadual geral.",
+      comparaKicker = "NÃO CONFUNDA · DIFERENCIAIS ENTRE PESQUISAS",
+      comparaTitulo = "Dinâmica de Empresas (CNPJ) × Emprego e Produção Rural",
+      colFlash = "CNPJ / MAPA",
+      colZoom = "EMPREGO / AGRO",
+      comparaNota = "As séries por divisão CNAE, porte societário e ranking municipal dos 139 municípios do Tocantins estão na aba Banco de Dados do portal Lastro Norte.",
+      comparaRows = list(
+        list(criterio = "O que mede", flash = "Aberturas, baixas, estoque ativo e agilidade de registro", zoom = "Vagas formais de trabalho ou volume físico produzido"),
+        list(criterio = "Frequência", flash = "Mensal (censo administrativo completo Redesim/RFB)", zoom = "Mensal (trabalho/safra) ou trimestral/anual (pecuária)"),
+        list(criterio = "Recorte", flash = "Economia Geral vs. Seção A e divisões CNAE no TO", zoom = "Admissões/demissões ou produção por propriedade rural"),
+        list(criterio = "Aplicação", flash = "Formalização de capital, novos polos e serviços do agro", zoom = "Demanda de mão de obra e renda física da agropecuária")
+      ),
+      glossario = list(
+        list(termo = "Seção A (CNAE Agropecuária)", desc = "Reúne agricultura, pecuária, serviços relacionados de apoio no campo, produção florestal (silvicultura) e pesca — sem misturar comércio urbano."),
+        list(termo = "MEI vs. Empresas Estruturadas", desc = "Separar Microempreendedor Individual de ME/EPP e demais portes impede que registros simplificados mascarem a abertura de sociedades rurais maiores.")
+      )
+    ),
     sourcePage = list(
       sigla = "RFB & MDIC · Dados Abertos CNPJ",
+      fonteSemTabela = "RFB & MDIC · Cadastro CNPJ e Mapa de Empresas",
       fonteRodape = "Receita Federal & MDIC · Cadastro CNPJ e Mapa de Empresas",
       nomeCompleto = "Cadastro Nacional da Pessoa Jurídica & Mapa de Empresas",
       oQueE = "Registro administrativo mensal da Receita Federal do Brasil combinado ao painel de tempos de abertura do Mapa de Empresas (MDIC), cobrindo o estoque ativo, aberturas, baixas, porte e divisão CNAE no Tocantins.",
