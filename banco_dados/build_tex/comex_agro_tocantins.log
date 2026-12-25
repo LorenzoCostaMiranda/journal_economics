@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.23)  24 DEC 2026 01:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.24)  25 DEC 2026 01:13
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -29,15 +29,15 @@ Package: inputenc 2024/02/08 v1.3d Input encoding file
 ) (/home/runner/.TinyTeX/texmf-dist/tex/latex/base/fontenc.sty
 Package: fontenc 2026-07-31 v2.2a Standard LaTeX package
 ) (/home/runner/.TinyTeX/texmf-dist/tex/generic/babel/babel.sty
-Package: babel 2026/11/10 v26.16 The multilingual framework for LuaLaTeX, pdfLaTeX and XeLaTeX
+Package: babel 2026/12/22 v26.17 The multilingual framework for LuaLaTeX, pdfLaTeX and XeLaTeX
 \babel@savecnt=\count284
-LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input line 2100.
-LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input line 2102.
-LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input line 2104.
-LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input line 2105.
-LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) on input line 2106.
-LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) on input line 2108.
-LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) on input line 2133.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input line 2096.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input line 2098.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input line 2100.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input line 2101.
+LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) on input line 2102.
+LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) on input line 2104.
+LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) on input line 2129.
 \U@D=\dimen151
 \l@unhyphenated=\language3
  (/home/runner/.TinyTeX/texmf-dist/tex/generic/babel/txtbabel.def)
@@ -47,10 +47,10 @@ LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) o
 
 Package babel Warning: Name 'brazil' is deprecated.
 (babel)                Use 'brazilian' instead.
-(babel)                Reported on input line 4485.
+(babel)                Reported on input line 4477.
 
 Package babel Info: Importing font and identification data for 'brazil'
-(babel)             from babel-pt-BR.ini. Reported on input line 4485.
+(babel)             from babel-pt-BR.ini. Reported on input line 4477.
 (/home/runner/.TinyTeX/texmf-dist/tex/generic/babel-portuges/brazilian.ldf
 Language: portuges 2026/01/24 v1.2u Portuguese support from the babel system
 
@@ -332,10 +332,10 @@ L3 programming layer <2026-12-08>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 5360 strings out of 468857
- 91611 string characters out of 5451781
- 550603 words of memory out of 5000000
- 34597 multiletter control sequences out of 15000+600000
+ 5361 strings out of 468857
+ 91629 string characters out of 5451781
+ 550706 words of memory out of 5000000
+ 34598 multiletter control sequences out of 15000+600000
  660070 words of font info for 68 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  57i,12n,65p,561b,375s stack positions out of 10000i,1000n,20000p,200000b,200000s
