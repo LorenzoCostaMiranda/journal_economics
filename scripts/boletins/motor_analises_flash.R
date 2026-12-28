@@ -148,24 +148,36 @@ analisar_abate <- function(m) {
   padrao_bullets <- list()
 
   cands <- list()
-  # Eixo 1: Ciclo Pecuário (Fêmeas vs. Machos)
+  # Eixo 1: Ciclo Pecuário (Fêmeas vs. Machos e Novilhos/Novilhas)
+  jovens_txt <- if (isTRUE(m$sigilo_jovens)) {
+    sprintf(", enquanto a parcela de novilhos e novilhas (%s%%) permaneceu oculta por sigilo estatístico IBGE", fmt_br_dec(m$pct_sigilo_jovens, 1L))
+  } else if (is.finite(m$pct_novilhos) && is.finite(m$pct_novilhas)) {
+    sprintf(
+      ", com novilhas respondendo por %s%% do abate (%s vs. tri anterior) e novilhos machos por %s%% (%s vs. tri anterior)",
+      fmt_br_dec(m$pct_novilhas, 1L), ifelse(is.finite(m$novilhas_qoq_pp), paste0(fmt_pct_s(m$novilhas_qoq_pp), " p.p."), "--"),
+      fmt_br_dec(m$pct_novilhos, 1L), ifelse(is.finite(m$novilhos_qoq_pp), paste0(fmt_pct_s(m$novilhos_qoq_pp), " p.p."), "--")
+    )
+  } else ""
+
+  qoq_fem_txt <- if (is.finite(m$femeas_qoq_pct)) sprintf(" e %s frente ao trimestre anterior", fmt_pct_s(m$femeas_qoq_pct)) else ""
+
   if (is.finite(m$pct_femeas) && is.finite(m$femeas_yoy)) {
     if (m$femeas_yoy < -3) {
       cands[[length(cands) + 1L]] <- list(
         score = 22 + abs(m$femeas_yoy) * 0.5,
-        eixo = "Retenção de Matrizes (Virada de Ciclo)",
+        eixo = "Retenção de Matrizes e Ciclo de Novilhos",
         texto = sprintf(
-          "a participação das vacas no abate ficou em %s (recuo de %s frente ao mesmo trimestre de 2025 no abate de fêmeas), sinal clássico de retenção de matrizes: o pecuarista segura vacas na fazenda para ampliar a cria de bezerros, enxugando a oferta imediata nos frigoríficos e sustentando tendência de alta para a arroba",
-          paste0(fmt_br_dec(m$pct_femeas, 1L), "%"), fmt_pct_s(m$femeas_yoy)
+          "a participação das fêmeas no abate ficou em %s (%s frente ao mesmo trimestre do ano anterior%s%s), sinal clássico de retenção de matrizes: o pecuarista segura vacas na fazenda para ampliar a cria de bezerros, enxugando a oferta imediata nos frigoríficos e sustentando tendência de alta para a arroba",
+          paste0(fmt_br_dec(m$pct_femeas, 1L), "%"), fmt_pct_s(m$femeas_yoy), qoq_fem_txt, jovens_txt
         )
       )
     } else if (m$femeas_yoy > 3 || m$pct_femeas >= 48) {
       cands[[length(cands) + 1L]] <- list(
         score = 22 + abs(m$femeas_yoy) * 0.5,
-        eixo = "Liquidação de Plantel (Ciclo Pecuário)",
+        eixo = "Liquidação de Plantel e Novilhas",
         texto = sprintf(
-          "o avanço no abate de fêmeas (%s em relação ao ano anterior, respondendo por %s do total bovino) aponta descarte de matrizes por pressão de caixa ou pasto; embora aumente a oferta de carne no curto prazo, prepara escassez de bezerros e valorização acentuada da reposição e da arroba em 18 a 24 meses",
-          fmt_pct_s(m$femeas_yoy), paste0(fmt_br_dec(m$pct_femeas, 1L), "%")
+          "o avanço no abate de fêmeas (%s no ano%s, respondendo por %s do total bovino%s) aponta descarte de matrizes por pressão de caixa ou pasto; embora aumente a oferta de carne no curto prazo, prepara escassez de bezerros e valorização da reposição e da arroba em 18 a 24 meses",
+          fmt_pct_s(m$femeas_yoy), qoq_fem_txt, paste0(fmt_br_dec(m$pct_femeas, 1L), "%"), jovens_txt
         )
       )
     } else {
@@ -173,8 +185,8 @@ analisar_abate <- function(m) {
         score = 15,
         eixo = "Equilíbrio do Ciclo Pecuário",
         texto = sprintf(
-          "a participação de vacas no abate permaneceu em %s (%s frente ao ano anterior), mantendo equilíbrio relativo entre descarte e reposição de matrizes, com %s%% de participação oculta em novilhos/novilhas sob sigilo IBGE",
-          paste0(fmt_br_dec(m$pct_femeas, 1L), "%"), fmt_pct_s(m$femeas_yoy), fmt_br_dec(m$pct_sigilo_jovens, 1L)
+          "a participação de fêmeas no abate permaneceu em %s (%s frente ao ano anterior%s%s), mantendo equilíbrio relativo entre descarte e reposição de matrizes",
+          paste0(fmt_br_dec(m$pct_femeas, 1L), "%"), fmt_pct_s(m$femeas_yoy), qoq_fem_txt, jovens_txt
         )
       )
     }
@@ -300,7 +312,7 @@ analisar_pog <- function(m) {
       score = 18 + abs(ifelse(is.finite(m$postura_yoy), m$postura_yoy, 0)),
       eixo = "Eficiência Biológica (Taxa de Postura)",
       texto = sprintf(
-        "a taxa média de postura de %s ovos/ave no trimestre (%s frente ao ano anterior) mostra que o ajuste recente da produção (%s em 12 meses) decorre de %s, refletindo manejo térmico, nutrição e idade média do plantel",
+        "a taxa de postura de %s ovos/ave no trimestre (%s frente ao ano anterior) mostra que o ajuste recente da produção (%s em 12 meses) decorre de %s, refletindo manejo térmico, nutrição e idade média do plantel",
         fmt_br_dec(m$taxa_postura_ovos_ave, 1L), fmt_pct_s(m$postura_yoy), fmt_pct_s(m$ovos_yoy),
         ifelse(is.finite(m$postura_yoy) && m$postura_yoy < 0, "menor intensidade de postura por ave (estresse climático ou envelhecimento de lote) apesar do efetivo estável", "ganhos de produtividade biológica por ave alojada")
       )
@@ -379,13 +391,13 @@ analisar_conab <- function(m) {
     )
   )
 
-  # Eixo 3: Rendimento (Tendência Tecnológica, Quebras & CV Móvel 10a)
+  # Eixo 3: Rendimento (Tendência Linear Histórica, Quebras & CV Móvel 10a)
   if (is.finite(m$soja_tend_kg_ano)) {
     cands[[length(cands) + 1L]] <- list(
       score = 18 + abs(m$soja_quebras_n) * 1.5,
-      eixo = "Tendência Tecnológica vs. Risco Climático",
+      eixo = "Tendência Linear de Rendimento vs. Risco Climático",
       texto = sprintf(
-        "na soja tocantinense, a reta de tendência tecnológica entrega ganho médio de %s kg/ha/ano; o coeficiente de variação móvel em 10 anos está em %s%% (com %d quebra(s) severa(s) >10%% abaixo da tendência nas últimas 20 safras)",
+        "na soja tocantinense, a reta de tendência linear sugere ganho médio histórico de %s kg/ha/ano — leitura estatística que tem como hipótese avanços graduais de manejo e cultivares, mas exige cautela frente ao coeficiente de variação móvel em 10 anos de %s%% (com %d quebra(s) severa(s) >10%% abaixo da linha nas últimas 20 safras)",
         fmt_br_dec(m$soja_tend_kg_ano, 1L), fmt_br_dec(m$soja_cv_10a, 1L), as.integer(m$soja_quebras_n)
       )
     )
@@ -448,15 +460,15 @@ analisar_comex <- function(m) {
       )
     )
   }
-  # Eixo 3: Concentração de Pauta/Destino e Antecedente de Insumos
+  # Eixo 3: Concentração de Pauta/Destino e Saldo Comercial Agro
   cands[[length(cands) + 1L]] <- list(
     score = 15 + ifelse(is.finite(m$top1_pais_share), m$top1_pais_share * 0.1, 0),
-    eixo = "Concentração Geográfica e Demanda de Insumos",
+    eixo = "Saldo Agropecuário e Importações de Insumos",
     texto = sprintf(
-      "a pauta agro mantém forte concentração em %s (%s%% do valor exportado no mês) e no principal destino (%s, %s%%), enquanto a entrada de insumos/máquinas agrícolas (%s em 12 meses, somando US$ %s mi) antecipa o apetite de investimento para a próxima janela",
+      "a pauta agro mantém forte concentração em %s (%s%% do valor exportado no mês) e no principal destino (%s, %s%%); descontadas as importações totais do agro (US$ %s mi, somando insumos/máquinas e produtos agropecuários, %s em 12 meses), o saldo setorial permanece superavitário em US$ %s mi",
       m$top1_prod_nome, fmt_br_dec(m$top1_prod_share, 1L),
       m$top1_pais_nome, fmt_br_dec(m$top1_pais_share, 1L),
-      fmt_pct_s(m$agro_insumos_yoy), fmt_br_dec(m$agro_insumos_imp_mi, 1L)
+      fmt_br_dec(m$agro_imp_total_mi, 1L), fmt_pct_s(m$agro_imp_total_yoy), fmt_br_dec(m$agro_saldo_mi, 1L)
     )
   )
 
@@ -499,7 +511,7 @@ analisar_cnpj <- function(m) {
     score = 16 + abs(m$agro_pct_mei - 30) * 0.2,
     eixo = "Profissionalização Societária vs. MEI",
     texto = sprintf(
-      "enquanto na economia geral o MEI domina a base, no agro formal os MEIs respondem por apenas %s%% das ativas, com %s%% concentrados em Microempresas, EPPs e Demais portes — sinalizando estrutura societária voltada a crédito estruturado, arrendamento e sucessão patrimonial",
+      "enquanto na economia geral o MEI domina a base, no agro formal os MEIs respondem por apenas %s%% dos CNPJs ativos, com %s%% concentrados em Microempresas, EPPs e Demais portes — sinalizando estrutura societária voltada a crédito estruturado, arrendamento e sucessão patrimonial",
       fmt_br_dec(m$agro_pct_mei, 1L), fmt_br_dec(100 - m$agro_pct_mei, 1L)
     )
   )
@@ -507,9 +519,9 @@ analisar_cnpj <- function(m) {
   # Eixo 3: Ambiente de Negócios & Interiorização (Tempo de Abertura + Polos)
   cands[[length(cands) + 1L]] <- list(
     score = 13,
-    eixo = "Ambiente de Negócios e Interiorização",
+    eixo = "Agilidade de Abertura e Interiorização",
     texto = sprintf(
-      "com tempo médio estadual de abertura de %sh (Mapa de Empresas), o estoque agro segue liderado pela Divisão 01 (%s%% da Seção A), ganhando tração em polos do interior como %s",
+      "com tempo médio estadual de abertura de %sh no mês (Mapa de Empresas), as empresas ativas no agro seguem lideradas pela agricultura, pecuária e serviços relacionados (%s%% do setor), ganhando tração em polos como %s",
       fmt_br_dec(m$tempo_abertura_h, 1L), fmt_br_dec(m$div01_share_pct, 1L), m$top_mun_agro_str
     )
   )
@@ -525,4 +537,58 @@ analisar_cnpj <- function(m) {
   )
   secret_bullets <- lapply(top, function(x) mk_b(x$eixo, paste0(uc_first(x$texto), ".")))
   list(padrao = padrao, padraoBullets = padrao_bullets, hook = hook, secretFull = secret, secretBullets = secret_bullets, sinais = top)
+}
+
+# ==============================================================================
+# 7B. NOVO CAGED & ESTOQUE AGRO — Análise Padrão & Pré-Análise Mercado de Trabalho
+# ==============================================================================
+analisar_caged_trabalho <- function(mc) {
+  padrao <- if (is.finite(mc$agro_saldo_mes) && mc$agro_saldo_mes < 0) {
+    "Na contramão do saldo positivo na economia estadual, a agropecuária registrou desligamentos líquidos na entressafra, sustentando porém salários de admissão acima da média tocantinense."
+  } else {
+    "O saldo formal positivo no campo acompanhou o ritmo das demais atividades urbanas do Tocantins, reforçando a geração de renda e a contratação com carteira assinada."
+  }
+
+  cands <- list()
+  cands[[length(cands) + 1L]] <- list(
+    score = 20 + abs(ifelse(is.finite(mc$agro_saldo_12m), mc$agro_saldo_12m / 100, 0)),
+    eixo = "Sazonalidade Rural e Fluxo de Vagas (Novo CAGED)",
+    texto = sprintf(
+      "na agropecuária, %s registrou %s admissões e %s desligamentos (saldo de %s vagas no mês e %s em 12 meses), refletindo a transição do calendário entre entressafra e preparo de solo",
+      mc$mes_lbl, fmt_br_dec(mc$agro_adm_mes, 0L), fmt_br_dec(mc$agro_desl_mes, 0L),
+      paste0(ifelse(mc$agro_saldo_mes > 0, "+", ""), fmt_br_dec(mc$agro_saldo_mes, 0L)),
+      paste0(ifelse(mc$agro_saldo_12m > 0, "+", ""), fmt_br_dec(mc$agro_saldo_12m, 0L))
+    )
+  )
+  cands[[length(cands) + 1L]] <- list(
+    score = 17,
+    eixo = "Prêmio no Salário de Admissão Rural vs. Estado",
+    texto = sprintf(
+      "as contratações na agropecuária pagaram salário médio de admissão de R$ %s (%s%% acima dos R$ %s pagos na média estadual), evidenciando maior qualificação técnica exigida por mecanização, logística e pecuária intensiva",
+      fmt_br_dec(mc$agro_sal_adm, 0L),
+      fmt_br_dec(((mc$agro_sal_adm / max(1, mc$geral_sal_adm)) - 1) * 100, 1L),
+      fmt_br_dec(mc$geral_sal_adm, 0L)
+    )
+  )
+  cands[[length(cands) + 1L]] <- list(
+    score = 15,
+    eixo = "Emprego Formal no Agro e Concentração Municipal",
+    texto = sprintf(
+      "o emprego formal na agropecuária fechou %s em %s vínculos ativos (%s frente a %s, saldo acumulado de %s vagas em 12 meses), com maior movimentação de vagas em polos como %s",
+      mc$mes_lbl, fmt_br_dec(mc$agro_estoque_est, 0L), mc$agro_estoque_yoy_lbl, mc$mes_yoy_lbl,
+      paste0(ifelse(mc$agro_saldo_12m > 0, "+", ""), fmt_br_dec(mc$agro_saldo_12m, 0L)), mc$top_mun_caged_str
+    )
+  )
+
+  top <- selecionar_sinais_prioritarios(cands, 3L)
+  hook <- sprintf(
+    "Os microdados do Novo CAGED (%s) apontam três vetores decisivos de contratação e renda rural:",
+    mc$mes_lbl
+  )
+  secret <- paste0(
+    paste(vapply(seq_along(top), function(i) if (i == 1L) uc_first(top[[i]]$texto) else lc_first(top[[i]]$texto), character(1)), collapse = ". Além disso, "),
+    "."
+  )
+  secret_bullets <- lapply(top, function(x) mk_b(x$eixo, paste0(uc_first(x$texto), ".")))
+  list(padrao = padrao, hook = hook, secretFull = secret, secretBullets = secret_bullets)
 }

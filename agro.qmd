@@ -760,15 +760,20 @@ body.quarto-dashboard:has(#mapas.active) {
   align-items: center;
   overflow: hidden;
   border-bottom: 2px solid #c8942b;
+  box-sizing: border-box;
 }
 .ticker-fixo-esquerda {
   background-color: #0b1a27;
   padding: 0 12px;
   height: 100%;
   display: flex;
+  flex: 0 0 auto;
+  flex-shrink: 0;
   align-items: center;
-  z-index: 5;
+  position: relative;
+  z-index: 6;
   border-right: 1px solid rgba(200, 148, 43, 0.4);
+  white-space: nowrap;
 }
 .badge-aovivo {
   background-color: #c8942b;
@@ -791,14 +796,23 @@ body.quarto-dashboard:has(#mapas.active) {
   animation: pulso 1.5s infinite;
 }
 .ticker-trilha-container {
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
   overflow: hidden;
+  position: relative;
   height: 100%;
   display: flex;
   align-items: center;
+  margin: 0 4px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
 }
 .ticker-trilha {
-  display: flex;
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  flex-shrink: 0;
+  padding-left: 16px;
   white-space: nowrap;
   animation: tickerAnim 42s linear infinite;
 }
@@ -838,10 +852,14 @@ body.quarto-dashboard:has(#mapas.active) {
   padding: 0 12px;
   height: 100%;
   display: flex;
+  flex: 0 0 auto;
+  flex-shrink: 0;
   align-items: center;
   gap: 8px;
-  z-index: 5;
+  position: relative;
+  z-index: 6;
   border-left: 1px solid rgba(200, 148, 43, 0.4);
+  white-space: nowrap;
 }
 .tk-horario {
   font-size: 10.5px;
@@ -893,23 +911,31 @@ body.quarto-dashboard:has(#mapas.active) {
   position: relative !important;
 }
 .card.atualizado::before, .bslib-value-box.atualizado::before {
-  content: "!";
+  content: "i";
   position: absolute;
   top: 6px;
   right: 6px;
   width: 17px;
   height: 17px;
-  background-color: #d85c5c;
-  color: #ffffff;
+  background-color: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
   border-radius: 50%;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
   font-size: 10.5px;
-  font-weight: 800;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 100;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: help;
+}
+.bslib-value-box.atualizado::before {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: rgba(248, 250, 252, 0.85);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 .vb-data-atualizado {
   display: block;
@@ -975,9 +1001,6 @@ body.quarto-dashboard:has(#mapas.active) {
 }
 
 @media (max-width: 768px) {
-  .ln-eco-inner { padding: 6px 10px; }
-  .ln-eco-nav { width: 100%; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 5px !important; }
-  .ln-eco-btn { width: 100%; padding: 7px 8px; font-size: 0.76rem; }
   #barra-cotacoes-aovivo { height: 34px; font-size: 11px; }
   .ticker-item { padding: 0 10px; }
 }
@@ -1026,8 +1049,8 @@ suppressPackageStartupMessages({
 })
 
 # Carrega a base consolidada do agro
-if (!file.exists("dados/painel_agro_dados.rds") && file.exists("scripts/extrair_painel_agro_dados.R")) {
-  source("scripts/extrair_painel_agro_dados.R", local = TRUE)
+if (!file.exists("dados/painel_agro_dados.rds") && file.exists("scripts/extracao/extrair_painel_agro_dados.R")) {
+  source("scripts/extracao/extrair_painel_agro_dados.R", local = TRUE)
 }
 agro_dados <- readRDS("dados/painel_agro_dados.rds")
 ipar_agro <- if (!is.null(agro_dados$indicadores_proprios$ipar_to)) {
@@ -1336,7 +1359,7 @@ grafico_barras_horiz <- function(df, x, y, cor = "#0f2537", titulo_x = "", fonte
       <span class="ln-monogram-badge" aria-hidden="true">LN</span>
       <div class="ln-eco-brand-txt">
         <strong>Lastro Norte</strong>
-        <span>Painel Agropecuário • Observatório Setorial</span>
+        <span>Inteligência Agropecuária &amp; Econômica</span>
       </div>
     </a>
     <nav class="ln-eco-nav" aria-label="Navegação Principal do Ecossistema Lastro Norte">
@@ -3570,6 +3593,7 @@ window.LN_AGRO_DATA = %s;
         if (!dtStr) return;
         const ehNovo = dentroJanela7Dias(dtStr);
         if (ehNovo) cd.classList.add("atualizado"); else cd.classList.remove("atualizado");
+        cd.setAttribute("title", (ehNovo ? "Informação nova (últimos 7 dias) — " : "") + "Atualizado em: " + dtStr);
       });
     });
   }

@@ -127,10 +127,10 @@ main.content,
 main#quarto-document-content.content {
   display: block !important;
   grid-template-columns: none !important;
-  max-width: 1460px !important;
-  width: 94vw !important;
+  max-width: 1360px !important;
+  width: 95vw !important;
   margin: 0 auto !important;
-  padding: 0 16px 60px 16px !important;
+  padding: 0 24px 60px 24px !important;
   box-sizing: border-box !important;
 }
 .ln-bol-masthead {
@@ -227,23 +227,23 @@ main#quarto-document-content.content {
 .ln-boletim-card[data-tipo="FLASH"] { border-top-color: #0b3948; }
 .ln-boletim-card[data-tipo="ZOOM"] { border-top-color: #0f2537; }
 .ln-boletim-card[data-tipo="FORECAST"] { border-top-color: #c8942b; }
-.ln-boletim-toprow { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 11px; }
+.ln-boletim-toprow { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 11px; }
 .ln-boletim-badge {
-  padding: 3px 10px;
+  padding: 3px 9px;
   border-radius: 4px;
-  font-size: 0.72rem;
+  font-size: 0.70rem;
   font-weight: 800;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
   color: #ffffff;
   background: var(--ln-navy);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .ln-boletim-card[data-tipo="FLASH"] .ln-boletim-badge { background: #0b3948; }
 .ln-boletim-card[data-tipo="FORECAST"] .ln-boletim-badge { background: #9a6c11; }
-.ln-boletim-meta { font-size: 0.72rem; font-weight: 700; color: #64748b; }
+.ln-boletim-meta { font-size: 0.71rem; font-weight: 700; color: #64748b; text-align: right; line-height: 1.25; }
 .ln-boletim-card h3 { font-family: var(--ln-serif); font-size: 1.24rem; font-weight: 800; color: var(--ln-navy); margin: 0 0 8px 0; line-height: 1.22; }
-.ln-boletim-sub { font-size: 0.85rem; color: var(--ln-muted); line-height: 1.5; margin: 0 0 12px 0; }
-.ln-boletim-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
-.ln-boletim-tag { font-size: 0.68rem; font-weight: 700; color: var(--ln-navy); background: #f1f5f9; border: 1px solid #e2e8f0; padding: 2px 7px; border-radius: 3px; }
+.ln-boletim-sub { font-size: 0.85rem; color: var(--ln-muted); line-height: 1.54; margin: 0 0 16px 0; }
 .ln-boletim-highlights { background: #f8fafc; border-left: 3px solid var(--ln-gold); padding: 10px 12px; margin-bottom: 16px; border-radius: 0 4px 4px 0; }
 .ln-boletim-highlights strong { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ln-gold-deep); margin-bottom: 5px; }
 .ln-boletim-highlights ul { margin: 0; padding-left: 15px; font-size: 0.78rem; color: #334155; line-height: 1.44; }
@@ -306,7 +306,7 @@ main#quarto-document-content.content {
 <section class="ln-bol-masthead">
   <div class="ln-bol-masthead-top">
     <span>PALMAS — TOCANTINS &nbsp;·&nbsp; SÉRIES OFICIAIS DE RELATÓRIOS 16:9</span>
-    <span>PADRÃO PEZCO ECONOMICS DE INTELIGÊNCIA SETORIAL</span>
+    <span>PUBLICAÇÕES PERIÓDICAS &nbsp;·&nbsp; LASTRO NORTE</span>
   </div>
   <div>
     <h1>Boletins Executivos Lastro Norte</h1>
@@ -335,8 +335,7 @@ main#quarto-document-content.content {
           <span class="ln-boletim-meta">9 Páginas • 16:9 • Novembro de 2026</span>
         </div>
         <h3>Boletim FLASH — Conjuntura Agropecuária do Tocantins</h3>
-        <p class="ln-boletim-sub">Síntese tempestiva das pesquisas de curto prazo: CONAB, LSPA, Abate Trimestral, Leite (PTL), Ovos de Galinha (POG — Tabela 915) e Comex Stat.</p>
-        <div class="ln-boletim-tags"><span class="ln-boletim-tag">CONAB</span><span class="ln-boletim-tag">LSPA</span><span class="ln-boletim-tag">ABATE</span><span class="ln-boletim-tag">PTL</span><span class="ln-boletim-tag">POG (915)</span><span class="ln-boletim-tag">Comex Stat</span></div>
+        <p class="ln-boletim-sub">Síntese tempestiva das pesquisas de curto prazo: CONAB, LSPA, Abate Trimestral, Leite (PTL), Ovos de Galinha (POG) e Comex Stat.</p>
         <div class="ln-boletim-highlights">
           <strong>Mensagens Principais da Edição</strong>
           <ul><li>Safra recorde de grãos consolida patamar acima de 9,2 milhões de toneladas</li><li>Proteína animal e lácteos mantêm tração nos frigoríficos e laticínios inspecionados</li><li>Superávit comercial da agropecuária sustenta geração líquida de divisas do Estado</li></ul>
@@ -359,7 +358,6 @@ main#quarto-document-content.content {
         </div>
         <h3>Boletim ZOOM — Radiografia Estrutural da Agropecuária Tocantinense</h3>
         <p class="ln-boletim-sub">Aprofundamento estrutural completo nas pesquisas anuais da PAM, PPM e PEVS, comércio exterior, emprego formal rural e distribuição nos 139 municípios.</p>
-        <div class="ln-boletim-tags"><span class="ln-boletim-tag">PAM</span><span class="ln-boletim-tag">PPM</span><span class="ln-boletim-tag">PEVS</span><span class="ln-boletim-tag">Comex Anual</span><span class="ln-boletim-tag">RAIS/CAGED Agro</span><span class="ln-boletim-tag">CNPJ Agro</span></div>
         <div class="ln-boletim-highlights">
           <strong>Mensagens Principais da Edição</strong>
           <ul><li>Lavouras temporárias e permanentes (PAM) alcançam R$ 15,07 bilhões em valor bruto</li><li>Pecuária bovina (PPM) supera 11,5 milhões de cabeças e avança em genética e acabamento</li><li>Silvicultura e extrativismo (PEVS) somam R$ 183 milhões com expansão de florestas plantadas</li></ul>
@@ -382,7 +380,6 @@ main#quarto-document-content.content {
         </div>
         <h3>Boletim FORECAST — Cenários e Projeções da Agropecuária (2027–2030)</h3>
         <p class="ln-boletim-sub">Modelagem estatística com trajetórias Realizada, Referência, Otimista e Pessimista para exportações, câmbio, soja, milho, arroz, bovinos, empresas e emprego.</p>
-        <div class="ln-boletim-tags"><span class="ln-boletim-tag">Exportações 2030</span><span class="ln-boletim-tag">Soja &amp; Milho 2030</span><span class="ln-boletim-tag">Arroz 2030</span><span class="ln-boletim-tag">Bovinos &amp; Abate 2030</span><span class="ln-boletim-tag">Câmbio &amp; Preços</span><span class="ln-boletim-tag">Empresas &amp; Emprego</span></div>
         <div class="ln-boletim-highlights">
           <strong>Mensagens Principais da Edição</strong>
           <ul><li>Exportações da agropecuária tocantinense devem alcançar US$ 3,68 bilhões até 2030 no cenário de referência</li><li>Safra combinada de soja, milho e arroz caminha para o marco de 11,4 milhões de toneladas em 2030</li><li>Rebanho bovino projeta 12,8 milhões de cabeças e formalização empresarial rural acelera</li></ul>

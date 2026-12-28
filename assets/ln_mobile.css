@@ -27,14 +27,6 @@
     max-width: 100% !important;
     gap: 24px !important;
   }
-  .ln-feed-spacer {
-    display: none !important;
-  }
-  .ln-feed-right-rail {
-    order: 2 !important;
-    position: static !important;
-    width: 100% !important;
-  }
 
   /* Botão compacto no topo para abrir/recolher Outras Notícias & Filtros */
   .ln-mobile-rail-toggle {
@@ -195,7 +187,7 @@
     flex-wrap: nowrap !important;
     align-items: center !important;
     justify-content: flex-start !important;
-    gap: 6px !important;
+    gap: 14px !important;
     width: 100% !important;
     overflow-x: auto !important;
     overflow-y: hidden !important;
@@ -213,10 +205,10 @@
     flex: 0 0 auto !important;
     width: auto !important;
     white-space: nowrap !important;
-    min-height: 36px !important;
-    padding: 6px 11px !important;
-    font-size: 0.77rem !important;
-    border-radius: 999px !important;
+    min-height: 34px !important;
+    padding: 6px 2px !important;
+    font-size: 0.78rem !important;
+    border-radius: 0 !important;
     scroll-snap-align: start;
   }
 
@@ -322,7 +314,7 @@
     padding: 8px 10px !important;
     overflow: visible !important;
   }
-  /* Evita sobreposição do selo vermelho "!" com títulos longos e dicas de rolagem */
+  /* Evita sobreposição do selo "i" com títulos longos e dicas de rolagem */
   .dashboard-page .card.atualizado > .card-header,
   .dashboard-page .card:has(.atualizado) > .card-header {
     padding-right: 36px !important;

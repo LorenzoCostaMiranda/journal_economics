@@ -1,7 +1,7 @@
 /* ==============================================================================
    LASTRO NORTE STUDIO — ADAPTADOR HÍBRIDO DE ARMAZENAMENTO E PUBLICAÇÃO
    Suporta automaticamente:
-     1. Modo Local (Servidor R httpuv em 127.0.0.1:4321 gravando direto em D:/Journal/feed)
+     1. Modo Local (Servidor R httpuv em 127.0.0.1:4321 gravando direto na pasta local feed/)
      2. Modo Online (GitHub REST API gravando JSON e imagens direto no repositório oficial)
    ============================================================================== */
 
@@ -228,7 +228,7 @@
     async testConnection(tempCfg) {
       if (await detectLocalServer()) {
         activeMode = "local";
-        return { ok: true, mode: "local", msg: "Servidor Local Lastro Norte conectado em D:/Journal." };
+        return { ok: true, mode: "local", msg: "Servidor Local Lastro Norte conectado ao repositório." };
       }
       const cfg = saveConfig(tempCfg || {});
       const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}`;

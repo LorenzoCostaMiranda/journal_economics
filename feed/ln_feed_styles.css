@@ -370,6 +370,7 @@
   font-weight: 800;
   line-height: 1.05;
   margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
 }
 .ln-blk-kpi.tema-azul .ln-blk-kpi-val { color: #f3be4c; }
 .ln-blk-kpi-lbl {
@@ -452,6 +453,7 @@
   width: 100%;
   border-collapse: collapse;
   font-size: 0.80rem;
+  font-variant-numeric: tabular-nums;
 }
 .ln-blk-tabela th {
   background: #0f2537;

@@ -108,7 +108,7 @@
     const mode = S.getMode();
     if (connected) {
       pill.classList.remove("offline");
-      pill.textContent = mode === "local" ? "● Modo Local (D:/Journal)" : "● Online (GitHub API)";
+      pill.textContent = mode === "local" ? "● Modo Local (Repositório)" : "● Online (GitHub API)";
     } else {
       pill.classList.add("offline");
       pill.textContent = "Configurar Acesso";

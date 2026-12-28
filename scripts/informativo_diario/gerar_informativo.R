@@ -4,9 +4,12 @@
 #   Rscript scripts/informativo_diario/gerar_informativo.R [--dry-run] [--forcar] [--turno=manha|tarde] [--enviar]
 # ==============================================================================
 
-.libPaths(c("C:/Users/Lorenzo Costa/AppData/Local/R/win-library/4.4", .libPaths()))
-if (!file.exists("scripts/informativo_diario/config_ativos.R") && dir.exists("D:/Journal")) {
-  setwd("D:/Journal")
+.libPaths(unique(c(Sys.getenv("R_LIBS_USER"), "C:/Users/Lorenzo/AppData/Local/R/win-library/4.6", "C:/Users/Lorenzo Costa/AppData/Local/R/win-library/4.4", .libPaths())))
+for (cand_dir in c(getwd(), "F:/Program Files/journal_economics", "D:/Journal")) {
+  if (file.exists(file.path(cand_dir, "scripts/informativo_diario/config_ativos.R"))) {
+    setwd(cand_dir)
+    break
+  }
 }
 
 suppressPackageStartupMessages({

@@ -1126,6 +1126,13 @@
   color: #64748b;
 }
 .lne-running-head b { color: #0f2537; font-weight: 700; }
+.lne-ref-tag {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #0b3948;
+  white-space: nowrap;
+}
 
 /* Tipografia Editorial Humana (leve e confortável) */
 .lne-kicker {
@@ -1207,15 +1214,65 @@
   padding: 6px 0;
 }
 .lne-kpi-col {
-  padding: 2px 11px;
+  padding: 2px 10px;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 2px;
+  min-width: 0;
 }
 .lne-kpi-col:first-child { padding-left: 2px; }
 .lne-kpi-col:last-child { padding-right: 2px; }
 .lne-kpi-col + .lne-kpi-col {
   border-left: 1px solid #d9d3c7;
+}
+.lne-col-qoq {
+  margin-top: auto;
+  padding-top: 3px;
+  border-top: 1px dotted #d9d3c7;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+}
+.lne-col-qoq-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3px;
+  font-size: 7.0px;
+  line-height: 1.22;
+  color: #334155;
+}
+.lne-col-qoq-row > span:first-child {
+  min-width: 0;
+}
+.lne-col-qoq-row > strong {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.lne-col-qoq-raw {
+  font-size: 7.1px;
+  letter-spacing: 0.012em;
+  color: #64748b;
+  white-space: nowrap;
+}
+.lne-sigilo-alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 8.3px;
+  line-height: 1.32;
+  color: #7c2d12;
+  background: #fef3c7;
+  border-left: 3px solid #c8942b;
+  padding: 5px 9px;
+}
+.lne-inf-discreto {
+  font-size: 7.7px;
+  color: #64748b;
+  padding: 2px 2px 4px 2px;
+  border-bottom: 1px solid #ece7dc;
 }
 .lne-sub-banner {
   display: flex;
@@ -1227,12 +1284,60 @@
   padding: 4px 2px 6px 2px;
   border-bottom: 1px solid #e4dfd4;
 }
+.lne-comp-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+  padding: 4px 2px 6px 2px;
+  border-bottom: 1px solid #e4dfd4;
+  font-size: 8.4px;
+  line-height: 1.32;
+  color: #334155;
+}
+.lne-comp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+.lne-chart-note,
+.lne-table-notes,
+.lne-kpi-foot-note {
+  font-size: 7.4px;
+  line-height: 1.32;
+  color: #475569;
+  margin-top: 3px;
+}
+.lne-table-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+  padding-top: 4px;
+}
+.lne-sh4-legend {
+  color: #1e293b;
+  background: #f3efe6;
+  border-left: 2px solid #c8942b;
+  padding: 3px 6px;
+  font-size: 7.2px;
+  line-height: 1.30;
+}
+.lne-sup {
+  font-size: 6.4px;
+  font-weight: 800;
+  color: #9a6c11;
+  margin-left: 1px;
+  vertical-align: super;
+  line-height: 0;
+}
 .lne-page-foot-source {
   margin-top: auto;
   padding-top: 5px;
   border-top: 1px dotted #d9d3c7;
   font-size: 7.8px;
-  line-height: 1.32;
+  letter-spacing: 0.01em;
+  line-height: 1.34;
   color: #64748b;
 }
 /* Quadro ForecasTO Editorial Limpo dentro de boletins (.lne-page): sem aparência de app SaaS */
@@ -1374,7 +1479,29 @@
   font-weight: 700;
 }
 
-/* Barra proporcional Tufte (Porte Societário CNPJ) */
+/* Barra proporcional Tufte (Porte Societário CNPJ) — 100% horizontal em linhas empilhadas */
+.lne-porte-grid-2 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 5px;
+  border-top: 1px solid #e4dfd4;
+  border-bottom: 1px solid #e4dfd4;
+  padding: 8px 0;
+}
+.lne-porte-grid-2 .lne-porte-wrap {
+  border-top: none;
+  border-bottom: none;
+  padding: 0;
+}
+.lne-porte-grid-2 .lne-porte-wrap + .lne-porte-wrap {
+  padding-top: 8px;
+  border-top: 1px dotted #d9d3c7;
+}
+.lne-porte-grid-2 .lne-porte-bar {
+  height: 11px;
+  margin: 5px 0;
+}
 .lne-porte-wrap {
   padding: 6px 0;
   border-top: 1px solid #e4dfd4;
@@ -1386,13 +1513,14 @@
   border-radius: 2px;
   overflow: hidden;
   gap: 1.5px;
-  margin: 5px 0;
+  margin: 4px 0;
 }
 .lne-porte-leg {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  font-size: 8.2px;
+  gap: 3px 12px;
+  font-size: 7.9px;
+  line-height: 1.25;
   color: #334155;
 }
 
@@ -1422,8 +1550,7 @@
   text-align: left;
   font-size: 7.2px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: #64748b;
   padding: 3.5px 4px;
   border-bottom: 1px solid #0f2537;
@@ -1448,6 +1575,8 @@
   padding: 3px 5px;
   border-bottom: 1px solid #cbd5e1;
 }
+.lne-table--compact th { padding: 2.3px 4px; font-size: 6.8px; }
+.lne-table--compact td { padding: 1.9px 4px; font-size: 8.0px; line-height: 1.20; }
 
 .lne-forecast-analysis-block {
   background: #ffffff;
@@ -1499,8 +1628,9 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
-.lne-ptl-main2 > .lne-kpi-col:first-child { padding-left: 0; padding-right: 10px; }
-.lne-ptl-main2 > .lne-kpi-col:last-child { padding-left: 10px; padding-right: 4px; }
+.lne-ptl-main2 > .lne-kpi-col:first-child { padding-left: 0; padding-right: 8px; }
+.lne-ptl-main2 > .lne-kpi-col:last-child { padding-left: 8px; padding-right: 3px; }
+.lne-ptl-main2 .lne-col-qoq-row { font-size: 6.5px; white-space: nowrap; }
 .lne-ptl-side {
   background: #eef4f7;
   border-left: 2.5px solid #0b3948;
@@ -1544,23 +1674,23 @@
 
 /* Guia de Leitura Editorial (Página Final limpa sem grade 2x2 de cards) */
 .lne-guide-section {
-  padding: 16px 0;
+  padding: 20px 0;
   border-bottom: 1px solid #d9d3c7;
 }
 .lne-guide-section--top {
   border-top: 1.5px solid #0f2537;
 }
 .lne-guide-prose {
-  font-size: 11.4px;
-  line-height: 1.58;
+  font-size: 11.7px;
+  line-height: 1.62;
   color: #1e293b;
   margin: 6px 0 0 0;
 }
 .lne-compare-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 9px;
-  font-size: 9.9px;
+  margin-top: 10px;
+  font-size: 10.1px;
   border-top: 1.5px solid #0f2537;
   border-bottom: 1.5px solid #0f2537;
 }
@@ -1571,14 +1701,14 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #0b3948;
-  padding: 7px 6px;
+  padding: 8px 6px;
   border-bottom: 1px solid #0f2537;
 }
 .lne-compare-table td {
-  padding: 8px 6px;
+  padding: 10px 6px;
   border-bottom: 1px solid #e4dfd4;
   color: #1e293b;
-  line-height: 1.40;
+  line-height: 1.44;
   vertical-align: top;
 }
 .lne-compare-table tr:last-child td { border-bottom: none; }
@@ -1589,12 +1719,12 @@
 }
 .lne-glossary {
   border-left: 2.5px solid #0b3948;
-  padding: 2px 0 2px 11px;
+  padding: 3px 0 3px 11px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 10px;
-  line-height: 1.46;
+  gap: 9px;
+  font-size: 10.3px;
+  line-height: 1.50;
   color: #334155;
 }
 .lne-glossary strong { color: #0f2537; }

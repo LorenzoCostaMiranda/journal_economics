@@ -1,0 +1,24 @@
+# Arquivos temporários do R / RStudio
+.RData
+.Rhistory
+.Rproj.user/
+
+# Saídas intermediárias de LaTeX
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.fls
+*.fdb_latexmk
+
+# Construções temporárias e pré-visualizações efêmeras
+boletins/build_design_tmp/
+informativo_diario.pdf
+dados/tmp_microdados/
+dados/ultimo_render.log
+
+# Sistema operacional e temporários
+*.tmp
+Thumbs.db
+.DS_Store

@@ -26,8 +26,8 @@ jobs:
 
       - name: 3. Coletar cotacoes ao vivo (Financas Nacionais + Agro ao Vivo)
         run: |
-          Rscript scripts/atualizar_mercados_json.R
-          Rscript scripts/extrair_painel_agro_dados.R --only-mercados
+          Rscript scripts/extracao/atualizar_mercados_json.R
+          Rscript scripts/extracao/extrair_painel_agro_dados.R --only-mercados
 
       - name: 4. Salvar JSONs atualizados no repositorio
         run: |

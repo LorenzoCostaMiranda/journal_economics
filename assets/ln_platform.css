@@ -12,16 +12,176 @@
   --ln-plat-muted: #64748b;
 }
 
-/* 1. Botão discreto no cabeçalho (Navbar superior ou menu lateral do Feed) */
-.ln-account-btn {
+/* Números tabulares para KPIs, cotações, datas e tabelas */
+.value-box-value,
+.tabela-mercados-aovivo,
+.ticker-valor,
+.ticker-var,
+.ln-db-period-tag,
+.ln-boletim-meta,
+.ln-boletim-size {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==============================================================================
+   NAVBAR GLOBAL UNIFICADA — LINHA ÚNICA HORIZONTAL (TODAS AS PÁGINAS)
+   Links de texto limpos com traço dourado ativo; botão apenas no CTA de e-mail.
+   ============================================================================== */
+#ln-ecosystem-bar,
+.ln-eco-topbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1200 !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1 !important;
+  box-shadow: 0 1px 4px rgba(15, 37, 55, 0.04) !important;
+  width: 100%;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+.ln-eco-topbar {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+}
+.ln-eco-inner,
+.ln-eco-topbar-inner {
+  max-width: 1360px !important;
+  width: 100% !important;
+  height: 62px !important;
+  min-height: 62px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+  flex-wrap: nowrap !important;
+  box-sizing: border-box !important;
+}
+.ln-eco-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  flex-shrink: 0 !important;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+.ln-eco-brand-txt strong {
+  display: block;
+  font-family: "Newsreader", Georgia, "Times New Roman", serif !important;
+  font-size: 1.04rem !important;
+  font-weight: 800 !important;
+  color: #0f2537 !important;
+  line-height: 1.1 !important;
+}
+.ln-eco-brand-txt span {
+  display: block;
+  font-size: 0.62rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #64748b !important;
+  white-space: nowrap;
+}
+.ln-eco-nav {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 18px !important;
+  flex-wrap: nowrap !important;
+  margin-left: auto !important;
+  min-width: 0;
+}
+#ln-ecosystem-bar .ln-eco-btn,
+.ln-eco-topbar .ln-eco-tab {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  background: transparent !important;
+  border: none !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 8px 2px !important;
+  margin: 0 !important;
+  width: auto !important;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  color: #475569 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  cursor: pointer;
+  transition: color 0.16s ease, border-bottom-color 0.16s ease;
+}
+#ln-ecosystem-bar .ln-eco-btn:hover,
+.ln-eco-topbar .ln-eco-tab:hover {
+  background: transparent !important;
+  color: #0f2537 !important;
+  border-bottom-color: rgba(200, 148, 43, 0.45) !important;
+}
+#ln-ecosystem-bar .ln-eco-btn.active,
+.ln-eco-topbar .ln-eco-tab.active {
+  background: transparent !important;
+  color: #0f2537 !important;
+  font-weight: 800 !important;
+  border-bottom: 2px solid #c8942b !important;
+  box-shadow: none !important;
+}
+.ln-eco-nav .ln-panel-svg {
+  width: 14px !important;
+  height: 14px !important;
+  opacity: 0.82;
+}
+.ln-eco-nav .ln-eco-btn.active .ln-panel-svg,
+.ln-eco-nav .ln-eco-tab.active .ln-panel-svg {
+  color: #9a6c11;
+  opacity: 1;
+}
+
+@media (max-width: 1200px) and (min-width: 992px) {
+  .ln-eco-inner,
+  .ln-eco-topbar-inner {
+    padding: 0 16px !important;
+    gap: 12px !important;
+  }
+  .ln-eco-nav {
+    gap: 12px !important;
+  }
+  #ln-ecosystem-bar .ln-eco-btn,
+  .ln-eco-topbar .ln-eco-tab {
+    font-size: 0.79rem !important;
+  }
+  .ln-eco-brand-txt span {
+    font-size: 0.57rem !important;
+  }
+}
+
+/* Botão CTA único no cabeçalho: "Receber por e-mail" */
+.ln-account-btn,
+.ln-eco-nav .ln-account-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 7px 12px;
-  border-radius: 7px;
-  border: 1px solid #d4b26a;
-  background: #fffdf7;
-  color: var(--ln-plat-navy);
+  margin-left: 6px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--ln-plat-navy);
+  border-bottom: 2px solid #c8942b;
+  background: var(--ln-plat-navy);
+  color: #ffffff;
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   font-size: 0.77rem;
   font-weight: 700;
@@ -29,27 +189,33 @@
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: all 0.16s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
-.ln-account-btn:hover {
-  background: #fef8e7;
-  border-color: var(--ln-plat-gold);
-  color: var(--ln-plat-navy);
+.ln-account-btn:hover,
+.ln-eco-nav .ln-account-btn:hover {
+  background: var(--ln-plat-navy-2);
+  border-color: var(--ln-plat-navy-2);
+  border-bottom-color: #e5b34c;
+  color: #ffffff;
 }
 .ln-account-btn svg {
   width: 14px;
   height: 14px;
-  color: var(--ln-plat-gold-deep);
+  color: #e5b34c;
   flex-shrink: 0;
 }
-.ln-account-btn.is-subscribed {
-  border-color: #bbf7d0;
+.ln-account-btn.is-subscribed,
+.ln-eco-nav .ln-account-btn.is-subscribed {
+  border-color: #86efac;
+  border-bottom: 1px solid #86efac;
   background: #f0fdf4;
   color: #166534;
 }
-.ln-account-btn.is-subscribed:hover {
+.ln-account-btn.is-subscribed:hover,
+.ln-eco-nav .ln-account-btn.is-subscribed:hover {
   background: #dcfce7;
-  border-color: #86efac;
+  border-color: #4ade80;
+  color: #14532d;
 }
 .ln-account-dot {
   width: 7px;
@@ -59,13 +225,93 @@
   flex-shrink: 0;
 }
 
-/* Botão adaptado dentro da coluna direita do Feed desktop */
-.ln-right-portal-nav .ln-account-btn {
+/* ==============================================================================
+   PAINÉIS: ÍCONE NEUTRO "i" (7 DIAS) & CORREÇÃO DO TICKER AO VIVO
+   ============================================================================== */
+.card.atualizado::before,
+.card:has(.atualizado)::before {
+  content: "i" !important;
+  font-family: "Newsreader", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  background-color: #f1f5f9 !important;
+  color: #64748b !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: auto !important;
+  cursor: help !important;
+}
+.bslib-value-box.atualizado::before {
+  content: "i" !important;
+  font-family: "Newsreader", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  color: rgba(248, 250, 252, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: auto !important;
+  cursor: help !important;
+}
+.vb-data-atualizado .ponto-data,
+.card-footer-atualizado .ponto-data {
+  color: #94a3b8 !important;
+}
+
+/* Correção estrutural do Ticker ao Vivo (evita corte atrás do selo e botão) */
+#barra-cotacoes-aovivo {
   width: 100%;
-  justify-content: flex-start;
-  margin-top: 4px;
-  padding: 8px 11px;
-  font-size: 0.78rem;
+  align-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+#barra-cotacoes-aovivo .ticker-fixo-esquerda,
+#barra-cotacoes-aovivo .ticker-fixo-direita {
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  position: relative;
+  z-index: 6;
+}
+#barra-cotacoes-aovivo .ticker-trilha-container {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  margin: 0 4px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+}
+#barra-cotacoes-aovivo .ticker-trilha {
+  display: inline-flex !important;
+  align-items: center;
+  width: max-content !important;
+  flex-shrink: 0 !important;
+  padding-left: 16px;
+  will-change: transform;
 }
 
 /* Oculta automaticamente todos os convites inline após o leitor informar o e-mail */
@@ -390,10 +636,36 @@ body.ln-sub-dismissed .ln-inline-sub-card {
 }
 
 @media (max-width: 991.98px) {
+  .ln-eco-inner,
+  .ln-eco-topbar-inner {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 8px 12px 6px 12px !important;
+    gap: 6px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .ln-eco-nav {
+    display: flex !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    margin-left: 0 !important;
+    padding: 2px 2px 4px 2px !important;
+  }
+  #ln-ecosystem-bar .ln-eco-btn,
+  .ln-eco-topbar .ln-eco-tab {
+    padding: 6px 2px !important;
+    font-size: 0.78rem !important;
+    min-height: 34px !important;
+  }
   .ln-eco-nav .ln-account-btn {
-    border-radius: 999px;
-    padding: 7px 12px;
-    font-size: 0.78rem;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    margin-left: 4px;
   }
 }
 

@@ -407,7 +407,7 @@
   function injectHeaderAccountButtons() {
     const reader = loadReader();
 
-    // Barra principal de navegação (index, agro, boletins e barra mobile do Feed)
+    // Barra principal unificada de navegação (index, agro, boletins e Feed)
     document.querySelectorAll(".ln-eco-nav").forEach(function (nav) {
       if (nav.querySelector(".ln-account-btn")) return;
       const btn = document.createElement("button");
@@ -417,17 +417,6 @@
       btn.addEventListener("click", function () { openAuthModal(); });
       nav.appendChild(btn);
     });
-
-    // Menu lateral direito do Feed desktop
-    const rightNav = document.querySelector(".ln-right-portal-nav");
-    if (rightNav && !rightNav.querySelector(".ln-account-btn")) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "ln-account-btn" + (reader && reader.email ? " is-subscribed" : "");
-      btn.innerHTML = createAccountButtonHtml(reader);
-      btn.addEventListener("click", function () { openAuthModal(); });
-      rightNav.appendChild(btn);
-    }
   }
 
   async function submitSubscription(payload) {

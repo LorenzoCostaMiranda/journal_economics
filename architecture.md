@@ -19,11 +19,11 @@ flowchart TB
     end
 
     subgraph PIPELINE["Pipeline R + Quarto + GitHub Actions"]
-        R_ETL["scripts/atualizar_sistema_completo.R<br/>extrair_*.R · atualizar_ipar_to.R"]
+        R_ETL["scripts/portal/atualizar_sistema_completo.R<br/>scripts/extracao/*.R"]
         R_BOT["scripts/informativo_diario/<br/>gerar_informativo.R · enviar_canais.R"]
-        R_BOL_OLD["scripts/compilar_boletins_ln.R<br/>(Produção 16:9 LaTeX atual)"]
-        R_BOL_NEW["scripts/compilar_boletim_design.R<br/>(Novo 9:16 Edge Headless + magick)"]
-        QUARTO["Quarto Build + otimizar_build_portal.R<br/>shared_libs/ · HTML estático"]
+        R_BOL_OLD["scripts/boletins/compilar_boletins_ln.R<br/>(Produção 16:9 LaTeX atual)"]
+        R_BOL_NEW["scripts/boletins/compilar_boletim_design.R<br/>(Novo 9:16 Edge Headless + magick)"]
+        QUARTO["Quarto Build + scripts/portal/otimizar_build_portal.R<br/>assets/shared_libs/ · HTML estático"]
     end
 
     subgraph PORTAL["GitHub Pages (Público)"]
@@ -54,23 +54,23 @@ flowchart TB
 
 ---
 
-## 2. Inventário Completo de Diretórios e Arquivos (`D:\Journal`)
+## 2. Inventário Completo de Diretórios e Arquivos (`F:\Program Files\journal_economics`)
 
 ### Raiz do Repositório
+- **`.gitignore`** — Ignora temporários do R/LaTeX, `boletins/build_design_tmp/`, `informativo_diario.pdf`, `dados/tmp_microdados/` e `dados/ultimo_render.log`.
 - **`GEMINI.md`** — Memória persistente e regras do projeto carregadas automaticamente pelo Antigravity.
 - **`architecture.md`** — Este mapa técnico completo.
-- **`transcript.jsonl`** — Registro sanitizado (sem tokens/segredos) das 211 solicitações do usuário, 34 checkpoints técnicos e respostas finais desde 24/10/2026.
-- **`RESTAURACAO_POS_FORMATACAO.md`** — Guia passo a passo para reconstruir o ambiente Windows + R + Quarto + Antigravity após formatação.
-- **`README.md` / `MANUAL_ATUALIZACAO.md` / `MANUAL_ATUALIZACAO.html`** — Manuais operacionais da redação e pipeline de dados.
+- **`transcript.jsonl`** — Registro sanitizado (sem tokens/segredos) das solicitações do usuário, checkpoints técnicos e respostas finais.
+- **`README.md`** — Visão geral rápida do repositório.
+- **`docs/`** — Manuais operacionais e documentação auxiliar (`MANUAL_ATUALIZACAO.md`, `RESTAURACAO_POS_FORMATACAO.md`, `Cronograma_Atualizacao_Lastro_Norte.pdf`).
 - **`index.qmd` / `index.html`** — Capa do portal, **Painel Tocantins** (8 abas macroeconômicas estaduais + IPER-TO), resumo executivo e **Banco de Dados Agropecuários** (`#banco-de-dados`).
 - **`agro.qmd` / `agro.html`** — **Painel Agropecuário** (9 abas temáticas: Lavouras, Pecuária, Silvicultura/Extração, Comex, Trabalho, Dinâmica Empresarial, Queimadas/Clima, Mercados ao Vivo, **Indicadores Próprios `IPAR-TO`**).
-- **`news.qmd` / `news.html`** — **Feed Analítico** público (consome `feed/publicacoes.json` dinamicamente, menu integrado lateral conforme ajuste UX aprovado, paginação anterior/próxima e coluna "Mais Lidas").
+- **`news.qmd` / `news.html`** — **Feed Analítico** público (consome `feed/publicacoes.json` dinamicamente em 2 colunas, com paginação e leitura limpa).
 - **`boletins.qmd` / `boletins.html`** — Estante pública atual dos boletins **FLASH**, **ZOOM** e **FORECAST** em `boletins/publicados/`.
 - **`preferencias.html`** — Tela pública de gestão/descadastro de e-mail via `manage_token` UUID da Supabase (`?token=...`).
 - **`assinantes.html`** — Tela visual demonstrativa (placeholder da fase criativa de design) vinculada aos cliques nas caixas borradas (`Comentário do Analista` e `ForecasTO`) nos novos boletins protótipo.
-- **`Abrir_Lastro_Norte_Studio.bat`** — Inicializa o servidor local unificado `scripts/iniciar_studio_local.R` na porta `4321` (`http://127.0.0.1:4321/studio/`, sem necessidade de token).
-- **`Gerar_Informativo_Local.bat`** — Roda teste local (`--dry-run --forcar`) do informativo diário do Telegram gerando `informativo_diario.pdf` para conferência.
-- **`Cronograma_Atualizacao_Lastro_Norte.pdf`** / **`informativo_diario.pdf`** — Documentos gerados na raiz (fluxograma do processo do bot sem identidade visual provisória e prévia local do informativo).
+- **`Abrir_Lastro_Norte_Studio.bat`** — Inicializa o servidor local unificado `scripts/portal/iniciar_studio_local.R` na porta `4321` (`http://127.0.0.1:4321/studio/`, sem necessidade de token).
+- **`Gerar_Informativo_Local.bat`** — Roda teste local (`--dry-run --forcar`) do informativo diário do Telegram para conferência.
 
 ### Subpastas Principais
 1. **`.github/workflows/`** — Automação CI/CD (detalhada na Seção 6).
@@ -80,7 +80,7 @@ flowchart TB
    - `ln_perf.js` — Otimizador de navegação fluida, prefetch/transição entre páginas e lazy-init de painéis.
    - `ln_mobile.css` / `ln_mobile.js` — Responsividade mobile dos painéis, tabelas e navegação.
    - `autores/` — Retratos oficiais (`lorenzo_costa.jpg`, `tarcisio_iago.jpg`, `gustavo_guimaraes.jpeg`).
-   - `shared_libs/` — Bibliotecas Quarto/HTML deduplicadas por `scripts/otimizar_build_portal.R` para reduzir tamanho do repo e acelerar carregamento.
+   - `shared_libs/` — Bibliotecas Quarto/HTML deduplicadas por `scripts/portal/otimizar_build_portal.R` para reduzir tamanho do repo e acelerar carregamento.
 3. **`feed/`** — Motor editorial dinâmico do Feed:
    - `publicacoes.json` e `rascunhos.json` — Fonte única da verdade para matérias.
    - `ln_feed_renderer.js` & `ln_feed_styles.css` — Grid de 12 colunas (`.ln-col-3`..`.ln-col-12`), **11 layouts (`01–10` revista + `11 Padrão Jornal`)**, 9 temas oficiais e 7 presets de autoria.
@@ -108,12 +108,13 @@ flowchart TB
      - `ZOOM_Prototipo_01_GRATUITO.pdf` (18 págs, 3 momentos borrados inline [início/meio/fim] + ranking parcial, 6 links `/URI` ativos)
      - `ZOOM_Prototipo_01_ASSINANTE.pdf` (18 págs, 100% aberta)
      - `FORECAST_ForecasTO_Prototipo_01_ASSINANTE.pdf` (14 págs, zero borrões, todas as projeções `ForecasTO`)
-7. **`scripts/`** — Automação R & Python:
-   - ETL e Indicadores: `atualizar_sistema_completo.R`, `atualizar_dados.R`, `atualizar_ipar_to.R`, `atualizar_mercados_json.R`, `dessazonalizacao_pib.R`, `extrair_*.R`, `gerar_painel_agro_qmd.R`, `gerar_publicacoes_banco_agro.R`, `otimizar_build_portal.R`, `render_site.ps1`.
-   - Studio & Migração: `iniciar_studio_local.R`, `migrar_feed_para_json.R`, `compilar_feed_ln.R`.
-   - Boletins: `compilar_boletins_ln.R` (atual LaTeX `16:9`), `gerar_blur_assets_seguros.R`, `compilar_boletim_design.R` (novo motor `chromote` + Edge Headless `9:16` com auditoria anti-vazamento via `pdftotext`).
-   - `scripts/informativo_diario/` — Pipeline do bot Telegram (`coleta_mercados.R`, `config_ativos.R`, `gerar_informativo.R`, `enviar_canais.R`, guias e testes).
-   - `scripts/newsletter/` — `disparar_newsletter.py` (Python stdlib, consulta Supabase REST + envia HTML editorial via Brevo API + `email_dispatches`), além de utilitários `.R` e `GUIA_CONFIGURACAO_SUPABASE_BREVO.md`.
+7. **`scripts/`** — Automação R & Python organizada por função:
+   - **`scripts/extracao/`** — ETL e indicadores: `atualizar_dados.R`, `atualizar_ipar_to.R`, `atualizar_mercados_json.R`, `dessazonalizacao_pib.R`, `extrair_agro_to.R`, `extrair_arrecadacao_to.R`, `extrair_banco_pesquisas_agro.R`, `extrair_cnpj_to.R`, `extrair_novo_caged.R`, `extrair_painel_agro_dados.R`, `extrair_rais.R`, `utils_debug_log.R`.
+   - **`scripts/portal/`** — Build e serviços do portal: `atualizar_sistema_completo.R`, `gerar_painel_agro_qmd.R`, `gerar_publicacoes_banco_agro.R`, `otimizar_build_portal.R`, `iniciar_studio_local.R`, `render_site.ps1`.
+   - **`scripts/boletins/`** — Motor e compilação de boletins: `compilar_boletins_ln.R` (produção LaTeX `16:9`), `compilar_boletim_design.R` (protótipo `9:16` Edge Headless), `gerar_blur_assets_seguros.R`, `gerar_payload_flash.R`, `motor_analises_flash.R`, `motor_x13_boletins.R`.
+   - **`scripts/informativo_diario/`** — Pipeline do bot Telegram (`coleta_mercados.R`, `config_ativos.R`, `gerar_informativo.R`, `enviar_canais.R`, guias e testes).
+   - **`scripts/newsletter/`** — `disparar_newsletter.py`, `test_newsletter.py` (Python stdlib, consulta Supabase REST + envia HTML editorial via Brevo API + `email_dispatches`) e `GUIA_CONFIGURACAO_SUPABASE_BREVO.md`.
+   - **`scripts/_legado/`** — Arquivos e scripts legados preservados para referência (`compilar_feed_ln.R`, `migrar_feed_para_json.R`, `disparar_newsletter.R`, `test_newsletter.R` e `feed_postagens_txt/`).
 8. **`dados/` & `banco_dados/` & `templates_dados/`** — Caches `.rds`, `.json`, `.geojson`, planilhas `.xlsx`, relatórios `.pdf` do Banco de Dados Agropecuários e controle `registro_atualizacoes.{rds,json}` (sinalizador `"!"` de 7 dias).
 
 ---

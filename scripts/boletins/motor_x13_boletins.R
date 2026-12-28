@@ -118,7 +118,7 @@ calcular_variacoes_x13 <- function(df, col_ano, col_sub, col_val, freq = 4L, min
 
   if (!x13_ok) {
     nota_x13 <- sprintf(
-      "Em séries com menos de %d períodos contínuos recentes, exibimos apenas a variação sem ajuste sazonal.",
+      "Nos indicadores exibidos apenas em variação sem ajuste sazonal, a série histórica contínua disponível ainda é menor que %d períodos consecutivos — não havendo extensão suficiente para a modelagem estatística.",
       3L * freq
     )
   }

@@ -29,7 +29,7 @@ Todo o código do portal já está pronto. Para ativar o banco privado de assina
 
 ## Etapa 2 — Conectar o Portal Público (`assets/ln_platform_config.js`)
 
-Abra o arquivo `D:\Journal\assets\ln_platform_config.js` e preencha apenas os campos públicos:
+Abra o arquivo `assets\ln_platform_config.js` na raiz do repositório e preencha apenas os campos públicos:
 
 ```js
 window.LN_PLATFORM_CONFIG = {
@@ -43,7 +43,7 @@ window.LN_PLATFORM_CONFIG = {
 
 > **Segurança:** Mesmo que `supabaseAnonKey` fique visível no navegador dos leitores, todas as tabelas estão bloqueadas com `ROW LEVEL SECURITY` (`SELECT` negado ao público). Sem o Token Privado da Equipe (Etapa 1.3), ninguém consegue ler assinantes nem métricas.
 
-Depois faça commit e push (ou rode `.\scripts\render_site.ps1`).
+Depois faça commit e push (ou rode `.\scripts\portal\render_site.ps1`).
 
 ---
 

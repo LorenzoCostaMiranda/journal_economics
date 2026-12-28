@@ -51,12 +51,12 @@ jobs:
 
       - name: 5. Atualizar séries, cotações, agropecuária e compilar relatórios PDF/Excel (R)
         run: |
-          Rscript scripts/atualizar_dados.R
-          Rscript scripts/atualizar_mercados_json.R
-          Rscript scripts/extrair_banco_pesquisas_agro.R
-          Rscript scripts/extrair_painel_agro_dados.R
-          Rscript scripts/gerar_painel_agro_qmd.R
-          Rscript scripts/gerar_publicacoes_banco_agro.R
+          Rscript scripts/extracao/atualizar_dados.R
+          Rscript scripts/extracao/atualizar_mercados_json.R
+          Rscript scripts/extracao/extrair_banco_pesquisas_agro.R
+          Rscript scripts/extracao/extrair_painel_agro_dados.R
+          Rscript scripts/portal/gerar_painel_agro_qmd.R
+          Rscript scripts/portal/gerar_publicacoes_banco_agro.R
 
       - name: 6. Configurar Quarto CLI
         uses: quarto-dev/quarto-actions/setup@v2
@@ -67,7 +67,7 @@ jobs:
           quarto render agro.qmd
           quarto render news.qmd --to html
           quarto render boletins.qmd --to html
-          Rscript scripts/otimizar_build_portal.R
+          Rscript scripts/portal/otimizar_build_portal.R
 
       - name: 8. Salvar bancos de dados, relatórios, dados e HTMLs atualizados no repositório
         run: |

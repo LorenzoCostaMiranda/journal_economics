@@ -1,6 +1,6 @@
 # GEMINI.md — Memória Persistente e Diretrizes do Projeto **Lastro Norte**
 
-> **Leia-me primeiro (Agente Antigravity):** Este arquivo define o contexto completo, as decisões acumuladas, as preferências do proprietário (**Lorenzo Costa**) e o estágio exato do ecossistema **Lastro Norte** até **14/12/2026**. Para arquitetura técnica completa consulte [`architecture.md`](architecture.md); para histórico turn-a-turn sanitizado consulte [`transcript.jsonl`](transcript.jsonl); para ambiente recém-formatado consulte [`RESTAURACAO_POS_FORMATACAO.md`](RESTAURACAO_POS_FORMATACAO.md).
+> **Leia-me primeiro (Agente Antigravity):** Este arquivo define o contexto completo, as decisões acumuladas, as preferências do proprietário (**Lorenzo Costa**) e o estágio exato do ecossistema **Lastro Norte** até **14/12/2026**. Para arquitetura técnica completa consulte [`architecture.md`](architecture.md); para histórico turn-a-turn sanitizado consulte [`transcript.jsonl`](transcript.jsonl); para ambiente recém-formatado consulte [`docs/RESTAURACAO_POS_FORMATACAO.md`](docs/RESTAURACAO_POS_FORMATACAO.md).
 
 ---
 
@@ -11,7 +11,7 @@
 - **Produto preditivo exclusivo:** **`ForecasTO`** (projeções estatísticas com bandas de incerteza para analistas de financiamento, projetistas, cooperativas e investidores).
 - **Regra absoluta de rebrand:** O nome provisório antigo **`JET` (`Jornal Econômico do Tocantins`) foi 100% aposentado em 13/12/2026**. **NUNCA** reintroduza `JET`, `jet_*`, logo do JET ou referências antigas em arquivos, textos, PDFs, e-mails ou código.
 - **Repositório & Site Público:**
-  - GitHub: `https://github.com/LorenzoCostaMiranda/journal_economics` (branch `main`, raiz local recomendada: `D:\Journal`).
+  - GitHub: `https://github.com/LorenzoCostaMiranda/journal_economics` (branch `main`, raiz local atual: `F:\Program Files\journal_economics`).
   - Portal publicado (GitHub Pages): `https://lorenzocostamiranda.github.io/journal_economics/`.
 - **Idioma & Tom:** Sempre responder em **português brasileiro claro, direto e didático**. Lorenzo lidera a visão econômica, editorial e de produto — ao orientar passos manuais (GitHub, Brevo, Supabase, Windows), forneça caminhos exatos de menus/botões sem presumir familiaridade com infra.
 
@@ -65,14 +65,14 @@ Fotos da equipe em `assets/autores/`.
 
 | Módulo | Caminhos-Chave | Observações Operacionais |
 | :--- | :--- | :--- |
-| **Portal Público (Quarto)** | `index.qmd`, `agro.qmd`, `news.qmd`, `boletins.qmd`, `preferencias.html`, `assinantes.html` | Render via Quarto + `scripts/otimizar_build_portal.R` (`shared_libs/`). |
+| **Portal Público (Quarto)** | `index.qmd`, `agro.qmd`, `news.qmd`, `boletins.qmd`, `preferencias.html`, `assinantes.html` | Render via Quarto + `scripts/portal/otimizar_build_portal.R` (`shared_libs/`). |
 | **Plataforma & Mobile JS/CSS** | `assets/ln_platform_config.js`, `assets/ln_platform.js`, `assets/ln_platform.css`, `assets/ln_mobile.*`, `assets/ln_perf.js` | Telemetria real (visitas, tempo ativo, device mobile/desktop, downloads) + opt-in e-mail na Supabase. |
 | **Feed + 11 Layouts** | `feed/publicacoes.json`, `feed/rascunhos.json`, `feed/ln_feed_renderer.js`, `feed/ln_feed_styles.css`, `feed/imagens/` | Motor WYSIWYG compartilhado entre `news.html` e `/studio/`. |
 | **Studio & Analytics Unificados** | `studio/index.html`, `studio/studio_app.js`, `studio/studio_storage.js`, `analytics/analytics_app.js`, `Abrir_Lastro_Norte_Studio.bat` | Local (`127.0.0.1:4321`, sem token) ou Online (`/studio/`, usa PAT + hash SHA-256 em `admin_settings`). |
 | **Newsletter Brevo + Supabase** | `supabase/schema_ln_platform.sql`, `scripts/newsletter/disparar_newsletter.py`, `.github/workflows/newsletter_dispatch.yml` | Dispara ao publicar feed ou boletins gratuitos FLASH/ZOOM (ignora FORECAST pago). Fila sequencial (`concurrency`) evita perda em envios simultâneos. |
 | **Bot Telegram Diário** | `scripts/informativo_diario/` (`coleta_mercados.R`, `config_ativos.R`, `gerar_informativo.R`, `enviar_canais.R`), `.github/workflows/informativo_diario.yml` | Roda 1×/dia às `06h40` BRT (seg–sex). Possui `Gerar_Informativo_Local.bat` para teste dry-run local. |
-| **Boletins Atuais (Prod `16:9`)** | `scripts/compilar_boletins_ln.R`, `boletins/publicados/`, `boletins/textos_equipe/` | Pipeline R + LaTeX atual em produção na aba `Boletins`. |
-| **Novo Design Boletins (30 Layouts + ForecasTO)** | `boletins/design_system/`, `boletins/catalogo_30_layouts.html`, `boletins/prototipos/`, `scripts/compilar_boletim_design.R`, `scripts/gerar_blur_assets_seguros.R` | **Fase criativa recém-concluída:** HTML/CSS 9:16 + SVG + Edge Headless + PNGs borrados `magick` + 5 PDFs protótipo. |
+| **Boletins Atuais (Prod `16:9`)** | `scripts/boletins/compilar_boletins_ln.R`, `boletins/publicados/`, `boletins/textos_equipe/` | Pipeline R + LaTeX atual em produção na aba `Boletins`. |
+| **Novo Design Boletins (30 Layouts + ForecasTO)** | `boletins/design_system/`, `boletins/catalogo_30_layouts.html`, `boletins/prototipos/`, `scripts/boletins/compilar_boletim_design.R`, `scripts/boletins/gerar_blur_assets_seguros.R` | **Fase criativa recém-concluída:** HTML/CSS 9:16 + SVG + Edge Headless + PNGs borrados `magick` + 5 PDFs protótipo. |
 
 ---
 
@@ -99,3 +99,16 @@ Ao iniciar qualquer conversa após a formatação do PC:
 2. Leia `architecture.md` sob demanda quando for alterar scripts R, workflows, Supabase, Studio ou o compilador de boletins.
 3. Consulte `transcript.jsonl` se precisar verificar decisões ou pedidos históricos exatos do Lorenzo (há 211 entradas reais do usuário preservadas sem segredos).
 4. Nunca altere `boletins/publicados/` nem `supabase/schema_ln_platform.sql` sem validar impacto em produção.
+
+---
+
+## 7. Checkpoint Concluído em 28/12/2026 (Pré-ZOOM & Studio Boletins)
+
+1. **Concluído e sincronizado no GitHub:**
+   - **7 Boletins FLASH permanentes finalizados (`14/14` Edge DOM QA + `0` vazamentos `pdftotext`):** `LSPA`, `ABATE`, `PTL`, `POG`, `CONAB`, `COMEX` (5 págs.) e `CNPJs / Novo CAGED` (`Mercado de Trabalho`, 7 págs.), todos com páginas alternadas a partir da capa branca (`P1 branca / P2 creme...`), títulos com temporalidade padronizada e `(ajuste sazonal)` unificado.
+   - **Capas atualizadas:** imagem realística de confinamento da PPM (`boletins/prototipos/capa_ppm_confinamento_to.jpg` e `feed/imagens/ppm_confinamento_to.jpg`) com poeira à frente do trator e gado atrás da cerca, mais tomada aérea para `Mercado de Trabalho` (`feed/imagens/mercado_trabalho_agro_to.jpg`).
+   - **Refatoração do Portal & Repositório:** UI unificada (navbar, Feed em 2 colunas, Boletins limpo, Banco de Dados 3 colunas, ícones discretos e ticker ajustado no Painel Agro) e reorganização dos scripts em `scripts/boletins/`, `scripts/extracao/`, `scripts/portal/` e `scripts/_legado/`.
+2. **Próximas Frentes Planejadas:**
+   - Iniciar os **Boletins ZOOM** (incluindo `PPM` com `capa_ppm_confinamento_to.jpg`).
+   - Detalhar e construir a aba de **Boletins no Studio** + fechar metodologia definitiva de dessazonalização/modelos do **`ForecasTO`**.
+   - Decidir futuramente se mantém `feed/imagens/pecuaria_bovinos_to.jpg` ou gera nova capa para o `FLASH ABATE`.
