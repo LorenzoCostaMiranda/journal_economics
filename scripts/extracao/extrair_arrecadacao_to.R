@@ -136,11 +136,13 @@ mapear_grande_setor_icms <- function(rubrica) {
 # ------------------------------------------------------------------------------
 # 2. RASPAGEM E PARSER AUTOMÁTICO DOS BOLETINS MENSAIS/ANUAIS DA SEFAZ-TO
 # ------------------------------------------------------------------------------
-descobrir_links_sefaz_to <- function(anos_alvo = 2024:as.integer(format(Sys.Date(), "%Y"))) {
+descobrir_links_sefaz_to <- function(anos_alvo = 2022:as.integer(format(Sys.Date(), "%Y"))) {
   url_indice <- "https://www.to.gov.br/sefaz/arrecadacao-de-icms-do-estado-por-tributo-e-por-atividade-economica/40uwqy972dvx"
   
   # Links conhecidos de fallback caso o portal SEFAZ-TO passe por instabilidade momentânea
   links_fallback <- list(
+    "2022" = "https://central.to.gov.br/download/327044",
+    "2023" = "https://central.to.gov.br/download/364129",
     "2024" = "https://central.to.gov.br/download/410665",
     "2025" = "https://central.to.gov.br/download/460981",
     "2026" = "https://central.to.gov.br/download/491527"
@@ -535,7 +537,7 @@ extrair_fpe_to_stn <- function(dir_tmp = "dados/tmp_microdados") {
 # 5. PIPELINE PRINCIPAL DE EXTRAÇÃO, CONSOLIDAÇÃO E LIMPEZA TEMPORÁRIA
 # ------------------------------------------------------------------------------
 executar_extracao_arrecadacao_to <- function(
-  anos_alvo              = 2024:as.integer(format(Sys.Date(), "%Y")),
+  anos_alvo              = 2022:as.integer(format(Sys.Date(), "%Y")),
   caminho_base_rds       = "dados/arrecadacao_to_base.rds",
   caminho_resumo_rds     = "dados/arrecadacao_to_resumo.rds",
   dir_tmp                = "dados/tmp_microdados",
@@ -1084,8 +1086,9 @@ executar_extracao_arrecadacao_to <- function(
               fmt_dec_arr(ult_linha_mes$IRRF_Total_Mi[1], 2),
               fmt_dec_arr(ult_linha_mes$ITCD_Mi[1], 2),
               fmt_dec_arr(ult_linha_mes$Taxas_Mi[1], 2)))
-  cat(sprintf("  - Base historica salva:                 %d meses (2024-%d) e %d anos (2023-%d) em '%s'\n",
-              nrow(df_mensal_tributos), ult_ano, nrow(df_anual_tributos), ult_ano, caminho_resumo_rds))
+  cat(sprintf("  - Base historica salva:                 %d meses (%d-%d) e %d anos (%d-%d) em '%s'\n",
+              nrow(df_mensal_tributos), min(df_mensal_tributos$Ano, na.rm = TRUE), ult_ano,
+              nrow(df_anual_tributos), min(df_anual_tributos$Ano, na.rm = TRUE), ult_ano, caminho_resumo_rds))
   cat("========================================================\n")
   
   invisible(resumo_arrecadacao)

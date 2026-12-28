@@ -159,8 +159,10 @@ flash_specs <- list(
   list(id = "PTL",   layout = "PTL",   file_tag = "PTL"),
   list(id = "POG",   layout = "POG",   file_tag = "POG"),
   list(id = "CONAB", layout = "CONAB", file_tag = "CONAB"),
-  list(id = "COMEX", layout = "COMEX", file_tag = "COMEX"),
-  list(id = "CNPJ",  layout = "CNPJ",  file_tag = "CNPJS_CAGED")
+  list(id = "COMEX",       layout = "COMEX",       file_tag = "COMEX"),
+  list(id = "CNPJ",        layout = "CNPJ",        file_tag = "CNPJS_CAGED"),
+  list(id = "ARRECADACAO", layout = "ARRECADACAO", file_tag = "ARRECADACAO"),
+  list(id = "IPAR_TO",     layout = "IPAR_TO",     file_tag = "IPAR_TO")
 )
 
 jobs <- list()
@@ -181,7 +183,7 @@ jobs[[length(jobs) + 1L]] <- list(serie = "ZOOM",     rid = "", layout = "Z02", 
 jobs[[length(jobs) + 1L]] <- list(serie = "ZOOM",     rid = "", layout = "Z02",  mode = "full", payload = NULL, fn = "buildZoomPrototypeHtml",     out = "ZOOM_Prototipo_01_ASSINANTE.pdf")
 jobs[[length(jobs) + 1L]] <- list(serie = "FORECAST", rid = "", layout = "FC01", mode = "full", payload = NULL, fn = "buildForecastPrototypeHtml", out = "FORECAST_ForecasTO_Prototipo_01_ASSINANTE.pdf")
 
-cat("Iniciando Edge Headless para compilar 14 PDFs FLASH + ZOOM/FORECAST...\n")
+cat(sprintf("Iniciando Edge Headless para compilar %d PDFs FLASH + ZOOM/FORECAST...\n", length(flash_specs) * 2L))
 session <- ChromoteSession$new()
 overflow_alerts <- 0L
 tryCatch({
@@ -200,8 +202,10 @@ tryCatch({
     cat(sprintf("  [OK] %-44s | %2d pags | %6.1f KB%s%s\n", jb$out, info$pages, sz, ov_txt, lk_txt))
   }
 
-  # QA das 14 compilações permanentes FLASH (7 pesquisas x modo free e full)
-  cat("\nExecutando QA de layout nos 7 boletins FLASH permanentes (free + full = 14 checagens)...\n")
+  # QA das combinações permanentes FLASH (pesquisas x modo free e full)
+  n_qa_total <- length(flash_specs) * 2L
+  cat(sprintf("\nExecutando QA de layout nos %d boletins FLASH permanentes (free + full = %d checagens)...\n",
+              length(flash_specs), n_qa_total))
   qa14_errs <- 0L
   for (sp in flash_specs) {
     for (md in c("free", "full")) {
@@ -216,7 +220,8 @@ tryCatch({
       }
     }
   }
-  cat(sprintf("[QA 14 COMBINACOES] %d/14 aprovadas sem overflow nem strings invalidas.\n", 14L - qa14_errs))
+  cat(sprintf("[QA %d COMBINACOES] %d/%d aprovadas sem overflow nem strings invalidas.\n",
+              n_qa_total, n_qa_total - qa14_errs, n_qa_total))
 }, finally = {
   session$close()
 })
@@ -224,7 +229,7 @@ tryCatch({
 # ==============================================================================
 # AUDITORIA ANTI-VAZAMENTO AUTOMÁTICA NOS PDFs GRATUITOS
 # ==============================================================================
-cat("\nExecutando auditoria de seguranca anti-extracao nos 7 PDFs FLASH GRATUITOS...\n")
+cat(sprintf("\nExecutando auditoria de seguranca anti-extracao nos %d PDFs FLASH GRATUITOS...\n", length(flash_specs)))
 leaks <- 0L
 for (sp in flash_specs) {
   fname <- sprintf("FLASH_%s_GRATUITO.pdf", sp$file_tag)
@@ -272,7 +277,7 @@ for (sp in flash_specs) {
 }
 
 if (leaks == 0L) {
-  cat("AUDITORIA PASSOU: 0 vazamentos detectados nos 7 arquivos FLASH gratuitos.\n")
+  cat(sprintf("AUDITORIA PASSOU: 0 vazamentos detectados nos %d arquivos FLASH gratuitos.\n", length(flash_specs)))
 } else {
   stop("Falha na auditoria de seguranca!")
 }

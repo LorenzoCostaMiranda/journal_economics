@@ -1226,6 +1226,11 @@
 .lne-kpi-col + .lne-kpi-col {
   border-left: 1px solid #d9d3c7;
 }
+.lne-kpi-strip-3 .lne-kpi-lbl {
+  font-size: 7.5px;
+  letter-spacing: 0.055em;
+  white-space: nowrap;
+}
 .lne-col-qoq {
   margin-top: auto;
   padding-top: 3px;
@@ -1585,6 +1590,9 @@
   border-left: 3px solid #0b3948;
   padding: 13px 15px;
 }
+.lne-page--white .lne-forecast-analysis-block {
+  background: #faf8f4;
+}
 .lne-forecast-analysis-block .lne-bullets {
   gap: 5.5px;
   margin-top: 5px;
@@ -1597,6 +1605,40 @@
   font-size: 11.4px;
   line-height: 1.44;
   margin-bottom: 4px;
+}
+/* Mapa Regional IPAR-TO (Página 4 — Padrão Editorial Tela Cheia) */
+.lne-map-legend-wrap {
+  padding-bottom: 7px;
+  border-bottom: 1px solid #e6e0d4;
+}
+.lne-map-legend-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 7.7px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 3px;
+}
+.lne-map-stage {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 2px 0;
+}
+.lne-map-stage svg {
+  width: 100%;
+  height: 660px;
+  display: block;
+}
+.lne-map-note {
+  font-size: 7.7px;
+  line-height: 1.38;
+  color: #475569;
+  padding-top: 6px;
+  border-top: 1px solid #ece7dc;
 }
 /* Comentário do Analista Editorial (coluna de opinião elegante) */
 .lne-analyst-block {
@@ -1712,6 +1754,9 @@
   vertical-align: top;
 }
 .lne-compare-table tr:last-child td { border-bottom: none; }
+.lne-compare-table--dense { margin-top: 6px; font-size: 9.4px; }
+.lne-compare-table--dense th { padding: 5.5px 6px; }
+.lne-compare-table--dense td { padding: 6.5px 6px; line-height: 1.36; }
 .lne-compare-table td:first-child {
   font-weight: 700;
   color: #0f2537;

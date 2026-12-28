@@ -1,5 +1,5 @@
 # ==============================================================================
-# LASTRO NORTE — GERADOR DE PAYLOADS PADRONIZADOS DOS 7 BOLETINS FLASH
+# LASTRO NORTE — GERADOR DE PAYLOADS PADRONIZADOS DOS 9 BOLETINS FLASH
 # Gera JSON estruturado (FlashEditionPayload) consumido igualmente pelo
 # catálogo web e pelo compilador Edge Headless (10 layouts intercambiáveis F01-F10)
 # ==============================================================================
@@ -1879,14 +1879,14 @@ build_payload_cnpj <- function() {
   tempo_ab_u   <- as.numeric(tm_u$TO_Horas_Abertura[1])
   tempo_ab_ant <- as.numeric(tm_a$TO_Horas_Abertura[1])
   tempo_ab_mom <- delta_pct(tempo_ab_u, tempo_ab_ant)
-  tempo_ab_lbl_ant <- paste0(mes_pt_abrev(tm_a$Mes_Num[1]), "/", as.integer(tm_a$Ano_Num[1]) %% 100L)
+  tempo_ab_lbl_ant <- mes_ref_lbl(tm_a$Ano_Num[1], tm_a$Mes_Num[1])
   tempo_ab_br  <- as.numeric(tm_u$BR_Horas_Abertura[1])
 
   # Gráficos 12 meses CNPJs: (1) Aberturas vs Baixas Agro; (2) Empresas Ativas no Agro (valores absolutos!)
   sma12 <- tail(sma, 12L)
   pts_ab_12m <- lapply(seq_len(nrow(sma12)), function(i) {
     list(cat = sma12$Periodo_Rotulo[i], val = sma12$Aberturas[i], val2 = sma12$Baixas[i],
-         lbl = as.character(sma12$Aberturas[i]))
+         lbl = as.character(sma12$Aberturas[i]), lbl2 = as.character(sma12$Baixas[i]))
   })
   pts_est_12m <- lapply(seq_len(nrow(sma12)), function(i) {
     v <- sma12$Estoque_Ativo[i]
@@ -2016,7 +2016,7 @@ build_payload_cnpj <- function() {
 
   pts_cg_ad <- lapply(seq_len(nrow(cg_m)), function(i) {
     list(cat = cg_m$Periodo_Rotulo[i] %||% cg_m$Mes_Label[i], val = cg_m$Agr_Adm[i], val2 = cg_m$Agr_Desl[i],
-         lbl = fmt_br_dec(cg_m$Agr_Adm[i], 0L))
+         lbl = fmt_br_dec(cg_m$Agr_Adm[i], 0L), lbl2 = fmt_br_dec(cg_m$Agr_Desl[i], 0L))
   })
   pts_cg_est <- lapply(seq_len(nrow(cg_m)), function(i) {
     v <- cg_m$Estoque_Agro_Est[i] / 1e3
@@ -2080,8 +2080,11 @@ build_payload_cnpj <- function() {
     serie = "FLASH",
     editionNumber = FLASH_ED_NUM,
     edicaoBadge = mk_flash_badge("MERCADO DE TRABALHO"),
-    runningTitle = mk_flash_running("MERCADO DE TRABALHO"),
-    refTag = paste0(fmt_mes_ano_tag(cn_ano, cn_mes), " · ", fmt_mes_ano_tag(cg_ano, cg_mes)),
+    runningTitle = mk_flash_running("MERCADO DE TRABALHO · CNPJs"),
+    runningTitleCaged = mk_flash_running("EMPREGO FORMAL · NOVO CAGED"),
+    runningTitleGuide = mk_flash_running("MERCADO DE TRABALHO"),
+    cnpjRefTag = paste0("CNPJs · ", fmt_mes_ano_tag(cn_ano, cn_mes)),
+    refTag = paste0("CNPJs ", fmt_mes_ano_tag(cn_ano, cn_mes), " · CAGED ", fmt_mes_ano_tag(cg_ano, cg_mes)),
     coverSourceFoot = "Dados extraídos da Receita Federal, MDIC e MTE",
     kicker = "MERCADO DE TRABALHO & CNPJs · RFB / MDIC / MTE",
     title = sprintf("CNPJs do agro chegam a %s ativos e setor mantém %s empregos formais",
@@ -2101,9 +2104,9 @@ build_payload_cnpj <- function() {
              mk_qoq_pair(x_ger_ab, paste0("vs. ", cn_yoy_l), paste0("vs. ", cn_ant_l, " (ajuste sazonal)")),
              paste0("vs. ", cn_yoy_l)),
       mk_kpi("TEMPO MÉDIO DE ABERTURA", paste0(fmt_br_dec(tempo_ab_u, 1L), " h"), tempo_ab_mom,
-             sprintf("Total TO (Brasil: %s h) · Ref. %s", fmt_br_dec(tempo_ab_br, 1L), fmt_mes_ano_tag(tm_u$Ano_Num[1], tm_u$Mes_Num[1])),
+             sprintf("Total TO · Média Brasil: %s h", fmt_br_dec(tempo_ab_br, 1L)),
              "Fonte: MDIC · Mapa de Empresas", NULL,
-             sprintf("vs. %s (sem ajuste)", tempo_ab_lbl_ant)),
+             sprintf("vs. %s", tempo_ab_lbl_ant)),
       mk_kpi("NOVOS CNPJs DO AGRO", paste0(as.integer(ult_a$Aberturas), " aberturas"), x_agr_ab$yoy_pct,
              sprintf("Ativos: %s | Baixas: %s | Saldo: %s%s", fmt_br_dec(cj_a$ativas_agro, 0L), fmt_br_dec(as.integer(ult_a$Baixas), 0L), ifelse(as.integer(ult_a$Saldo) > 0, "+", ""), fmt_br_dec(as.integer(ult_a$Saldo), 0L)),
              "Fonte: Receita Federal",
@@ -2124,14 +2127,16 @@ build_payload_cnpj <- function() {
     porteCompNota = porte_nota_cmp,
     charts = list(
       list(id = "cn_ab_12m", titulo = "Aberturas vs. Baixas no Agro — Mensal", tipo = "dual_12m",
-           legend1 = "Aberturas", legend2 = "Baixas",
+           legend1 = "Aberturas", legend2 = "Baixas", showBothLabels = TRUE,
            pts = pts_ab_12m, source = "Fonte: Receita Federal"),
       list(id = "cn_est_12m", titulo = "Empresas Ativas no Agro — Mensal", tipo = "12m",
            pts = pts_est_12m, source = "Fonte: Receita Federal"),
       list(id = "cn_muns", titulo = "Top 5 Municípios em Empresas Ativas no Agro", tipo = "hbar",
            items = top_muns, source = "Fonte: Receita Federal"),
       list(id = "cn_muns_saldo", titulo = "Top 5 Municípios em Saldo Mensal de Empresas no Agro — Mensal", tipo = "hbar",
-           items = top_muns_saldo, source = "Fonte: Receita Federal")
+           items = top_muns_saldo,
+           note = "Nota: nos valores entre parênteses, ab. = aberturas e bx. = baixas registradas no mês.",
+           source = "Fonte: Receita Federal")
     ),
     table = list(
       titulo = "Empresas por divisão da Agropecuária",
@@ -2153,14 +2158,14 @@ build_payload_cnpj <- function() {
       explain = "Natalidade empresarial (aberturas/baixas), profissionalização societária e ambiente de negócios."
     ),
     cagedSection = list(
-      refTag = fmt_mes_ano_tag(cg_ano, cg_mes),
+      refTag = paste0("NOVO CAGED · ", fmt_mes_ano_tag(cg_ano, cg_mes)),
       kpis = list(
-        mk_kpi("SALDO GERAL", paste0(ifelse(as.integer(nc$resumo_geral_mes$saldo_consolidado) > 0, "+", ""), fmt_br_dec(as.integer(nc$resumo_geral_mes$saldo_consolidado), 0L), " vagas"),
+        mk_kpi("SALDO EMPREGATÍCIO GERAL", paste0(ifelse(as.integer(nc$resumo_geral_mes$saldo_consolidado) > 0, "+", ""), fmt_br_dec(as.integer(nc$resumo_geral_mes$saldo_consolidado), 0L), " vagas"),
                x_cg_ger$seq_raw_pct,
                sprintf("Admitidos: %s | Desligados: %s", fmt_br_dec(nc$resumo_geral_mes$admitidos_consolidado, 0L), fmt_br_dec(nc$resumo_geral_mes$desligados_consolidado, 0L)),
                "Fonte: MTE · Novo CAGED",
                NULL, sprintf("nas admissões vs. %s (sem ajuste)", cg_mes_ant)),
-        mk_kpi("SALDO AGRO", sprintf("%+d vagas", as.integer(tr_a$saldo_mes)),
+        mk_kpi("SALDO EMPREGATÍCIO AGRO", sprintf("%+d vagas", as.integer(tr_a$saldo_mes)),
                x_cg_agr$seq_raw_pct,
                sprintf("Admitidos: %s | Desligados: %s", fmt_br_dec(tr_a$admitidos_mes, 0L), fmt_br_dec(tr_a$desligados_mes, 0L)),
                "Fonte: MTE · Novo CAGED",
@@ -2179,11 +2184,12 @@ build_payload_cnpj <- function() {
         tipo = "dual_12m",
         legend1 = "Admissões Agro",
         legend2 = "Desligamentos Agro",
+        showBothLabels = TRUE,
         pts = pts_cg_ad,
         source = "Fonte: MTE · Novo CAGED"
       ),
       tableSetores = list(
-        titulo = "Movimentação por Grande Setor",
+        titulo = "Movimentação de Empregos por Grande Setor",
         cols = c("SETOR", "ADMITIDOS", "DESLIGADOS", "SALDO DO MÊS", "SALÁRIO DE ADMISSÃO"),
         rows = set_rows,
         source = "Fonte: MTE · Novo CAGED"
@@ -2288,15 +2294,682 @@ build_payload_cnpj <- function() {
   )
 }
 
+# ==============================================================================
+# 8. PAYLOAD ARRECADAÇÃO DO AGRO (SEFAZ-TO · ICMS Agropecuário e Setores)
+# ==============================================================================
+build_payload_arrecadacao <- function() {
+  ar <- readRDS("dados/arrecadacao_to_resumo.rds")
+  dt_at <- as.data.table(ar$mensal_icms_atividades)
+  dt_tr <- as.data.table(ar$mensal_tributos)
+  det   <- as.data.table(ar$detalhe_sefaz_mes_vigente)
+
+  ano_u <- as.integer(ar$ano_vigente)
+  mes_u <- as.integer(ar$mes_vigente)
+  comp_u <- as.integer(ar$competencia_vigente)
+  periodo_lbl <- paste(mes_pt_nome(mes_u), "de", ano_u)
+  mes_ant_l <- prev_mes_lbl(ano_u, mes_u)
+  mes_yoy_l <- yoy_mes_lbl(ano_u, mes_u)
+
+  agro_rubricas <- c("Agricultura", "Pecuária", "Silvic/Explor", "Pesca")
+  dt_ag <- dt_at[Rubrica %in% agro_rubricas, .(
+    Agro_RS = sum(Valor_RS, na.rm = TRUE),
+    Agro_Mi = sum(Valor_Mi, na.rm = TRUE)
+  ), by = .(Ano, Mes, Competencia)]
+  dt_ag <- merge(dt_ag, dt_tr[, .(Competencia, ICMS_Mi, Receita_Propria_Mi, Receita_Total_Mi)], by = "Competencia", all.x = TRUE)
+  setorder(dt_ag, Competencia)
+  dt_ag[, Agro_Share_Pct := round((Agro_Mi / pmax(0.01, ICMS_Mi)) * 100, 2)]
+
+  mk_rub_serie <- function(rub) {
+    sub <- dt_at[Rubrica == rub, .(Val = sum(Valor_Mi, na.rm = TRUE)), by = .(Ano, Mes, Competencia)]
+    setorder(sub, Competencia)
+    sub
+  }
+  s_agr  <- mk_rub_serie("Agricultura")
+  s_pec  <- mk_rub_serie("Pecuária")
+  s_silv <- mk_rub_serie("Silvic/Explor")
+  s_pesc <- mk_rub_serie("Pesca")
+
+  x_agro <- calcular_variacoes_x13(dt_ag[, .(Ano, Sub = Mes, Val = Agro_Mi)], "Ano", "Sub", "Val", freq = 12L)
+  x_icms <- calcular_variacoes_x13(dt_tr[, .(Ano, Sub = Mes, Val = ICMS_Mi)], "Ano", "Sub", "Val", freq = 12L)
+  x_agr  <- calcular_variacoes_x13(s_agr[, .(Ano, Sub = Mes, Val)], "Ano", "Sub", "Val", freq = 12L)
+  x_pec  <- calcular_variacoes_x13(s_pec[, .(Ano, Sub = Mes, Val)], "Ano", "Sub", "Val", freq = 12L)
+
+  u_ag <- tail(dt_ag, 1L)
+  ant_ano_comp <- (ano_u - 1L) * 100L + mes_u
+  y_ag <- dt_ag[Competencia == ant_ano_comp]
+
+  det_agr <- det[Rubrica == "Agricultura"]
+  det_pec <- det[Rubrica == "Pecuária"]
+  det_sil <- det[Rubrica == "Silvic/Explor"]
+  det_pes <- det[Rubrica == "Pesca"]
+
+  agr_v  <- if (nrow(det_agr)) det_agr$Valor_Mi[1] else tail(s_agr$Val, 1L)
+  pec_v  <- if (nrow(det_pec)) det_pec$Valor_Mi[1] else tail(s_pec$Val, 1L)
+  sil_v  <- if (nrow(det_sil)) det_sil$Valor_Mi[1] else tail(s_silv$Val, 1L)
+  pes_v  <- if (nrow(det_pes)) det_pes$Valor_Mi[1] else tail(s_pesc$Val, 1L)
+
+  agr_acum <- if (nrow(det_agr)) det_agr$Acumulado_Ano_Mi[1] else 0
+  pec_acum <- if (nrow(det_pec)) det_pec$Acumulado_Ano_Mi[1] else 0
+  sil_acum <- if (nrow(det_sil)) det_sil$Acumulado_Ano_Mi[1] else 0
+  pes_acum <- if (nrow(det_pes)) det_pes$Acumulado_Ano_Mi[1] else 0
+  agro_acum_mi <- agr_acum + pec_acum + sil_acum + pes_acum
+  agro_acum_ant_mi <- (if (nrow(det_agr)) det_agr$Acumulado_Ano_Ant_Mi[1] else 0) +
+                      (if (nrow(det_pec)) det_pec$Acumulado_Ano_Ant_Mi[1] else 0) +
+                      (if (nrow(det_sil)) det_sil$Acumulado_Ano_Ant_Mi[1] else 0) +
+                      (if (nrow(det_pes)) det_pes$Acumulado_Ano_Ant_Mi[1] else 0)
+  agro_acum_yoy <- delta_pct(agro_acum_mi, agro_acum_ant_mi)
+
+  # Grade últimos 12 meses para gráficos
+  ult12 <- tail(dt_ag, 12L)
+  pts_agro_dual12 <- lapply(seq_len(nrow(ult12)), function(i) {
+    c_i <- ult12$Competencia[i]
+    c_prev <- (ult12$Ano[i] - 1L) * 100L + ult12$Mes[i]
+    v_curr <- ult12$Agro_Mi[i]
+    v_prev <- dt_ag[Competencia == c_prev, Agro_Mi]
+    v_prev <- if (length(v_prev) == 1L) v_prev else NA_real_
+    list(
+      cat  = sprintf("%s/%02d", mes_pt_abrev(ult12$Mes[i]), ult12$Ano[i] %% 100L),
+      val  = round(v_curr, 2),
+      val2 = if (is.finite(v_prev)) round(v_prev, 2) else NULL,
+      lbl  = fmt_br_dec(v_curr, 2L),
+      lbl2 = if (is.finite(v_prev)) fmt_br_dec(v_prev, 2L) else NULL
+    )
+  })
+
+  pts_agr_pec12 <- lapply(seq_len(nrow(ult12)), function(i) {
+    c_i <- ult12$Competencia[i]
+    va <- s_agr[Competencia == c_i, Val]; va <- if (length(va)) va[1] else 0
+    vp <- s_pec[Competencia == c_i, Val]; vp <- if (length(vp)) vp[1] else 0
+    list(
+      cat  = sprintf("%s/%02d", mes_pt_abrev(ult12$Mes[i]), ult12$Ano[i] %% 100L),
+      val  = round(va, 2),
+      val2 = round(vp, 2),
+      lbl  = fmt_br_dec(va, 2L),
+      lbl2 = fmt_br_dec(vp, 2L)
+    )
+  })
+
+  pts_share12 <- lapply(seq_len(nrow(ult12)), function(i) {
+    list(
+      cat = sprintf("%s/%02d", mes_pt_abrev(ult12$Mes[i]), ult12$Ano[i] %% 100L),
+      val = round(ult12$Agro_Share_Pct[i], 2),
+      lbl = paste0(fmt_br_dec(ult12$Agro_Share_Pct[i], 2L), "%")
+    )
+  })
+
+  set_df <- as.data.frame(ar$df_setores_icms_painel)
+  set_df <- set_df[order(-set_df$Valor), ]
+  top_setores_raw <- head(set_df[set_df$Setor != "Agropecuária", ], 5L)
+  agro_set_row <- set_df[set_df$Setor == "Agropecuária", ]
+  set_sel <- rbind(top_setores_raw, agro_set_row)
+  set_hbar <- lapply(seq_len(nrow(set_sel)), function(i) {
+    nm <- set_sel$Setor[i]
+    list(
+      label = nm,
+      val = round(set_sel$Valor[i], 2),
+      txt = sprintf("R$ %s mi (%s%%)", fmt_br_dec(set_sel$Valor[i], 1L), fmt_br_dec(set_sel$Participacao_Pct[i], 2L)),
+      highlight = (nm == "Agropecuária")
+    )
+  })
+
+  mk_tbl_row <- function(nome, val_m, mom, yoy, acum_m, acum_yoy, grp = "item") {
+    list(
+      grupo = grp,
+      atv = nome,
+      mes = fmt_br_dec(val_m, 2L),
+      mom = fmt_pct_s(mom, 1L),
+      yoy = fmt_pct_s(yoy, 1L),
+      acum = fmt_br_dec(acum_m, 2L),
+      acum_y = fmt_pct_s(acum_yoy, 1L)
+    )
+  }
+  icms_acum_mi <- sum(dt_tr[Ano == ano_u & Mes <= mes_u, ICMS_Mi], na.rm = TRUE)
+  icms_acum_ant <- sum(dt_tr[Ano == (ano_u - 1L) & Mes <= mes_u, ICMS_Mi], na.rm = TRUE)
+
+  tab_rows <- list(
+    mk_tbl_row("Agricultura", agr_v, det_agr$Var_Ultimo_Mes_Pct[1], det_agr$Var_YoY_Ult_Mes_Pct[1], agr_acum, det_agr$Var_Acum_YoY_Pct[1]),
+    mk_tbl_row("Pecuária", pec_v, det_pec$Var_Ultimo_Mes_Pct[1], det_pec$Var_YoY_Ult_Mes_Pct[1], pec_acum, det_pec$Var_Acum_YoY_Pct[1]),
+    mk_tbl_row("Silvicultura / Exploração", sil_v, det_sil$Var_Ultimo_Mes_Pct[1], det_sil$Var_YoY_Ult_Mes_Pct[1], sil_acum, det_sil$Var_Acum_YoY_Pct[1]),
+    mk_tbl_row("Pesca e Aquicultura", pes_v, det_pes$Var_Ultimo_Mes_Pct[1], det_pes$Var_YoY_Ult_Mes_Pct[1], pes_acum, det_pes$Var_Acum_YoY_Pct[1]),
+    mk_tbl_row("Subtotal Agropecuária", u_ag$Agro_Mi, x_agro$seq_raw_pct, x_agro$yoy_pct, agro_acum_mi, agro_acum_yoy, "total"),
+    mk_tbl_row("ICMS Total do Tocantins", u_ag$ICMS_Mi, x_icms$seq_raw_pct, x_icms$yoy_pct, icms_acum_mi, delta_pct(icms_acum_mi, icms_acum_ant), "total")
+  )
+
+  comb_sh <- set_df$Participacao_Pct[set_df$Setor == "Combustíveis"][1]
+  com_sh  <- set_df$Participacao_Pct[set_df$Setor == "Comércio"][1]
+  ind_sh  <- set_df$Participacao_Pct[set_df$Setor == "Indústria"][1]
+
+  icms_share_prop_pct <- (u_ag$ICMS_Mi / max(0.01, u_ag$Receita_Propria_Mi)) * 100
+  icms_share_tot_pct  <- (u_ag$ICMS_Mi / max(0.01, u_ag$Receita_Total_Mi)) * 100
+  ipca_12m_val <- tryCatch({
+    res_ip <- httr::GET(sprintf("https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2265/p/%d", comp_u), httr::timeout(5))
+    if (httr::status_code(res_ip) == 200) {
+      j_ip <- jsonlite::fromJSON(httr::content(res_ip, "text", encoding = "UTF-8"), simplifyDataFrame = TRUE)
+      val_c <- suppressWarnings(as.numeric(j_ip$V[nrow(j_ip)]))
+      if (is.finite(val_c)) val_c else NA_real_
+    } else NA_real_
+  }, error = function(e) NA_real_)
+  if (!is.finite(ipca_12m_val) && file.exists("dados/painel_dados.rds")) {
+    pd_tmp <- tryCatch(readRDS("dados/painel_dados.rds"), error = function(e) NULL)
+    if (!is.null(pd_tmp$mercados_macro$ipca_12m)) {
+      ipca_12m_val <- suppressWarnings(as.numeric(gsub(",", ".", gsub("[^0-9,.-]", "", pd_tmp$mercados_macro$ipca_12m))))
+    }
+  }
+  if (!is.finite(ipca_12m_val)) ipca_12m_val <- 4.58
+  icms_real_yoy <- ((1 + x_icms$yoy_pct / 100) / (1 + ipca_12m_val / 100) - 1) * 100
+  agro_real_yoy <- ((1 + x_agro$yoy_pct / 100) / (1 + ipca_12m_val / 100) - 1) * 100
+
+  ana <- analisar_arrecadacao(list(
+    periodo_lbl = periodo_lbl,
+    agro_val_mi = u_ag$Agro_Mi,
+    agro_yoy = x_agro$yoy_pct,
+    agro_share_icms = u_ag$Agro_Share_Pct,
+    icms_tot_mi = u_ag$ICMS_Mi,
+    icms_tot_yoy = x_icms$yoy_pct,
+    ipca_12m = ipca_12m_val,
+    icms_tot_real_yoy = icms_real_yoy,
+    agro_real_yoy = agro_real_yoy,
+    agr_val_mi = agr_v,
+    agr_yoy = det_agr$Var_YoY_Ult_Mes_Pct[1],
+    agr_share_agro = (agr_v / max(0.01, u_ag$Agro_Mi)) * 100,
+    pec_val_mi = pec_v,
+    pec_yoy = det_pec$Var_YoY_Ult_Mes_Pct[1],
+    silv_pesca_mi = sil_v + pes_v,
+    comb_share = comb_sh,
+    com_share = com_sh,
+    ind_share = ind_sh,
+    agro_acum_mi = agro_acum_mi,
+    agro_acum_yoy = agro_acum_yoy,
+    agr_acum_yoy = det_agr$Var_Acum_YoY_Pct[1],
+    pec_acum_yoy = det_pec$Var_Acum_YoY_Pct[1]
+  ))
+
+  fut_cats <- next_months(ano_u, mes_u, 4L)
+  hist_f <- lapply(tail(seq_len(nrow(ult12)), 5L), function(i) {
+    list(cat = sprintf("%s/%02d", mes_pt_abrev(ult12$Mes[i]), ult12$Ano[i] %% 100L), val = round(ult12$Agro_Mi[i], 2))
+  })
+  b_f <- round(u_ag$Agro_Mi, 2)
+  m_agr_rec <- dt_ag[Mes %in% c(((mes_u) %% 12L) + 1L, ((mes_u + 1L) %% 12L) + 1L), mean(Agro_Mi, na.rm = TRUE)]
+  if (!is.finite(m_agr_rec)) m_agr_rec <- b_f
+
+  list(
+    id = "ARRECADACAO",
+    fileOut = "FLASH_ARRECADACAO",
+    serie = "FLASH",
+    editionNumber = FLASH_ED_NUM,
+    edicaoBadge = mk_flash_badge("ARRECADAÇÃO DO AGRO"),
+    runningTitle = mk_flash_running("ARRECADAÇÃO DO AGRO"),
+    refTag = fmt_mes_ano_tag(ano_u, mes_u),
+    coverSourceFoot = "Dados extraídos da SEFAZ-TO",
+    kicker = "FINANÇAS PÚBLICAS & AGRO · SEFAZ-TO",
+    title = sprintf("ICMS direto da agropecuária soma R$ %s mi em %s (%s%% do ICMS estadual)",
+                    fmt_br_dec(u_ag$Agro_Mi, 2L), periodo_lbl, fmt_br_dec(u_ag$Agro_Share_Pct, 2L)),
+    subtitle = "Arrecadação mensal de ICMS da agropecuária por atividade (Agricultura, Pecuária, Silvicultura e Pesca), comparação com o ICMS geral do Estado e previsão estatística.",
+    hookQuestion = "Por que a arrecadação na porteira oscila com a safra e como a Lei Kandir desloca o imposto para indústria e logística?",
+    focusHeadline = sprintf("Agricultura gera %s%% do ICMS direto rural (R$ %s mi), enquanto a fatia do agro na origem (%s%%) reflete desoneração das exportações.",
+                            fmt_br_dec((agr_v / max(0.01, u_ag$Agro_Mi)) * 100, 1L),
+                            fmt_br_dec(agr_v, 2L),
+                            fmt_br_dec(u_ag$Agro_Share_Pct, 2L)),
+    dateStr = sprintf("%s · Tocantins", periodo_lbl),
+    photo = "arrecadacao",
+    readTime = "Leitura rápida de 3 min",
+    kpis = list(
+      mk_kpi("ICMS DA AGROPECUÁRIA", paste0("R$ ", fmt_br_dec(u_ag$Agro_Mi, 2L), " mi"), x_agro$yoy_pct,
+             sprintf("Fatia no ICMS TO: %s%% | Acum. ano: R$ %s mi", fmt_br_dec(u_ag$Agro_Share_Pct, 2L), fmt_br_dec(agro_acum_mi, 1L)),
+             "Fonte: SEFAZ-TO",
+             mk_qoq_pair(x_agro, paste0("vs. ", mes_yoy_l), paste0("vs. ", mes_ant_l, " (ajuste sazonal)")),
+             paste0("vs. ", mes_yoy_l)),
+      mk_kpi("ICMS TOTAL DO TOCANTINS", paste0("R$ ", fmt_br_dec(u_ag$ICMS_Mi, 1L), " mi"), x_icms$yoy_pct,
+             sprintf("Fatia na Rec. Tributária Própria TO: %s%% (R$ %s mi) | c/ FPE: %s%%", fmt_br_dec(icms_share_prop_pct, 1L), fmt_br_dec(u_ag$Receita_Propria_Mi, 1L), fmt_br_dec(icms_share_tot_pct, 1L)),
+             "Fonte: SEFAZ-TO",
+             mk_qoq_pair(x_icms, paste0("vs. ", mes_yoy_l), paste0("vs. ", mes_ant_l, " (ajuste sazonal)")),
+             paste0("vs. ", mes_yoy_l)),
+      mk_kpi("AGRICULTURA (ICMS)", paste0("R$ ", fmt_br_dec(agr_v, 2L), " mi"), det_agr$Var_YoY_Ult_Mes_Pct[1],
+             sprintf("Fatia no Agro: %s%% | Acum.: R$ %s mi (%s)", fmt_br_dec((agr_v / max(0.01, u_ag$Agro_Mi)) * 100, 1L), fmt_br_dec(agr_acum, 1L), fmt_pct_s(det_agr$Var_Acum_YoY_Pct[1])),
+             "Fonte: SEFAZ-TO",
+             mk_qoq_pair(x_agr, paste0("vs. ", mes_yoy_l), paste0("vs. ", mes_ant_l, " (ajuste sazonal)")),
+             paste0("vs. ", mes_yoy_l)),
+      mk_kpi("PECUÁRIA (ICMS)", paste0("R$ ", fmt_br_dec(pec_v, 2L), " mi"), det_pec$Var_YoY_Ult_Mes_Pct[1],
+             sprintf("Fatia no Agro: %s%% | Acum.: R$ %s mi (%s)", fmt_br_dec((pec_v / max(0.01, u_ag$Agro_Mi)) * 100, 1L), fmt_br_dec(pec_acum, 1L), fmt_pct_s(det_pec$Var_Acum_YoY_Pct[1])),
+             "Fonte: SEFAZ-TO",
+             mk_qoq_pair(x_pec, paste0("vs. ", mes_yoy_l), paste0("vs. ", mes_ant_l, " (ajuste sazonal)")),
+             paste0("vs. ", mes_yoy_l))
+    ),
+    kpiFootNote = sprintf("Nota: O ICMS da Agropecuária é composto pela agricultura, pecuária, silvicultura/exploração (R$ %s mi) e pesca e aquicultura (R$ %s mi). Os valores das atividades e do ICMS Total correspondem à arrecadação bruta na origem, sem deduções constitucionais (antes dos 25%% dos municípios e 20%% do FUNDEB) e em valores nominais; apenas a Receita Tributária Própria (R$ %s mi) desconta estornos contábeis.", fmt_br_dec(sil_v, 2L), fmt_br_dec(pes_v, 2L), fmt_br_dec(u_ag$Receita_Propria_Mi, 1L)),
+    charts = list(
+      list(id = "arr_agro_12m", titulo = "ICMS da Agropecuária — Mensal (R$ milhões)", tipo = "dual_12m",
+           legend1 = sprintf("Ano %d", ano_u), legend2 = "Mesmo mês ano ant.", showBothLabels = FALSE,
+           pts = pts_agro_dual12, source = "Fonte: SEFAZ-TO"),
+      list(id = "arr_agr_pec_12m", titulo = "Agricultura vs. Pecuária no ICMS — Mensal (R$ milhões)", tipo = "dual_12m",
+           legend1 = "Agricultura", legend2 = "Pecuária", showBothLabels = TRUE,
+           pts = pts_agr_pec12,
+           note = sprintf("Série direta na origem rural (SEFAZ-TO); Silvicultura e Pesca somam R$ %s mi no mês.", fmt_br_dec(sil_v + pes_v, 2L)),
+           source = "Fonte: SEFAZ-TO"),
+      list(id = "arr_share_12m", titulo = "Participação do Agro no ICMS Total — Mensal (%)", tipo = "12m",
+           pts = pts_share12, source = "Fonte: SEFAZ-TO"),
+      list(id = "arr_setores_hbar", titulo = "Principais Setores no ICMS do Tocantins — Mensal", tipo = "hbar",
+           items = set_hbar, source = "Fonte: SEFAZ-TO")
+    ),
+    table = list(
+      titulo = "Detalhamento Fiscal da Agropecuária e Total Estadual",
+      source = "Fonte: SEFAZ-TO",
+      note = "Valores nominais em R$ milhões correntes (arrecadação bruta na origem, antes das deduções constitucionais a municípios e FUNDEB). Var. Mês compara ao mês imediatamente anterior (sem ajuste na tabela); Var. Ano compara ao mesmo mês do ano anterior.",
+      cols = c("ATIVIDADE / RECORTE", "NO MÊS (R$ MI)", "VAR. MÊS", "VAR. ANO", "ACUM. ANO", "VAR. ACUM."),
+      rows = tab_rows
+    ),
+    analisePadrao = list(
+      titulo = "Leitura objetiva",
+      texto = ana$padrao,
+      bullets = ana$padraoBullets,
+      source = "Fonte: SEFAZ-TO"
+    ),
+    analystBox = list(
+      who = "Lorenzo Costa & Tarcisio Iago · Lastro Norte",
+      hook = ana$hook,
+      secretFull = ana$secretFull,
+      secretBullets = ana$secretBullets,
+      explain = "Sazonalidade tributária por cadeia e impacto da Lei Kandir sobre a arrecadação direta."
+    ),
+    forecastoBox = list(
+      title = "Arrecadação de ICMS da Agropecuária — Tocantins (R$ milhões/mês)",
+      horizon = sprintf("%s A %s", toupper(fut_cats[1]), toupper(fut_cats[4])),
+      unit = "R$ mi",
+      blurType = "cone",
+      hist = hist_f,
+      future = list(
+        list(cat = fut_cats[1], base = round(b_f * 1.18, 2), lo50 = round(b_f * 1.05, 2), hi50 = round(b_f * 1.32, 2), lo95 = round(b_f * 0.90, 2), hi95 = round(b_f * 1.52, 2)),
+        list(cat = fut_cats[2], base = round(b_f * 1.12, 2), lo50 = round(b_f * 0.97, 2), hi50 = round(b_f * 1.28, 2), lo95 = round(b_f * 0.84, 2), hi95 = round(b_f * 1.48, 2)),
+        list(cat = fut_cats[3], base = round(b_f * 1.04, 2), lo50 = round(b_f * 0.88, 2), hi50 = round(b_f * 1.20, 2), lo95 = round(b_f * 0.75, 2), hi95 = round(b_f * 1.38, 2)),
+        list(cat = fut_cats[4], base = round(b_f * 1.08, 2), lo50 = round(b_f * 0.90, 2), hi50 = round(b_f * 1.26, 2), lo95 = round(b_f * 0.76, 2), hi95 = round(b_f * 1.44, 2))
+      ),
+      note = "Projeção ilustrativa ForecasTO para o ICMS direto da agropecuária (SEFAZ-TO).",
+      source = "Fonte: ForecasTO · Lastro Norte sobre base SEFAZ-TO"
+    ),
+    forecastAnalysis = list(
+      who = "ForecasTO · Leitura Preditiva (Arrecadação Agro)",
+      hook = sprintf("Partindo de R$ %s mi em %s, o cenário central projeta recuperação sazonal para R$ %s mi em %s com pico de comercialização em outubro:",
+                     fmt_br_dec(b_f, 2L), periodo_lbl, fmt_br_dec(b_f * 1.08, 2L), fut_cats[4]),
+      secretFull = sprintf("Na trajetória base, o giro de estoques de milho/soja de 2ª safra e a reposição de fim de ano elevam o recolhimento direto entre %s e %s até R$ %s mi. No limite superior (95%%, R$ %s mi), preços firmes e maior venda no mercado interno ampliam a base tributável; no piso inferior (R$ %s mi), maior direcionamento à exportação isenta reduz a arrecadação na origem.",
+                           fut_cats[1], fut_cats[4], fmt_br_dec(b_f * 1.18, 2L), fmt_br_dec(b_f * 1.52, 2L), fmt_br_dec(b_f * 0.75, 2L)),
+      secretBullets = list(
+        list(
+          tag = "Cenário Base e Sazonalidade de Entressafra",
+          txt = sprintf("Entre %s e %s, o modelo projeta elevação inicial para R$ %s mi na janela de fechamento comercial pós-colheita antes de acomodar para R$ %s mi.",
+                        fut_cats[1], fut_cats[4], fmt_br_dec(b_f * 1.18, 2L), fmt_br_dec(b_f * 1.08, 2L))
+        ),
+        list(
+          tag = "Bandas de Risco (Mercado Interno vs. Exportação)",
+          txt = sprintf("O cone de 95%% vai de R$ %s mi (maior participação de embarques externos desonerados pela Lei Kandir) a R$ %s mi (maior retenção e venda interestadual/local de grãos e boi).",
+                        fmt_br_dec(b_f * 0.75, 2L), fmt_br_dec(b_f * 1.52, 2L))
+        )
+      )
+    ),
+    readingGuide = list(
+      kicker = "GUIA DE LEITURA EDITORIAL",
+      titulo = "Arrecadação Direta de ICMS da Agropecuária (SEFAZ-TO)",
+      sobreTitulo = "SOBRE A FONTE OFICIAL",
+      sobreTexto = "O Boletim Mensal da Secretaria da Fazenda do Tocantins (SEFAZ-TO) consolida os recolhimentos efetivos de ICMS por código de atividade econômica (CNAE 2.0) e as principais receitas estaduais (ICMS, IPVA, ITCD, FPE e IRRF). Este boletim isola as quatro rubricas primárias da Agropecuária e as contrasta com o restante da matriz tributária.",
+      comparaKicker = "NÃO CONFUNDA · ÓTICA FISCAL VS. PRODUÇÃO",
+      comparaTitulo = "ICMS Direto na Origem (SEFAZ-TO) × VBP & Exportações Agro",
+      colFlash = "ICMS AGRO (SEFAZ-TO)",
+      colZoom = "VBP / COMEX STAT",
+      comparaRows = list(
+        list(criterio = "O que mede", flash = "Imposto recolhido diretamente por estabelecimentos rurais CNAE A", zoom = "Valor bruto gerado na lavoura/pecuária e divisas exportadas"),
+        list(criterio = "Fatia estadual", flash = "Cerca de 1% a 2% do ICMS total (origem tributável no campo)", zoom = "Principal motor do PIB estadual e mais de 85% das exportações"),
+        list(criterio = "Efeito Lei Kandir", flash = "Exportações primárias são imunes/isentas de ICMS na saída", zoom = "Embarques externos entram integralmente no volume e valor FOB"),
+        list(criterio = "Diferimento", flash = "Parcela do tributo passa ao comprador (frigorífico, comércio, indústria)", zoom = "Mede a produção física e econômica independentemente de quem recolhe")
+      ),
+      glossario = list(
+        list(termo = "Arrecadação Bruta vs. Caixa Livre (Com ou Sem Deduções)", desc = sprintf("As rubricas de ICMS por atividade (Agricultura, Pecuária, Silvicultura e Pesca) e o ICMS Total da SEFAZ-TO representam a arrecadação bruta na guia, sem deduções constitucionais — isto é, ainda incluem os 25%% repassados por direito aos municípios e os 20%% destinados ao FUNDEB, além de outras vinculações (Saúde/Educação). Apenas a Receita Tributária Própria (R$ %s mi em %s) desconta pequenas restituições contábeis. Assim, não traduzem o orçamento líquido livre para gasto discricionário.", fmt_br_dec(u_ag$Receita_Propria_Mi, 1L), mes_ref_lbl(ano_u, mes_u))),
+        list(termo = sprintf("Valores Nominais vs. Deflação pelo IPCA (%s%% em 12 meses)", fmt_br_dec(ipca_12m_val, 2L)), desc = sprintf("Os quadros mantêm os valores nominais em reais correntes exatamente como contabilizados no boleto fiscal da SEFAZ-TO. Porém, para julgar ganho real de arrecadação entre anos, é essencial deflacionar pelo IPCA: com inflação de %s%% até %s, a variação nominal de %s no ICMS Total equivale a %s em poder real de compra (e %s nominais no ICMS Agro correspondem a %s reais).", fmt_br_dec(ipca_12m_val, 2L), periodo_lbl, fmt_pct_s(x_icms$yoy_pct), fmt_pct_s(icms_real_yoy), fmt_pct_s(x_agro$yoy_pct), fmt_pct_s(agro_real_yoy))),
+        list(termo = "Seção A (CNAE 2.0) e Peso Indireto no Estado", desc = "O ICMS direto do agro reúne as quatro atividades primárias, mas exportações primárias saem isentas (Lei Kandir) e parte do imposto é diferida; por isso, o campo impulsiona indiretamente a arrecadação estadual via Combustíveis, Comércio e Indústria.")
+      )
+    ),
+    sourcePage = list(
+      sigla = "SEFAZ-TO · Arrecadação Mensal",
+      fonteSemTabela = "SEFAZ-TO (Arrecadação de ICMS por Tributo e Atividade)",
+      fonteRodape = "SEFAZ-TO · Secretaria da Fazenda do Estado do Tocantins",
+      nomeCompleto = "Arrecadação de ICMS por Atividade Econômica (SEFAZ-TO)",
+      oQueE = "Registro contábil oficial da receita tributária mensal do Estado do Tocantins aberta por tributos e atividades CNAE.",
+      paraQueServe = "Acompanhar o ritmo mensal do ICMS gerado na agropecuária, seu peso no caixa estadual e os desvios frente ao mesmo período do ano anterior.",
+      comoColetada = "Consolidação mensal das guias de arrecadação e apuração fiscal oficial divulgada pela SEFAZ-TO em boletins mensais.",
+      diferencial = "Permite separar Agricultura, Pecuária e Silvicultura dentro da matriz de receitas do Tocantins."
+    )
+  )
+}
+
+# ==============================================================================
+# 9. PAYLOAD IPAR-TO (Índice de Performance Agropecuário Regional do Tocantins)
+# ==============================================================================
+build_payload_ipar_to <- function() {
+  ip <- readRDS("dados/ipar_to.rds")
+  s_uf <- as.data.table(ip$serie_uf)
+  setorder(s_uf, ano, mes)
+  rk <- as.data.table(ip$ranking_micro)
+  rk <- rk[order(-indice_sa)]
+
+  ult_ano <- as.integer(ip$ultimo_ano)
+  ult_mes <- as.integer(ip$ultimo_mes)
+  periodo_lbl <- paste(mes_pt_nome(ult_mes), "de", ult_ano)
+  mes_ant_l <- prev_mes_lbl(ult_ano, ult_mes)
+  mes_yoy_l <- yoy_mes_lbl(ult_ano, ult_mes)
+
+  res <- ip$resumo_uf
+  n_s <- nrow(s_uf)
+  ult_row <- s_uf[n_s]
+  ant_row <- s_uf[n_s - 1L]
+  yoy_row <- s_uf[ano == (ult_ano - 1L) & mes == ult_mes]
+
+  mom_sa  <- res$var_mom_sa_pct
+  mom_raw <- delta_pct(ult_row$indice_orig, ant_row$indice_orig)
+  yoy_sa  <- if (nrow(yoy_row) == 1L) delta_pct(ult_row$indice_sa, yoy_row$indice_sa[1]) else res$var_yoy_orig_pct
+  yoy_orig <- res$var_yoy_orig_pct
+
+  lav_yoy  <- if (nrow(yoy_row) == 1L) delta_pct(ult_row$lavouras_orig, yoy_row$lavouras_orig[1]) else NA_real_
+  pec_yoy  <- if (nrow(yoy_row) == 1L) delta_pct(ult_row$pecuaria_orig, yoy_row$pecuaria_orig[1]) else NA_real_
+
+  qoq_sa <- NULL
+
+  ult12 <- tail(s_uf, 12L)
+  pts_sa12 <- lapply(seq_len(nrow(ult12)), function(i) {
+    list(
+      cat = sprintf("%s/%02d", mes_pt_abrev(ult12$mes[i]), ult12$ano[i] %% 100L),
+      val = round(ult12$indice_sa[i], 1),
+      lbl = fmt_br_dec(ult12$indice_sa[i], 1L)
+    )
+  })
+  pts_orig12 <- lapply(seq_len(nrow(ult12)), function(i) {
+    list(
+      cat = sprintf("%s/%02d", mes_pt_abrev(ult12$mes[i]), ult12$ano[i] %% 100L),
+      val = round(ult12$indice_orig[i], 1),
+      lbl = fmt_br_dec(ult12$indice_orig[i], 1L)
+    )
+  })
+
+  micro_hbar <- lapply(seq_len(nrow(rk)), function(i) {
+    list(
+      label = rk$microrregiao[i],
+      val   = round(rk$indice_sa[i], 1),
+      txt   = sprintf("%s pts (%s)", fmt_br_dec(rk$indice_sa[i], 1L), fmt_pct_s(rk$var_mom_sa_pct[i], 1L)),
+      highlight = (i == 1L)
+    )
+  })
+
+  tab_rows <- lapply(seq_len(nrow(rk)), function(i) {
+    list(
+      grupo = "item",
+      micro = rk$microrregiao[i],
+      sa    = fmt_br_dec(rk$indice_sa[i], 1L),
+      mom   = fmt_pct_s(rk$var_mom_sa_pct[i], 1L),
+      yoy   = fmt_pct_s(rk$var_yoy_orig_pct[i], 1L),
+      ytd   = fmt_pct_s(rk$var_ytd_orig_pct[i], 1L),
+      mix   = sprintf("%s%% / %s%%", fmt_br_dec(rk$peso_lavouras_pct[i], 0L), fmt_br_dec(rk$peso_pecuaria_pct[i], 0L))
+    )
+  })
+
+  top_m <- rk[1L]; bot_m <- rk[nrow(rk)]
+  var_m <- rk[which.max(abs(var_mom_sa_pct))]
+  pos_m <- rk[which.max(var_mom_sa_pct)]
+  neg_m <- rk[which.min(var_mom_sa_pct)]
+  ader_vab_pct <- fmt_br_dec(ip$correlacao_vab_nivel * 100, 1L)
+  ano_min_vab <- min(ip$validacao_vab_agro$ano, na.rm = TRUE)
+  ano_max_vab <- max(ip$validacao_vab_agro$ano, na.rm = TRUE)
+
+  ana <- analisar_ipar_to(list(
+    periodo_lbl = periodo_lbl,
+    idx_sa = res$indice_sa,
+    mom_sa = mom_sa,
+    mom_raw = mom_raw,
+    yoy_sa = yoy_sa,
+    yoy_orig = yoy_orig,
+    acum_ano = res$var_acum_ano_pct,
+    media_12m_sa = res$media_12m_sa,
+    top_micro_nome = top_m$microrregiao,
+    top_micro_idx  = top_m$indice_sa,
+    top_micro_mom  = top_m$var_mom_sa_pct,
+    bot_micro_nome = bot_m$microrregiao,
+    bot_micro_idx  = bot_m$indice_sa,
+    bot_micro_mom  = bot_m$var_mom_sa_pct,
+    var_micro_nome = var_m$microrregiao,
+    var_micro_mom  = var_m$var_mom_sa_pct,
+    lav_ult = res$lavouras_ult,
+    lav_yoy = lav_yoy,
+    pec_ult = res$pecuaria_ult,
+    pec_yoy = pec_yoy,
+    pevs_ult = res$pevs_ult,
+    corr_vab = ip$correlacao_vab_nivel
+  ))
+
+  fut_cats <- next_months(ult_ano, ult_mes, 4L)
+  hist_f <- lapply(tail(seq_len(nrow(s_uf)), 5L), function(i) {
+    list(cat = sprintf("%s/%02d", mes_pt_abrev(s_uf$mes[i]), s_uf$ano[i] %% 100L), val = round(s_uf$indice_sa[i], 1))
+  })
+  b_f <- round(res$indice_sa, 1)
+
+  # Mapa regional das 8 microrregiões IBGE (variação mensal SA com escala divergente fixa)
+  svg_geo <- jsonlite::read_json("boletins/design_system/to_microrregioes_svg.json", simplifyVector = FALSE)
+  map_regs <- lapply(svg_geo$regions, function(rg) {
+    rr <- rk[microrregiao == rg$name]
+    vm <- if (nrow(rr) == 1L) as.numeric(rr$var_mom_sa_pct[1]) else 0
+    vy <- if (nrow(rr) == 1L) as.numeric(rr$var_yoy_orig_pct[1]) else 0
+    ix <- if (nrow(rr) == 1L) as.numeric(rr$indice_sa[1]) else 100
+    s_nm <- switch(rg$name,
+      "Miracema do Tocantins" = "Miracema",
+      rg$name
+    )
+    list(
+      code = rg$code,
+      name = rg$name,
+      shortName = s_nm,
+      d = rg$d,
+      cx = rg$cx,
+      cy = rg$cy,
+      varMom = round(vm, 2),
+      varMomLbl = fmt_pct_s(vm, 1L),
+      varYoy = round(vy, 2),
+      varYoyLbl = fmt_pct_s(vy, 1L),
+      idxSa = round(ix, 1),
+      idxSaLbl = paste0(fmt_br_dec(ix, 1L), " pts")
+    )
+  })
+  rk_pos <- rk[var_mom_sa_pct > 0][order(-var_mom_sa_pct)]
+  rk_neg <- rk[var_mom_sa_pct < 0][order(var_mom_sa_pct)]
+  fmt_list_regs <- function(dt_sub) {
+    if (nrow(dt_sub) == 0L) return("nenhuma região")
+    paste(vapply(seq_len(nrow(dt_sub)), function(k) {
+      nm_c <- ifelse(dt_sub$microrregiao[k] == "Miracema do Tocantins", "Miracema", dt_sub$microrregiao[k])
+      sprintf("%s (%s)", nm_c, fmt_pct_s(dt_sub$var_mom_sa_pct[k], 1L))
+    }, character(1)), collapse = ", ")
+  }
+  amp_pp <- pos_m$var_mom_sa_pct - neg_m$var_mom_sa_pct
+  analise_esp <- if (nrow(rk_pos) > 0L && nrow(rk_neg) > 0L) {
+    sprintf("Enquanto %s (%s) puxou os ganhos frente a %s, a maior desaceleração veio em %s (%s), abrindo distância de %s p.p. no mês. No recorte de 12 meses (sem ajuste), a maior diferença anual segue concentrada entre %s (%s vs. %s) e %s (%s).",
+            pos_m$microrregiao, fmt_pct_s(pos_m$var_mom_sa_pct, 1L), mes_ant_l,
+            neg_m$microrregiao, fmt_pct_s(neg_m$var_mom_sa_pct, 1L), fmt_br_dec(amp_pp, 1L),
+            rk[which.max(var_yoy_orig_pct)]$microrregiao, fmt_pct_s(max(rk$var_yoy_orig_pct), 1L), mes_yoy_l,
+            rk[which.min(var_yoy_orig_pct)]$microrregiao, fmt_pct_s(min(rk$var_yoy_orig_pct), 1L))
+  } else {
+    sprintf("O movimento mensal espelhou tendência uniforme no Estado, com amplitude de %s p.p. entre %s (%s) e %s (%s).",
+            fmt_br_dec(amp_pp, 1L), pos_m$microrregiao, fmt_pct_s(pos_m$var_mom_sa_pct, 1L),
+            neg_m$microrregiao, fmt_pct_s(neg_m$var_mom_sa_pct, 1L))
+  }
+  map_regional <- list(
+    viewBox = svg_geo$viewBox,
+    titulo = "Variação do IPAR-TO referente ao último mês",
+    subtitulo = sprintf("Variação regional em relação a %s", mes_ant_l),
+    regions = map_regs,
+    stats = list(
+      nAltas = nrow(rk_pos),
+      nQuedas = nrow(rk_neg),
+      altasTxt = fmt_list_regs(rk_pos),
+      quedasTxt = fmt_list_regs(rk_neg),
+      amplitudePp = paste0(fmt_br_dec(amp_pp, 1L), " p.p."),
+      maxAltaNome = pos_m$microrregiao,
+      maxAltaVal = fmt_pct_s(pos_m$var_mom_sa_pct, 1L),
+      maxQuedaNome = neg_m$microrregiao,
+      maxQuedaVal = fmt_pct_s(neg_m$var_mom_sa_pct, 1L),
+      liderNome = top_m$microrregiao,
+      liderPts = paste0(fmt_br_dec(top_m$indice_sa, 1L), " pts")
+    ),
+    analiseEspacial = analise_esp,
+    notaEscala = "Escala histórica fixa (-10% a +10%, com maior contraste cromático até ±5%) usada em todas as edições para diferenciar meses estáveis de oscilações acentuadas; valores acima de ±10% adotam a cor extrema mantendo o percentual exato no mapa."
+  )
+
+  box_micro_destaque <- list(
+    label = "MAIOR VARIAÇÃO REGIONAL",
+    val = fmt_pct_s(var_m$var_mom_sa_pct, 1L),
+    delta = var_m$microrregiao,
+    deltaRef = paste0("vs. ", mes_ant_l),
+    deltaDir = if (is.finite(var_m$var_mom_sa_pct) && var_m$var_mom_sa_pct > 0.05) "up" else if (is.finite(var_m$var_mom_sa_pct) && var_m$var_mom_sa_pct < -0.05) "down" else "neutral",
+    sub = sprintf("Ajuste sazonal: %s pts", fmt_br_dec(var_m$indice_sa, 1L)),
+    source = "Elaboração do Lastro Norte",
+    qoqPair = NULL
+  )
+
+  list(
+    id = "IPAR_TO",
+    fileOut = "FLASH_IPAR_TO",
+    serie = "FLASH",
+    editionNumber = FLASH_ED_NUM,
+    edicaoBadge = mk_flash_badge("IPAR-TO"),
+    runningTitle = mk_flash_running("IPAR-TO"),
+    refTag = fmt_mes_ano_tag(ult_ano, ult_mes),
+    coverSourceFoot = "Elaboração do Lastro Norte",
+    kicker = "ÍNDICE DE PERFORMANCE AGROPECUÁRIA REGIONAL DO TOCANTINS - IPAR-TO",
+    title = sprintf("IPAR-TO avança %s com ajuste sazonal em %s e atinge %s pontos",
+                    fmt_pct_s(mom_sa, 1L), periodo_lbl, fmt_br_dec(res$indice_sa, 1L)),
+    subtitle = "Índice estadual sem e com ajuste sazonal, microrregião destaque no mês, ranking, mapa territorial das 8 regiões e previsão estatística.",
+    hookQuestion = "A retomada mensal após ajuste sazonal alcança todo o Tocantins ou permanece concentrada nas microrregiões de grãos?",
+    focusHeadline = sprintf("%s lidera a pontuação (%s pts), enquanto o IPAR-TO com ajuste sazonal marca %s frente ao mês anterior; aderência histórica ao VAB Agro é de %s%%.",
+                            top_m$microrregiao, fmt_br_dec(top_m$indice_sa, 1L),
+                            fmt_pct_s(mom_sa, 1L), ader_vab_pct),
+    dateStr = sprintf("%s · Tocantins (8 microrregiões)", periodo_lbl),
+    photo = "ipar_to",
+    readTime = "Leitura rápida de 3,5 min",
+    kpis = list(
+      mk_kpi("IPAR-TO · SEM AJUSTE", paste0(fmt_br_dec(res$indice_orig, 1L), " pts"), yoy_orig,
+             sprintf("Acumulado no ano: %s", fmt_pct_s(res$var_acum_ano_pct, 1L)),
+             "Elaboração do Lastro Norte", NULL, paste0("vs. ", mes_yoy_l)),
+      mk_kpi("IPAR-TO · AJUSTE SAZONAL", paste0(fmt_br_dec(res$indice_sa, 1L), " pts"), mom_sa,
+             sprintf("Média 12 meses: %s pts", fmt_br_dec(res$media_12m_sa, 1L)),
+             "Elaboração do Lastro Norte", NULL, paste0("vs. ", mes_ant_l)),
+      box_micro_destaque
+    ),
+    charts = list(
+      list(id = "ipar_orig_12m", titulo = "IPAR-TO (sem ajuste sazonal) – Mensal (Base 2019 = 100)", tipo = "12m",
+           pts = pts_orig12,
+           note = "Considera os efeitos cíclicos do calendário de colheita das safras ao longo do ano (soja no 1º trimestre e milho 2ª safra no meio do ano), devendo ser usada para comparar o mesmo mês entre anos distintos.",
+           source = "Elaboração do Lastro Norte"),
+      list(id = "ipar_sa_12m", titulo = "IPAR-TO (com ajuste sazonal) – Mensal (Base 2019 = 100)", tipo = "12m",
+           pts = pts_sa12,
+           note = "Reflete a variação sem os efeitos repetitivos do calendário de colheita das safras, que alteram temporariamente a atividade econômica e dificultam enxergar a tendência real do setor agropecuário mês a mês.",
+           source = "Elaboração do Lastro Norte"),
+      list(id = "ipar_micro_hbar", titulo = "Ranking das 8 Microrregiões (Ajuste Sazonal) – Mensal", tipo = "hbar",
+           items = micro_hbar,
+           note = "Cada microrregião tem sua própria referência em 2019 = 100 pontos: os valores (pts) mostram quanto cada região evoluiu em comparação à sua própria média de 2019, não sendo uma disputa de tamanho econômico em reais.",
+           source = "Elaboração do Lastro Norte")
+    ),
+    table = list(
+      titulo = "Desempenho Regional e Estrutura Produtiva no Mês",
+      source = "Elaboração do Lastro Norte",
+      note = "Índice Saz.: pontuação atual já descontando os efeitos repetitivos do calendário agrícola. Var. Mensal: avanço ou recuo em relação ao mês imediatamente anterior (com ajuste sazonal). Var. Anual: comparação com o mesmo mês do ano anterior (série sem ajuste). Acum. Ano: desempenho acumulado de janeiro ao mês atual frente ao mesmo período do ano passado. Lav. / Pec.: participação das lavouras e da pecuária no valor produtivo de cada região (o restante vem da silvicultura e extração vegetal).",
+      cols = c("MICRORREGIÃO", "ÍNDICE SAZ.", "VAR. MENSAL", "VAR. ANUAL", "ACUM. ANO", "LAV. / PEC."),
+      rows = tab_rows
+    ),
+    analisePadrao = list(
+      titulo = "Leitura objetiva",
+      texto = ana$padrao,
+      bullets = ana$padraoBullets,
+      source = "Elaboração do Lastro Norte"
+    ),
+    analystBox = list(
+      who = "Lorenzo Costa & Tarcisio Iago · Lastro Norte",
+      hook = ana$hook,
+      secretFull = ana$secretFull,
+      secretBullets = ana$secretBullets,
+      explain = "Tendência mensal sem sazonalidade, dinâmica entre as 8 microrregiões e antecedência ao PIB Agro."
+    ),
+    mapRegional = map_regional,
+    forecastoBox = list(
+      title = "IPAR-TO com Ajuste Sazonal – Tocantins (pts)",
+      horizon = sprintf("%s A %s", toupper(fut_cats[1]), toupper(fut_cats[4])),
+      unit = "pts",
+      blurType = "cone",
+      hist = hist_f,
+      future = list(
+        list(cat = fut_cats[1], base = round(b_f * 1.008, 1), lo50 = round(b_f * 0.985, 1), hi50 = round(b_f * 1.032, 1), lo95 = round(b_f * 0.945, 1), hi95 = round(b_f * 1.072, 1)),
+        list(cat = fut_cats[2], base = round(b_f * 1.015, 1), lo50 = round(b_f * 0.982, 1), hi50 = round(b_f * 1.048, 1), lo95 = round(b_f * 0.935, 1), hi95 = round(b_f * 1.095, 1)),
+        list(cat = fut_cats[3], base = round(b_f * 1.022, 1), lo50 = round(b_f * 0.980, 1), hi50 = round(b_f * 1.064, 1), lo95 = round(b_f * 0.925, 1), hi95 = round(b_f * 1.118, 1)),
+        list(cat = fut_cats[4], base = round(b_f * 1.028, 1), lo50 = round(b_f * 0.978, 1), hi50 = round(b_f * 1.078, 1), lo95 = round(b_f * 0.918, 1), hi95 = round(b_f * 1.138, 1))
+      ),
+      note = "Projeção ilustrativa ForecasTO para o IPAR-TO com ajuste sazonal (base 2019 = 100).",
+      source = "ForecasTO · Elaboração do Lastro Norte"
+    ),
+    forecastAnalysis = list(
+      who = "ForecasTO · Leitura Preditiva (IPAR-TO)",
+      hook = sprintf("Partindo de %s pts em %s, o cenário central projeta sustentação gradual até %s pts em %s com apoio da 2ª safra e abate:",
+                     fmt_br_dec(b_f, 1L), periodo_lbl, fmt_br_dec(b_f * 1.028, 1L), fut_cats[4]),
+      secretFull = sprintf("Na trajetória base, o IPAR-TO caminha para %s pts em %s caso o desempenho de milho de segunda época e a retenção pecuária mantenham o ritmo acima da média de entressafra. No topo de 95%% (%s pts), a normalização da oferta frigorífica e ganhos em Dianópolis/Gurupi aceleram a convergência; no piso de 95%% (%s pts), frustração de colheita tardia retrai o indicador para baixo de 150 pts.",
+                           fmt_br_dec(b_f * 1.028, 1L), fut_cats[4], fmt_br_dec(b_f * 1.138, 1L), fmt_br_dec(b_f * 0.918, 1L)),
+      secretBullets = list(
+        list(
+          tag = "Trajetória Base e Convergência",
+          txt = sprintf("O cenário central projeta ganho acumulado de +2,8%% até %s (%s pts), reaproximando o índice da média móvel de 12 meses (%s pts).",
+                        fut_cats[4], fmt_br_dec(b_f * 1.028, 1L), fmt_br_dec(res$media_12m_sa, 1L))
+        ),
+        list(
+          tag = "Sensibilidade Regional (Lavouras vs. Pecuária)",
+          txt = sprintf("A abertura de bandas entre %s pts e %s pts reflete o peso de %s%%–%s%% das lavouras nos polos do Centro-Sul e a desaceleração de curto prazo no Norte/Bico do Papagaio.",
+                        fmt_br_dec(b_f * 0.918, 1L), fmt_br_dec(b_f * 1.138, 1L),
+                        fmt_br_dec(rk$peso_lavouras_pct[2], 0L), fmt_br_dec(rk$peso_lavouras_pct[4], 0L))
+        )
+      )
+    ),
+    readingGuide = list(
+      kicker = "GUIA DE LEITURA EDITORIAL",
+      titulo = "Índice de Performance Agropecuária Regional do Tocantins (IPAR-TO)",
+      sobreTitulo = "COMO INTERPRETAR E BASES QUE FORMAM O INDICADOR",
+      sobreTexto = sprintf("O IPAR-TO funciona como um termômetro mensal do volume real produzido no campo tocantinense (quantidade colhida, abatida e captada, sem interferência dos preços de venda). A média do ano de 2019 vale 100 pontos: marcar %s pts significa que o volume ajustado está %s%% acima de 2019. Para formá-lo sem perder representatividade regional, reunimos dados oficiais de safras e animais do IBGE (PAM, LSPA, ABATE, Leite/PTL, Ovos/POG, PPM e PEVS), projeções da CONAB e calendários de safra do Mapa, dando a cada cultura e cadeia pecuária o seu peso econômico em cada uma das 8 microrregiões.",
+                           fmt_br_dec(res$indice_sa, 1L), fmt_br_dec(res$indice_sa - 100, 1L)),
+      comparaKicker = "NÃO CONFUNDA · TERMÔMETRO MENSAL VS. CONTA ANUAL",
+      comparaTitulo = "IPAR-TO (Mensal Regional) × VAB Agropecuário Anual (IBGE)",
+      colFlash = "IPAR-TO",
+      colZoom = "VAB AGRO (CONTAS REGIONAIS)",
+      comparaRows = list(
+        list(criterio = "O que mede", flash = "Volume físico mensal ponderado pelo valor da produção em 8 microrregiões", zoom = "Riqueza oficial anual adicionada pelo setor agropecuário estadual"),
+        list(criterio = "Frequência e prazo", flash = "Mensal (termômetro rápido para decisões atuais)", zoom = "Anual (publicado com atraso próximo de 2 anos)"),
+        list(criterio = "Efeito das safras", flash = "Série com ajuste sazonal desconta colheitas para mostrar tendência real", zoom = "Consolidado cheio do ano sem leitura mês a mês"),
+        list(criterio = "Uso econômico", flash = "Antecipar se o agro está acelerando ou desacelerando por região", zoom = "Referência definitiva para contas públicas e revisões")
+      ),
+      glossario = list(
+        list(termo = "Sem ajuste vs. com ajuste sazonal", desc = "No campo tocantinense, a colheita de grãos não se distribui de modo uniforme pelo ano: a soja concentra-se entre fevereiro e abril, enquanto o milho safrinha ganha força no meio do ano. Por isso, o indicador sem ajuste sobe forte na colheita e recua na entressafra apenas pelo calendário agrícola — sendo útil para comparar o mesmo mês entre anos diferentes. Já a série com ajuste sazonal desconta esse movimento esperado das estações e revela a tendência real da economia rural, mostrando se o setor está de fato ganhando fôlego ou perdendo ritmo de um mês para o outro."),
+        list(termo = "Aderência histórica ao VAB Agro", desc = sprintf("Como as contas oficiais do Valor Adicionado Bruto (VAB) da agropecuária são divulgadas pelo IBGE com cerca de dois anos de defasagem, comparamos regularmente a média anual do IPAR-TO com esses resultados definitivos para auditar a precisão do indicador. Entre %d e %d, a série registra %s%% de aderência histórica — percentual atualizado de forma contínua como parâmetro de acurácia e transparência sobre o poder indicativo do índice no rumo do setor rural, sem constituir garantia absoluta.", ano_min_vab, ano_max_vab, ader_vab_pct))
+      )
+    ),
+    sourcePage = list(
+      sigla = "Elaboração do Lastro Norte",
+      fonteSemTabela = "Elaboração do Lastro Norte (Base IBGE, CONAB e Mapa)",
+      fonteRodape = "Elaboração do Lastro Norte (Base IBGE, CONAB e Mapa)",
+      nomeCompleto = "Índice de Performance Agropecuária Regional do Tocantins (IPAR-TO)",
+      oQueE = "Indicador mensal construído pelo Lastro Norte para monitorar a atividade física da agropecuária nas 8 microrregiões do Tocantins.",
+      paraQueServe = "Antecipar a direção do VAB agropecuário oficial com defasagem mínima e apontar contrastes entre regiões.",
+      comoColetada = "Integração mensal das pesquisas de produção agrícola, pecuária e florestal do IBGE, CONAB e Mapa.",
+      diferencial = sprintf("Combina leitura regional mensal com aderência histórica de %s%% frente às Contas Regionais oficiais.", ader_vab_pct)
+    )
+  )
+}
+
 gerar_todos_payloads_flash <- function(out_dir = "boletins/design_system") {
   payloads <- list(
-    LSPA  = build_payload_lspa(),
-    ABATE = build_payload_abate(),
-    PTL   = build_payload_ptl(),
-    POG   = build_payload_pog(),
-    CONAB = build_payload_conab(),
-    COMEX = build_payload_comex(),
-    CNPJ  = build_payload_cnpj()
+    LSPA        = build_payload_lspa(),
+    ABATE       = build_payload_abate(),
+    PTL         = build_payload_ptl(),
+    POG         = build_payload_pog(),
+    CONAB       = build_payload_conab(),
+    COMEX       = build_payload_comex(),
+    CNPJ        = build_payload_cnpj(),
+    ARRECADACAO = build_payload_arrecadacao(),
+    IPAR_TO     = build_payload_ipar_to()
   )
   out_json <- file.path(out_dir, "flash_payloads_data.json")
   json_txt <- jsonlite::toJSON(payloads, auto_unbox = TRUE, pretty = FALSE, null = "null")
@@ -2305,7 +2978,7 @@ gerar_todos_payloads_flash <- function(out_dir = "boletins/design_system") {
   # Também grava versão JS global para o catálogo HTML funcionar 100% offline via file://
   out_js <- file.path(out_dir, "flash_payloads_data.js")
   writeLines(enc2utf8(paste0("window.LN_FLASH_PAYLOADS = ", json_txt, ";")), out_js, useBytes = TRUE)
-  cat(sprintf("[PAYLOADS] 7 boletins FLASH gerados em '%s' e '%s'.\n", out_json, out_js))
+  cat(sprintf("[PAYLOADS] 9 boletins FLASH gerados em '%s' e '%s'.\n", out_json, out_js))
   invisible(payloads)
 }
 

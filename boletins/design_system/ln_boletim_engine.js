@@ -17,16 +17,18 @@
       .replace(/"/g, "&quot;");
   }
 
-  // Catálogo oficial dos 27 layouts (7 FLASH permanentes por pesquisa + 10 ZOOM + 10 FORECAST)
+  // Catálogo oficial dos 29 layouts (9 FLASH permanentes por pesquisa + 10 ZOOM + 10 FORECAST)
   const CATALOG_30 = [
-    // --- SÉRIE FLASH (7 MODELOS PERMANENTES — 1 POR PESQUISA) ---
+    // --- SÉRIE FLASH (9 MODELOS PERMANENTES — 1 POR PESQUISA) ---
     { id: "LSPA",  serie: "FLASH", nome: "Caderno de Safra (LSPA)", sub: "Topo creme editorial, fotografia ampla da lavoura, filetes finos e comparativo anual.", tag: "Permanente · LSPA", coverType: "editorial_classic", accentBar: "#c8942b" },
     { id: "ABATE", serie: "FLASH", nome: "Placar Pecuário (Abate)", sub: "Capa fotográfica dividida, indicadores X-13 em destaque e série trimestral/mensal.", tag: "Permanente · Abate", coverType: "photo_split", accentBar: "#0f2537" },
     { id: "PTL",   serie: "FLASH", nome: "Caderno Lácteo (Leite · PTL)", sub: "Capa assimétrica com foto lateral, saldo de captação e abertura mensal do trimestre.", tag: "Permanente · PTL", coverType: "side_split", accentBar: "#0b3948" },
     { id: "POG",   serie: "FLASH", nome: "Ficha Técnica Avícola (Ovos · POG)", sub: "Estética suíça ultra-limpa com filete duplo, taxa de postura e série aberta.", tag: "Permanente · POG", coverType: "swiss_clean", accentBar: "#9a6c11" },
     { id: "CONAB", serie: "FLASH", nome: "Monitor de Safra (CONAB)", sub: "Termômetro agronômico de plantio/colheita, desvio de 5 anos e tendência de rendimento.", tag: "Permanente · CONAB", coverType: "thermo_clean", accentBar: "#2e8b57" },
     { id: "COMEX", serie: "FLASH", nome: "Balança Comercial (Comex Stat)", sub: "Dupla leitura Geral vs. Agropecuário, barras de pauta exportadora e X-13 mensal.", tag: "Permanente · Comex", coverType: "comex_dual", accentBar: "#0e7490" },
-    { id: "CNPJ",  serie: "FLASH", nome: "Mercado de Trabalho (CNPJs/CAGED)", sub: "Abertura de CNPJs, movimentação do Novo CAGED, estoque RAIS e ForecasTO.", tag: "Permanente · Trabalho/CNPJ", coverType: "cnpj_ledger", accentBar: "#0f2537" },
+    { id: "CNPJ",  serie: "FLASH", nome: "Mercado de Trabalho (CNPJs/CAGED)", sub: "Abertura de CNPJs, movimentação do Novo CAGED e ForecasTO.", tag: "Permanente · Trabalho/CNPJ", coverType: "cnpj_ledger", accentBar: "#0f2537" },
+    { id: "ARRECADACAO", serie: "FLASH", nome: "Arrecadação Fiscal do Agro (SEFAZ-TO)", sub: "ICMS direto da agropecuária por atividade, peso setorial e efeito Lei Kandir.", tag: "Permanente · Arrecadação Agro", coverType: "fiscal_agro", accentBar: "#c8942b" },
+    { id: "IPAR_TO",     serie: "FLASH", nome: "IPAR-TO (Performance Agro Regional)", sub: "Índice coincidente dessazonalizado (Base 2019=100), pilares e 8 microrregiões.", tag: "Permanente · IPAR-TO", coverType: "ipar_regional", accentBar: "#0b3948" },
 
     // --- SÉRIE ZOOM (Z01 - Z10) ---
     { id: "Z01", serie: "ZOOM", nome: "Dossiê Territorial (Atlas TO)", sub: "Silhueta estilizada do Tocantins + capítulos regionais + 3 ganchos borrados.", tag: "Geografia & Dados", coverType: "atlas", accentBar: "#0f2537" },
@@ -67,6 +69,8 @@
     emprego: "emprego_agro_tecnologia.jpg",
     empresas: "empresas_agro_gestao.jpg",
     mercado_trabalho: "mercado_trabalho_agro_to.jpg",
+    arrecadacao: "arrecadacao_agro_to.jpg",
+    ipar_to: "ipar_agrotins_to.jpg",
     cerrado: "cerrado_extrativismo_to.jpg"
   };
 
@@ -2431,10 +2435,10 @@
       </footer>`;
   }
 
-  function renderLneRunningHead(payload, meta, customRef) {
-    const rt = (payload && payload.runningTitle)
+  function renderLneRunningHead(payload, meta, customRef, customTitle) {
+    const rt = customTitle || ((payload && payload.runningTitle)
       ? payload.runningTitle
-      : `BOLETIM FLASH Nº ${(payload && payload.editionNumber) || 1} · ${meta.id}`;
+      : `BOLETIM FLASH Nº ${(payload && payload.editionNumber) || 1} · ${meta.id}`);
     const ref = customRef || (payload && payload.refTag) || "";
     return `
       <div class="lne-running-head">
@@ -2505,19 +2509,26 @@
     if (k.qoqPair) {
       const qp = k.qoqPair;
       const saColor = qp.saDir === "up" ? "#1b6b40" : (qp.saDir === "down" ? "#b42b20" : "#64748b");
+      const rawRef = qp.saLbl ? qp.saLbl.replace(/\s*\(ajuste sazonal\)/i, "") : "vs. período ant.";
       const saRow = qp.saOk
         ? `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;">
              <span style="font-size:8.0px;color:#334155;">${esc(qp.saLbl)}:</span>
              <strong style="color:${saColor};font-size:8.6px;">${esc(qp.saVal)}</strong>
            </div>`
         : "";
+      const secRow = qp.saOk
+        ? `<div style="display:flex;justify-content:space-between;align-items:baseline;font-size:7.5px;color:#64748b;">
+             <span>Sem ajuste:</span>
+             <span>${esc(qp.rawVal)}</span>
+           </div>`
+        : `<div style="display:flex;justify-content:space-between;align-items:baseline;font-size:7.7px;color:#475569;">
+             <span>${esc(rawRef)} (sem ajuste):</span>
+             <strong style="font-size:8.2px;">${esc(qp.rawVal)}</strong>
+           </div>`;
       qoqHtml = `
         <div class="lne-qoq-line" style="flex-direction:column;align-items:stretch;gap:2px;">
           ${saRow}
-          <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:7.5px;color:#64748b;">
-            <span>Sem ajuste sazonal (auxiliar):</span>
-            <span>${esc(qp.rawVal)}</span>
-          </div>
+          ${secRow}
         </div>`;
     }
     return `
@@ -2690,6 +2701,9 @@
 
     if (rg) {
       const hasComp = Array.isArray(rg.comparaRows) && rg.comparaRows.length > 0;
+      const guideTxtLen = String(rg.sobreTexto || "").length
+        + (rg.glossario || []).reduce((acc, g) => acc + String(g.desc || "").length, 0);
+      const denseGuide = hasComp && guideTxtLen > 900;
       const cmpRows = hasComp ? rg.comparaRows.map(r => `
         <tr>
           <td>${esc(r.criterio)}</td>
@@ -2699,10 +2713,10 @@
       const glosHtml = (rg.glossario || []).map(g =>
         `<div><strong>${esc(g.termo)}:</strong> ${esc(g.desc)}</div>`).join("");
       const comparaBlock = hasComp ? `
-          <div style="padding:12px 0 4px 0;">
+          <div style="padding:${denseGuide ? "6px 0 2px 0" : "12px 0 4px 0"};">
             <span class="lne-kicker">${esc(rg.comparaKicker || "NÃO CONFUNDA")}</span>
-            <h3 class="lne-h3" style="font-size:15.5px;margin-top:2px;">${esc(rg.comparaTitulo || "")}</h3>
-            <table class="lne-compare-table">
+            <h3 class="lne-h3" style="font-size:${denseGuide ? "14.5px" : "15.5px"};margin-top:2px;">${esc(rg.comparaTitulo || "")}</h3>
+            <table class="lne-compare-table ${denseGuide ? "lne-compare-table--dense" : ""}">
               <thead><tr><th>Critério</th><th>${esc(rg.colFlash || "ABATE")}</th><th>${esc(rg.colZoom || "PPM")}</th></tr></thead>
               <tbody>${cmpRows}</tbody>
             </table>
@@ -2711,22 +2725,22 @@
       const pageColorCls = (pageNum % 2 === 1) ? "lne-page--white" : "";
       return `
       <section class="lne-page ${pageColorCls}" data-serie="FLASH" data-layout="${meta.id}">
-        <div class="lne-body-wrap" style="gap:${hasComp ? "12px" : "18px"};">
-          ${renderLneRunningHead(payload, meta)}
+        <div class="lne-body-wrap" style="gap:${denseGuide ? "8.5px" : (hasComp ? "12px" : "18px")};">
+          ${renderLneRunningHead(payload, meta, null, payload.runningTitleGuide || payload.runningTitle)}
           <div>
             <span class="lne-kicker">${esc(rg.kicker || "GUIA DE LEITURA EDITORIAL")}</span>
-            <h2 class="lne-h2" style="font-size:23px;margin-top:3px;">${esc(rg.titulo || sp.nomeCompleto || payload.title)}</h2>
+            <h2 class="lne-h2" style="font-size:${denseGuide ? "20.5px" : "23px"};margin-top:3px;">${esc(rg.titulo || sp.nomeCompleto || payload.title)}</h2>
           </div>
-          <div class="lne-guide-section lne-guide-section--top">
+          <div class="lne-guide-section lne-guide-section--top" style="${denseGuide ? "padding:11px 0;" : ""}">
             <span class="lne-kicker" style="color:#0b3948;">${esc(rg.sobreTitulo || "SOBRE A PESQUISA")}</span>
-            <p class="lne-guide-prose">${esc(rg.sobreTexto || "")}</p>
+            <p class="lne-guide-prose" style="${denseGuide ? "font-size:10.5px;line-height:1.48;" : ""}">${esc(rg.sobreTexto || "")}</p>
           </div>
-          <div class="lne-guide-section" style="${hasComp ? "" : "border-bottom:none;padding-top:4px;"}">
+          <div class="lne-guide-section" style="${hasComp ? (denseGuide ? "padding:11px 0;" : "") : "border-bottom:none;padding-top:4px;"}">
             ${hasComp ? "" : `<span class="lne-kicker" style="color:#0b3948;display:block;margin-bottom:8px;">CONCEITOS &amp; NOTAS METODOLÓGICAS</span>`}
-            <div class="lne-glossary" style="${hasComp ? "" : "gap:11px;font-size:10.5px;line-height:1.52;"}">${glosHtml}</div>
+            <div class="lne-glossary" style="${denseGuide ? "gap:6.5px;font-size:9.7px;line-height:1.42;" : (hasComp ? "" : "gap:11px;font-size:10.5px;line-height:1.52;")}">${glosHtml}</div>
           </div>
           ${comparaBlock}
-          <div style="margin-top:auto;border-left:3px solid #c8942b;padding:12px 14px;background:#f2eee4;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div style="margin-top:auto;border-left:3px solid #c8942b;padding:${denseGuide ? "10px 12px" : "12px 14px"};background:#f2eee4;display:flex;align-items:center;justify-content:space-between;gap:12px;">
             <div>
               <strong style="display:block;font-family:var(--lnb-serif);font-size:13.5px;color:#0f2537;">${isFree ? "Acesso completo à análise e projeções ForecasTO" : "Séries históricas e planilhas oficiais"}</strong>
               <span style="font-size:9.3px;color:#475569;">${isFree ? "Assine o Lastro Norte para desbloquear análises e séries em XLSX e RDS." : "Consulte as séries completas na aba Banco de Dados do portal Lastro Norte."}</span>
@@ -2742,7 +2756,7 @@
     return `
     <section class="lne-page ${pageColorCls}" data-serie="FLASH" data-layout="${meta.id}">
       <div class="lne-body-wrap" style="gap:16px;">
-        ${renderLneRunningHead(payload, meta)}
+        ${renderLneRunningHead(payload, meta, null, payload.runningTitleGuide || payload.runningTitle)}
         <div>
           <span class="lne-kicker">ORIGEM &amp; METODOLOGIA OFICIAL</span>
           <h2 class="lne-h2" style="font-size:22px;margin-top:4px;">${esc(sp.nomeCompleto || payload.title)}</h2>
@@ -2946,7 +2960,7 @@
         return `
         <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
           <div class="lne-body-wrap" style="gap:7px;">
-            ${renderLneRunningHead(payload, meta)}
+            ${renderLneRunningHead(payload, meta, payload.cnpjRefTag)}
             <div class="lne-kpi-strip-3">${kpis.slice(0, 3).map(renderLneHighlightCol).join("")}</div>
             <div class="lne-prose-block">
               <p class="lne-prose" style="font-size:10.1px;line-height:1.36;">${esc(payload.analisePadrao.texto)}</p>
@@ -2959,6 +2973,27 @@
               ${firstQoq ? `<div>*${esc(firstQoq.qoqPair.x13Note)}</div>` : ""}
               ${payload.cnpjFootNote ? `<div>${esc(payload.cnpjFootNote)}</div>` : ""}
               <div><strong>Fonte:</strong> Receita Federal e MDIC (Mapa de Empresas).</div>
+            </div>
+          </div>
+          ${renderLneFooter("FLASH · " + meta.id, 2, tot, false)}
+        </section>`;
+      }
+
+      if (rid === "IPAR_TO") {
+        const ch1 = allCharts[0] ? renderLneChart(allCharts[0], 266, true, "#faf8f4") : "";
+        const ch2 = allCharts[1] ? renderLneChart(allCharts[1], 266, true, "#faf8f4") : "";
+        return `
+        <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
+          <div class="lne-body-wrap" style="gap:7.5px;">
+            ${renderLneRunningHead(payload, meta)}
+            <div class="lne-kpi-strip-3">${kpis.slice(0, 3).map(renderLneHighlightCol).join("")}</div>
+            <div class="lne-prose-block">
+              <p class="lne-prose" style="font-size:10.3px;line-height:1.38;">${esc(payload.analisePadrao.texto)}</p>
+            </div>
+            ${ch1}
+            ${ch2}
+            <div class="lne-page-foot-source">
+              <div><strong>Fonte:</strong> ${esc(fonteTxt)}.</div>
             </div>
           </div>
           ${renderLneFooter("FLASH · " + meta.id, 2, tot, false)}
@@ -2990,12 +3025,12 @@
       const kpiFootHtml = payload.kpiFootNote
         ? `<div class="lne-kpi-foot-note">${esc(payload.kpiFootNote)}</div>`
         : "";
-      const hasSecondOnP2 = (rid === "LSPA" || rid === "CONAB" || rid === "COMEX") && Boolean(allCharts[1]);
+      const hasSecondOnP2 = (rid === "LSPA" || rid === "CONAB" || rid === "COMEX" || rid === "ARRECADACAO") && Boolean(allCharts[1]);
       const chartH2 = hasSecondOnP2
-        ? (rid === "LSPA" ? 218 : (rid === "CONAB" ? 212 : 254))
+        ? (rid === "LSPA" ? 218 : (rid === "CONAB" ? 212 : (rid === "ARRECADACAO" ? 216 : 254)))
         : (rid === "CONAB" ? 242 : (rid === "COMEX" ? 390 : (payload.destaques ? 320 : 390)));
       const chartH2b = hasSecondOnP2
-        ? (rid === "LSPA" ? 218 : (rid === "CONAB" ? 242 : 254))
+        ? (rid === "LSPA" ? 218 : (rid === "CONAB" ? 242 : (rid === "ARRECADACAO" ? 216 : 254)))
         : 0;
       const ch0Html = firstChart ? renderLneChart(firstChart, chartH2, true, "#faf8f4") : "";
       const ch1Html = hasSecondOnP2 ? renderLneChart(allCharts[1], chartH2b, true, "#faf8f4") : "";
@@ -3116,6 +3151,183 @@
           </div>
           ${renderLneFooter("FLASH · " + meta.id, 3, tot, false)}
         </section>`);
+    } else if (rid === "ARRECADACAO") {
+      // ARRECADACAO Pág 3 (Branca): Participação do Agro (%) + Principais Setores ICMS (hbar) + Tabela + Analista
+      const cSh = allCharts[2];
+      const cSet = allCharts[3];
+      pageFactories.push((tot) => `
+        <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
+          <div class="lne-body-wrap" style="justify-content:space-between;gap:5.5px;">
+            ${renderLneRunningHead(payload, meta)}
+            ${cSh ? renderLneChart(cSh, 146, true, "#ffffff") : ""}
+            ${cSet ? renderLneChart(cSet, 128, true, "#ffffff") : ""}
+            ${renderLneTable(payload.table, true, "lne-table--compact")}
+            ${payload.analystBox ? renderLneAnalystBlock({
+              layoutId: meta.id,
+              who: payload.analystBox.who,
+              hook: payload.analystBox.hook,
+              secretFull: payload.analystBox.secretFull,
+              secretBullets: payload.analystBox.secretBullets,
+              hideSource: true
+            }, opts) : ""}
+            <div class="lne-page-foot-source">
+              <strong>Fonte:</strong> ${esc(footFonte(payload))}.
+            </div>
+          </div>
+          ${renderLneFooter("FLASH · " + meta.id, 3, tot, false)}
+        </section>`);
+    } else if (rid === "IPAR_TO") {
+      const clamp01 = x => Math.max(0, Math.min(1, x));
+      const lerpRgb = (a, b, t) => {
+        const u = clamp01(t);
+        const r = Math.round(a[0] + (b[0] - a[0]) * u);
+        const g = Math.round(a[1] + (b[1] - a[1]) * u);
+        const bl = Math.round(a[2] + (b[2] - a[2]) * u);
+        return `rgb(${r},${g},${bl})`;
+      };
+      const iparMapColor = (v) => {
+        const c0 = [242, 238, 228]; // #F2EEE4 neutro
+        if (v === null || v === undefined || isNaN(v)) return "#F2EEE4";
+        if (v >= 0) {
+          const p2 = [188, 230, 210], p5 = [56, 165, 123], p10 = [11, 93, 69];
+          if (v <= 2) return lerpRgb(c0, p2, v / 2);
+          if (v <= 5) return lerpRgb(p2, p5, (v - 2) / 3);
+          return lerpRgb(p5, p10, (Math.min(v, 10) - 5) / 5);
+        } else {
+          const a = Math.abs(v);
+          const n2 = [242, 198, 191], n5 = [214, 104, 94], n10 = [143, 29, 36];
+          if (a <= 2) return lerpRgb(c0, n2, a / 2);
+          if (a <= 5) return lerpRgb(n2, n5, (a - 2) / 3);
+          return lerpRgb(n5, n10, (Math.min(a, 10) - 5) / 5);
+        }
+      };
+      const isDarkFill = (v) => Math.abs(Number(v) || 0) >= 4.4;
+
+      // IPAR-TO Pág 3 (Branca): Ranking das 8 Microrregiões + Tabela Regional + Comentário do Analista
+      const cRk = allCharts[2];
+      pageFactories.push((tot) => `
+        <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
+          <div class="lne-body-wrap" style="justify-content:space-between;gap:7.5px;">
+            ${renderLneRunningHead(payload, meta)}
+            ${cRk ? renderLneChart(cRk, 218, true, "#ffffff") : ""}
+            ${renderLneTable(payload.table, true, "lne-table--compact")}
+            ${payload.analystBox ? renderLneAnalystBlock({
+              layoutId: meta.id,
+              blockClass: "lne-analyst-block lne-analyst-block--teal",
+              kickerColor: "#0b3948",
+              who: payload.analystBox.who,
+              hook: payload.analystBox.hook,
+              secretFull: payload.analystBox.secretFull,
+              secretBullets: payload.analystBox.secretBullets,
+              hideSource: true
+            }, opts) : ""}
+            <div class="lne-page-foot-source">
+              <strong>Fonte:</strong> ${esc(footFonte(payload))}.
+            </div>
+          </div>
+          ${renderLneFooter("FLASH · " + meta.id, 3, tot, false)}
+        </section>`);
+
+      // IPAR-TO Pág 4 (Creme): Mapa Regional das 8 Microrregiões (IBGE) em tela cheia editorial
+      const mr = payload.mapRegional;
+      if (mr && Array.isArray(mr.regions)) {
+        // Coordenadas calibradas dentro da câmara mais ampla de cada microrregião (sem cruzar divisas)
+        const regAnchor = {
+          "Bico do Papagaio": [176, 67],
+          "Araguaína": [147, 136],
+          "Miracema do Tocantins": [108, 229],
+          "Jalapão": [211, 263],
+          "Porto Nacional": [149, 316],
+          "Rio Formoso": [56, 362],
+          "Gurupi": [123, 399],
+          "Dianópolis": [204, 413]
+        };
+        const regPathsSvg = mr.regions.map((rg) => {
+          const fillCol = iparMapColor(rg.varMom);
+          return `<path d="${rg.d}" fill="${fillCol}" stroke="#faf8f4" stroke-width="1.45" stroke-linejoin="round"/>`;
+        }).join("");
+        const regLabelsSvg = mr.regions.map((rg) => {
+          const darkTxt = isDarkFill(rg.varMom);
+          const tCol = darkTxt ? "#ffffff" : "#0f2537";
+          const halo = darkTxt ? "none" : "paint-order:stroke;stroke:rgba(255,255,255,0.72);stroke-width:2.0px;stroke-linejoin:round;";
+          const pt = regAnchor[rg.name] || [Number(rg.cx), Number(rg.cy)];
+          const lx = Number(pt[0]).toFixed(1);
+          const ly = Number(pt[1]);
+          const lines = (rg.name === "Bico do Papagaio")
+            ? ["Bico do", "Papagaio"]
+            : (rg.name === "Porto Nacional")
+              ? ["Porto", "Nacional"]
+              : (rg.name === "Rio Formoso")
+                ? ["Rio", "Formoso"]
+                : [rg.shortName || rg.name];
+          const isSlender = (rg.name === "Porto Nacional" || rg.name === "Bico do Papagaio");
+          const nmFontSz = isSlender ? "6.1" : "6.8";
+          const valFontSz = isSlender ? "8.6" : "9.4";
+          const nmDy = lines.length > 1 ? -9.5 : -4.5;
+          const lineStep = isSlender ? 7.2 : 7.8;
+          const nmTspans = lines.map((ln, idx) =>
+            `<tspan x="${lx}" dy="${idx === 0 ? 0 : lineStep}">${esc(ln)}</tspan>`
+          ).join("");
+          const valDy = lines.length > 1 ? 8.2 : 6.2;
+          return `
+            <text x="${lx}" y="${ly + nmDy}" text-anchor="middle" fill="${tCol}" font-size="${nmFontSz}" font-weight="600" style="${halo}">${nmTspans}</text>
+            <text x="${lx}" y="${ly + valDy}" text-anchor="middle" fill="${tCol}" font-size="${valFontSz}" font-weight="800" style="${halo}">${esc(rg.varMomLbl)}</text>`;
+        }).join("");
+
+        pageFactories.push((tot) => `
+          <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
+            <div class="lne-body-wrap" style="justify-content:space-between;gap:8px;">
+              ${renderLneRunningHead(payload, meta)}
+              <div>
+                <span class="lne-kicker" style="color:#0b3948;">MICRORREGIÕES DO IBGE</span>
+                <h2 class="lne-h2" style="font-size:18px;margin-top:2px;">${esc(mr.titulo)}</h2>
+                <div style="font-size:9px;color:#475569;margin-top:1.5px;">${esc(mr.subtitulo)}</div>
+              </div>
+              <div class="lne-map-legend-wrap">
+                <div class="lne-map-legend-top">
+                  <span style="color:#8f1d24;">◀ Queda mensal</span>
+                  <span style="color:#64748b;font-weight:600;">Estável (0%)</span>
+                  <span style="color:#0b5d45;">Alta mensal ▶</span>
+                </div>
+                <svg viewBox="0 0 488 22" style="width:100%;height:22px;display:block;" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="iparMapLegendGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#8f1d24"/>
+                      <stop offset="24%" stop-color="#d6685e"/>
+                      <stop offset="40%" stop-color="#f2c6bf"/>
+                      <stop offset="50%" stop-color="#f2eee4"/>
+                      <stop offset="60%" stop-color="#bce6d2"/>
+                      <stop offset="76%" stop-color="#38a57b"/>
+                      <stop offset="100%" stop-color="#0b5d45"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="0" y="1" width="488" height="8.5" rx="2" fill="url(#iparMapLegendGrad)" stroke="#d9d3c7" stroke-width="0.6"/>
+                  <line x1="244" y1="0" x2="244" y2="11" stroke="#64748b" stroke-width="0.8"/>
+                  <text x="1" y="20" font-size="7.2" font-weight="700" fill="#8f1d24" text-anchor="start">≤-10%</text>
+                  <text x="117" y="20" font-size="7.2" font-weight="600" fill="#475569" text-anchor="middle">-5%</text>
+                  <text x="195" y="20" font-size="7.0" font-weight="600" fill="#64748b" text-anchor="middle">-2%</text>
+                  <text x="244" y="20" font-size="7.4" font-weight="700" fill="#0f2537" text-anchor="middle">0%</text>
+                  <text x="293" y="20" font-size="7.0" font-weight="600" fill="#64748b" text-anchor="middle">+2%</text>
+                  <text x="371" y="20" font-size="7.2" font-weight="600" fill="#475569" text-anchor="middle">+5%</text>
+                  <text x="487" y="20" font-size="7.2" font-weight="700" fill="#0b5d45" text-anchor="end">≥+10%</text>
+                </svg>
+              </div>
+              <div class="lne-map-stage">
+                <svg viewBox="-14 6 338 484" role="img" aria-label="Mapa do IPAR-TO por microrregião do IBGE">
+                  ${regPathsSvg}
+                  ${regLabelsSvg}
+                </svg>
+              </div>
+              <div class="lne-map-note">
+                <strong>Nota:</strong> ${esc(mr.notaEscala)}
+              </div>
+              <div class="lne-page-foot-source">
+                <strong>Fonte:</strong> ${esc(footFonte(payload))}; divisão oficial de microrregiões IBGE.
+              </div>
+            </div>
+            ${renderLneFooter("FLASH · " + meta.id, 4, tot, false)}
+          </section>`);
+      }
     } else if (rid === "CNPJ" && payload.cagedSection) {
       // Mercado de Trabalho Pág 3 (Branca): Top 5 Ativos + Top 5 Saldo Mensal + Divisões Agropecuária + Analista CNPJs
       const chMunAtiv = allCharts[2];
@@ -3123,7 +3335,7 @@
       pageFactories.push((tot) => `
         <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
           <div class="lne-body-wrap" style="justify-content:space-between;gap:7px;">
-            ${renderLneRunningHead(payload, meta)}
+            ${renderLneRunningHead(payload, meta, payload.cnpjRefTag)}
             ${chMunAtiv ? renderLneChart(chMunAtiv, 164, true) : ""}
             ${chMunSaldo ? renderLneChart(chMunSaldo, 164, true) : ""}
             ${renderLneTable(payload.table, true, "lne-table--compact")}
@@ -3146,7 +3358,7 @@
       pageFactories.push((tot) => `
         <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
           <div class="lne-body-wrap" style="gap:11px;">
-            ${renderLneRunningHead(payload, meta)}
+            ${renderLneRunningHead(payload, meta, payload.cnpjRefTag)}
             ${payload.forecastoBox ? renderForecastoBox(Object.assign({}, payload.forecastoBox, {
               serie: "FLASH", layoutId: meta.id, chartHeight: 372, blurType: "cone"
             }), opts) : ""}
@@ -3172,7 +3384,7 @@
       pageFactories.push((tot) => `
         <section class="lne-page lne-page--white" data-serie="FLASH" data-layout="${meta.id}">
           <div class="lne-body-wrap" style="gap:7.5px;">
-            ${renderLneRunningHead(payload, meta, cg.refTag)}
+            ${renderLneRunningHead(payload, meta, cg.refTag, payload.runningTitleCaged)}
             <div class="lne-kpi-strip-3">${(cg.kpis || []).map(renderLneHighlightCol).join("")}</div>
             <div class="lne-prose-block">
               <p class="lne-prose" style="font-size:10.1px;line-height:1.38;">${esc(cg.padraoTexto)}</p>
@@ -3200,7 +3412,7 @@
       pageFactories.push((tot) => `
         <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
           <div class="lne-body-wrap" style="gap:11px;">
-            ${renderLneRunningHead(payload, meta, cg.refTag)}
+            ${renderLneRunningHead(payload, meta, cg.refTag, payload.runningTitleCaged)}
             ${payload.forecastoTrabalhoBox ? renderForecastoBox(Object.assign({}, payload.forecastoTrabalhoBox, {
               serie: "FLASH", layoutId: meta.id, chartHeight: 372, blurType: "cone", recurso: "forecasto_trabalho"
             }), opts) : ""}
@@ -3316,7 +3528,7 @@
       const pgIdx = pageFactories.length + 1;
       const fonteTxt = footFonte(payload);
       const hasForecastPageLayout = Boolean(payload.forecastAnalysis);
-      const topAnalystAlreadyPlaced = (rid === "ABATE" || rid === "PTL" || rid === "POG" || rid === "CONAB");
+      const topAnalystAlreadyPlaced = (rid === "ABATE" || rid === "PTL" || rid === "POG" || rid === "CONAB" || rid === "ARRECADACAO" || rid === "IPAR_TO");
       const topBlock = (topAnalystAlreadyPlaced || !payload.analystBox)
         ? ""
         : renderLneAnalystBlock({
@@ -3341,9 +3553,10 @@
             hideSource: true
           }, opts)
         : "";
-      const fHeight = (topBlock && bottomBlock) ? (rid === "COMEX" ? 206 : 215) : (hasForecastPageLayout ? 350 : 320);
+      const fHeight = (topBlock && bottomBlock) ? (rid === "COMEX" ? 206 : 215) : (hasForecastPageLayout ? ((rid === "ARRECADACAO" || rid === "IPAR_TO") ? 384 : 350) : 320);
+      const forecastPageCls = (pgIdx % 2 === 1) ? "lne-page--white" : "";
       pageFactories.push((tot) => `
-        <section class="lne-page" data-serie="FLASH" data-layout="${meta.id}">
+        <section class="lne-page ${forecastPageCls}" data-serie="FLASH" data-layout="${meta.id}">
           <div class="lne-body-wrap" style="gap:${(topBlock && bottomBlock) ? (rid === "COMEX" ? "7px" : "9px") : (hasForecastPageLayout ? "11px" : "16px")};">
             ${renderLneRunningHead(payload, meta)}
             ${topBlock}

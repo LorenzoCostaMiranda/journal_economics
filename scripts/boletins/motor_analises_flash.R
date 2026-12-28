@@ -1,5 +1,5 @@
 # ==============================================================================
-# LASTRO NORTE — MOTOR DUPLO DE ANÁLISES DOS BOLETINS FLASH (7 PESQUISAS)
+# LASTRO NORTE — MOTOR DUPLO DE ANÁLISES DOS BOLETINS FLASH (9 PESQUISAS)
 # 1. Análise Padrão (Rasa / Aberta): leitura factual dos níveis e variações
 # 2. Pré-Análise do Analista (Profunda / Borrada no Gratuito): priorização automática
 #    dos sinais econômicos e agronômicos mais urgentes/marcantes do período
@@ -591,4 +591,127 @@ analisar_caged_trabalho <- function(mc) {
   )
   secret_bullets <- lapply(top, function(x) mk_b(x$eixo, paste0(uc_first(x$texto), ".")))
   list(padrao = padrao, hook = hook, secretFull = secret, secretBullets = secret_bullets)
+}
+
+# ==============================================================================
+# 8. ARRECADAÇÃO DO AGRO (SEFAZ-TO) — Análise Padrão & Pré-Análise Priorizada
+# ==============================================================================
+analisar_arrecadacao <- function(m) {
+  padrao <- if (is.finite(m$agro_yoy) && m$agro_yoy >= 2) {
+    "A arrecadação direta de ICMS da agropecuária avançou frente ao mesmo mês do ano anterior, acompanhando o giro de comercialização agrícola e pecuária no Estado."
+  } else if (is.finite(m$agro_yoy) && m$agro_yoy <= -5) {
+    "O recolhimento direto de ICMS na porteira recuou na comparação anual, refletindo o ritmo de comercialização interna frente à isenção das exportações e ao diferimento industrial."
+  } else {
+    "A arrecadação direta de ICMS da agropecuária manteve patamar próximo à estabilidade anual, com peso majoritário da agricultura e parcela complementar da pecuária."
+  }
+
+  cands <- list()
+  cands[[length(cands) + 1L]] <- list(
+    score = 20 + abs(ifelse(is.finite(m$agro_yoy), m$agro_yoy, 0)) * 0.4,
+    eixo = "Composição Interna: Lavoura vs. Pecuária",
+    texto = sprintf(
+      "em %s, a Agricultura respondeu por %s%% do ICMS direto agropecuário (R$ %s mi, %s em 12 meses), enquanto a Pecuária somou R$ %s mi (%s frente ao mesmo mês do ano anterior) e a Silvicultura/Pesca R$ %s mi — mostrando qual cadeia sustentou o caixa tributário na origem",
+      m$periodo_lbl, fmt_br_dec(m$agr_share_agro, 1L),
+      fmt_br_dec(m$agr_val_mi, 2L), fmt_pct_s(m$agr_yoy),
+      fmt_br_dec(m$pec_val_mi, 2L), fmt_pct_s(m$pec_yoy),
+      fmt_br_dec(m$silv_pesca_mi, 2L)
+    )
+  )
+  cands[[length(cands) + 1L]] <- list(
+    score = 18,
+    eixo = "Efeito Lei Kandir e Diferimento Tributário",
+    texto = sprintf(
+      "embora a agropecuária direta represente %s%% do ICMS total estadual (R$ %s mi sobre R$ %s mi), essa fatia mede apenas a tributação na origem: grãos e carnes exportados são desonerados pela Lei Kandir e grande parte do imposto incide nas etapas seguintes de Combustíveis (%s%%), Comércio (%s%%) e Indústria (%s%%)",
+      fmt_br_dec(m$agro_share_icms, 2L), fmt_br_dec(m$agro_val_mi, 2L), fmt_br_dec(m$icms_tot_mi, 1L),
+      fmt_br_dec(m$comb_share, 1L), fmt_br_dec(m$com_share, 1L), fmt_br_dec(m$ind_share, 1L)
+    )
+  )
+  cands[[length(cands) + 1L]] <- list(
+    score = 16 + abs(ifelse(is.finite(m$agro_acum_yoy), m$agro_acum_yoy, 0)) * 0.5,
+    eixo = "Tendência no Acumulado e Poder de Compra (Nominal vs. IPCA)",
+    texto = if (is.finite(m$icms_tot_real_yoy) && is.finite(m$ipca_12m)) {
+      sprintf(
+        "no acumulado do ano até %s, o ICMS direto do agro soma R$ %s mi (%s na agricultura e %s na pecuária frente ao mesmo intervalo do ano passado), enquanto o ICMS estadual total de R$ %s mi avançou %s em termos nominais — equivalente a %s reais após descontar o IPCA de %s%% em 12 meses",
+        m$periodo_lbl, fmt_br_dec(m$agro_acum_mi, 1L),
+        fmt_pct_s(m$agr_acum_yoy), fmt_pct_s(m$pec_acum_yoy),
+        fmt_br_dec(m$icms_tot_mi, 1L), fmt_pct_s(m$icms_tot_yoy),
+        fmt_pct_s(m$icms_tot_real_yoy), fmt_br_dec(m$ipca_12m, 2L)
+      )
+    } else {
+      sprintf(
+        "no acumulado do ano até %s, o ICMS direto do agro soma R$ %s mi (%s na agricultura e %s na pecuária frente ao mesmo intervalo do ano passado), contrastando com um ICMS estadual de R$ %s mi (%s em 12 meses)",
+        m$periodo_lbl, fmt_br_dec(m$agro_acum_mi, 1L),
+        fmt_pct_s(m$agr_acum_yoy), fmt_pct_s(m$pec_acum_yoy),
+        fmt_br_dec(m$icms_tot_mi, 1L), fmt_pct_s(m$icms_tot_yoy)
+      )
+    }
+  )
+
+  top <- selecionar_sinais_prioritarios(cands, 3L)
+  hook <- sprintf(
+    "Por trás dos %s%% de fatia direta do agro no ICMS estadual em %s, três efeitos fiscais explicam a arrecadação:",
+    fmt_br_dec(m$agro_share_icms, 2L), m$periodo_lbl
+  )
+  secret <- paste0(
+    paste(vapply(seq_along(top), function(i) if (i == 1L) uc_first(top[[i]]$texto) else lc_first(top[[i]]$texto), character(1)), collapse = ". Do ponto de vista fiscal, "),
+    "."
+  )
+  secret_bullets <- lapply(top, function(x) mk_b(x$eixo, paste0(uc_first(x$texto), ".")))
+  list(padrao = padrao, padraoBullets = list(), hook = hook, secretFull = secret, secretBullets = secret_bullets, sinais = top)
+}
+
+# ==============================================================================
+# 9. IPAR-TO — Análise Padrão & Pré-Análise Priorizada
+# ==============================================================================
+analisar_ipar_to <- function(m) {
+  padrao <- if (is.finite(m$mom_sa) && m$mom_sa >= 1) {
+    "Com ajuste sazonal, o índice agropecuário tocantinense avançou frente ao mês anterior, sinalizando ganho real de ritmo após descontar o calendário concentrado de colheita."
+  } else if (is.finite(m$mom_sa) && m$mom_sa <= -1) {
+    "Descontados os efeitos sazonais típicos da colheita, o IPAR-TO recuou na comparação mensal, em movimento acompanhado por acomodação regional."
+  } else {
+    "Após o ajuste sazonal que neutraliza os efeitos de calendário, a atividade física agropecuária manteve estabilidade frente ao mês anterior."
+  }
+
+  cands <- list()
+  cands[[length(cands) + 1L]] <- list(
+    score = 21 + abs(ifelse(is.finite(m$mom_sa), m$mom_sa, 0)),
+    eixo = "Tendência Mensal vs. Base do Ano Anterior",
+    texto = sprintf(
+      "enquanto a série com ajuste sazonal avançou %s na margem até %s pts em %s (contra %s sem ajuste), o volume físico anual ainda recua %s frente a um ano atrás (%s no acumulado de janeiro ao mês de referência), sugerindo retomada gradual após base alta em 2025",
+      fmt_pct_s(m$mom_sa), fmt_br_dec(m$idx_sa, 1L), m$periodo_lbl, fmt_pct_s(m$mom_raw),
+      fmt_pct_s(m$yoy_orig), fmt_pct_s(m$acum_ano)
+    )
+  )
+  cands[[length(cands) + 1L]] <- list(
+    score = 19 + abs(m$top_micro_idx - m$bot_micro_idx) * 0.05,
+    eixo = "Desempenho Desigual entre as 8 Microrregiões",
+    texto = sprintf(
+      "a diferença frente à própria base de 2019 vai de %s (%s pts, %s no mês) até %s (%s pts, %s), enquanto %s concentrou a maior oscilação mensal com ajuste sazonal (%s), refletindo o peso distinto entre grãos e pecuária em cada região",
+      m$top_micro_nome, fmt_br_dec(m$top_micro_idx, 1L), fmt_pct_s(m$top_micro_mom),
+      m$bot_micro_nome, fmt_br_dec(m$bot_micro_idx, 1L), fmt_pct_s(m$bot_micro_mom),
+      m$var_micro_nome, fmt_pct_s(m$var_micro_mom)
+    )
+  )
+  cands[[length(cands) + 1L]] <- list(
+    score = 17,
+    eixo = "Vetores do Campo e Termômetro do PIB Rural",
+    texto = sprintf(
+      "no mês, Lavouras (%s pts, %s em 12 meses) e Pecuária (%s pts, %s) puxam o indicador ao lado da silvicultura/PEVS (%s pts); com aderência histórica de %s%% ao VAB Agro oficial do IBGE, a média móvel de 12 meses em %s pts antecipa a direção do produto agropecuário",
+      fmt_br_dec(m$lav_ult, 1L), fmt_pct_s(m$lav_yoy),
+      fmt_br_dec(m$pec_ult, 1L), fmt_pct_s(m$pec_yoy),
+      fmt_br_dec(m$pevs_ult, 1L), fmt_br_dec(m$corr_vab * 100, 1L), fmt_br_dec(m$media_12m_sa, 1L)
+    )
+  )
+
+  top <- selecionar_sinais_prioritarios(cands, 3L)
+  hook <- sprintf(
+    "A leitura conjunta do índice com ajuste sazonal e das 8 microrregiões em %s aponta três movimentos-chave:",
+    m$periodo_lbl
+  )
+  secret <- paste0(
+    paste(vapply(seq_along(top), function(i) if (i == 1L) uc_first(top[[i]]$texto) else lc_first(top[[i]]$texto), character(1)), collapse = ". No recorte regional, "),
+    "."
+  )
+  secret_bullets <- lapply(top, function(x) mk_b(x$eixo, paste0(uc_first(x$texto), ".")))
+  list(padrao = padrao, padraoBullets = list(), hook = hook, secretFull = secret, secretBullets = secret_bullets, sinais = top)
 }
